@@ -104,7 +104,7 @@ All 97 issues returned by the public-repository issue search are listed below (p
 | [#97](https://github.com/555tery/quandle-orbit-series/issues/97) | Research: half-connected graphs (MO 516850) — prime-order vertex-transitive exclusion via quandle orbits | Alternative proof of C-12. | 0 | 0/0 read |
 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | Research: Gillibert Fair Traversal — conjugation-orbit extension to normal Cayley graphs of finite nilpotent groups | C-13, C-14, C-15, C-37; C-43, C-44, C-45, C-46, C-47, C-48, C-49; C-50–C-54; C-67–C-68 | 12 | 12/12 read |
 | [#99](https://github.com/555tery/quandle-orbit-series/issues/99) | Isospectral spherical space forms: exact residue exclusion and conjugation quandles | C-38, C-39 | 1 | 1/1 read |
-| [#100](https://github.com/555tery/quandle-orbit-series/issues/100) | Research: Kao Conjecture 5.7 — cubic relative-trace rigidity via orbit normalization and cyclotomic resolvents | C-55–C-58 | 1 | 1/1 read; issue body read |
+| [#100](https://github.com/555tery/quandle-orbit-series/issues/100) | Research: Kao Conjecture 5.7 — cubic relative-trace rigidity via orbit normalization and cyclotomic resolvents | C-55–C-58, C-83–C-84 | 3 | 3/3 read; issue body read |
 
 
 ### Candidate results that must not be treated as established
@@ -159,6 +159,8 @@ The audit ledger and detailed comment navigation now reside in RESULTS_AUDIT.md;
 Completed all 89 comments of #70 in returned order (7211060963 through 7228814399). Added G-120–G-136 and Q-44–Q-52. Kept Guba's published solution distinct from the alternative deduction using published residualizing and combination theorems, the finite-prefix tests, and the reported verified Lean sublayers. The later full-type splice, self-loop, rank compression, periodic/mixed corridor and one-/two-end region drafts are not recorded as verified results: the final geometry CI reports failed/cancelled/pending runs and unresolved relative transfers, power survival or Lemma 23. See original logs 7227573827–7228814399. The reported six-kernel verified algebraic and earlier geometry baselines do not verify the target. Intermediate implementation updates and compiler corrections remain in the chronological register only.
 
 **Cumulative semantic ledger at the 720-comment snapshot: 94/97 issues and 452/720 comments fully read. Remaining 268: #78 (57), #79 (131), #80 (80).** Counts carry forward previously reviewed issues and require final reconciliation against new/edited comments. Content extraction is not independent proof certification.
+
+Live incremental check (2026-11-30): GitHub search returned 97 issues; #98 still had 12 indexed comments and #100 had two additional comments (7274296920, 7274368853). Both new comments read in full; C-83–C-84 added. **Updated provisional ledger: 94/97 issues, 454/722 comments, 268 remaining.** Other threads have not been re-fetched in this check. The RH/ERH announcements are not independently verified here; the descent identities are unconditional.
 
 ### Second-pass comment coverage audit (2026-11-30)
 
@@ -820,9 +822,11 @@ These are original comment headings, **not independently checked theorem stateme
 </details>
 
 <details>
-<summary>Issue #100 — 1 comment</summary>
+<summary>Issue #100 — 3 comments</summary>
 
 - [Research log 2 — exact cross-difference factorization](https://github.com/555tery/quandle-orbit-series/issues/100#issuecomment-7274050735)
+- [Research log 3 — elliptic descent, exact cubic equation and nontorsion obstruction](https://github.com/555tery/quandle-orbit-series/issues/100#issuecomment-7274296920)
+- [Research log 4 — scope of new RH/GRH/ERH results and exact 3-isogeny descent class](https://github.com/555tery/quandle-orbit-series/issues/100#issuecomment-7274368853)
 
 </details>
 
