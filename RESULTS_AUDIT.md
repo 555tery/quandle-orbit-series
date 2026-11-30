@@ -2,11 +2,11 @@
 
 [Compact mathematical results index](RESULTS_INDEX.md) · This file preserves the detailed review ledger and original comment links separately from the statements. Historical counts are snapshots, not the current count; see the latest semantic pass.
 
-**Latest completed snapshot (2026-11-30): 97/97 public issues; 722/722 comment sources accounted for; 486 uniquely numbered result entries.** No remaining unreviewed issue in the tracked snapshot. A fresh issue search confirms 97 issues; comment counts of every issue were not re-fetched simultaneously.
+**Latest completed snapshot (2026-11-30): 98/98 public issues; 725/725 comment sources accounted for; 496 uniquely numbered result entries.** No remaining unreviewed issue in the tracked snapshot. Live issue-list comment counts were compared per issue with the distinct comment links in this ledger; older comment bodies were not re-fetched or re-verified in this incremental pass.
 
 ## Issue coverage and research-log navigation
 
-All 97 issues returned by the public-repository issue search are listed below (pull requests and transferred/private issues are outside scope). The statement tables now cover the entire 722-comment snapshot at the level of substantive mathematical statements and source-linked research results. They are not an independent mathematical re-verification; in long technical comments selected derivations and conclusions were examined, rather than every proof line or computational certificate. A missing result ID means no standalone statement was promoted to the index in this pass; it does not establish absence of a proof. For long threads the expandable title-level navigation below retains links to research notes, **including drafts, experiments, and superseded arguments**, not just proofs.
+All 98 issues returned by the public-repository issue listing are listed below (pull requests and transferred/private issues are outside scope). The statement tables now cover the entire 725-comment snapshot at the level of substantive mathematical statements and source-linked research results. They are not an independent mathematical re-verification; in long technical comments selected derivations and conclusions were examined, rather than every proof line or computational certificate. A missing result ID means no standalone statement was promoted to the index in this pass; it does not establish absence of a proof. For long threads the expandable title-level navigation below retains links to research notes, **including drafts, experiments, and superseded arguments**, not just proofs.
 
 | Issue | Topic | Index / scope | Comments retrieved | Review status |
 |---|---|---|---:|---|
@@ -106,7 +106,8 @@ All 97 issues returned by the public-repository issue search are listed below (p
 | [#97](https://github.com/555tery/quandle-orbit-series/issues/97) | Research: half-connected graphs (MO 516850) — prime-order vertex-transitive exclusion via quandle orbits | Alternative proof of C-12. | 0 | 0/0 read |
 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | Research: Gillibert Fair Traversal — conjugation-orbit extension to normal Cayley graphs of finite nilpotent groups | C-13, C-14, C-15, C-37; C-43, C-44, C-45, C-46, C-47, C-48, C-49; C-50–C-54; C-67–C-68 | 12 | 12/12 read |
 | [#99](https://github.com/555tery/quandle-orbit-series/issues/99) | Isospectral spherical space forms: exact residue exclusion and conjugation quandles | C-38, C-39 | 1 | 1/1 read |
-| [#100](https://github.com/555tery/quandle-orbit-series/issues/100) | Research: Kao Conjecture 5.7 — cubic relative-trace rigidity via orbit normalization and cyclotomic resolvents | C-55–C-58, C-83–C-84 | 3 | 3/3 read; issue body read |
+| [#100](https://github.com/555tery/quandle-orbit-series/issues/100) | Research: Kao Conjecture 5.7 — cubic relative-trace rigidity via orbit normalization and cyclotomic resolvents | C-55–C-58, C-83–C-84, C-263–C-267 | 6 | 6/6 read; issue body read; log 6 supersedes open cubic status |
+| [#101](https://github.com/555tery/quandle-orbit-series/issues/101) | Research: Lauret–Linowitz Question 4.10 at prime order — three-sum rigidity and coprime-degree orbit modules | C-268–C-272 | 0 | 0/0 comments; issue body read |
 
 
 ### Candidate results that must not be treated as established
@@ -828,11 +829,14 @@ These are original comment headings, **not independently checked theorem stateme
 </details>
 
 <details>
-<summary>Issue #100 — 3 comments</summary>
+<summary>Issue #100 — 6 comments</summary>
 
 - [Research log 2 — exact cross-difference factorization](https://github.com/555tery/quandle-orbit-series/issues/100#issuecomment-7274050735)
 - [Research log 3 — elliptic descent, exact cubic equation and nontorsion obstruction](https://github.com/555tery/quandle-orbit-series/issues/100#issuecomment-7274296920)
 - [Research log 4 — scope of new RH/GRH/ERH results and exact 3-isogeny descent class](https://github.com/555tery/quandle-orbit-series/issues/100#issuecomment-7274368853)
+- [Research log 5 — semistable surface, torsion exclusion, and rank-one obstruction](https://github.com/555tery/quandle-orbit-series/issues/100#issuecomment-7274630450)
+- [Research log 6 — complete proof of Conjecture 5.7 by Chebyshev synchronization and operator polarization](https://github.com/555tery/quandle-orbit-series/issues/100#issuecomment-7274827208)
+- [External communication — proof shared with Kao](https://github.com/555tery/quandle-orbit-series/issues/100#issuecomment-7274995262)
 
 </details>
 
@@ -849,3 +853,5 @@ Further batch: #79 logs 75–99 reviewed for mathematical statements, including 
 - #79 logs 100–131 reviewed at statement level; added C-185–C-213. Conditional hypotheses, countermodels and subsequent applicability corrections retained. Code and long proofs not independently replayed. Snapshot cumulative: 96/97 issues, 642/722 comments reviewed; #80 remaining (80 comments).
 
 - #80 all 80 comments reviewed at statement level; C-214–C-262 added (log 66 already indexed in C-25). Exact order formulae, norm-layer and Smith-type results, algorithms, bounds, counterexamples, and conditional reductions separated; conjectures and restricted results not treated as the complete general solution. This completes the tracked 97-issue, 722-comment snapshot. The index contains 486 numbered entries, including 178 new entries C-85–C-262 in this pass. The 722 distinct comment IDs are preserved in the audit ledger. No independent proof or code replay, nor new priority certification, is claimed.
+
+- Incremental completion (2026-11-30): read #100 logs 5–6 and the external communication in full, and the entire body of #101 (zero comments). C-263–C-266 retain elliptic deductions with their hypotheses; C-267 records the short cubic rigidity proof, superseding the historical open-cubic statuses. C-268–C-272 record the B₃ strengthening, coprime-degree orbit modules, matroid decomposition, prime-order alternatives and the trace-pairing degree-extension criterion. The external communication is a source link, not a new numbered theorem. The unrestricted Lauret–Linowitz question has reported composite-order examples; #101 tracks the remaining prime-order case only. Live issue-list counts were matched with ledger comment counts for every public issue. **98/98 issues, 725/725 comment sources, 496 numbered results.** No independent proof, computation or Lean replay or priority audit claimed; the old 97/722 snapshot above is historical.
