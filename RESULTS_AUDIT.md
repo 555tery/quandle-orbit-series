@@ -77,7 +77,7 @@ All 97 issues returned by the public-repository issue search are listed below (p
 | [#67](https://github.com/555tery/quandle-orbit-series/issues/67) | Darné §2.4 (2026 v3) — converse of residual nilpotency Proposition 2.21 | Candidate counterexample, not yet independently verified.; Q-42 | 0 | 0/0 read |
 | [#68](https://github.com/555tery/quandle-orbit-series/issues/68) | Darné Remark 2.22 (2026 v3) — residual nilpotency of the enveloping group | Candidate partial implication, not yet independently verified.; Q-42 (related candidate) | 0 | 0/0 read |
 | [#69](https://github.com/555tery/quandle-orbit-series/issues/69) | Darné Remark 7.31 (2026 v3) — completeness of the reduced fundamental quandle | Candidate welded-link counterexample; geometric scope unresolved; not a certified full solution.; Q-43 | 2 | 2/2 read |
-| [#70](https://github.com/555tery/quandle-orbit-series/issues/70) | Kourovka Notebook 8.8(a) — simplify the construction of a finitely generated noncyclic almost cyclic group | Partial Lean development and geometric research; no complete formalization asserted here.; Literature table | 89 | Pending semantic full-text review; [all-source candidate register](research-audit/issue-070.md) |
+| [#70](https://github.com/555tery/quandle-orbit-series/issues/70) | Kourovka Notebook 8.8(a) — simplify the construction of a finitely generated noncyclic almost cyclic group | Partial Lean development and geometric research; no complete formalization asserted here.; Literature table; G-120–G-136, Q-44–Q-52 | 89 | 89/89 read; [candidate register](research-audit/issue-070.md) |
 | [#72](https://github.com/555tery/quandle-orbit-series/issues/72) | Kourovka Notebook 8.8(b) — finitely presented noncyclic group with one conjugacy class of powers | Open formal target; no proof indexed. | 0 | 0/0 read |
 | [#73](https://github.com/555tery/quandle-orbit-series/issues/73) | Kourovka Notebook 20.51 — odd conjugacy-class counts in finite nonabelian groups | G-20, G-33, G-34; G-63, G-64, G-65, G-66, G-67, G-68, G-69 | 7 | 7/7 read |
 | [#74](https://github.com/555tery/quandle-orbit-series/issues/74) | Kourovka Notebook 1.40 — product of two normal Engel subgroups | Open formal target; no proof indexed. | 0 | 0/0 read |
@@ -153,6 +153,12 @@ Completed all 40 comments of #84, including comments 14–40 in API order (72643
 **Cumulative semantic ledger at the 720-comment snapshot: 93/97 issues, 363/720 comments fully read (357 remaining: #70, #78, #79, #80).** This uses the prior review ledger for previously completed threads. Newly appearing comments or edits after that snapshot require a fresh reconciliation.
 
 The audit ledger and detailed comment navigation now reside in RESULTS_AUDIT.md; RESULTS_INDEX.md contains the compact result statements and sources. The candidate registers remain triage material, not validated mathematical entries.
+
+### Ninth-pass semantic extraction (2026-11-30)
+
+Completed all 89 comments of #70 in returned order (7211060963 through 7228814399). Added G-120–G-136 and Q-44–Q-52. Kept Guba's published solution distinct from the alternative deduction using published residualizing and combination theorems, the finite-prefix tests, and the reported verified Lean sublayers. The later full-type splice, self-loop, rank compression, periodic/mixed corridor and one-/two-end region drafts are not recorded as verified results: the final geometry CI reports failed/cancelled/pending runs and unresolved relative transfers, power survival or Lemma 23. See original logs 7227573827–7228814399. The reported six-kernel verified algebraic and earlier geometry baselines do not verify the target. Intermediate implementation updates and compiler corrections remain in the chronological register only.
+
+**Cumulative semantic ledger at the 720-comment snapshot: 94/97 issues and 452/720 comments fully read. Remaining 268: #78 (57), #79 (131), #80 (80).** Counts carry forward previously reviewed issues and require final reconciliation against new/edited comments. Content extraction is not independent proof certification.
 
 ### Second-pass comment coverage audit (2026-11-30)
 
