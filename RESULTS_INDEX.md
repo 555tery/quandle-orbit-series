@@ -14,6 +14,7 @@ This is a navigation index of recorded statements, **not** a collection of proof
 - [Combinatorics, Burnside groups, graphs and analysis](#combinatorics-burnside-groups-graphs-and-analysis)
 - [External applications and acknowledgements](#external-applications-and-acknowledgements)
 - [Results from earlier literature](#results-from-earlier-literature)
+- [External formalization resources](#external-formalization-resources)
 - [Audit ledger and all comment links](RESULTS_AUDIT.md)
 - [Subsumed results and dependency explanations](RESULTS_SUBSUMPTIONS.md)
 
@@ -555,6 +556,13 @@ These are solutions, deductions or special cases already attributed to earlier w
 | [#63](https://github.com/555tery/quandle-orbit-series/issues/63) | VB_n/VP_n′ is not Bieberbach for n≥2, since its split S_n subgroup contains torsion. This is the literal journal question, not #26. | [Issue body](https://github.com/555tery/quandle-orbit-series/issues/63) |
 | [#70](https://github.com/555tery/quandle-orbit-series/issues/70) | Kourovka 8.8(a) has a published mathematical solution by Guba (Theorem 2 and Lemma 23); a fixed witness is checked in the linked note. The new Lean development is incomplete and not a new proof of the published diagram lemma. | [Published-witness audit](https://github.com/555tery/quandle-orbit-series/issues/70#issuecomment-7211302591) |
 
+
+## External formalization resources
+
+- [AxiomMath/LeanEval-solutions](https://github.com/AxiomMath/LeanEval-solutions) — Lean 4 formalizations of published results, including Nikolov–Segal (uniform and relative commutator width, strong completeness), Ore, Schreier, finite 5-transitive groups, profinite rigidity, Weil and Faltings. Research leads: [#1](https://github.com/555tery/quandle-orbit-series/issues/1), [#9](https://github.com/555tery/quandle-orbit-series/issues/9), [#10](https://github.com/555tery/quandle-orbit-series/issues/10), [#34](https://github.com/555tery/quandle-orbit-series/issues/34), [#38](https://github.com/555tery/quandle-orbit-series/issues/38), [#53](https://github.com/555tery/quandle-orbit-series/issues/53), [#54](https://github.com/555tery/quandle-orbit-series/issues/54), [#75](https://github.com/555tery/quandle-orbit-series/issues/75), [#79](https://github.com/555tery/quandle-orbit-series/issues/79). In particular, see [Nikolov–Segal finite inputs](https://github.com/AxiomMath/LeanEval-solutions/blob/main/cfsg/LeanEval/NikolovSegal/Defs.lean) and [relative commutator lemmas](https://github.com/AxiomMath/LeanEval-solutions/tree/main/cfsg/LeanEval/NikolovSegal/Inputs/RelComm).
+- Related: [AxiomMath/CFSG-applications](https://github.com/AxiomMath/CFSG-applications) — formalized results on nonsoluble length, fixed-point subgroups, finite simple sections, ranks and other structural tools.
+
+External reference material only; applicability to individual open problems must be checked against exact hypotheses. No local kernel replay, new solution, or dependency adoption is asserted.
 
 ## Issue coverage and research-log navigation
 
