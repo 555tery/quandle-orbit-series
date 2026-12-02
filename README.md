@@ -9,7 +9,7 @@ The repository started with quandle orbit series and has grown into a broader ma
 - [Results index](RESULTS_INDEX.md): statements by topic, with evidence labels and links to proofs or sources.
 - [Research issues](https://github.com/555tery/quandle-orbit-series/issues): problem statements, proof attempts, counterexamples, experiments, and open steps.
 - [Audit ledger](RESULTS_AUDIT.md) and [dependencies between results](RESULTS_SUBSUMPTIONS.md): context for interpreting individual entries.
-- [Lean 4 sidebar](lean/README.md): formal statements and selected proofs. Check the status of the specific result rather than treating the directory as certification of the whole portfolio.
+- [Lean 4 specifications](lean/README.md): formal problem statements and shared definitions from the repository’s initial snapshot. These files are not proofs of the research results.
 
 ## Manuscripts and source files
 
