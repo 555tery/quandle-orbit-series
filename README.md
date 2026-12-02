@@ -1,113 +1,44 @@
-# Quandle and biquandle research: orbit series and free biquandles
+# Mathematical Research Portfolio
 
-Research manuscripts by **Danil Pokulevskii**, Novosibirsk State Technical
-University, Novosibirsk, Russia ([555tery](https://github.com/555tery),
-555tery@gmail.com).
+Research manuscripts and working notes by **Danil Pokulevskii** (Novosibirsk State Technical University, Novosibirsk, Russia; [@555tery](https://github.com/555tery), 555tery@gmail.com).
 
-This repository collects independent investigations of published problems
-and conjectures in quandle and biquandle theory. Its current projects cover
-two orbit-series questions from Bonatto–Crans–Nasybullov–Whitney,
-*Quandles with orbit series conditions*, and an explicit model for the free
-strong biquandle, addressing the first part of Problem 28 of Fenn,
-Ilyutko, Kauffman and Manturov (2014) and a related conjecture of Bardakov,
-Nasybullov and Singh.
+The repository started with quandle orbit series and has grown into a broader mathematical research portfolio. It now includes work in algebra, knot theory, graph theory, combinatorics, number theory, and computational mathematics. The repository keeps its original name so existing links continue to work.
 
-The Question 5.25 paper uses the numbering of
-[arXiv version 3](https://arxiv.org/abs/2004.10227v3), and the Question 5.7
-paper follows the [journal edition](https://doi.org/10.1016/j.jalgebra.2020.09.026).
-The Question 5.25 manuscript was revised on October 10, 2026.
-The Question 5.7 manuscript was revised on November 23, 2026.
-The free-biquandle note was revised on November 26, 2026.
+## Where to start
 
-## Research notes and LaTeX sources
+- [Results index](RESULTS_INDEX.md): statements by topic, with evidence labels and links to proofs or sources.
+- [Research issues](https://github.com/555tery/quandle-orbit-series/issues): problem statements, proof attempts, counterexamples, experiments, and open steps.
+- [Audit ledger](RESULTS_AUDIT.md) and [dependencies between results](RESULTS_SUBSUMPTIONS.md): context for interpreting individual entries.
+- [Lean 4 sidebar](lean/README.md): formal statements and selected proofs. Check the status of the specific result rather than treating the directory as certification of the whole portfolio.
 
-| Project | Русский | English |
-|---|---|---|
-| **Question 5.25 — Unbounded Orbit-Series and Reductivity Indices of Finite Quandles** | [PDF](question-5-25/q525_preprint_ru.pdf) · [TeX](question-5-25/q525_preprint_ru.tex) | [PDF](question-5-25/q525_preprint_en.pdf) · [TeX](question-5-25/q525_preprint_en.tex) |
-| **Question 5.7 — Extension closure of orbit-series classes** | [PDF](question-5-7/q57_preprint_ru.pdf) · [TeX](question-5-7/q57_preprint_ru.tex) | [PDF](question-5-7/q57_preprint_en.pdf) · [TeX](question-5-7/q57_preprint_en.tex) |
-| **Problem 28A — An explicit model of the free strong biquandle** | — | [PDF](problem-28a/free-biquandle.pdf) · [TeX](problem-28a/free-biquandle.tex) · [issue #64](https://github.com/555tery/quandle-orbit-series/issues/64) · [related issue #55](https://github.com/555tery/quandle-orbit-series/issues/55) |
+## Manuscripts and source files
 
-### Question 5.25
+| Manuscript | Русский | English | Research thread |
+|---|---|---|---|
+| **BCNW Question 5.25: Unbounded orbit-series and reductivity indices of finite quandles** | [PDF](question-5-25/q525_preprint_ru.pdf) · [TeX](question-5-25/q525_preprint_ru.tex) | [PDF](question-5-25/q525_preprint_en.pdf) · [TeX](question-5-25/q525_preprint_en.tex) | [#14](https://github.com/555tery/quandle-orbit-series/issues/14) |
+| **BCNW Question 5.7: Extensions of quandles with stabilizing orbit series** | [PDF](question-5-7/q57_preprint_ru.pdf) · [TeX](question-5-7/q57_preprint_ru.tex) | [PDF](question-5-7/q57_preprint_en.pdf) · [TeX](question-5-7/q57_preprint_en.tex) | [#13](https://github.com/555tery/quandle-orbit-series/issues/13) |
+| **Problem 28A: An explicit model of the free strong biquandle** | — | [PDF](problem-28a/free-biquandle.pdf) · [TeX](problem-28a/free-biquandle.tex) | [#64](https://github.com/555tery/quandle-orbit-series/issues/64) · [#55](https://github.com/555tery/quandle-orbit-series/issues/55) |
 
-For a finite quandle, let $k,j,i$ denote the least positive indices of local
-reductivity, trivialization of orbit series, and reductivity, respectively.
-The paper gives two finite families:
+- **Q5.25.** Two finite families give negative answers to both boundedness questions: the orbit-series depth $j$ is unbounded at fixed local reductivity index $k=2$, and the reductivity index $i$ is unbounded at fixed $j=2$. The manuscript gives the NTT-based depth and orbit sizes and credits the earlier group-theoretic inputs. [Issue #14 also contains a self-contained $3\times3$ matrix construction with Pell-number depth and an elementary wreath-product proof of the second part](https://github.com/555tery/quandle-orbit-series/issues/14#issuecomment-7184606635). These alternatives are not yet incorporated into the linked manuscripts.
+- **Q5.7.** For a surjective quandle map, the depth at a point is at most the sum of its depth in the full fibre and the depth of its image in the base. The bound is sharp. The paper proves extension closure for $\mathcal{OS}$ and gives a counterexample for $\mathcal{OS}_\omega$. See the [dependency map](REFERENCES_AND_DEPENDENCIES.md) for the relation to earlier BCNW versions and constructions.
+- **Problem 28A.** The note constructs the free **strong** biquandle on any nonempty generating set, proves its universal property, and identifies its associated quandle as free. For finite generating sets it gives a decision procedure for equality of terms. “28A” is a local label for the first question in [Problem 28](https://www.impan.pl/shop/en/publication/transaction/download/product/86155#page=26); it does not cover the weak category or the other parts of the problem.
 
-- For every $n\ge3$, $Q_n$ satisfies
-  $k(Q_n)=2$ and $j(Q_n)=\lfloor\log_3n\rfloor+1$.
-- For every $m\ge2$, $P_m$ satisfies
-  $(k(P_m),j(P_m),i(P_m))=(2,2,m)$.
+The two BCNW manuscripts use different source numberings: [arXiv v3](https://arxiv.org/abs/2004.10227v3) for Q5.25 and the [journal edition](https://doi.org/10.1016/j.jalgebra.2020.09.026) for Q5.7. The [reference and dependency map](REFERENCES_AND_DEPENDENCIES.md) records the exact inputs and source versions. The older Q5.25 notes are retained for comparison: Part 1 ([Markdown](PART_1_BOUND_J_BY_K.md), [PDF](PART_1_BOUND_J_BY_K.pdf)) and Part 2 ([Markdown](PART_2_BOUND_I_BY_J.md), [PDF](PART_2_BOUND_I_BY_J.pdf)).
 
-For the distinguished orbit series in $Q_n$, the $r$-th term has exact
-cardinality
-$|S_r|=2^{\sum_{t=3^r}^{n}\binom nt}$ for $r\ge0$.
-The infinite product $\prod_{n\ge3}Q_n$ is a locally finite quandle in
-$\mathcal{LR}_2\setminus\mathcal{OS}$.
+## Research beyond the manuscripts
 
-Thus there is no universal bound on $j$ in terms of $k$, nor on $i$ in terms
-of $j$. The constructions use the group of Noce–Tracey–Traustason and finite
-quotients of reduced free groups. Their group-theoretic inputs and sources
-are identified explicitly in the papers. The indexed group also occurs in
-Hadjievangelou–Traustason. Darné describes the infinite free reduced quandle,
-and the finite profile $(2,2,m)$ also follows from the Cohen–Mikhailov–Wu
-quotients. The manuscript credits these predecessors and distinguishes the
-computed quandle filtration from its group inputs. Recursive orbit
-decomposition is related to Nelson–Wong's subquandle depth.
+| Area | Selected research threads |
+|---|---|
+| **Quandles, knot theory, and braid representations** | [Profinite quandle reconstruction #1](https://github.com/555tery/quandle-orbit-series/issues/1); kernels of flat virtual braid representations [#43](https://github.com/555tery/quandle-orbit-series/issues/43) and [#44](https://github.com/555tery/quandle-orbit-series/issues/44). |
+| **Group theory and skew braces** | [The finiteness of $B(2,5)$ #79](https://github.com/555tery/quandle-orbit-series/issues/79); [orders of metabelian Burnside groups #80](https://github.com/555tery/quandle-orbit-series/issues/80); counterexamples for left series and iterated residuals [#15](https://github.com/555tery/quandle-orbit-series/issues/15) and [#16](https://github.com/555tery/quandle-orbit-series/issues/16). |
+| **Graphs and combinatorics** | [Fair traversal of Cayley graphs #98](https://github.com/555tery/quandle-orbit-series/issues/98); [face counts of random embeddings #102](https://github.com/555tery/quandle-orbit-series/issues/102); [the Lovász conjecture #103](https://github.com/555tery/quandle-orbit-series/issues/103); [Ramsey numbers of odd-linked double stars #106](https://github.com/555tery/quandle-orbit-series/issues/106). |
+| **Number theory, analysis, and computational mathematics** | [Class-group 3-rank #107](https://github.com/555tery/quandle-orbit-series/issues/107); [Leech trees #108](https://github.com/555tery/quandle-orbit-series/issues/108); [Steiner systems #109](https://github.com/555tery/quandle-orbit-series/issues/109); [matrix multiplication tensor rank #110](https://github.com/555tery/quandle-orbit-series/issues/110); [single-wave obstacle reconstruction #93](https://github.com/555tery/quandle-orbit-series/issues/93). |
 
-### Question 5.7
+These links include open problems and partial progress, not just results. The [index](RESULTS_INDEX.md) distinguishes manuscript proofs, repository arguments, finite computational checks, conjectural steps, and results taken from earlier literature. An issue's GitHub status is not proof of correctness, peer review, or scientific priority.
 
-For any surjective quandle homomorphism $\pi:Q\to B$ and $x\in Q$,
-the paper proves the sharp bound $d_Q(x)\le d_B(\pi(x))+d_{\pi^{-1}(\pi(x))}(x)$
-on the depth of the principal orbit series. The proof compares the groups
-generated by left translations along the source and fiber series.
-In particular, $\mathcal{OS}$ is closed under extensions of arbitrary
-quandles.
+## Build the manuscripts
 
-BCNW arXiv v1/v2 stated the uniform $n+m$ bound and asserted extension
-closure of $\mathcal{OS}$. Version v3 introduced Question 5.7.
-The counterexample for $\mathcal{OS}_\omega$ projects a disjoint sum of
-finite dihedral quandles from BCNW Example 4.2 onto the summand index.
-The earlier proof using operator commutator series is available in the
-[October revision](https://github.com/555tery/quandle-orbit-series/tree/42036b2d9c0aef3e21a6b68d9739bc1049919c0a/question-5-7).
-
-### Problem 28A — An explicit model of the free strong biquandle
-
-The first question in [Problem 28 of Fenn, Ilyutko, Kauffman and Manturov
-(2014)](https://www.impan.pl/shop/en/publication/transaction/download/product/86155#page=26)
-asks for a descriptive representation of the free biquandle. “28A” is the
-repository's label for this first question, not a subnumber in the source. The note gives
-an explicit model for every nonempty generating set and proves its universal
-property. It also describes the associated quandle as a free quandle and,
-for finite generating sets, gives a decision procedure for equality of
-terms.
-
-The note addresses the related conjecture stated by Bardakov, Nasybullov
-and Singh after Proposition 4.24 in
-[§4.3 of their 2019 preprint](https://arxiv.org/pdf/1908.08301v1#page=24).
-The research threads are tracked in [issue #64](https://github.com/555tery/quandle-orbit-series/issues/64)
-and [issue #55](https://github.com/555tery/quandle-orbit-series/issues/55).
-The note arose from AI-assisted exploration and is offered for specialist
-feedback. It makes no priority claim. Problem 28's other two questions are tracked separately in
-[issue #65](https://github.com/555tery/quandle-orbit-series/issues/65) and
-[issue #66](https://github.com/555tery/quandle-orbit-series/issues/66).
-
-## References and independent reading
-
-Each manuscript contains the definitions and conventions needed to read its
-proofs. External mathematical inputs have pinpoint citations to specified
-source versions; auxiliary arguments are proved in the text. The two
-orbit-series preprints have Russian and English versions and a separate
-[reference and dependency map](REFERENCES_AND_DEPENDENCIES.md). The
-free-biquandle note is a standalone English research note with links to
-sources in the text. The manuscripts do not depend on one another or on the
-research wiki.
-
-## Build
-
-Each LaTeX source file is standalone, including its bibliography. No
-external figures or bibliography files are needed. Use XeLaTeX or Tectonic. The
-orbit-series manuscripts use CMU fonts; the free-biquandle note uses Latin
-Modern. For example, with Tectonic:
+The LaTeX sources are standalone, including their bibliographies. Use XeLaTeX or Tectonic. The orbit-series manuscripts use CMU fonts; the free-biquandle note uses Latin Modern.
 
 ~~~sh
 tectonic question-5-25/q525_preprint_en.tex
@@ -115,46 +46,10 @@ tectonic question-5-7/q57_preprint_en.tex
 tectonic problem-28a/free-biquandle.tex
 ~~~
 
-## Status
-
-The orbit-series manuscripts include proofs or precise references for
-their inputs and have undergone internal mathematical review, comparison
-of the Russian and English versions, compilation, and visual inspection.
-The free-biquandle note has also been compiled and visually inspected and
-is offered for independent specialist feedback. External peer review has
-not been obtained for these manuscripts.
-**Novelty and publication priority have not been established.**
-
-## Earlier notes on Question 5.25
-
-The separate notes from October 6, 2026 are retained as earlier versions.
-For the complete article and current presentation, use the preprint above.
-
-- Part 1: [Markdown](PART_1_BOUND_J_BY_K.md) · [PDF](PART_1_BOUND_J_BY_K.pdf).
-- Part 2: [Markdown](PART_2_BOUND_I_BY_J.md) · [PDF](PART_2_BOUND_I_BY_J.pdf).
+The manuscripts are working drafts. Independent specialist feedback is welcome; see each text for its source and priority qualifications.
 
 ## Кратко по-русски
 
-Здесь опубликованы самостоятельные исследования и исходники TeX. По вопросам
-5.25 и 5.7 представлены работы на русском и английском языках. По вопросу
-5.25 получены отрицательные ответы на обе части: индекс $j$ не ограничивается
-через $k$, а индекс $i$ — через $j$. Для первой конструкции получена точная
-глубина и формула мощностей членов выбранного орбитального ряда; бесконечное
-произведение примеров локально конечно и не принадлежит $\mathcal{OS}$.
-По вопросу 5.7 доказана точная поточечная оценка глубины через глубины в
-полном слое и в базе. Из неё следует замкнутость $\mathcal{OS}$ относительно
-расширений. Для $\mathcal{OS}_\omega$ приведён контрпример.
+Это портфель математических исследований, а не только репозиторий по орбитальным рядам квандлов. Здесь собраны рукописи, аналитические результаты, вычислительные проверки и рабочие журналы по алгебре, теории узлов и групп, графам, комбинаторике и теории чисел. Для обзора начните с [индекса результатов](RESULTS_INDEX.md), для деталей переходите в связанные ишью.
 
-В репозитории также размещена заметка по первой части задачи 28 из
-[сборника Fenn, Ilyutko, Kauffman и Manturov (2014)](https://www.impan.pl/shop/en/publication/transaction/download/product/86155#page=26).
-В ней построена явная модель свободного сильного биквандла на любом
-непустом множестве образующих и доказано универсальное свойство. Связанная
-гипотеза Бардакова, Насбуллова и Сингха состоит в том, что ассоциированный
-квангл свободного биквандла свободен. Она рассматривается в
-[issue #55](https://github.com/555tery/quandle-orbit-series/issues/55);
-задача 28A отслеживается в
-[issue #64](https://github.com/555tery/quandle-orbit-series/issues/64).
-Заметка возникла в ходе экспериментов с AI и предлагается для независимой
-экспертной оценки. Претензия на приоритет не заявляется.
-
-Внешнее рецензирование, новизна и приоритет остаются отдельными задачами.
+В таблице выше собраны актуальные рукописи: две двуязычные работы о квандлах и англоязычная заметка о свободном сильном биквандле. Частичные результаты, вычислительные свидетельства и заимствованные из литературы теоремы отмечаются отдельно. Наличие рукописи или закрытого ишью не означает внешнего рецензирования или установленного приоритета.
