@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/circle-packing-pruning-pilot.yml'
       - 'circle-packing/lean/generate_pruning_pilot.py'
+      - 'circle-packing/lean/CirclePacking21Replay*.lean'
+      - 'circle-packing/lean/CirclePacking21Propagation.lean'
+      - 'circle-packing/lean/CirclePacking21CoarseTable.lean'
   workflow_dispatch:
 permissions:
   contents: read

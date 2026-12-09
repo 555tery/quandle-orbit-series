@@ -112,6 +112,26 @@ theorem grid_moment {n : ℕ} (x : Fin n → ℝ) (step : ℝ)
   apply (mul_lt_mul_left (sq_pos_of_pos hs)).mp
   nlinarith
 
+
+def coarseMoment : Fin 22 → ℤ := ![0,0,5976,17928,35855,59758,89636,125491,167321,215126,268908,328665,394398,466106,543791,627451,717087,812698,914285,1021848,1135387,1254901]
+def fineMoment : Fin 22 → ℤ := ![0,0,95612,286835,573669,956115,1434173,2007841,2677122,3442014,4302517,5258632,6310358,7457696,8700645,10039205,11473378,13003161,14628556,16349563,18166181,20078410]
+
+theorem coarse_moment_round (i : Fin 22) :
+    ((coarseMoment i-1:ℤ):ℚ)*(CirclePacking21.Table.q/256)^2 <
+      (i.val:ℚ)*((i.val:ℚ)-1)/2 ∧
+    (i.val:ℚ)*((i.val:ℚ)-1)/2 ≤
+      (coarseMoment i:ℚ)*(CirclePacking21.Table.q/256)^2 := by
+  fin_cases i <;> norm_num [coarseMoment,CirclePacking21.Table.q]
+
+theorem fine_moment_round (i : Fin 22) :
+    ((fineMoment i-1:ℤ):ℚ)*(CirclePacking21.Table.q/1024)^2 <
+      (i.val:ℚ)*((i.val:ℚ)-1)/2 ∧
+    (i.val:ℚ)*((i.val:ℚ)-1)/2 ≤
+      (fineMoment i:ℚ)*(CirclePacking21.Table.q/1024)^2 := by
+  fin_cases i <;> norm_num [fineMoment,CirclePacking21.Table.q]
+
+#print axioms coarse_moment_round
+#print axioms fine_moment_round
 #print axioms rearrange
 #print axioms centered_moment
 #print axioms moment_of_integrals

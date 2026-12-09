@@ -44,6 +44,10 @@ def verify {n : ℕ} {R : Type} (reject : Box n → R → Bool)
       tightenOK b i c rule &&
       verify reject originOK terminalOK tightenOK rest (rightBox b i c)
 
+private theorem both_true (a b : Bool) (h : (a && b) = true) :
+    a = true ∧ b = true := by
+  cases a <;> cases b <;> simp_all
+
 /-- One theorem handles every original cyclic class. The conclusion Q
 can be False for an excluded class or existence in a canonical target
 for the seven non-excluded 13+8 classes. -/
@@ -66,28 +70,33 @@ theorem verify_sound {n : ℕ} {R : Type}
   | terminal =>
     exact hterminal b hc hp
   | split i c l r ihl ihr =>
-    have h := Bool.and_eq_true.mp hc
+    simp only [verify] at hc
+    have h := both_true _ _ hc
     obtain ⟨x,hx,hp⟩ := hp
     rcases le_total (x i) (c:ℝ) with hl | hu
     · exact ihl _ h.1 ⟨x,leftBox_cover b x i c hx hl,hp⟩
     · exact ihr _ h.2 ⟨x,rightBox_cover b x i c hx hu,hp⟩
   | shaveLo i c rule rest ih =>
-    have h := Bool.and_eq_true.mp hc
+    simp only [verify] at hc
+    have h := both_true _ _ hc
     obtain ⟨x,hx,hp⟩ := hp
     have hz := shave_lower P b i c (fun y hy hpy => hreject _ rule h.1 ⟨y,hy,hpy⟩)
       x hx hp
     exact ih _ h.2 ⟨x,hz,hp⟩
   | shaveHi i c rule rest ih =>
-    have h := Bool.and_eq_true.mp hc
+    simp only [verify] at hc
+    have h := both_true _ _ hc
     obtain ⟨x,hx,hp⟩ := hp
     have hz := shave_upper P b i c (fun y hy hpy => hreject _ rule h.1 ⟨y,hy,hpy⟩)
       x hx hp
     exact ih _ h.2 ⟨x,hz,hp⟩
   | origin i rest ih =>
-    have h := Bool.and_eq_true.mp hc
+    simp only [verify] at hc
+    have h := both_true _ _ hc
     exact ih _ h.2 (horigin b i h.1 hp)
   | tighten i c rule rest ih =>
-    have h := Bool.and_eq_true.mp hc
+    simp only [verify] at hc
+    have h := both_true _ _ hc
     exact ih _ h.2 (htighten b i c rule h.1 hp)
 
 /-- A terminal-disabled tree is a genuine exclusion certificate. -/

@@ -116,13 +116,13 @@ def fineRadius (n : Fin 14) : ℤ :=
   (![0,310,358,438,527,619,619,713,808,870,905,937,1001,1030] : Fin 14 → ℤ) n
 
 theorem coarse_radius_round (i : Fin 14) :
-    (coarseRadius i-1:ℤ)*(q/256) < lowRad (i.val+1) ∧
-    lowRad (i.val+1) ≤ (coarseRadius i:ℤ)*(q/256) := by
+    ((coarseRadius i-1:ℤ):ℚ)*(q/256) < lowRad (i.val+1) ∧
+    lowRad (i.val+1) ≤ (coarseRadius i:ℚ)*(q/256) := by
   fin_cases i <;> norm_num [coarseRadius,lowRad,q]
 
 theorem fine_radius_round (i : Fin 14) :
-    (fineRadius i-1:ℤ)*(q/1024) < lowRad (i.val+1) ∧
-    lowRad (i.val+1) ≤ (fineRadius i:ℤ)*(q/1024) := by
+    ((fineRadius i-1:ℤ):ℚ)*(q/1024) < lowRad (i.val+1) ∧
+    lowRad (i.val+1) ≤ (fineRadius i:ℚ)*(q/1024) := by
   fin_cases i <;> norm_num [fineRadius,lowRad,q]
 
 theorem pair_round_coarse :

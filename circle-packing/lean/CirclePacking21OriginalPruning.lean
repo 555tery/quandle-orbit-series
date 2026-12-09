@@ -28,15 +28,14 @@ theorem origin {n : ℕ} (C : Fin n → Fin n → ℕ)
     (hfar : ∀ j, j ≠ i → 2 ≤ rad (x j)) :
     Profile.Feasible C (Function.update x i 0) := by
   obtain ⟨hr,t,ht⟩ := hx
-  let y := Function.update x i 0
-  have hz : rad (y i) = 0 := by simp [y,rad]
-  have hy (j : Fin n) (hj : j ≠ i) : y j = x j := by
-    simp [y,Function.update_of_ne hj]
+  have hz : rad (Function.update x i 0 i) = 0 := by simp [rad]
+  have hy (j : Fin n) (hj : j ≠ i) : Function.update x i 0 j = x j := by
+    simp [Function.update_of_ne hj]
   refine ⟨?_,t,?_⟩
   · intro j
     by_cases hj : j = i
     · subst j
-      simp only [y,Function.update_self,le_refl,true_and,rad,mul_zero,zero_pow (by decide : 2 ≠ 0)]
+      simp only [Function.update_self,le_refl,true_and,rad,mul_zero,zero_pow (by decide : 2 ≠ 0)]
       nlinarith [B_ge_two]
     · simpa [hy j hj] using hr j
   · intro a b hab
