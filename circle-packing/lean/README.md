@@ -66,3 +66,48 @@ lake build
 
 Initial development is uncompiled until a successful build for the exact
 commit is recorded. Do not submit this partial project as a certificate.
+
+
+## Update after receiving the original archive (2026-12-10)
+
+The uploaded ZIP was read and its SHA-256 was independently confirmed to
+match the published archive. Running the original `audit_global.py` confirms
+the saved bookkeeping: 41,158 classes, 41,151 excluded, seven localized.
+Running `certify_lift.py` checks the 33,153 coarse angular table entries and
+all listed threshold conditions at the enlarged radius. These executions
+are not Lean proofs and are not a full global replay.
+
+Independent rational re-evaluation of the original local certificate
+(including a separately constructed central-difference Jacobian) confirms
+the two contraction balls, inverse-row error and all 184 inactive
+separations. The original 20-decimal upper witness was checked by integer
+arithmetic and transcribed into `CirclePacking21OriginalUpper.lean`.
+
+The previous reconstructed data, local secant and row perturbation
+lemmas, Cartesian packing bridge and rounded upper bound
+`CirclePacking21.upper_rational` all built successfully at commit
+`411502a6059591a337234ea6adedc5f5ee7597e5` (run 48405915786).
+The upper theorem has only the standard three axioms.
+
+New modules (CI not yet confirmed at the time of this note):
+- `CirclePacking21Global.lean`: exact max-plus closure and a checked
+  split/cycle/localization certificate, conditional on the actual
+  geometric bridge. The simple functional closure is a reference model,
+  not an optimized replay of the complete search.
+- `CirclePacking21Angle.lean`: four-corner cosine-law and wall-angle
+  monotonicity lemmas for positive radii.
+- `CirclePacking21Root.lean`: generic contraction/root criterion using
+  Mathlib Banach fixed point, conditional on concrete metric inequalities.
+- `generate_original_data.py`: hash-pinned importer of the original
+  matrix, vector, refined center and rational isolated-disk direction;
+  CI attempts to obtain the public ZIP and check generated Lean source.
+- `CirclePacking21OriginalUpper.lean`: original rational packing at
+  R = 5.25231747501024229198.
+
+The global search still requires a trace exporter, sound treatment of
+all radial/angle tests (including zero radii and impossible corners),
+dihedral enumeration, existence-preserving origin replacement, verified
+pruning and cover transfers, and an efficient kernel-checkable
+implementation. A cycle-only reference checker is not the full archived
+search. The exact root still requires the concrete real norm bridge.
+No unconditional lower bound or exact global optimality is claimed.
