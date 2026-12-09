@@ -138,7 +138,7 @@ theorem bridge {n : ℕ} (C : Fin n → Fin n → ℕ)
       norm_num [scale,S,tau]
       linarith [Real.pi_lt_d20]
     simp only [weights,if_neg hij]
-    apply arcWeight_sound _ _ _ _ _ _ _ _ _ hturn
+    apply arcWeight_sound _ _ _ _ _ _ _ _ hturn
     · by_cases hw : j < i
       · simp [arc,hw] at hpair' ⊢
         nlinarith
