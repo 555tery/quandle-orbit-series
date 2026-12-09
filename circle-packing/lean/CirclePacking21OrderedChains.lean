@@ -23,6 +23,7 @@ theorem wall_bound (k : ℕ) (h : k < 26) : wall k < 40 := by
   interval_cases k <;> decide
 
 theorem wall_next (k : ℕ) (h : k+1 < 26) : wall k < wall (k+1) := by
+  have hk : k < 25 := by omega
   interval_cases k <;> decide
 
 theorem wall_mono (a b : ℕ) (hab : a ≤ b) (hb : b < 26) : wall a ≤ wall b := by
@@ -204,11 +205,13 @@ theorem ext_mono (t : ℕ → ℝ)
         linarith [Real.pi_pos]
     · by_cases hb' : b < 40
       · rw [ext_second _ _ (by omega) (by omega),ext_second _ _ (by omega) hb']
-        exact add_le_add_right (hs (a-20) (b-20) (by omega) (by omega)) _
+        have hh := hs (a-20) (b-20) (by omega) (by omega)
+        linarith
       · by_cases ha' : a < 40
         · rw [ext_second _ _ (by omega) ha']
           simp only [extTheta,if_neg hb,if_neg hb']
-          exact add_le_add_right (hs (a-20) 19 (by omega) (by decide)) _
+          have hh := hs (a-20) 19 (by omega) (by decide)
+          linarith
         · simp [extTheta,ha,ha',hb,hb']
 
 theorem wall_first (k : ℕ) (hk : k < 13) : wall k < 20 := by
@@ -232,7 +235,7 @@ theorem ext_sep (x : Fin 7 → ℝ) (p : FiniteOrder x)
         (p.theta (b-20)-p.theta a)+2*Real.pi by ring,Real.cos_add_two_pi]
       exact hsep
     · have hsep := p.separated (a-20) (b-20) (by omega) (by omega) (by omega)
-      rw [ext_second _ _ (by omega) (by omega),ext_second _ _ (by omega) hb]
+      rw [ext_second p.theta a (by omega) (by omega),ext_second p.theta b (by omega) hb]
       simp only [extRadius,if_neg h₂,if_neg h₁]
       rw [show p.theta (b-20)+2*Real.pi-(p.theta (a-20)+2*Real.pi) =
         p.theta (b-20)-p.theta (a-20) by ring]
