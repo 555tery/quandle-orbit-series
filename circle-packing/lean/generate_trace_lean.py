@@ -61,7 +61,7 @@ def main():
     tablemods=[]
     for k in range(0,len(rows),64):
         name='TraceRows'+str(k//64);tablemods.append(name)
-        lines=[pre]+[f'theorem {nm} : {pred} {entry} := by decide\n' for nm,entry,pred in rows[k:k+64]]+['end CirclePacking21.Generated\n']
+        lines=[pre]+[f'theorem {nm} : {pred} {entry} := by norm_num [wallOK, pairOK, validAngle, radius, B, q, grid, angle, S, CirclePacking21.Cosine.poly38]\n' for nm,entry,pred in rows[k:k+64]]+['end CirclePacking21.Generated\n']
         (a.out/(name+'.lean')).write_text(''.join(lines))
     # Each chunk uses its own short lookup lists and imports the shared row proofs.
     (a.out/'TraceTarget.lean').write_text(pre+f'\ndef target : Box 7 := {box(*z["target"])}\nend CirclePacking21.Generated\n')
@@ -82,7 +82,7 @@ def main():
                 lines.append(f'theorem {name}{suffix}OK : ∀ e ∈ {name}{suffix}, {pred} e := by\n  intro e he\n')
                 if not entries:lines.append(f'  simp [{name}{suffix}] at he\n')
                 else:
-                    lines.append(f'  simp only [{name}{suffix},List.mem_cons,List.mem_singleton] at he\n')
+                    lines.append(f'  simp only [{name}{suffix},List.mem_cons,List.not_mem_nil,or_false] at he\n')
                     lines.append('  rcases he with '+' | '.join(['rfl']*len(entries))+'\n')
                     lines.extend('  · exact '+suffix.lower()+str(idx[x])+'\n' for x in entries)
             lines.append(f'theorem {name}OK : verify (weights {name}H {name}D) target {name}T {name}B = true := by decide\n')

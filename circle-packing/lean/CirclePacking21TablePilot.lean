@@ -71,15 +71,16 @@ theorem pilot_check : verify (weights hEntries dEntries) target tree CirclePacki
 /-- Separate arithmetic certificate for the wall and pair table rows. -/
 theorem wall_checks : ∀ e ∈ hEntries, wallOK e := by
   intro e he
-  simp only [hEntries,List.mem_cons,List.mem_singleton] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  simp only [hEntries,List.mem_cons,List.not_mem_nil,or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num [wallOK, pairOK, validAngle, radius, B, q, grid, angle, S, CirclePacking21.Cosine.poly38]
 
 theorem pair_checks : ∀ e ∈ dEntries, pairOK e := by
   intro e he
-  simp only [dEntries,List.mem_cons,List.mem_singleton] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  simp only [dEntries,List.mem_cons,List.not_mem_nil,or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num [wallOK, pairOK, validAngle, radius, B, q, grid, angle, S, CirclePacking21.Cosine.poly38]
 
-theorem alpha_check : validAngle B B (angle alpha) := by decide
+theorem alpha_check : validAngle B B (angle alpha) := by
+  norm_num [validAngle, B, angle, alpha, S, CirclePacking21.Cosine.poly38]
 
 #print axioms pilot_check
 #print axioms wall_checks
