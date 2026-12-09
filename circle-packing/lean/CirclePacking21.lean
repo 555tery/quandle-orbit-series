@@ -281,7 +281,6 @@ theorem local_of_midpoint_row (z root : Framework) (hz : LocalFeasible z)
       linearizedResidual (midpoint z root) (displacement z root) i =
         residual z i := by
     rw [← exact_secant, hroot i, sub_zero]
-  simp only [displacement] at h ⊢
   apply local_row_optimality z root hz v hv
   change z.b - root.b = _ at h
   simpa only [he] using h
@@ -363,5 +362,121 @@ theorem n21_row_sign (w v : Fin 37 → ℝ)
   apply le_of_lt (row_entry_pos w v j _ hErr ?_)
   have h := hm j hj
   linarith
+
+
+section CartesianPacking
+
+open LeapsInBounds.Proofs.CircleInCircleBasic
+
+def centerSq (p : Plane) : ℝ := p 0 ^ 2 + p 1 ^ 2
+
+def distanceSq (p q : Plane) : ℝ :=
+  (p 0 - q 0) ^ 2 + (p 1 - q 1) ^ 2
+
+theorem distanceSq_symm (p q : Plane) : distanceSq p q = distanceSq q p := by
+  unfold distanceSq
+  ring
+
+/-- Coordinate version of the authoritative closed-disk predicate. -/
+theorem packing_coordinates {n : ℕ} {R : ℝ} {c : Fin n → Plane}
+    (h : IsPacking R c) :
+    (∀ i, centerSq (c i) ≤ (R - 1) ^ 2) ∧
+      (∀ i j, i ≠ j → 4 ≤ distanceSq (c i) (c j)) := by
+  refine ⟨?_, ?_⟩
+  · intro i
+    exact (center_norm_sq (h.2.1 i)).2
+  · intro i j hij
+    exact four_le_dist_sq h hij
+
+/-- Converse coordinate criterion, so transformed centers really give a
+packing in the upstream sense, rather than a different optimization model. -/
+theorem packing_of_coordinates {n : ℕ} {R : ℝ} {c : Fin n → Plane}
+    (hR : 1 ≤ R)
+    (hcap : ∀ i, centerSq (c i) ≤ (R - 1) ^ 2)
+    (hsep : ∀ i j, i ≠ j → 4 ≤ distanceSq (c i) (c j)) :
+    IsPacking R c := by
+  refine ⟨by linarith, ?_, ?_⟩
+  · intro i p hp
+    have hnorm : ‖c i‖ ≤ R - 1 := by
+      rw [EuclideanSpace.norm_eq, Fin.sum_univ_two]
+      simp only [Real.norm_eq_abs, sq_abs]
+      have hnonneg : 0 ≤ centerSq (c i) := by unfold centerSq; positivity
+      have hs := Real.sq_sqrt hnonneg
+      have hzero := Real.sqrt_nonneg (centerSq (c i))
+      change √(centerSq (c i)) ≤ R - 1
+      have h := hcap i
+      by_contra! hn
+      have hprod := mul_pos (sub_pos.mpr hn)
+        (show 0 < √(centerSq (c i)) + (R - 1) by linarith)
+      nlinarith
+    rw [Metric.mem_closedBall] at hp ⊢
+    have ht := dist_triangle p (c i) (0 : Plane)
+    simp only [dist_zero_right] at ht ⊢
+    linarith
+  · intro i j hij
+    apply (disjoint_ball_ball_iff one_pos one_pos).2
+    rw [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq, Real.dist_eq, sq_abs, sq_abs]
+    change (1 : ℝ) + 1 ≤ √(distanceSq (c i) (c j))
+    have h := hsep i j hij
+    have hnn : 0 ≤ distanceSq (c i) (c j) := by linarith
+    have hs := Real.sq_sqrt hnn
+    have hzero := Real.sqrt_nonneg (distanceSq (c i) (c j))
+    by_contra! hn
+    have hprod := mul_pos
+      (show 0 < 2 - √(distanceSq (c i) (c j)) by linarith)
+      (show 0 < 2 + √(distanceSq (c i) (c j)) by linarith)
+    nlinarith
+
+/-- One-center replacement lemma used by successive radial projection and
+origin replacement. All unaffected pairs retain their old distances. -/
+theorem replace_center {n : ℕ} {R : ℝ} {c : Fin n → Plane}
+    (hc : IsPacking R c) (i : Fin n) (p : Plane)
+    (hp : centerSq p ≤ (R - 1) ^ 2)
+    (hd : ∀ j : Fin n, i ≠ j → 4 ≤ distanceSq p (c j)) :
+    IsPacking R (Function.update c i p) := by
+  have hR := (center_norm_sq (hc.2.1 i)).1
+  obtain ⟨hcap, hsep⟩ := packing_coordinates hc
+  apply packing_of_coordinates hR
+  · intro j
+    by_cases h : j = i
+    · subst j
+      simpa using hp
+    · simpa [Function.update_of_ne h] using hcap j
+  · intro j k hjk
+    by_cases hj : j = i
+    · subst j
+      have hk : k ≠ i := Ne.symm hjk
+      simpa [Function.update_of_ne hk] using hd k hjk
+    · by_cases hk : k = i
+      · subst k
+        have h := hd j (Ne.symm hj)
+        rw [distanceSq_symm p (c j)] at h
+        simpa [Function.update_of_ne hj] using h
+      · simpa [Function.update_of_ne hj, Function.update_of_ne hk] using hsep j k hjk
+
+/-- Cartesian form of the radial projection inequality for a unit direction. -/
+theorem radial_projection_cartesian (b r u v x y : ℝ)
+    (hr : 0 < r) (hrb : r ≤ b) (huv : u ^ 2 + v ^ 2 = 1)
+    (hcap : x ^ 2 + y ^ 2 ≤ b ^ 2)
+    (hq : b ^ 2 - 4 ≤ b * r)
+    (hsep : 4 ≤ (r * u - x) ^ 2 + (r * v - y) ^ 2) :
+    4 ≤ (b * u - x) ^ 2 + (b * v - y) ^ 2 := by
+  let s := √(x ^ 2 + y ^ 2)
+  have hs : s ^ 2 = x ^ 2 + y ^ 2 :=
+    Real.sq_sqrt (by positivity)
+  have he (a : ℝ) : (a * u - x) ^ 2 + (a * v - y) ^ 2 =
+      a ^ 2 + s ^ 2 - 2 * a * (u * x + v * y) := by
+    rw [hs]
+    calc
+      (a * u - x) ^ 2 + (a * v - y) ^ 2 =
+          a ^ 2 * (u ^ 2 + v ^ 2) + (x ^ 2 + y ^ 2) -
+            2 * a * (u * x + v * y) := by ring
+      _ = a ^ 2 + (x ^ 2 + y ^ 2) - 2 * a * (u * x + v * y) := by
+        rw [huv, mul_one]
+  rw [he r] at hsep
+  rw [he b]
+  exact radial_projection b r s (u * x + v * y) hr hrb (by rw [hs]; exact hcap) hq hsep
+
+end CartesianPacking
 
 end CirclePacking21
