@@ -12,7 +12,7 @@ open Set Function Metric
 /-- A contracting map with a center-displacement bound maps a closed
 ball into itself and has precisely one fixed point there. -/
 theorem closedBall_fixedPoint {V : Type*} [MetricSpace V] [CompleteSpace V]
-    (T : V → V) (x : V) (rho delta : ℝ) (K : ℝ≥0)
+    (T : V → V) (x : V) (rho delta : ℝ) (K : NNReal)
     (hrho : 0 ≤ rho) (hK : K < 1)
     (hmove : dist (T x) x ≤ delta)
     (hmargin : delta + (K : ℝ) * rho ≤ rho)
@@ -26,7 +26,7 @@ theorem closedBall_fixedPoint {V : Type*} [MetricSpace V] [CompleteSpace V]
     have h1 := hlip u x hu hx
     have h2 := dist_triangle (T u) (T x) x
     have hu' := Metric.mem_closedBall.mp hu
-    have h3 := mul_le_mul_of_nonneg_left hu' K.coe_nonneg
+    have h3 := mul_le_mul_of_nonneg_left hu' NNReal.coe_nonneg K
     apply Metric.mem_closedBall.mpr
     linarith
   have hcontract : ContractingWith K (hmaps.restrict T _ _) := by
@@ -51,7 +51,7 @@ given proved local Lipschitz and center displacement bounds and an
 injective-at-zero preconditioner. -/
 theorem root_of_contraction {V W : Type*} [NormedAddCommGroup V]
     [CompleteSpace V] [Zero W]
-    (F : V → W) (M : W → V) (x : V) (rho delta : ℝ) (K : ℝ≥0)
+    (F : V → W) (M : W → V) (x : V) (rho delta : ℝ) (K : NNReal)
     (hM : ∀ w, M w = 0 ↔ w = 0)
     (hrho : 0 ≤ rho) (hK : K < 1)
     (hmove : dist (x - M (F x)) x ≤ delta)
@@ -60,7 +60,7 @@ theorem root_of_contraction {V W : Type*} [NormedAddCommGroup V]
       dist (u - M (F u)) (v - M (F v)) ≤ (K : ℝ) * dist u v) :
     ∃! z, z ∈ closedBall x rho ∧ F z = 0 := by
   obtain ⟨z, hz, hu⟩ :=
-    closedBall_fixedPoint (fun v => v - M (F v)) x rho delta K
+    closedBall_fixedPoint (V := V) (fun v => v - M (F v)) x rho delta K
       hrho hK hmove hmargin hlip
   have hroot : F z = 0 := (hM _).mp (sub_eq_self.mp hz.2)
   refine ⟨z, ⟨hz.1, hroot⟩, ?_⟩
