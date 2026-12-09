@@ -4,8 +4,6 @@ on:
     branches: [circle-packing-lean-n21]
     paths:
       - '.github/workflows/circle-packing-trace.yml'
-      - 'circle-packing/lean/generate_trace_lean.py'
-      - 'circle-packing/lean/check_generated.sh'
   workflow_dispatch:
     inputs:
       roots:

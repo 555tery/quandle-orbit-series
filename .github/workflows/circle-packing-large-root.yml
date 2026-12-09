@@ -1,0 +1,54 @@
+name: N21 large root frontier pilot
+on:
+  push:
+    branches: [circle-packing-lean-n21]
+    paths:
+      - '.github/workflows/circle-packing-large-root.yml'
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: 'Comma-separated frontier indices or all'
+        default: '0'
+        required: true
+permissions:
+  contents: read
+jobs:
+  generated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    env:
+      PARTS: ${{ inputs.parts || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy numba mpmath
+      - name: Rebuild explicit trace from original archive
+        run: |
+          curl -fL --retry 2 -o "$RUNNER_TEMP/n21.zip" https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip
+          python export_n21_localization.py "$RUNNER_TEMP/n21.zip" "$RUNNER_TEMP/trace.json"
+          python verify_n21_localization.py "$RUNNER_TEMP/trace.json"
+      - name: Generate proof chunks
+        run: |
+          if [ "$PARTS" = all ]; then
+            python generate_trace_lean.py "$RUNNER_TEMP/trace.json" "$RUNNER_TEMP/generated" --frontier-root 608 --frontier-max 4095 --limit 127
+          else
+            python generate_trace_lean.py "$RUNNER_TEMP/trace.json" "$RUNNER_TEMP/generated" --frontier-root 608 --frontier-max 4095 --limit 127 --roots "$PARTS"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: root608-frontier
+          path: ${{ runner.temp }}/generated/frontier_manifest.json
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21Polar
+      - name: Kernel check of generated Lean sources
+        run: bash check_generated.sh "$RUNNER_TEMP/generated"

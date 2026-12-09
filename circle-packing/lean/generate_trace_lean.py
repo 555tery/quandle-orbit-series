@@ -34,7 +34,7 @@ def used(n,h,d):
             d.update(tuple(sorted((x,y))) for x in [n.lo[i],n.hi[i]] for y in [n.lo[j],n.hi[j]])
 def main():
     p=argparse.ArgumentParser();p.add_argument('trace',type=Path);p.add_argument('out',type=Path)
-    p.add_argument('--roots',help='comma-separated zero-based indices');p.add_argument('--limit',type=int,default=127);a=p.parse_args()
+    p.add_argument('--roots',help='comma-separated zero-based indices');p.add_argument('--limit',type=int,default=127);p.add_argument('--frontier-root',type=int);p.add_argument('--frontier-max',type=int,default=4095);a=p.parse_args()
     assert hashlib.sha256(a.trace.read_bytes()).hexdigest()==SHA
     assert a.limit>=1
     z=json.loads(a.trace.read_text());t=iter(z['trace']); H=dict(z['H']);D={(i,j):w for i,j,w in z['D']}
@@ -46,6 +46,24 @@ def main():
         else:assert tag[0] in [0,2]
         return n
     roots=[parse(*r) for r in z['roots']];assert next(t,None) is None
+    # Partition the exceptionally large root into a certified frontier.
+    # A selected root index now denotes a frontier index in this mode.
+    frontier_merges=[]
+    frontier_original=None
+    if a.frontier_root is not None:
+        assert 0<=a.frontier_root<len(roots) and a.frontier_max>=1
+        frontier_original=roots[a.frontier_root]
+        frontier=[]
+        def partition(n):
+            if n.size<=a.frontier_max:
+                i=len(frontier);frontier.append(n);return ('leaf',i)
+            left=partition(n.left);right=partition(n.right)
+            i=len(frontier_merges);frontier_merges.append((n,left,right));return ('merge',i)
+        frontier_top=partition(frontier_original)
+        assert sum(n.size for n in frontier)+len(frontier_merges)==frontier_original.size
+        roots=frontier
+        print('frontier',len(roots),'merges',len(frontier_merges),'nodes',frontier_original.size,
+              'maximum',max(n.size for n in roots))
     selected=list(range(len(roots))) if a.roots is None else list(map(int,a.roots.split(',')))
     assert selected and len(set(selected))==len(selected) and all(0<=i<len(roots) for i in selected)
     a.out.mkdir(parents=True,exist_ok=True)
@@ -102,5 +120,30 @@ def main():
     lines.append('theorem selected_localization (x : Fin 7 → ℝ) (hx : CirclePacking21.Polar.Feasible x) (hc : ∃ b ∈ rootBoxes, InBox b x) : InBox target x :=\n  all_roots _ target rootBoxes (selected_checked _ (CirclePacking21.Polar.bridge alpha_cert)) x hx hc\n')
     lines.append('#print axioms selected_localization\n')
     lines.append('end CirclePacking21.Generated\n');(a.out/'TraceMerge.lean').write_text(''.join(lines))
+    if frontier_original is not None:
+        # This proof does not use the verifier's counters. Lean checks every
+        # split equality, and composition proves that the frontier covers the
+        # entire original box under any predicate P.
+        lines=[pre]
+        nfront=len(roots)
+        lines.append(f'def frontierBox : Fin {nfront} → Box 7 := !['+
+                     ','.join(box(n.lo,n.hi) for n in roots)+']\n')
+        params=f'(P : (Fin 7 → ℝ) → Prop) (t : Box 7) (h : ∀ i : Fin {nfront}, Covers P t (frontierBox i))'
+        def expr(link):
+            tag,k=link
+            return f'h {k}' if tag=='leaf' else f'frontierMerge{k} P t h'
+        for k,(n,l,r) in enumerate(frontier_merges):
+            lines.append(f'theorem frontierMerge{k} {params} : Covers P t {box(n.lo,n.hi)} := by\n'
+                         f'  apply merge P t _ {n.tag[1]} {n.tag[2]}\n'
+                         f'  · rw [show leftBox ({box(n.lo,n.hi)} : Box 7) {n.tag[1]} {n.tag[2]} = {box(n.left.lo,n.left.hi)} by apply box_eq <;> intro i <;> fin_cases i <;> decide]\n'
+                         f'    exact {expr(l)}\n'
+                         f'  · rw [show rightBox ({box(n.lo,n.hi)} : Box 7) {n.tag[1]} {n.tag[2]} = {box(n.right.lo,n.right.hi)} by apply box_eq <;> intro i <;> fin_cases i <;> decide]\n'
+                         f'    exact {expr(r)}\n')
+        lines.append(f'theorem frontier_cover {params} : Covers P t {box(frontier_original.lo,frontier_original.hi)} := {expr(frontier_top)}\n')
+        lines.append('#print axioms frontier_cover\nend CirclePacking21.Generated\n')
+        (a.out/'TraceFrontier.lean').write_text(''.join(lines))
+        # Record exact frontier index and size for later parallel jobs.
+        (a.out/'frontier_manifest.json').write_text(json.dumps(
+            [{'index':i,'nodes':n.size,'lo':n.lo,'hi':n.hi} for i,n in enumerate(roots)]))
     print('roots',len(selected),'nodes',sum(roots[i].size for i in selected),'chunks',len(chunks),'merges',len(merges),'rows',len(rows))
 if __name__=='__main__':main()

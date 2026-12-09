@@ -10,4 +10,8 @@ lake env bash -euo pipefail -c '
     echo "Checking $f"
     lean -o "${f%.lean}.olean" "$f"
   done
+  if [ -f TraceFrontier.lean ]; then
+    echo "Checking TraceFrontier.lean"
+    lean -o TraceFrontier.olean TraceFrontier.lean
+  fi
 ' _ "$out"
