@@ -229,7 +229,7 @@ theorem rational_lower_from_exact (root : Framework)
 
 
 /-- Midpoint and displacement in the affine contact framework. -/
-def midpoint (z root : Framework) : Framework :=
+noncomputable def midpoint (z root : Framework) : Framework :=
   ⟨fun i => (((z.center i).1 + (root.center i).1) / 2,
              ((z.center i).2 + (root.center i).2) / 2),
     (z.b + root.b) / 2⟩
