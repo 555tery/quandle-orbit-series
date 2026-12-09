@@ -37,7 +37,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - run: lake update
       - run: lake exe cache get
-      - run: lake build CirclePacking21ReplayRules CirclePacking21CoarseTable
+      - run: lake build CirclePacking21NecessaryGeometry
       - name: Check each profile with same verifier
         run: |
           for f in "$RUNNER_TEMP"/profiles/*.lean; do
