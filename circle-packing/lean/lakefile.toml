@@ -1,5 +1,5 @@
 name = "CirclePacking21"
-defaultTargets = ["CirclePacking21", "CirclePacking21Data", "CirclePacking21Upper"]
+defaultTargets = ["CirclePacking21", "CirclePacking21Data", "CirclePacking21Upper", "CirclePacking21Global"]
 
 [[require]]
 name = "LeapsInBounds"
@@ -15,3 +15,6 @@ name = "CirclePacking21Data"
 
 [[lean_lib]]
 name = "CirclePacking21Upper"
+
+[[lean_lib]]
+name = "CirclePacking21Global"
