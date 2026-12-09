@@ -57,7 +57,7 @@ def main():
     hi={v:i for i,v in enumerate(sorted(hkeys))};di={v:i for i,v in enumerate(sorted(dkeys))}
     pre='import CirclePacking21Chunk\n\nopen CirclePacking21.Global CirclePacking21.Trace CirclePacking21.Table CirclePacking21.Chunk\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\nnamespace CirclePacking21.Generated\n'
     # Certify table rows once in small modules, not once per use in a leaf.
-    rows=[('h'+str(hi[x]),f'({x},{H[x]})','wallOK') for x in sorted(hkeys)]+[('d'+str(di[x]),f'(({x},{y}),{D[x,y]})','pairOK') for x,y in sorted(dkeys)]
+    rows=[('h'+str(hi[x]),f'({x},{H[x]})','wallOK') for x in sorted(hkeys)]+[('d'+str(di[x,y]),f'(({x},{y}),{D[x,y]})','pairOK') for x,y in sorted(dkeys)]
     tablemods=[]
     for k in range(0,len(rows),64):
         name='TraceRows'+str(k//64);tablemods.append(name)
