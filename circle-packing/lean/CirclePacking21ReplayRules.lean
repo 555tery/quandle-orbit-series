@@ -243,7 +243,7 @@ theorem tighten_sound {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop)
   cases r <;> try simp [tightenOK] at hc
   case triangle a j =>
     obtain ⟨he,hne,hc'⟩ : a = i ∧ i ≠ j ∧ c ≤ p.pairMin-1-b.hi j :=
-      of_decide_eq_true hc
+      hc
     exact tighten_triangle P b i j p.pairMin c hne
       (fun x hp => (N.triangle x hp i j hne).le) hc'
 
