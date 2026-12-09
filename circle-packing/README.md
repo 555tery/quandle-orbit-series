@@ -16,10 +16,10 @@ The exact roots are defined by contact equations and isolating intervals, not by
 
 - [PROOF.pdf](PROOF.pdf): consolidated review manuscript and proof architecture (read alongside the detailed original notes).
 - [REPRODUCE.md](REPRODUCE.md): commands, prerequisites and audit boundaries.
-- [certificates/](certificates/): available source material and manifest of the original proof bundles.
+- [certificates/README.md](certificates/README.md): certificate inventory, provenance and direct download links for all ten public ZIP attachments.
 - [SHA256SUMS](SHA256SUMS): expected hashes of the three original ZIP bundles.
 - [EXTERNAL_REVIEW.md](EXTERNAL_REVIEW.md): external checks and limitations.
 
-**Availability:** the original ZIP bundles are not yet hosted on this branch. The supplied text sources are not a substitute for those data archives; an end-to-end replay needs the exact bundles listed in the manifest. Please do not represent this package as self-contained until the archives have been uploaded and the complete replay has been performed.
+**Availability:** the original archives are hosted as public GitHub comment attachments: [N=21 ZIP](https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip), [N=22 ZIP](https://github.com/user-attachments/files/35840056/n22_full_research.zip), and [all eight N=23 parts](certificates/README.md#public-download-links). Start with [download and integrity instructions](REPRODUCE.md#obtaining-and-checking-the-public-archives). The branch itself does not contain these large data files. The recorded hashes refer to the original monolithic archives; the published attachment bytes and the N=23 part layout have not been independently verified in this documentation update. Do not treat this package as a self-contained or independently replayed proof.
 
 References: [Packomania](https://www.packomania.com/cci/cci.html), [nor's earlier computer-assisted proofs](https://nor-blog.pages.dev/posts/2026-10-11-circle-in-circle-packing-15-20/), [Zii Fave's 15-disk materials](https://github.com/ziifave/unequal-circle-proof/tree/main/problems/packing-15-equal-disks-in-a-circle), [Brandon Hilde's independent recheck](https://github.com/BrandonHilde/arc-chord-bench).
