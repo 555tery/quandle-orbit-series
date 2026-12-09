@@ -67,6 +67,8 @@ theorem J_action (x d : V) : L x d = J x *ᵥ d := by
     simp only [← Finset.sum_sub_distrib,Finset.mul_sum,← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro k _
+    change _ = J x i k * d k
+    simp only [J,dif_pos hi]
     ring
   · let p := wallIndex i
     simp only [L,linearizedResidual,decode,J,dif_neg hi]
@@ -76,6 +78,8 @@ theorem J_action (x d : V) : L x d = J x *ᵥ d := by
     simp only [Finset.mul_sum,← Finset.sum_add_distrib,← Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
     intro k _
+    change _ = J x i k * d k
+    simp only [J,dif_neg hi]
     ring
 
 /-- Concrete constants of the original coarse local root certificate.
