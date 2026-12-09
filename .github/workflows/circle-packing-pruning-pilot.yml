@@ -37,7 +37,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - run: lake update
       - run: lake exe cache get
-      - run: lake build CirclePacking21ReplayRules CirclePacking21CoarseTable
+      - run: lake build CirclePacking21NecessaryGeometry
       - name: Check pilot in Lean
         run: lake env lean "$RUNNER_TEMP/PruningPilot.lean"
       - uses: actions/upload-artifact@v4

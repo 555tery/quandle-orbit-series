@@ -14,7 +14,7 @@ def generate(root,trace,out):
     A=data['alpha'];T=data['tau'];P=data['pair_min']
     assert len(H)==N+1 and int(z['alpha'])==A and int(z['pair_min'])==P
     C=[[sum(c[(i+s)%n] for s in range((j-i)%n)) for j in range(n)] for i in range(n)]
-    stats=Counter(); usedH=set(); usedD=set(); cache={}
+    stats=Counter(); usedH=set(); usedD=set(); usedPrefix=set(); cache={}
     def h(i):
         assert 0<=i<=N
         usedH.add(i);return H[i]
@@ -73,6 +73,7 @@ def generate(root,trace,out):
             i=args[0];assert 2*h(l[i])+(sum(c)-1)*A>T;return f'(.wall {i})'
         if kind=='radius':
             ids=args[0];assert len(ids)==len(set(ids)) and all(u[i]<data['rad_grid'][len(ids)-1] for i in ids)
+            usedPrefix.add(len(ids))
             return '(.prefixRadius {'+','.join(map(str,ids))+'})'
         if kind=='moment':
             ids=args[0];assert len(ids)==len(set(ids)) and sum(u[i]**2 for i in ids)<data['moment'][len(ids)]
@@ -142,7 +143,13 @@ def generate(root,trace,out):
                 'CirclePacking21.CoarseTable.angle,CirclePacking21.Table.validAngle,'
                 'CirclePacking21.Table.q,CirclePacking21.Table.B,CirclePacking21.Cosine.poly38]\n')
     rows_proofs=check_rows('hs','wallOK',len(usedH))+check_rows('ds','pairOK',len(usedD))
+    # Retain precisely the prefix thresholds actually cited in the
+    # certificate. Dropping unused thresholds cannot invalidate a rule.
+    # No change to the search or its recorded tree.
+    prefix_values=[0]+[v if i+1 in usedPrefix else 0 for i,v in enumerate(data['rad_grid'])]
+    geometric = N in (256,1024) and A==47477845 and T==628318531 and max(usedPrefix,default=0)<=9
     source=f"""import CirclePacking21ReplayRules
+import CirclePacking21NecessaryGeometry
 import CirclePacking21CoarseTable
 open CirclePacking21.Global CirclePacking21.ReplayRules
 set_option maxHeartbeats 0
@@ -152,7 +159,7 @@ def hs : CirclePacking21.Table.HTable := {hs}
 def ds : CirclePacking21.Table.DTable := {ds}
 {rows_proofs}
 def counts : Fin {n} → Fin {n} → ℕ := ![{','.join(vec(row) for row in C)}]
-def radGrid : Array ℤ := {arr([0]+data['rad_grid'])}
+def radGrid : Array ℤ := {arr(prefix_values)}
 def moments : Array ℤ := {arr(data['moment'])}
 def params : Params {n} := {{
   H := CirclePacking21.CoarseTable.H hs
@@ -177,6 +184,42 @@ theorem excluded (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P) :
 #print axioms excluded
 end CirclePacking21.PruningPilot
 """
+    if geometric:
+        proof = f"""open LeapsInBounds LeapsInBounds.CircleInCircle
+theorem lower_one_any (k : ℕ) (hk : 0 < k) : LowerBound k 1 := by
+  intro R c hc
+  exact (center_norm_sq (hc.2.1 ⟨0,hk⟩)).1
+
+theorem necessary_geometry : Necessary params (CirclePacking21.NecessaryGeometry.Feasible {N} params) := by
+  apply CirclePacking21.NecessaryGeometry.necessary {N} params hs ds hs_valid ds_valid rfl rfl
+  · exact CirclePacking21.PruningGeometry.alpha_cert
+  · exact CirclePacking21.PruningGeometry.tau_cert
+  · norm_num [CirclePacking21.Table.q]
+  · norm_num [params,CirclePacking21.Table.q]
+  · norm_num [params,CirclePacking21.Table.q]
+  · intro k hk
+    interval_cases k <;> norm_num [params,moments,CirclePacking21.Table.q]
+  · intro k hk hkn
+    interval_cases k
+"""
+        for k in range(1,n+1):
+            if k in usedPrefix:
+                proof+=f"""    · refine ⟨(CirclePacking21.PrefixBounds.lowRad {k}:ℝ), ?_, ?_⟩
+      · exact CirclePacking21.PrefixBounds.certified {k} (by decide) (by decide)
+      · norm_num [params,radGrid,CirclePacking21.PrefixBounds.lowRad,CirclePacking21.Table.q]
+"""
+            else:
+                proof+=f"""    · refine ⟨0, ?_, ?_⟩
+      · simpa using lower_one_any {k} (by decide)
+      · norm_num [params,radGrid,CirclePacking21.Table.q]
+"""
+        proof+=f"""theorem geometric_exclusion :
+    ¬ CirclePacking21.Replay.HasPoint (CirclePacking21.NecessaryGeometry.Feasible {N} params) root :=
+  excluded _ necessary_geometry
+#print axioms necessary_geometry
+#print axioms geometric_exclusion
+"""
+        source=source.replace("end CirclePacking21.PruningPilot",proof+"end CirclePacking21.PruningPilot")
     out.write_text(source)
     print('path certificate:',dict(stats),'H',len(usedH),'D',len(usedD),'bytes',len(source.encode()))
 if __name__=='__main__':generate(*map(Path,sys.argv[1:]))
