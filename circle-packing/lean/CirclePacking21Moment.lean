@@ -93,9 +93,10 @@ theorem moment_of_integrals (n : ℕ) (r : Fin n → ℝ) (I J : ℝ)
     (n:ℝ)*((n:ℝ)-1)/2 ≤ ∑ i, (r i)^2 := by
   rw [hI,hJ,← Finset.mul_sum,Finset.sum_add_distrib] at hcomp
   simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] at hcomp
-  have h := (mul_le_mul_left₀ Real.pi_pos).mp
-    (show Real.pi*((n:ℝ)^2/2) ≤ Real.pi*((∑ i, (r i)^2)+(n:ℝ)/2) by linarith)
-  nlinarith
+  by_contra! h
+  have hgap : 0 < (n:ℝ)^2/2 - ((∑ i, (r i)^2)+(n:ℝ)/2) := by nlinarith
+  have hpos := mul_pos Real.pi_pos hgap
+  linarith only [hcomp,hpos]
 
 /-- Exact ceiling comparison used by the stored integer moment table.
 An integer cutoff p is safe even if the physical threshold is not an integer. -/
@@ -107,8 +108,9 @@ theorem grid_moment {n : ℕ} (x : Fin n → ℝ) (step : ℝ)
   have he : (∑ i, (step*x i)^2) = step^2*(∑ i, (x i)^2) := by
     simp only [mul_pow,Finset.mul_sum]
   rw [he] at hm
-  apply (mul_lt_mul_left₀ (sq_pos_of_pos hs)).mp
-  nlinarith
+  by_contra! h
+  have hle := mul_le_mul_of_nonneg_left h (sq_nonneg step)
+  linarith only [hle,hm,hp]
 
 
 def coarseMoment : Fin 22 → ℤ := ![0,0,5976,17928,35855,59758,89636,125491,167321,215126,268908,328665,394398,466106,543791,627451,717087,812698,914285,1021848,1135387,1254901]
