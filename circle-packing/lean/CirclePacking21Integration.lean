@@ -27,12 +27,13 @@ theorem decode_encode (z : Framework) (ha : z.center 7 = (z.b,0)) :
     funext i
     fin_cases i <;> simp [decode,coord,index,encode,ha]
   have hb : (decode (encode z)).b = z.b := rfl
-  cases z
-  simp only [Framework.mk.injEq] at hc hb ⊢
-  exact ⟨hc,hb⟩
+  calc
+    decode (encode z) = ⟨(decode (encode z)).center,(decode (encode z)).b⟩ := rfl
+    _ = ⟨z.center,z.b⟩ := by rw [hc,hb]
+    _ = z := rfl
 
 def lift (i : Fin 19) : Fin 21 := ⟨i.val,i.isLt.trans (by decide)⟩
-def nom : Framework :=
+noncomputable def nom : Framework :=
   ⟨fun i => (refX (lift i),refY (lift i)),refX 7⟩
 
 theorem encode_close (z : Framework) (e : ℝ) (he : 0 ≤ e)

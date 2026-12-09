@@ -5,6 +5,8 @@ import CirclePacking21OriginalUpper
 the isolated outer center and strict inactive-pair margins. -/
 namespace CirclePacking21.RootPacking
 
+noncomputable section
+
 open LeapsInBounds LeapsInBounds.CircleInCircle
 open CirclePacking21.LocalVector CirclePacking21.DataBridge
 
@@ -206,5 +208,7 @@ theorem exact_root_packing (z : V) (hz : z ∈ Metric.closedBall c (1/10^18))
     · exact inactive_sep z hz i j hne ha
 
 #print axioms exact_root_packing
+
+end
 
 end CirclePacking21.RootPacking
