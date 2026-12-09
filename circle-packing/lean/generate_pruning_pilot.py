@@ -7,9 +7,10 @@ from collections import Counter
 import numpy as np
 
 def generate(root,trace,out):
-    z=np.load(root/'bounds.npz')
+    data=json.loads(trace.read_text())
+    z=np.load(root/data.get('table','bounds.npz'))
     H=list(map(int,z['H']));D=[list(map(int,row)) for row in z['D']]
-    data=json.loads(trace.read_text());c=data['c'];n=len(c);N=data['grid']
+    c=data['c'];n=len(c);N=data['grid']
     A=data['alpha'];T=data['tau'];P=data['pair_min']
     assert len(H)==N+1 and int(z['alpha'])==A and int(z['pair_min'])==P
     C=[[sum(c[(i+s)%n] for s in range((j-i)%n)) for j in range(n)] for i in range(n)]

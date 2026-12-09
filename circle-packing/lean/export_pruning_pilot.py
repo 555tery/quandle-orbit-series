@@ -1,4 +1,5 @@
-"""Exact event trace for archived propagation class 10+11, batch row 0.
+"""Exact event trace for a selected archived propagation class.
+Default is the original 10+11 pilot. Modes 0, 1 and 2 use the archived rules.
 Run with extracted n21_phase directory and output JSON path.
 The second pass interprets the events and validates every proposed cut.
 The Lean geometric obligations are not discharged by this Python replay.
@@ -7,11 +8,20 @@ import numpy as np, json, hashlib, sys
 from pathlib import Path
 from collections import Counter
 from fractions import Fraction as F
-import math
-root=Path(sys.argv[1]);z=np.load(root/'bounds.npz');H=list(map(int,z['H']));D=[list(map(int,r)) for r in z['D']];A=int(z['alpha']);P=int(z['pair_min']);M=list(map(int,z['moment']));T=628318531;N=len(H)-1
+import math, argparse
+p=argparse.ArgumentParser()
+p.add_argument('root',type=Path);p.add_argument('output',type=Path)
+p.add_argument('--batch',default='batch_10_11_3000.npz')
+p.add_argument('--row',type=int,default=0)
+p.add_argument('--table',default='bounds.npz')
+p.add_argument('--mode',type=int,choices=(0,1,2),default=1)
+p.add_argument('--max-nodes',type=int,default=100000)
+p.add_argument('--max-prefix',type=int,default=14)
+opt=p.parse_args()
+root=opt.root;z=np.load(root/opt.table);H=list(map(int,z['H']));D=[list(map(int,r)) for r in z['D']];A=int(z['alpha']);P=int(z['pair_min']);M=list(map(int,z['moment']));T=628318531;N=len(H)-1
 oldQ=F('4.2523174750')-4/F('4.2523174750')
 R=[math.ceil(F(x)*N/oldQ) for x in ('0','1','1.1547','1.4142','1.7013','2','2','2.3047','2.6131','2.8130','2.9238','3.0296','3.2360','3.3284')]
-batch=np.load(root/'batch_10_11_3000.npz'); c=list(map(int,batch['compositions'][0]));k=len(c);m=sum(c)
+batch=np.load(root/opt.batch); c=list(map(int,batch['compositions'][opt.row]));k=len(c);m=sum(c)
 C=[[sum(c[(i+t)%k] for t in range((j-i)%k)) for j in range(k)] for i in range(k)]
 def matrix(l,u):
  w=[[0]*k for _ in range(k)]
@@ -34,7 +44,7 @@ def base_bad(l,u):
  ids=sorted(range(k),key=lambda i:u[i]);s=0
  for j,i in enumerate(ids):
   s+=u[i]**2
-  if u[i]<R[j]:return ['radius',ids[:j+1]]
+  if j<opt.max_prefix and j<len(R) and u[i]<R[j]:return ['radius',ids[:j+1]]
   if s<M[j+1]:return ['moment',ids[:j+1]]
  if u[ids[0]]+u[ids[1]]<P:return ['triangle',*ids[:2]]
  for i in range(k):
@@ -64,10 +74,15 @@ def half_bad(i,a,b,l,u,par,lim):
  return None
 E=[];stats=Counter();cap=N
 while cap>0 and 2*H[cap-1]+(m-1)*A>T:cap-=1
-assert cap==N
+# The last decrement checked H[cap]; reject the entire closed high half.
+# This records the archived initial cap as a checked transition.
+if cap<N:
+ assert 2*H[cap]+(m-1)*A>T
+ for i in range(k):E.append(['shaveHi',i,cap,['wall',i]])
 def search(l,u):
  stats['nodes']+=1
- for _ in range(3):
+ assert stats['nodes']<=opt.max_nodes,'search budget exhausted, no certificate emitted'
+ for _ in range(5 if opt.mode==2 else 3 if opt.mode==1 else 1):
   for i in range(k):
    j=min((j for j in range(k) if j!=i),key=lambda j:u[j]);v=P-1-u[j]
    if v>l[i]:E.append(['tighten',i,v,j]);l[i]=v
@@ -81,19 +96,38 @@ def search(l,u):
   par=[l[:],u[:]];lim=limits(*par)
   if lim is None:E.append(['reject',['cycle']]);return
   stats['closures']+=1;change=False
+  if opt.mode==0:break
   for i in range(k):
    if u[i]-l[i]<=1:continue
    mid=(l[i]+u[i])//2
    a=half_bad(i,l[i],mid,l,u,par,lim);b=half_bad(i,mid,u[i],l,u,par,lim)
    if a and b:
     E.append(['split',i,mid]);E.append(['reject',a]);E.append(['reject',b]);return
-   if a:E.append(['shaveLo',i,mid,a]);l[i]=mid;change=True;stats['shaves']+=1
-   elif b:E.append(['shaveHi',i,mid,b]);u[i]=mid;change=True;stats['shaves']+=1
+   if a:
+    if opt.mode==2:
+     left,right=mid,u[i]
+     while right-left>1:
+      x=(left+right)//2
+      if half_bad(i,l[i],x,l,u,par,lim):left=x
+      else:right=x
+     mid=left
+     a=half_bad(i,l[i],mid,l,u,par,lim);assert a
+    E.append(['shaveLo',i,mid,a]);l[i]=mid;change=True;stats['shaves']+=1
+   elif b:
+    if opt.mode==2:
+     left,right=l[i],mid
+     while right-left>1:
+      x=(left+right)//2
+      if half_bad(i,x,u[i],l,u,par,lim):right=x
+      else:left=x
+     mid=right
+     b=half_bad(i,mid,u[i],l,u,par,lim);assert b
+    E.append(['shaveHi',i,mid,b]);u[i]=mid;change=True;stats['shaves']+=1
   if not change:break
  i=max(range(k),key=lambda i:u[i]-l[i]);assert u[i]-l[i]>1,'unresolved terminal'
  mid=(l[i]+u[i])//2;E.append(['split',i,mid]);v=u[:];v[i]=mid;w=l[:];w[i]=mid
  search(l[:],v);search(w,u[:])
-search([0]*k,[N]*k)
+search([0]*k,[cap]*k)
 it=iter(E);counts=Counter();cache={}
 def subbox(l,u,a,b):return all(x<=y<=z<=w for x,y,z,w in zip(a,l,u,b))
 def reject(l,u,r):
@@ -101,7 +135,7 @@ def reject(l,u,r):
  if kind=='empty':return l[args[0]]>u[args[0]]
  if kind=='outer':return m*A>T
  if kind=='triangle':i,j=args;return i!=j and u[i]+u[j]<P
- if kind=='radius':ids=args[0];return len(set(ids))==len(ids) and all(u[i]<R[len(ids)-1] for i in ids)
+ if kind=='radius':ids=args[0];return len(set(ids))==len(ids) and len(ids)<=opt.max_prefix and all(u[i]<R[len(ids)-1] for i in ids)
  if kind=='moment':ids=args[0];return len(set(ids))==len(ids) and sum(u[i]**2 for i in ids)<M[len(ids)]
  if kind=='wall':return 2*H[l[args[0]]]+(m-1)*A>T
  if kind=='cycle':return not closed(matrix(l,u))
@@ -128,6 +162,6 @@ def verify(l,u):
  else:raise ValueError(e)
  verify(l,u)
 verify([0]*k,[N]*k);assert next(it,None) is None
-out={'c':c,'grid':N,'scale':10**8,'alpha':A,'tau':T,'pair_min':P,'moment':M,'rad_grid':R,'trace':E,'counts':dict(counts),'stats':dict(stats)}
-p=Path(sys.argv[2]);p.write_text(json.dumps(out,separators=(',',':'))+'\n')
-print('archived',batch['results'][0].tolist(),'replay',dict(stats),'events',len(E),'counts',dict(counts),'sha256',hashlib.sha256(p.read_bytes()).hexdigest())
+out={'c':c,'table':opt.table,'batch':opt.batch,'row':opt.row,'mode':opt.mode,'cap':cap,'grid':N,'scale':10**8,'alpha':A,'tau':T,'pair_min':P,'moment':M,'rad_grid':R,'trace':E,'counts':dict(counts),'stats':dict(stats)}
+p=opt.output;p.write_text(json.dumps(out,separators=(',',':'))+'\n')
+print('archived',batch['results'][opt.row].tolist(),'replay',dict(stats),'events',len(E),'counts',dict(counts),'sha256',hashlib.sha256(p.read_bytes()).hexdigest())
