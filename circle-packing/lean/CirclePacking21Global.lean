@@ -141,7 +141,14 @@ theorem check_sound {n k : ℕ} (weights : Box n → Weights k)
   | split i cut l r ihl ihr =>
     change (check weights target l (leftBox b i cut) &&
       check weights target r (rightBox b i cut)) = true at hc
-    obtain ⟨hl, hh⟩ := Bool.and_eq_true.mp hc
+    have hl : check weights target l (leftBox b i cut) = true := by
+      cases h : check weights target l (leftBox b i cut) with
+      | false => simp [h] at hc
+      | true => rfl
+    have hh : check weights target r (rightBox b i cut) = true := by
+      cases h : check weights target r (rightBox b i cut) with
+      | false => simp [h] at hc
+      | true => rfl
     intro x hx hp
     rcases le_total (x i) (cut : ℝ) with ha | ha
     · exact ihl (leftBox b i cut) hl x (leftBox_cover b x i cut hx ha) hp
