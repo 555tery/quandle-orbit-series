@@ -6,7 +6,7 @@ Full: omit --roots. Each source contains only concrete values and proofs.
 Compile with lake env lean -o ... after making imports available.
 No native_decide, external proof oracle, or unchecked success counter.
 """
-import argparse,hashlib,json
+import argparse,hashlib,json,re
 from pathlib import Path
 from dataclasses import dataclass
 SHA='8a954368d46be19705d930aa045a5f24b4ceb9828b3da14814f09c2833840544'
@@ -34,7 +34,7 @@ def used(n,h,d):
             d.update(tuple(sorted((x,y))) for x in [n.lo[i],n.hi[i]] for y in [n.lo[j],n.hi[j]])
 def main():
     p=argparse.ArgumentParser();p.add_argument('trace',type=Path);p.add_argument('out',type=Path)
-    p.add_argument('--roots',help='comma-separated zero-based indices');p.add_argument('--limit',type=int,default=127);p.add_argument('--frontier-root',type=int);p.add_argument('--frontier-max',type=int,default=4095);a=p.parse_args()
+    p.add_argument('--roots',help='comma-separated zero-based indices');p.add_argument('--limit',type=int,default=127);p.add_argument('--frontier-root',type=int);p.add_argument('--frontier-max',type=int,default=4095);p.add_argument('--shards',type=int);p.add_argument('--shard-index',type=int);p.add_argument('--prefix',default='');a=p.parse_args()
     assert hashlib.sha256(a.trace.read_bytes()).hexdigest()==SHA
     assert a.limit>=1
     z=json.loads(a.trace.read_text());t=iter(z['trace']); H=dict(z['H']);D={(i,j):w for i,j,w in z['D']}
@@ -65,6 +65,14 @@ def main():
         print('frontier',len(roots),'merges',len(frontier_merges),'nodes',frontier_original.size,
               'maximum',max(n.size for n in roots))
     selected=list(range(len(roots))) if a.roots is None else list(map(int,a.roots.split(',')))
+    if a.shards is not None:
+        assert a.roots is None and 0<=a.shard_index<a.shards<=len(roots)
+        groups=[[] for _ in range(a.shards)];loads=[0]*a.shards
+        for i in sorted(range(len(roots)),key=lambda i:(-roots[i].size,i)):
+            k=min(range(a.shards),key=lambda k:(loads[k],k))
+            groups[k].append(i);loads[k]+=roots[i].size
+        selected=sorted(groups[a.shard_index])
+        print('shard loads',loads)
     assert selected and len(set(selected))==len(selected) and all(0<=i<len(roots) for i in selected)
     a.out.mkdir(parents=True,exist_ok=True)
     chunks=[];merges=[];hkeys=set();dkeys=set()
@@ -145,5 +153,17 @@ def main():
         # Record exact frontier index and size for later parallel jobs.
         (a.out/'frontier_manifest.json').write_text(json.dumps(
             [{'index':i,'nodes':n.size,'lo':n.lo,'hi':n.hi} for i,n in enumerate(roots)]))
+    if a.prefix:
+        assert re.fullmatch(r'[A-Za-z][A-Za-z0-9]*',a.prefix)
+        for f in list(a.out.glob('Trace*.lean')):
+            contents=f.read_text().replace('CirclePacking21.Generated','CirclePacking21.Generated'+a.prefix)
+            contents=re.sub(r'(?m)^import (Trace\w+)',lambda m:'import '+a.prefix+m[1],contents)
+            (a.out/(a.prefix+f.name)).write_text(contents)
+            f.unlink()
+        if frontier_original is not None:
+            (a.out/'frontier_manifest.json').rename(a.out/(a.prefix+'Manifest.json'))
+        (a.out/(a.prefix+'Selection.json')).write_text(json.dumps({
+            'prefix':a.prefix,'selected':selected,'root_count':len(roots),
+            'original':None if frontier_original is None else [frontier_original.lo,frontier_original.hi]}))
     print('roots',len(selected),'nodes',sum(roots[i].size for i in selected),'chunks',len(chunks),'merges',len(merges),'rows',len(rows))
 if __name__=='__main__':main()
