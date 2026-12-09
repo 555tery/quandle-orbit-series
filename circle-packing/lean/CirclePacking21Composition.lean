@@ -14,8 +14,8 @@ theorem mem_words {k m : ℕ} {w : List ℕ} :
   induction k generalizing m w with
   | zero =>
     cases w with
-    | nil => simp [words]
-    | cons a v => simp [words]; split <;> simp_all
+    | nil => simp [words,eq_comm]
+    | cons a v => simp [words]
   | succ k ih =>
     constructor
     · intro hw
