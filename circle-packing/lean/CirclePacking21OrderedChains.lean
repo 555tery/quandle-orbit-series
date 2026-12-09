@@ -26,7 +26,7 @@ theorem wall_next (k : ℕ) (h : k+1 < 26) : wall k < wall (k+1) := by
   interval_cases k <;> decide
 
 theorem wall_mono (a b : ℕ) (hab : a ≤ b) (hb : b < 26) : wall a ≤ wall b := by
-  induction b with
+  induction b generalizing a with
   | zero =>
     have ha : a = 0 := by omega
     subst a
@@ -36,7 +36,7 @@ theorem wall_mono (a b : ℕ) (hab : a ≤ b) (hb : b < 26) : wall a ≤ wall b 
     · subst a
       exact le_rfl
     · have hle : a ≤ b := by omega
-      exact (ih hle (by omega)).trans (wall_next b hb).le
+      exact (ih a hle (by omega)).trans (wall_next b hb).le
 
 theorem indices (i j : Fin 7) (h : i ≠ j) :
     core i < wall (start i) ∧
@@ -122,7 +122,7 @@ theorem wall_chain (x : Fin 7 → ℝ) (p : Unrolled x) (i j : Fin 7) (h : i ≠
     rw [p.wall_radius _ he,finish_radius] at hsep
     unfold sqDist at hsep ⊢
     dsimp [tail]
-    linarith only [hsep]
+    nlinarith only [hsep]
   · intro k
     have hkle : start i+k.val+1 ≤ last i j := by
       unfold last
@@ -158,5 +158,117 @@ theorem feasible (x : Fin 7 → ℝ) (p : Unrolled x)
     exact hs
 
 #print axioms feasible
+
+/-- The usual single-revolution ordered representation; only its first
+20 entries matter. The span condition is the ordinary circular order. -/
+structure FiniteOrder (x : Fin 7 → ℝ) where
+  theta : ℕ → ℝ
+  radius : ℕ → ℝ
+  sorted : ∀ a b : ℕ, a ≤ b → b < 20 → theta a ≤ theta b
+  span : theta 19 ≤ theta 0 + 2*Real.pi
+  core_radius : ∀ i, radius (core i) = rad (x i)
+  wall_radius : ∀ k, k < 13 → radius (wall k) = (B : ℝ)
+  separated : ∀ a b : ℕ, a < 20 → b < 20 → a ≠ b →
+    4 ≤ sqDist (radius a) (radius b) (Real.cos (theta b-theta a))
+
+noncomputable def extTheta (t : ℕ → ℝ) (k : ℕ) : ℝ :=
+  if k < 20 then t k
+  else if k < 40 then t (k-20)+2*Real.pi
+  else t 19+2*Real.pi
+
+def extRadius (r : ℕ → ℝ) (k : ℕ) : ℝ :=
+  if k < 20 then r k else r (k-20)
+
+theorem ext_first (t : ℕ → ℝ) (k : ℕ) (hk : k < 20) :
+    extTheta t k = t k := by simp [extTheta,hk]
+
+theorem ext_second (t : ℕ → ℝ) (k : ℕ) (hk : 20 ≤ k) (hk' : k < 40) :
+    extTheta t k = t (k-20)+2*Real.pi := by
+  simp [extTheta,not_lt.mpr hk,hk']
+
+theorem ext_mono (t : ℕ → ℝ)
+    (hs : ∀ a b : ℕ, a ≤ b → b < 20 → t a ≤ t b)
+    (hspan : t 19 ≤ t 0 + 2*Real.pi) : Monotone (extTheta t) := by
+  intro a b hab
+  by_cases hb : b < 20
+  · rw [ext_first _ _ (by omega),ext_first _ _ hb]
+    exact hs a b hab hb
+  · by_cases ha : a < 20
+    · rw [ext_first _ _ ha]
+      have h₁ := hs a 19 (by omega) (by decide)
+      by_cases hb' : b < 40
+      · rw [ext_second _ _ (by omega) hb']
+        have h₂ := hs 0 (b-20) (by omega) (by omega)
+        linarith
+      · simp only [extTheta,if_neg hb,if_neg hb']
+        linarith [Real.pi_pos]
+    · by_cases hb' : b < 40
+      · rw [ext_second _ _ (by omega) (by omega),ext_second _ _ (by omega) hb']
+        exact add_le_add_right (hs (a-20) (b-20) (by omega) (by omega)) _
+      · by_cases ha' : a < 40
+        · rw [ext_second _ _ (by omega) ha']
+          simp only [extTheta,if_neg hb,if_neg hb']
+          exact add_le_add_right (hs (a-20) 19 (by omega) (by decide)) _
+        · simp [extTheta,ha,ha',hb,hb']
+
+theorem wall_first (k : ℕ) (hk : k < 13) : wall k < 20 := by
+  interval_cases k <;> decide
+
+theorem wall_period (k : ℕ) (hk : k < 13) : wall (k+13) = wall k+20 := by
+  interval_cases k <;> decide
+
+theorem ext_sep (x : Fin 7 → ℝ) (p : FiniteOrder x)
+    (a b : ℕ) (hab : a < b) (hgap : b < a+20) (hb : b < 40) :
+    4 ≤ sqDist (extRadius p.radius a) (extRadius p.radius b)
+      (Real.cos (extTheta p.theta b-extTheta p.theta a)) := by
+  by_cases h₁ : b < 20
+  · have h₂ : a < 20 := by omega
+    simpa [extTheta,extRadius,h₁,h₂] using p.separated a b h₂ h₁ (by omega)
+  · by_cases h₂ : a < 20
+    · have hsep := p.separated a (b-20) h₂ (by omega) (by omega)
+      rw [ext_first _ _ h₂,ext_second _ _ (by omega) hb]
+      simp only [extRadius,if_pos h₂,if_neg h₁]
+      rw [show p.theta (b-20)+2*Real.pi-p.theta a =
+        (p.theta (b-20)-p.theta a)+2*Real.pi by ring,Real.cos_add_two_pi]
+      exact hsep
+    · have hsep := p.separated (a-20) (b-20) (by omega) (by omega) (by omega)
+      rw [ext_second _ _ (by omega) (by omega),ext_second _ _ (by omega) hb]
+      simp only [extRadius,if_neg h₂,if_neg h₁]
+      rw [show p.theta (b-20)+2*Real.pi-(p.theta (a-20)+2*Real.pi) =
+        p.theta (b-20)-p.theta (a-20) by ring]
+      exact hsep
+
+noncomputable def unroll (x : Fin 7 → ℝ) (p : FiniteOrder x) : Unrolled x where
+  theta := extTheta p.theta
+  radius := extRadius p.radius
+  mono := ext_mono _ p.sorted p.span
+  theta_period := by
+    intro k hk
+    rw [ext_second _ _ (by omega) (by omega),ext_first _ _ hk]
+    simp
+  radius_period := by
+    intro k hk
+    simp [extRadius,hk,show ¬ k+20 < 20 by omega]
+  core_radius := by
+    intro i
+    simpa [extRadius,core_bound i] using p.core_radius i
+  wall_radius := by
+    intro k hk
+    by_cases h : k < 13
+    · simpa [extRadius,wall_first k h] using p.wall_radius k h
+    · have he : k-13+13 = k := by omega
+      have h' : k-13 < 13 := by omega
+      have hw := wall_period (k-13) h'
+      rw [he] at hw
+      rw [hw]
+      simp [extRadius,show ¬ wall (k-13)+20 < 20 by omega,p.wall_radius _ h']
+  separated := ext_sep x p
+
+theorem feasible_of_finite_order (x : Fin 7 → ℝ) (p : FiniteOrder x)
+    (hr : ∀ i, 0 ≤ x i ∧ rad (x i)^2 ≤ (B : ℝ)^2-4) :
+    Feasible x :=
+  feasible x (unroll x p) hr
+
+#print axioms feasible_of_finite_order
 
 end CirclePacking21.OrderedChains
