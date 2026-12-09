@@ -143,6 +143,7 @@ theorem ext_sep {L : ℕ} (hL : 0 < L) (r t : Fin L → ℝ)
     apply hs
     intro he
     have hh := congrArg Fin.val he
+    change a = b at hh
     omega
   · by_cases h₂ : a < L
     · rw [extRadius_first hL r a h₂,extRadius_second hL r b (by omega) hb,
@@ -152,6 +153,7 @@ theorem ext_sep {L : ℕ} (hL : 0 < L) (r t : Fin L → ℝ)
       apply hs
       intro he
       have hh := congrArg Fin.val he
+      change a = b-L at hh
       omega
     · rw [extRadius_second hL r a (by omega) (by omega),extRadius_second hL r b (by omega) hb,
         extTheta_second hL t a (by omega) (by omega),extTheta_second hL t b (by omega) hb]
@@ -160,6 +162,7 @@ theorem ext_sep {L : ℕ} (hL : 0 < L) (r t : Fin L → ℝ)
       apply hs
       intro he
       have hh := congrArg Fin.val he
+      change a-L = b-L at hh
       omega
 
 noncomputable def unroll {L : ℕ} (hL : 0 < L) (r t : Fin L → ℝ)
