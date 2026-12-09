@@ -226,4 +226,30 @@ theorem root_exists_unique :
 
 #print axioms root_exists_unique
 
+theorem radius_row_positive (i : I) (hi : i.val < 26) :
+    (3358 : ℝ)/1000000 ≤ M 36 i := by
+  have h := Data.positive_proposal_row ⟨i.val,hi⟩
+  have h' : (3358 : ℝ)*(Data.MD : ℝ) ≤ (Data.m 36 i.val : ℝ)*1000000 := by
+    exact_mod_cast h.le
+  change (3358 : ℝ)/1000000 ≤ (Data.m 36 i.val : ℝ)/(Data.MD : ℝ)
+  apply (le_div_iff₀ MDpos).2
+  linarith
+
+theorem root_radius_interval (z : V) (hz : z ∈ Metric.closedBall c (1/10^18)) :
+    (5252317475 : ℝ)/1000000000 < 1+z 36 ∧
+      1+z 36 < (52523174751 : ℝ)/10000000000 := by
+  have hnorm : ‖z-c‖ ≤ 1/10^18 := by
+    simpa [Metric.mem_closedBall,dist_eq_norm] using hz
+  have hd := (b_diff_le z c).trans hnorm
+  rw [b_scaled] at hd
+  have hm := Data.radius_proposal_margin
+  have h1 : (5252317475 : ℝ)*(Data.D : ℝ) <
+      ((Data.xB : ℝ)+(Data.D : ℝ)-10^12)*10^9 := by exact_mod_cast hm.1
+  have h2 : ((Data.xB : ℝ)+(Data.D : ℝ)+10^12)*10^10 <
+      (52523174751 : ℝ)*(Data.D : ℝ) := by exact_mod_cast hm.2
+  have hD : (Data.D : ℝ) = 10^30 := by norm_num [Data.D]
+  rw [hD] at hd h1 h2
+  obtain ⟨hl,hu⟩ := abs_le.mp hd
+  constructor <;> linarith
+
 end CirclePacking21.DataBridge
