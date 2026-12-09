@@ -65,7 +65,9 @@ theorem translated_moment (p : E) :
       fun x => 2*‖p‖^2+2*‖x‖^2 := by
     funext x
     dsimp [f]
-    simpa only [sub_eq_add_neg] using parallelogram_law_with_norm ℝ p x
+    have h := parallelogram_law_with_norm ℝ p x
+    rw [sub_eq_add_neg] at h
+    linarith only [h]
   rw [hpoint] at he
   have hc : IntegrableOn (fun _ : E => (2*‖p‖^2)) (ball 0 1) :=
     integrable_ball _ continuous_const 0 1
