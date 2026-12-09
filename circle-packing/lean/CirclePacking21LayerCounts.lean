@@ -1,0 +1,169 @@
+import CirclePacking21GeneralChains
+import CirclePacking21NecessaryGeometry
+import CirclePacking21Composition
+import Mathlib.Data.Finset.Sort
+
+/-! Original profile reduction. The wall upper bound uses the certified
+alpha/tau inequalities. The only non-local dependency of the lower wall
+count is the 14-disk lower bound, kept explicit. -/
+namespace CirclePacking21.LayerCounts
+
+open CirclePacking21.Geometry
+open LeapsInBounds LeapsInBounds.CircleInCircle
+open scoped BigOperators
+set_option maxHeartbeats 0
+
+local notation "B" => (CirclePacking21.Table.B : ℝ)
+local notation "q" => (CirclePacking21.Table.q : ℝ)
+
+/-- The outer-layer count is at most thirteen, independently of the
+number or positions of the core disks. -/
+theorem wall_card {L : ℕ} (p : GeneralChains.Order L)
+    (s : Finset (Fin L)) (hr : ∀ i ∈ s, p.radius i.val = B) :
+    s.card ≤ 13 := by
+  classical
+  by_contra! hbad
+  let e := s.orderEmbOfFin (rfl : s.card = s.card)
+  let w : Fin s.card → ℕ := fun i => (e i).val
+  have hlt (i : Fin s.card) : w i < L := (e i).isLt
+  have hmono : StrictMono w := by
+    intro i j hij
+    exact e.strictMono hij
+  have hw (i : Fin s.card) : p.radius (w i) = B :=
+    hr (e i) (Finset.orderEmbOfFin_mem s rfl i)
+  obtain ⟨g,hg,hs⟩ := GeneralChains.outer_gaps p w (by omega) hlt hmono hw
+  have hsum : (∑ _ : Fin s.card, (CoarseTable.angle 47477845 : ℝ)) ≤ ∑ i, g i :=
+    Finset.sum_le_sum (fun i _ => Table.validAngle_sound _ _ _ _
+      PruningGeometry.alpha_cert (hg i).1 (hg i).2)
+  simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] at hsum
+  rw [CoarseTable.ang_cast] at hsum
+  have h14 : (14:ℝ) ≤ (s.card:ℝ) := by exact_mod_cast (show 14 ≤ s.card by omega)
+  have ht := PruningGeometry.tau_cert
+  linarith
+
+/-- A lower bound on the 14-disk problem suffices; the exact optimum
+for that problem is not needed. The required threshold is 4.312. -/
+theorem core_card {L : ℕ} (r t : Fin L → ℝ) (s : Finset (Fin L))
+    (hr : ∀ i ∈ s, 0 ≤ r i ∧ r i ≤ q)
+    (hsep : ∀ i j, i ≠ j → 4 ≤ sqDist (r i) (r j) (Real.cos (t j-t i)))
+    (h14 : LowerBound 14 (1+(3312:ℝ)/1000)) : s.card ≤ 13 := by
+  classical
+  by_contra! hbad
+  let e := s.orderEmbOfFin (rfl : s.card = s.card)
+  let f : Fin 14 → Fin L := fun i => e ⟨i.val,by have h := i.isLt; omega⟩
+  have hmem (i : Fin 14) : f i ∈ s := by
+    exact Finset.orderEmbOfFin_mem s rfl _
+  have hinj : Function.Injective f := by
+    intro i j h
+    have h' := e.injective h
+    exact Fin.ext (congrArg Fin.val h')
+  let c : Fin 14 → Plane := fun i => NecessaryGeometry.point (r (f i)) (t (f i))
+  have hq : 0 ≤ q := by norm_num [Table.q]
+  have hp : IsPacking (1+q) c := by
+    apply packing_of_coordinates (by linarith)
+    · intro i
+      change centerSq (NecessaryGeometry.point (r (f i)) (t (f i))) ≤ _
+      rw [NecessaryGeometry.point_sq]
+      have hi := hr (f i) (hmem i)
+      nlinarith [mul_nonneg (sub_nonneg.mpr hi.2) (add_nonneg hq hi.1)]
+    · intro i j hij
+      change 4 ≤ distanceSq (NecessaryGeometry.point (r (f i)) (t (f i)))
+        (NecessaryGeometry.point (r (f j)) (t (f j)))
+      rw [NecessaryGeometry.point_dist]
+      exact hsep (f i) (f j) (fun h => hij (hinj h))
+  have h := h14 _ _ hp
+  have hq' : q < (3312:ℝ)/1000 := by norm_num [Table.q]
+  linarith
+
+/-- The original six profiles are exhaustive as soon as the 14-disk
+bound is established. No exclusion based on statistics is used. -/
+theorem profiles (s : Finset (Fin 21))
+    (hw : s.card ≤ 13) (hc : (sᶜ : Finset (Fin 21)).card ≤ 13) :
+    8 ≤ s.card ∧ s.card ≤ 13 ∧
+    8 ≤ (sᶜ : Finset (Fin 21)).card ∧ (sᶜ : Finset (Fin 21)).card ≤ 13 ∧
+    s.card+(sᶜ : Finset (Fin 21)).card = 21 := by
+  have h : (sᶜ : Finset (Fin 21)).card = 21-s.card := by
+    simp [Finset.card_compl]
+  omega
+
+/-- General finite telescoping, stated over naturals to retain the
+integer meaning of a number of intervening wall centers. -/
+theorem sum_steps (f : ℕ → ℕ) (n : ℕ)
+    (hf : ∀ i, i < n → f i ≤ f (i+1)) :
+    (∑ i : Fin n, (f (i.val+1)-f i.val))+f 0 = f n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Fin.sum_univ_castSucc]
+    change (∑ i : Fin n, (f (i.val+1)-f i.val))+
+      (f (n+1)-f n)+f 0 = f (n+1)
+    have h := ih (fun i hi => hf i (by omega))
+    have hstep := hf n (by omega)
+    omega
+
+/-- Unroll the core positions through the next first core. -/
+def nextCore {k : ℕ} (hk : 0 < k) (L : ℕ) (core : Fin k → ℕ) (i : ℕ) : ℕ :=
+  if h : i < k then core ⟨i,h⟩ else core ⟨0,hk⟩+L
+
+theorem nextCore_step {k : ℕ} (hk : 0 < k) (L : ℕ) (core : Fin k → ℕ)
+    (hc : ∀ i, core i < L) (hm : StrictMono core)
+    (i : ℕ) (hi : i < k) :
+    nextCore hk L core i < nextCore hk L core (i+1) := by
+  by_cases h : i+1 < k
+  · simp only [nextCore,dif_pos hi,dif_pos h]
+    exact hm (by change i < i+1; omega)
+  · simp only [nextCore,dif_pos hi,dif_neg h]
+    have hh := hc ⟨i,hi⟩
+    omega
+
+def gaps {k : ℕ} (hk : 0 < k) (L : ℕ) (core : Fin k → ℕ) (i : Fin k) : ℕ :=
+  nextCore hk L core (i.val+1)-nextCore hk L core i.val-1
+
+/-- The gap counts sum to precisely L-k, including the cyclic gap
+from the last core back to the first. -/
+theorem gap_sum {k : ℕ} (hk : 0 < k) (L : ℕ) (core : Fin k → ℕ)
+    (hc : ∀ i, core i < L) (hm : StrictMono core) :
+    (∑ i : Fin k, gaps hk L core i)+k = L := by
+  let f := nextCore hk L core
+  have hs (i : ℕ) (hi : i < k) : f i < f (i+1) :=
+    nextCore_step hk L core hc hm i hi
+  have h := sum_steps f k (fun i hi => (hs i hi).le)
+  have h0 : f 0 = core ⟨0,hk⟩ := by simp [f,nextCore,hk]
+  have hk' : f k = core ⟨0,hk⟩+L := by simp [f,nextCore]
+  rw [h0,hk'] at h
+  have he : (∑ i : Fin k, (gaps hk L core i+1)) =
+      ∑ i : Fin k, (f (i.val+1)-f i.val) := by
+    apply Finset.sum_congr rfl
+    intro i _
+    have hstep := hs i.val i.isLt
+    change f (i.val+1)-f i.val-1+1 = f (i.val+1)-f i.val
+    omega
+  rw [Finset.sum_add_distrib] at he
+  simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,mul_one] at he
+  omega
+
+private theorem ofFn_sum {k : ℕ} (f : Fin k → ℕ) :
+    (List.ofFn f).sum = ∑ i, f i := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [List.ofFn_succ,List.sum_cons,Fin.sum_univ_succ,ih]
+
+/-- Every ordered collection of core positions gives one of the
+original weak compositions, even if the first core is not at index 0. -/
+theorem gap_word {k : ℕ} (hk : 0 < k) (L : ℕ) (core : Fin k → ℕ)
+    (hc : ∀ i, core i < L) (hm : StrictMono core) :
+    List.ofFn (gaps hk L core) ∈ Composition.words k (L-k) := by
+  apply Composition.mem_words.mpr
+  refine ⟨by simp,?_⟩
+  rw [ofFn_sum]
+  have h := gap_sum hk L core hc hm
+  omega
+
+#print axioms wall_card
+#print axioms core_card
+#print axioms profiles
+#print axioms gap_sum
+#print axioms gap_word
+
+end CirclePacking21.LayerCounts
