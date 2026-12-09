@@ -160,6 +160,75 @@ theorem gap_word {k : ℕ} (hk : 0 < k) (L : ℕ) (core : Fin k → ℕ)
   have h := gap_sum hk L core hc hm
   omega
 
+
+/-- Every position strictly between two consecutive core positions is a
+wall center, including the wrap-around gap. The hypothesis hw says that
+the listed core indices exhaust the non-wall centers of the first turn. -/
+theorem gap_positions_wall {k L : ℕ} (hk : 0 < k)
+    (p : GeneralChains.Order L) (core : Fin k → ℕ)
+    (hc : ∀ i, core i < L) (hm : StrictMono core)
+    (hw : ∀ a : ℕ, a < L → (∀ j, core j ≠ a) → p.radius a = B)
+    (i : Fin k) (a : ℕ)
+    (ha : nextCore hk L core i.val < a)
+    (hb : a < nextCore hk L core (i.val+1)) :
+    p.radius a = B := by
+  have hi := i.isLt
+  simp only [nextCore,dif_pos hi] at ha
+  by_cases hn : i.val+1 < k
+  · simp only [nextCore,dif_pos hn] at hb
+    have hcap := hc ⟨i.val+1,hn⟩
+    apply hw a (by omega)
+    intro j he
+    by_cases hj : j ≤ i
+    · have h := hm.monotone hj
+      omega
+    · have hj' : (⟨i.val+1,hn⟩ : Fin k) ≤ j := by
+        change i.val+1 ≤ j.val
+        have hh : i.val < j.val := lt_of_not_ge hj
+        omega
+      have h := hm.monotone hj'
+      omega
+  · simp only [nextCore,dif_neg hn] at hb
+    by_cases hcap : a < L
+    · apply hw a hcap
+      intro j he
+      have hj : j ≤ i := by
+        change j.val ≤ i.val
+        have hh := j.isLt
+        omega
+      have h := hm.monotone hj
+      omega
+    · have haL : a-L < L := by
+        have h0 := hc ⟨0,hk⟩
+        omega
+      have hh : p.radius (a-L) = B := by
+        apply hw (a-L) haL
+        intro j he
+        have hj : (⟨0,hk⟩ : Fin k) ≤ j := by
+          change 0 ≤ j.val
+          omega
+        have h := hm.monotone hj
+        omega
+      have hp := p.radius_period (a-L) haL
+      rw [show a-L+L = a by omega] at hp
+      exact hp.trans hh
+
+/-- Every enumerated gap offset denotes an actual wall center. No
+per-composition or per-offset computational check is required. -/
+theorem gap_wall_at {k L : ℕ} (hk : 0 < k)
+    (p : GeneralChains.Order L) (core : Fin k → ℕ)
+    (hc : ∀ i, core i < L) (hm : StrictMono core)
+    (hw : ∀ a : ℕ, a < L → (∀ j, core j ≠ a) → p.radius a = B)
+    (i : Fin k) (j : ℕ) (hj : j < gaps hk L core i) :
+    p.radius (nextCore hk L core i.val+j+1) = B := by
+  apply gap_positions_wall hk p core hc hm hw i
+  · omega
+  · unfold gaps at hj
+    omega
+
+#print axioms gap_positions_wall
+#print axioms gap_wall_at
+
 #print axioms wall_card
 #print axioms core_card
 #print axioms profiles
