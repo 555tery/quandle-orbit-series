@@ -141,7 +141,7 @@ theorem contact_distinct (i : Fin 26) :
 
 /-- Residual indices 26..36 correspond to outer centers 8..18. -/
 def wallIndex (i : Fin 37) : Fin 19 :=
-  ⟨i.val - 26 + 8, by omega⟩
+  ⟨i.val - 26 + 8, by have hi := i.isLt; omega⟩
 
 def residual (z : Framework) (i : Fin 37) : ℝ :=
   if h : i.val < 26 then
@@ -163,7 +163,7 @@ theorem residual_nonneg (z : Framework) (hz : LocalFeasible z)
 theorem residual_zero (z : Framework) (hz : LocalFeasible z)
     (i : Fin 37) (hi : 26 ≤ i.val) : residual z i = 0 := by
   simp only [residual, dif_neg (not_lt.mpr hi)]
-  exact sub_eq_zero.mpr (hz.wall (wallIndex i) (by simp [wallIndex]))
+  exact sub_eq_zero.mpr (hz.wall (wallIndex i) (by change 8 ≤ i.val - 26 + 8; omega))
 
 /-- Scalar quadratic secant identity (the full 37-dimensional matrix is
 to be generated from the residual system, not assumed numerically). -/
@@ -182,7 +182,7 @@ theorem local_row_optimality (z root : Framework) (hz : LocalFeasible z)
     intro i _
     by_cases hi : i.val < 26
     · exact mul_nonneg (hw i hi) (residual_nonneg z hz i hi)
-    · rw [residual_zero z hz i (Nat.le_of_not_gt hi), mul_zero]
+    · simp [residual_zero z hz i (Nat.le_of_not_gt hi)]
   linarith
 
 /-- Enlarging the container preserves the upstream packing predicate. -/
@@ -226,5 +226,142 @@ theorem rational_lower_from_exact (root : Framework)
       (5252317475 : ℝ) / 1000000000 := by norm_num [radical]
   rw [hv]
   exact le_trans hr (hl R c hc)
+
+
+/-- Midpoint and displacement in the affine contact framework. -/
+def midpoint (z root : Framework) : Framework :=
+  ⟨fun i => (((z.center i).1 + (root.center i).1) / 2,
+             ((z.center i).2 + (root.center i).2) / 2),
+    (z.b + root.b) / 2⟩
+
+def displacement (z root : Framework) : Framework :=
+  ⟨fun i => ((z.center i).1 - (root.center i).1,
+             (z.center i).2 - (root.center i).2),
+    z.b - root.b⟩
+
+/-- The Jacobian applied to a displacement; no floating-point differentiation. -/
+def linearizedResidual (x d : Framework) (i : Fin 37) : ℝ :=
+  if h : i.val < 26 then
+    let p := (contacts ⟨i.val, h⟩).1
+    let q := (contacts ⟨i.val, h⟩).2
+    2 * ((x.center p).1 - (x.center q).1) *
+      ((d.center p).1 - (d.center q).1) +
+    2 * ((x.center p).2 - (x.center q).2) *
+      ((d.center p).2 - (d.center q).2)
+  else
+    let p := wallIndex i
+    2 * (x.center p).1 * (d.center p).1 +
+    2 * (x.center p).2 * (d.center p).2 - 2 * x.b * d.b
+
+/-- The exact secant identity for every one of the 37 quadratic residuals. -/
+theorem exact_secant (z root : Framework) (i : Fin 37) :
+    residual z i - residual root i =
+      linearizedResidual (midpoint z root) (displacement z root) i := by
+  by_cases h : i.val < 26
+  · simp only [residual, linearizedResidual, dif_pos h, gap, midpoint, displacement]
+    ring
+  · simp only [residual, linearizedResidual, dif_neg h, normSq, midpoint, displacement]
+    ring
+
+/-- An inverse row for the midpoint Jacobian implies the precise secant
+certificate needed for local optimality. It suffices to restrict the
+displacement to the fixed anchor subspace. -/
+theorem local_of_midpoint_row (z root : Framework) (hz : LocalFeasible z)
+    (hroot : ∀ i : Fin 37, residual root i = 0)
+    (hanchor : root.center 7 = (root.b, 0))
+    (v : Fin 37 → ℝ)
+    (hv : ∀ i : Fin 37, i.val < 26 → 0 ≤ v i)
+    (hrow : ∀ d : Framework, d.center 7 = (d.b, 0) →
+      d.b = ∑ i : Fin 37, v i * linearizedResidual (midpoint z root) d i) :
+    root.b ≤ z.b := by
+  have hd : (displacement z root).center 7 = ((displacement z root).b, 0) := by
+    simp [displacement, hz.anchor, hanchor]
+  have h := hrow (displacement z root) hd
+  have he (i : Fin 37) :
+      linearizedResidual (midpoint z root) (displacement z root) i =
+        residual z i := by
+    rw [← exact_secant, hroot i, sub_zero]
+  simp only [displacement] at h ⊢
+  apply local_row_optimality z root hz v hv
+  change z.b - root.b = _ at h
+  simpa only [he] using h
+
+section RowPerturbation
+
+variable {n : ℕ}
+
+def l1 (v : Fin n → ℝ) : ℝ := ∑ i, |v i|
+
+/-- An exact finite-dimensional row estimate. For v - w = v E and
+max_i sum_j |E_ij| <= eta < 1, bound the error by
+||w||_1 eta/(1-eta). No assumption that approximate inverses are exact. -/
+theorem row_perturbation (w v : Fin n → ℝ) (E : Fin n → Fin n → ℝ)
+    (eta : ℝ) (heta0 : 0 ≤ eta) (heta : eta < 1)
+    (hE : ∀ i, (∑ j : Fin n, |E i j|) ≤ eta)
+    (heq : ∀ j, v j - w j = ∑ i : Fin n, v i * E i j) :
+    l1 (fun j => v j - w j) ≤ l1 w * eta / (1 - eta) := by
+  have hpoint (j : Fin n) :
+      |v j - w j| ≤ ∑ i : Fin n, |v i| * |E i j| := by
+    rw [heq j]
+    apply abs_le.mpr
+    constructor
+    · rw [← Finset.sum_neg_distrib]
+      apply Finset.sum_le_sum
+      intro i _
+      rw [← abs_mul]
+      exact neg_abs_le _
+    · apply Finset.sum_le_sum
+      intro i _
+      rw [← abs_mul]
+      exact le_abs_self _
+  have hErr : l1 (fun j => v j - w j) ≤ l1 v * eta := by
+    unfold l1
+    calc
+      (∑ j : Fin n, |v j - w j|) ≤
+          ∑ j : Fin n, ∑ i : Fin n, |v i| * |E i j| :=
+        Finset.sum_le_sum (fun j _ => hpoint j)
+      _ = ∑ i : Fin n, ∑ j : Fin n, |v i| * |E i j| := Finset.sum_comm
+      _ = ∑ i : Fin n, |v i| * (∑ j : Fin n, |E i j|) := by
+        simp only [Finset.mul_sum]
+      _ ≤ ∑ i : Fin n, |v i| * eta :=
+        Finset.sum_le_sum (fun i _ =>
+          mul_le_mul_of_nonneg_left (hE i) (abs_nonneg _))
+      _ = (∑ i : Fin n, |v i|) * eta := by rw [Finset.sum_mul]
+  have hV : l1 v ≤ l1 w + l1 (fun j => v j - w j) := by
+    unfold l1
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_le_sum
+    intro i _
+    have h := abs_add_le (w i) (v i - w i)
+    have hident : w i + (v i - w i) = v i := by ring
+    simpa only [hident] using h
+  apply (le_div_iff₀ (sub_pos.mpr heta)).2
+  have hprod := mul_le_mul_of_nonneg_right hV heta0
+  nlinarith
+
+/-- A strict error margin in the row 1-norm preserves each positive entry. -/
+theorem row_entry_pos (w v : Fin n → ℝ) (j : Fin n) (e : ℝ)
+    (hErr : l1 (fun i => v i - w i) ≤ e) (hm : e < w j) :
+    0 < v j := by
+  have hcoord : |v j - w j| ≤ l1 (fun i => v i - w i) := by
+    unfold l1
+    exact Finset.single_le_sum (fun i _ => abs_nonneg (v i - w i))
+      (Finset.mem_univ j)
+  have h := (abs_le.mp (le_trans hcoord hErr)).1
+  linarith
+
+end RowPerturbation
+
+/-- The precise numerical margin claimed in the manuscript is sufficient
+to make the first 26 components of the exact inverse row positive.
+The two numerical premises must still be proved from certificate data. -/
+theorem n21_row_sign (w v : Fin 37 → ℝ)
+    (hErr : l1 (fun j => v j - w j) ≤ (482 : ℝ) / 1000000)
+    (hm : ∀ j : Fin 37, j.val < 26 → (3358 : ℝ) / 1000000 < w j) :
+    ∀ j : Fin 37, j.val < 26 → 0 ≤ v j := by
+  intro j hj
+  apply le_of_lt (row_entry_pos w v j _ hErr ?_)
+  have h := hm j hj
+  linarith
 
 end CirclePacking21
