@@ -1,0 +1,100 @@
+name: N21 full radial localization assembly
+on:
+  push:
+    branches: [circle-packing-lean-n21]
+    paths:
+      - '.github/workflows/circle-packing-radial-assembly.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  small:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    env:
+      SHARD: ${{ matrix.shard }}
+      PREFIX: Small${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy numba mpmath
+      - name: Rebuild original trace
+        run: |
+          curl -fL --retry 2 -o "$RUNNER_TEMP/n21.zip" https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip
+          python export_n21_localization.py "$RUNNER_TEMP/n21.zip" "$RUNNER_TEMP/trace.json"
+          python verify_n21_localization.py "$RUNNER_TEMP/trace.json"
+      - name: Generate namespaced smaller roots
+        run: |
+          ROOTS=$(python -c 'import os; k=int(os.environ["SHARD"]); print(",".join(str(i) for i in range(k*244,(k+1)*244) if i!=608))')
+          python generate_trace_lean.py "$RUNNER_TEMP/trace.json" "$RUNNER_TEMP/generated" --roots "$ROOTS" --prefix "$PREFIX" --limit 127
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21Polar
+      - run: bash check_generated.sh "$RUNNER_TEMP/generated" "$PREFIX"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n21-small-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/generated/*.olean*
+            ${{ runner.temp }}/generated/*Selection.json
+      - uses: actions/upload-artifact@v4
+        if: matrix.shard == 0
+        with:
+          name: n21-original-trace
+          path: ${{ runner.temp }}/trace.json
+  assemble:
+    needs: small
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: n21-small-*
+          path: ${{ runner.temp }}/assembled
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: n21-original-trace
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 48421023772
+          pattern: n21-608-*
+          path: ${{ runner.temp }}/assembled
+          merge-multiple: true
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21Polar
+      - name: Check single theorem for all roots
+        run: |
+          python assemble_radial.py "$RUNNER_TEMP/trace.json" "$RUNNER_TEMP/assembled"
+          lake env bash -euo pipefail -c 'cd "$1"; export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"; lean -o AssembleRadial.olean AssembleRadial.lean' _ "$RUNNER_TEMP/assembled"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n21-full-radial
+          path: |
+            ${{ runner.temp }}/assembled/AssembleRadial.lean
+            ${{ runner.temp }}/assembled/AssembleRadial.olean*
