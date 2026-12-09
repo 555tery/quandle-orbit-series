@@ -292,11 +292,11 @@ theorem coordinate_bound (f : ℝ → ℝ) (r r0 theta t v x dr dt er : ℝ)
     (hr : |r-r0| ≤ dr) (ht : |theta-t| ≤ dt)
     (hlip : |f theta-f t| ≤ |theta-t|)
     (he : |f t-v| ≤ er) :
-    |r*f theta-x| ≤ |r0*v-x|+dr+r0*(dt+er) := by
+    |r*f theta-x| ≤ |r0*v-x| + dr+r0*(dt+er) := by
   have h₁ : |r*f theta-r0*f theta| ≤ dr := by
     rw [show r*f theta-r0*f theta = (r-r0)*f theta by ring,abs_mul]
     calc
-      |r-r0|*|f theta| ≤ |r-r0|*1 :=
+      |r-r0| * |f theta| ≤ |r-r0| * 1 :=
         mul_le_mul_of_nonneg_left hf (abs_nonneg _)
       _ ≤ dr := by simpa using hr
   have h₂ : |r0*f theta-r0*v| ≤ r0*(dt+er) := by
@@ -310,7 +310,7 @@ theorem coordinate_bound (f : ℝ → ℝ) (r r0 theta t v x dr dt er : ℝ)
 theorem cosine_coordinate (r r0 theta t x dr dt : ℝ)
     (hr0 : 0 ≤ r0) (ht0 : 0 ≤ t)
     (hr : |r-r0| ≤ dr) (ht : |theta-t| ≤ dt) :
-    |r*Real.cos theta-x| ≤ |r0*cos32 t-x|+dr+r0*(dt+error32 t) :=
+    |r*Real.cos theta-x| ≤ |r0*cos32 t-x| + dr+r0*(dt+error32 t) :=
   coordinate_bound Real.cos r r0 theta t (cos32 t) x dr dt (error32 t)
     hr0 (Real.abs_cos_le_one theta) hr ht (Real.abs_cos_sub_cos_le theta t)
     (cos32_error t ht0)
@@ -318,7 +318,7 @@ theorem cosine_coordinate (r r0 theta t x dr dt : ℝ)
 theorem sine_coordinate (r r0 theta t x dr dt : ℝ)
     (hr0 : 0 ≤ r0) (ht0 : 0 ≤ t)
     (hr : |r-r0| ≤ dr) (ht : |theta-t| ≤ dt) :
-    |r*Real.sin theta-x| ≤ |r0*sin32 t-x|+dr+r0*(dt+error32 t) :=
+    |r*Real.sin theta-x| ≤ |r0*sin32 t-x| + dr+r0*(dt+error32 t) :=
   coordinate_bound Real.sin r r0 theta t (sin32 t) x dr dt (error32 t)
     hr0 (Real.abs_sin_le_one theta) hr ht (Real.abs_sin_sub_sin_le theta t)
     (sin32_error t ht0)
