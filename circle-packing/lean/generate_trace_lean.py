@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Convert pinned explicit trace to independent Lean proof chunks.
+
+Run: python3 generate_trace_lean.py trace.json output --roots 0,1
+Full: omit --roots. Each source contains only concrete values and proofs.
+Compile with lake env lean -o ... after making imports available.
+No native_decide, external proof oracle, or unchecked success counter.
+"""
+import argparse,hashlib,json
+from pathlib import Path
+from dataclasses import dataclass
+SHA='8a954368d46be19705d930aa045a5f24b4ceb9828b3da14814f09c2833840544'
+@dataclass
+class Node:
+    lo:tuple
+    hi:tuple
+    tag:list
+    left:object=None
+    right:object=None
+    size:int=1
+def arr(xs): return '!['+','.join(map(str,xs))+']'
+def box(lo,hi):return '⟨'+arr(lo)+','+arr(hi)+'⟩'
+def tree(n):
+    if n.tag[0]==0:return '.inside'
+    if n.tag[0]==2:
+        p=n.tag[1:];return '.cycle '+str(p[0])+' ['+','.join(map(str,p[1:]))+']'
+    return '.split '+str(n.tag[1])+' '+str(n.tag[2])+' ('+tree(n.left)+') ('+tree(n.right)+')'
+def used(n,h,d):
+    if n.tag[0]==3:
+        used(n.left,h,d);used(n.right,h,d)
+    elif n.tag[0]==2:
+        for i,j in zip(n.tag[1:],n.tag[2:]):
+            h.update([n.lo[i],n.lo[j]])
+            d.update(tuple(sorted((x,y))) for x in [n.lo[i],n.hi[i]] for y in [n.lo[j],n.hi[j]])
+def main():
+    p=argparse.ArgumentParser();p.add_argument('trace',type=Path);p.add_argument('out',type=Path)
+    p.add_argument('--roots',help='comma-separated zero-based indices');p.add_argument('--limit',type=int,default=127);a=p.parse_args()
+    assert hashlib.sha256(a.trace.read_bytes()).hexdigest()==SHA
+    assert a.limit>=1
+    z=json.loads(a.trace.read_text());t=iter(z['trace']); H=dict(z['H']);D={(i,j):w for i,j,w in z['D']}
+    def parse(lo,hi):
+        tag=next(t);n=Node(tuple(lo),tuple(hi),tag)
+        if tag[0]==3:
+            i,m=tag[1:];assert lo[i]<m<hi[i];u=list(hi);l=list(lo);l[i]=u[i]=m
+            n.left=parse(lo,u);n.right=parse(l,hi);n.size+=n.left.size+n.right.size
+        else:assert tag[0] in [0,2]
+        return n
+    roots=[parse(*r) for r in z['roots']];assert next(t,None) is None
+    selected=list(range(len(roots))) if a.roots is None else list(map(int,a.roots.split(',')))
+    a.out.mkdir(parents=True,exist_ok=True)
+    chunks=[];merges=[];hkeys=set();dkeys=set()
+    def plan(n):
+        if n.size<=a.limit:
+            k=len(chunks);h=set();d=set();used(n,h,d);hkeys.update(h);dkeys.update(d);chunks.append((n,sorted(h),sorted(d)));return 'c'+str(k)
+        l=plan(n.left);r=plan(n.right);name='m'+str(len(merges));merges.append((name,n,l,r));return name
+    names={i:plan(roots[i]) for i in selected}
+    hi={v:i for i,v in enumerate(sorted(hkeys))};di={v:i for i,v in enumerate(sorted(dkeys))}
+    pre='import CirclePacking21Chunk\n\nopen CirclePacking21.Global CirclePacking21.Trace CirclePacking21.Table CirclePacking21.Chunk\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\nnamespace CirclePacking21.Generated\n'
+    # Certify table rows once in small modules, not once per use in a leaf.
+    rows=[('h'+str(hi[x]),f'({x},{H[x]})','wallOK') for x in sorted(hkeys)]+[('d'+str(di[x]),f'(({x},{y}),{D[x,y]})','pairOK') for x,y in sorted(dkeys)]
+    tablemods=[]
+    for k in range(0,len(rows),64):
+        name='TraceRows'+str(k//64);tablemods.append(name)
+        lines=[pre]+[f'theorem {nm} : {pred} {entry} := by decide\n' for nm,entry,pred in rows[k:k+64]]+['end CirclePacking21.Generated\n']
+        (a.out/(name+'.lean')).write_text(''.join(lines))
+    # Each chunk uses its own short lookup lists and imports the shared row proofs.
+    base=''.join('import '+n+'\n' for n in tablemods)+pre
+    base+=f'\ndef target : Box 7 := {box(*z["target"])}\n'
+    (a.out/'TraceTarget.lean').write_text(pre+f'\ndef target : Box 7 := {box(*z["target"])}\nend CirclePacking21.Generated\n')
+    # Use row proofs by direct name, not arithmetic again.
+    chunkmods=[]
+    for first in range(0,len(chunks),16):
+        nm='TraceChunks'+str(first//16);chunkmods.append(nm)
+        lines=['import TraceTarget\n']+['import '+n+'\n' for n in tablemods]+[pre]
+        for k in range(first,min(first+16,len(chunks))):
+            n,h,d=chunks[k];name='c'+str(k)
+            hlist='['+','.join(f'({x},{H[x]})' for x in h)+']';dlist='['+','.join(f'(({x},{y}),{D[x,y]})' for x,y in d)+']'
+            lines += [f'\ndef {name}H : HTable := {hlist}\ndef {name}D : DTable := {dlist}\ndef {name}B : Box 7 := {box(n.lo,n.hi)}\ndef {name}T : Tree 7 7 := {tree(n)}\n']
+            for suffix,entries,pred,idx in [('H',h,'wallOK',hi),('D',d,'pairOK',di)]:
+                lines.append(f'theorem {name}{suffix}OK : ∀ e ∈ {name}{suffix}, {pred} e := by\n  intro e he\n')
+                if not entries:lines.append(f'  simp [{name}{suffix}] at he\n')
+                else:
+                    lines.append(f'  simp only [{name}{suffix},List.mem_cons,List.mem_singleton] at he\n')
+                    lines.append('  rcases he with '+' | '.join(['rfl']*len(entries))+'\n')
+                    lines.extend('  · exact '+suffix.lower()+str(idx[x])+'\n' for x in entries)
+            lines.append(f'theorem {name}OK : verify (weights {name}H {name}D) target {name}T {name}B = true := by decide\n')
+            lines.append(f'theorem {name} (P : (Fin 7 → ℝ) → Prop) (hp : Bridge P) : Covers P target {name}B := chunk_sound P hp target {name}B {name}H {name}D {name}T {name}HOK {name}DOK {name}OK\n')
+        lines.append('end CirclePacking21.Generated\n');(a.out/(nm+'.lean')).write_text(''.join(lines))
+    # A separate merge module contains proof composition, not computational replay.
+    lines=['import TraceTarget\n']+['import '+n+'\n' for n in chunkmods]+[pre]
+    for nm,n,l,r in merges:
+        lines.append(f'\ntheorem {nm} (P : (Fin 7 → ℝ) → Prop) (hp : Bridge P) : Covers P target {box(n.lo,n.hi)} := by\n  apply merge P target _ {n.tag[1]} {n.tag[2]}\n  · exact {l} P hp\n  · exact {r} P hp\n')
+    for i,nm in names.items():lines.append(f'theorem root{i} (P : (Fin 7 → ℝ) → Prop) (hp : Bridge P) : Covers P target {box(roots[i].lo,roots[i].hi)} := {nm} P hp\n')
+    lines.append('end CirclePacking21.Generated\n');(a.out/'TraceMerge.lean').write_text(''.join(lines))
+    print('roots',len(selected),'nodes',sum(roots[i].size for i in selected),'chunks',len(chunks),'merges',len(merges),'rows',len(rows))
+if __name__=='__main__':main()
