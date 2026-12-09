@@ -240,6 +240,10 @@ theorem J_identified : J0 = LocalMatrix.J c := by
   · have hwall : (wallIndex i).val = i.val-26+8 := rfl
     simp only [J0,Data.j,if_neg h,LocalMatrix.J,dif_neg h,coord_scaled0,coord_scaled1,hwall,b_scaled]
     simp only [Int.cast_add,Int.cast_sub,Int.cast_mul,Int.cast_ofNat,basis_scaled0,basis_scaled1,wall_scaled]
+    have h0 := basis_scaled0 (wallIndex i) k
+    have h1 := basis_scaled1 (wallIndex i) k
+    rw [hwall] at h0 h1
+    rw [h0,h1]
     field_simp [Dpos.ne'] <;> ring
 
 theorem root_exists_unique :
