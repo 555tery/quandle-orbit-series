@@ -1,0 +1,650 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,geometry,microtype,tikz}
+\usepackage[hidelinks,pdftitle={Computer-assisted optimality certificates for packings of 21, 22 and 23 congruent disks in a disk},pdfauthor={Danil Pokulevskii}]{hyperref}
+\geometry{margin=25mm}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{Computer-assisted optimality certificates for packings of 21, 22 and 23 congruent disks in a disk}
+\author{Danil Pokulevskii\thanks{GitHub: \href{https://github.com/555tery}{555tery}. Research and manuscript prepared with AI assistance.}}
+\date{9 December 2026 --- expanded review draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the minimum radius of a circular container for 21, 22 and 23 unit disks. The proposed exact optima are defined by isolated algebraic contact frameworks. We combine a boundary projection reduction with certified interval subdivision and coupled max-plus/min-plus difference constraints. Near the remaining frameworks, we use interval inverse-Jacobian certificates or monotonicity of contact-length parameters to exclude any strictly smaller radius. The finite searches and exact local checks are recorded in three reproducibility bundles. For 21 disks a separate-code external recheck reproduces the global and local stages; for 22 disks an external implementation corroborates a rational enclosure of width $10^{-50}$ and replays the algebraic verifier. For 23 disks the original implementation has been replayed across the global chain. We specify the remaining audit obligations rather than treating numerical agreement or a replay alone as independent validation of the proposed exact equalities.
+\end{abstract}
+
+\section{Introduction and scope}
+For $n\ge2$ let $R_n$ be the least radius of a disk containing $n$ unit disks with disjoint interiors. Set $b=R-1$. The feasible center configurations are precisely
+\begin{equation}\label{eq:feasible}
+  \norm{P_i}\le b,\qquad \norm{P_i-P_j}\ge2\quad(i\ne j).
+\end{equation}
+A minimizing configuration exists: a finite upper bound is given by placing the disks along a line, and the feasible set with this upper bound on $R$ is closed and bounded. Throughout, a packing is allowed to have contacts, and equality at a proposed radius does not require uniqueness of the entire packing.
+
+Packomania \cite{packomania} records numerical packings and references for the classical small cases. We use published smaller-order lower bounds, including the results of Pirl, Melissen, Fodor and Ekanayake--LaFountain \cite{pirl,melissen,fodor13,fodor14,ekanayake}. Computer-assisted investigations by nor \cite{nor} and Zii Fave \cite{zii} provide related exact-arithmetic radial and angular approaches for smaller orders. We build on this strategy rather than claim priority for boundary projection, interval subdivision or difference constraints. The contributions developed in our research record \cite{record} are the coupled count--angle--residual search, certified radial contraction, exact local certificates tailored to three different frameworks, and their application to these orders. Novelty of individual ingredients beyond this comparison is not asserted. Our aim is to certify the optimality of known packings, not to claim discovery of their numerical configurations.
+
+\section{Results and precise meaning of the certificates}
+Write $\rho_{21},\rho_{22},\rho_{23}$ for the isolated roots specified in Sections~\ref{sec21}--\ref{sec23}. The word \emph{exact} refers to their algebraic definitions and inequalities valid on whole neighborhoods, not to the decimal digits in Table~\ref{tab:results}.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}clp{65mm}@{}}\toprule
+$n$ & Proposed radius (rounded) & Local certificate \\\midrule
+21 & $5.2523174750102422915\ldots$ & 37-variable quadratic system; inverse-row bound \\
+22 & $5.4397189590722134555\ldots$ & 30 contact lengths; monotone closing residual \\
+23 & $5.5452042225748582685\ldots$ & 45-variable quadratic system; weighted inverse-row bound \\\bottomrule
+\end{tabular}
+\caption{Candidate exact optimal radii. Digits are descriptive, not a definition of the roots.}\label{tab:results}
+\end{table}
+\begin{theorem}[Certificate implication]\label{thm:main}
+For each $n\in\{21,22,23\}$, suppose the corresponding archived global cover is complete and its stated table bounds, interval contractions, transfers and local certificate inequalities are sound. Under these explicitly specified computational premises, $R_n=\rho_n$. For $n=22$, the separate rational witness and angular-cycle certificate give, under the global coverage premise,
+\begin{gather*}
+L=5.43971895907221345548572088220456245009053985410225,\\
+U=5.43971895907221345548572088220456245009053985410226,\\
+L<R_{22}\le U.
+\end{gather*}
+\end{theorem}
+The rational upper witness in the last statement does not require the global cover. The stronger equality requires the algebraic monotonicity and localization argument below. The computational premises are finite, concrete verification obligations; they are not an assumption that the optimal packing is known. We give their mathematical interpretation, the recorded finite results and their combination. Independent validation of every premise is not claimed here.
+
+\section{Geometric reductions}\label{sec:geometry}
+\begin{lemma}[Projection to the boundary]\label{lem:projection}
+Let $b>2$ and $q=b-4/b$. Any center of radius $r\in[q,b]$ in a feasible packing may be moved on its ray to radius $b$, retaining feasibility. Repeating this operation yields a packing with $m$ boundary centers and $k=n-m$ core centers of radii at most $q$.
+\end{lemma}
+\begin{proof}
+For another center of radius $s\le b$ and angular difference $\theta$, the change in squared separation is $(b-r)(b+r-2s\cos\theta)$. Feasibility implies $2rs\cos\theta\le r^2+s^2-4$, so
+\[
+b+r-2s\cos\theta\ge b+\frac{4-s^2}{r}\ge b-\frac{b^2-4}{r}\ge0.
+\]
+Here $r>0$. Moving one point preserves the hypotheses for the next point. The centers not projected have radii at most $q$.
+\end{proof}
+\begin{lemma}[Lifting a normalized packing]\label{lem:lift}
+If $B\ge b>2$, a packing normalized by Lemma~\ref{lem:projection} at $b$ can be lifted to $B$ by moving only the boundary centers to radius $B$. Core positions and cyclic order are unchanged; distances do not decrease. The core is contained in radius $q(B)$.
+\end{lemma}
+\begin{proof}
+Boundary--boundary distances increase by the factor $B/b$. For a boundary point on a fixed ray, squared distance to a core point of radius $s\le b$ has derivative $2(t-s\cos\theta)\ge0$ at each wall radius $t\in[b,B]$. Also $q'(t)=1+4/t^2>0$.
+\end{proof}
+For each case choose a rational test radius $R_0>\rho_n$ and put $B=R_0-1$. If a smaller-radius packing existed, enlarge its container, if necessary, to some $R_1\in[R_{\rm low},\rho_n)$ where $R_{\rm low}<\rho_n$ is the stated local lower endpoint. This retains feasibility. Project at $b=R_1-1$, and then lift to $B$. Global exclusions take place at $B$; surviving boxes must be transferred back to original-radius configurations before applying exact local optimality. A feasible configuration at $B$ is not in itself a counterexample to the claimed optimum.
+
+\subsection{Angular constraints and radial bounds}
+For positive radii $r,s$ define $D(r,s)=0$ if $|r-s|\ge2$, and otherwise define
+\[
+ D(r,s)=\arccos\!\left(\frac{r^2+s^2-4}{2rs}\right)\quad\text{when } r+s\ge2.
+\]
+A pair with $r+s<2$ is impossible. An origin center is handled by the radial distance condition; its angular label may be assigned arbitrarily. Put $\alpha=2\arcsin(1/B)$ and $h(r)=D(r,B)$. For $0\le r\le q(B)$, $h$ is nondecreasing: it is zero for $r\le B-2$, and on the remaining interval the derivative of the cosine argument is $(r^2-(B^2-4))/(2Br^2)<0$.
+
+Order the $k$ core centers cyclically by angles $\theta_i$, with a fixed lift of the angles into an interval of length $2\pi$. For an oriented arc $i\to j$, let $w=1$ for a wrap and $0$ otherwise, and let $c$ be its intervening boundary count. Feasibility implies
+\begin{align}
+\theta_j-\theta_i+2\pi w&\ge D(r_i,r_j),\label{eq:pair}\\
+\theta_j-\theta_i+2\pi w&\ge h(r_i)+h(r_j)+(c-1)\alpha\quad(c\ge1).\label{eq:arc}
+\end{align}
+The first inequality follows from the cosine law; the second follows by summing the separation from the first core center to the first wall center, consecutive wall separations, and the separation from the last wall center to the next core center. The full-turn bounds $m\alpha\le2\pi$ and $2h(r_i)+(m-1)\alpha\le2\pi$ follow similarly (when wall points are present). Only necessity of these conditions is required.
+
+\begin{lemma}[Corner bounds]\label{lem:corner}
+On a closed rectangle of positive radii, conservative lower bounds on $D$ at the four corners yield a lower bound valid throughout the feasible part of the rectangle, with $D=\pi$ used at impossible positive corners for the clipped cosine formula. If a corner has zero radius, a conservative zero bound may be used instead.
+\end{lemma}
+\begin{proof}
+The unclipped cosine argument is $r/(2s)+(s^2-4)/(2sr)$. For fixed $s$, it is increasing when $s\le2$ and convex when $s\ge2$. Its maximum on a positive interval is at an endpoint. Repeat in the other coordinate, then clip the argument to $[-1,1]$ and apply the decreasing function $\arccos$. The cases $|r-s|\ge2$ and $r+s<2$ agree with the clipped formula. A zero bound is always safe. Thus no assumption about interpolation of angle values is needed.
+\end{proof}
+Additional necessary radial bounds include $r_i+r_j\ge2$ and the published smaller-order bounds: the $j$-th smallest radius is at least $R_j-1$. For any $j$ centers,
+\begin{equation}\label{eq:moment}
+ \sum r_i^2\ge \frac{j(j-1)}2.
+\end{equation}
+Indeed, the union of their unit disks has area $j\pi$ and second moment $\pi\sum r_i^2+j\pi/2$ about the origin; among sets of this area the centered disk minimizes the integral of $\norm{x}^2$, with moment $\pi j^2/2$. We also use Oler's inequality \cite{oler}, scaled to separation $2$: for points in a disk of radius $q$, their number is at most $1+\pi q^2/(2\sqrt3)+\pi q/2$.
+
+\section{Certified global exclusion}\label{sec:search}
+All interval endpoints are rational or integer-scaled rational numbers. For each rectangle the required angular lower bounds are rounded down, while the full turn is rounded up. To certify a proposed lower angle $u\in[0,\pi]$, it suffices to prove $\cos u\ge$ the cosine argument using a rational lower Taylor bound for cosine. Machin's formula and alternating rational series bound $\pi$. The interval tables explicitly handle zero or impossible endpoints conservatively. Integer rounding of rank and moment bounds is also directed outward. Numerical estimates can propose entries; certified inequalities, not their floating-point approximations, justify rejection.
+
+\subsection{Coupled difference constraints}
+For fixed cyclic order, let $W_{ij}$ be lower bounds on $\theta_j-\theta_i$ in scaled angular units. A positive-weight directed cycle is inconsistent; summing its inequalities would imply that zero is at least a strictly positive number. Max-plus Floyd--Warshall closure propagates lower bounds and supplies upper bounds $-W_{ji}$. A count vector can be represented by integer prefixes $p_i$, with $p_0=0$, $p_{i+k}=p_i+m$, and nondecreasing prefixes. Its arc count is $c=p_j-p_i+wm$. Let $C_{ij}$ upper-bound $p_j-p_i$ and, for a fixed certified lower bound $a>0$ on $\alpha$ in scaled units, let $T_{ij}$ lower-bound $s_j-s_i$ for $s_i=\theta_i-ap_i$.
+\begin{lemma}[Sound propagation]\label{lem:propagation}
+The following replacements preserve every feasible pair of angles and integer prefix counts:
+\begin{align*}
+ T_{ij}&\gets\max(T_{ij},W_{ij}-aC_{ij}),\\
+ C_{ij}&\gets\min\!\left(C_{ij},\left\lfloor(-W_{ji}-T_{ij})/a\right\rfloor\right),\\
+ W_{ij}&\gets\max(W_{ij},T_{ij}-aC_{ji}).
+\end{align*}
+A positive diagonal in either lower-bound closure or a negative diagonal in the upper-count closure certifies infeasibility.
+\end{lemma}
+\begin{proof}
+Subtract $a(p_j-p_i)$ from the angular difference for the first rule. For the second, use $a(p_j-p_i)=\theta_j-\theta_i-(s_j-s_i)\le-W_{ji}-T_{ij}$ and integrality. For the third use $p_j-p_i\ge-C_{ji}$ in the same identity. Path summation gives the closure rules; every true difference on a diagonal is zero.
+\end{proof}
+Additional arc bounds from \eqref{eq:arc} apply when the count lower bound is positive. A fixed-count matrix reduces to an ordinary angular graph. This coupled system is a relaxation, not a claim that all surviving assignments are geometrically realizable.
+
+\subsection{Subdivision, interval contraction and proof coverage}
+A node comprises closed core-radius intervals and either a fixed composition or integer prefix-count bounds. A radial split covers the parent with both children including the split endpoint. An integer split of $p_j-p_i$ at an integer $t$ uses the exhaustive alternatives $\le t$ and $\ge t+1$. When an upper angle obtained by closure lies below a certified lower requirement for a subinterval, that subinterval can be removed. All remaining endpoints are conservatively retained; failure to reject a node is not proof of feasibility.
+
+For finer fixed-word searches, bound the nonlinear angle requirements by affine minorants. Away from singularities the derivative of $D$ is
+\[
+\partial_r D=\frac{s^2-r^2-4}{r\sqrt{((r+s)^2-4)(4-(r-s)^2)}}.
+\]
+Rational interval derivative and Hessian bounds yield Taylor minorants over the entire box; at a singularity use a constant corner bound. In conjunction with the other necessary conditions the resulting linear inequalities have the form $Ax\le c$.
+\begin{lemma}[Exact linear exclusion]\label{lem:lp}
+Let $x$ lie in a closed box $K$ and satisfy $Ax\le c$. If a rational row $\lambda\ge0$ satisfies $\min_{x\in K}(\lambda A)x>\lambda c$, the node is impossible. For a coordinate contraction, any implied inequality $v x\le d$ yields a necessary bound on $x_i$ by minimizing $\sum_{j\ne i}v_jx_j$ over the remaining intervals, provided $v_i\ne0$ (reverse the inequality for $v_i<0$).
+\end{lemma}
+\begin{proof}
+Multiply the necessary inequalities by their nonnegative coefficients and sum. A linear form attains its minimum on a box at the appropriate signed endpoints. Rearrange the resulting scalar inequality to obtain the contraction, rounding outwards when it is represented on a grid.
+\end{proof}
+Numerical linear programming may propose multipliers; only exact verification of the rational inequalities accepts them. Hulls of groups of boxes enlarge the covered set, while intersection with the original support union and conservative re-enclosure preserve it. An extra slab is admissible if its endpoints bound the linear form over that support. These operations, the root enumeration and every transfer of terminal boxes between grids must be checked. By induction over the search tree or its recorded checkpoint DAG, every feasible witness belongs to a remaining node unless it has been proved to satisfy the target lower bound. A zero pending count is meaningful only together with this coverage invariant. The proof does not use a numerical solver's infeasibility status as a certificate.
+
+\section{Exact local certificates}\label{sec:local}
+\begin{lemma}[Certified isolated root]\label{lem:root}
+Let $G:\R^d\to\R^d$ be continuously differentiable on a closed sup-norm ball $K=\{x:\norm{x-x_0}_\infty\le r\}$ and let $M$ be a square matrix. If
+\[
+\sup_{x\in K}\norm{I-MDG(x)}_\infty\le\eta<1,
+\qquad \norm{MG(x_0)}_\infty+\eta r<r,
+\]
+then $G$ has a unique zero in $K$.
+\end{lemma}
+\begin{proof}
+The map $x\mapsto x-MG(x)$ is a contraction mapping $K$ strictly into itself. Its fixed point satisfies $MG(x)=0$. The bound $\norm{I-MDG(x_0)}<1$ implies invertibility of the product and hence of $M$. Therefore the fixed point is a zero, and any zero in $K$ is that fixed point.
+\end{proof}
+\begin{lemma}[Secant lower bound]\label{lem:secant}
+Suppose $G(z_*)=0$, and for an admissible configuration $z$ its residuals $G_i(z)$ are nonnegative on inequality rows and zero on equality rows. Write
+\[
+ A=\int_0^1 DG(z_*+t(z-z_*))\,\dd t.
+\]
+If $A$ is invertible and the $b$-row of $A^{-1}$ is nonnegative on inequality rows, then $b(z)\ge b(z_*)$. For a quadratic $G$ the integral equals $DG((z+z_*)/2)$.
+\end{lemma}
+\begin{proof}
+The fundamental theorem of calculus gives $G(z)=A(z-z_*)$. Multiplying by the $b$-row of $A^{-1}$ gives $b(z)-b(z_*)=e_b^TA^{-1}G(z)\ge0$. The quadratic case follows because $DG$ is affine. No equality of active contact sets is needed.
+\end{proof}
+For the norm-based certificate, write $K_0=I-AM$, $w=e_b^TM$ and $\delta=\norm{K_0}_\infty<1$. Since $A^{-1}=M(I-K_0)^{-1}$,
+\begin{equation}\label{eq:normrow}
+\norm{e_b^TA^{-1}-w}_1\le \norm{w}_1\frac{\delta}{1-\delta}.
+\end{equation}
+This gives a uniform sign check on a box enclosing the midpoint. The following componentwise refinement can be appreciably stronger.
+\begin{lemma}[Weighted inverse-row certificate]\label{lem:weighted}
+Let $M$ be square, $w=e_b^TM>0$ entrywise, and let $E\ge|I-AM|$ be an entrywise nonnegative matrix. If a positive row $u<w$ satisfies $(w+u)E\le u$, then $A$ is invertible and $e_b^TA^{-1}\ge w-u>0$ entrywise.
+\end{lemma}
+\begin{proof}
+For each column of $E$ that is nonzero, $(wE)_j>0$ and hence $(uE)_j<u_j$; for a zero column the same strict inequality is immediate. Thus $uE<u$. The induced weighted norm for column vectors, $\norm{v}_{u,1}=\sum_j u_j|v_j|$, gives $\norm{E}_{u,1}<1$. With $K_0=I-AM$ this also implies $\norm{K_0}_{u,1}<1$. Consequently $AM=I-K_0$ is invertible. From $wE\le u-uE$, iteration gives $\sum_{k=1}^\ell wE^k\le u-uE^\ell\le u$. Taking limits and bounding the Neumann series for $A^{-1}$ entrywise yields $|e_b^TA^{-1}-w|\le\sum_{k\ge1}wE^k\le u$.
+\end{proof}
+These lemmas establish exact lower bounds in neighborhoods, not merely stationarity at approximate contact coordinates. Approximate inverses and numerical centers supply candidates for rational certificates; the acceptance tests use rational residuals, derivative bounds and matrix inequalities.
+
+\section{Twenty-one disks}\label{sec21}
+Set $R_0=5.2523174751$ and $R_{\rm low}=5.2523174750$. The wall spacing bound gives $m\le13$, while $q(B)<3.3284<R_{14}-1$ gives $k\le13$ and $m\ge8$. Enumerate weak compositions of $m$ among $k$ cyclic core gaps up to dihedral symmetry. The recorded five excluded profiles are listed in Table~\ref{tab:21}.
+\begin{table}[h]\centering
+\begin{tabular}{@{}rrr@{}}\toprule
+$m+k$ & Classes & Excluded at $R_0$\\\midrule
+$8+13$&4,950&4,950\\
+$9+12$&7,105&7,105\\
+$10+11$&8,524&8,524\\
+$11+10$&8,524&8,524\\
+$12+9$&7,105&7,105\\
+$13+8$&4,950&4,943\\\midrule
+Total&41,158&41,151\\\bottomrule
+\end{tabular}\caption{Recorded composition search for $n=21$. The remaining seven classes are localized, not rejected by the coarse search.}\label{tab:21}\end{table}
+The stored coarse tables (grid 256) are re-certified at the larger radius $R_0$, rather than transferring exclusions from a smaller radius. For $13+8$ the surviving 38,320 terminal boxes at grid 1024 have a center that can be moved to the origin: whenever all other radii are at least 2, this replacement preserves feasibility, although not necessarily the original packing. Removing its angular label merges adjacent gaps. The remaining seven classes reduce, after rotation and reflection, to 976 seven-radius boxes of word $(1,2,2,2,2,2,2)$. The recorded fine refinement at $R_0$ retains 596 localized boxes, with zero unresolved frontier. Full angular closure on the 20 noncentral points and rational sine/cosine bounds produce a Cartesian enclosure of the 19 relevant centers and the original wall radius within $2.596\cdot10^{-7}$ of the nominal vector. The corresponding local certificate has radius $10^{-5}$. The thirteenth outer point is not needed for the local lower bound.
+
+\subsection{The isolated quadratic root}
+Label the seven noncentral core centers $0,\dots,6$ and twelve consecutive wall centers $7,\dots,18$, with $P_7=(b,0)$. The variable vector consists of the 14 core coordinates, 22 coordinates of $P_8,\dots,P_{18}$, and $b$. Define $G$ by the following 37 equations:
+\begin{itemize}
+\item $\norm{P_i-P_j}^2-4=0$ for core pairs $(0,1),(0,6),(1,2),(2,3),(3,4),(4,5),(5,6)$;
+\item the same equations for $(0,9),(1,11),(2,12),(2,13),(3,14),(4,16),(5,18),(6,7)$ and $(7,8),\dots,(17,18)$;
+\item $\norm{P_i}^2-b^2=0$ for $i=8,\dots,18$.
+\end{itemize}
+The rational vector $x_0$ and approximate inverse $M$ are specified in \code{local\_exact\_data.json} of the N=21 bundle. The reported derivative Lipschitz constant is $16$; $\norm{M}_\infty<4.772$, $\norm{I-MDG(x_0)}_\infty<9\cdot10^{-13}$, $\norm{MG(x_0)}_\infty<4.24\cdot10^{-19}$. Lemma~\ref{lem:root} applies with $r=10^{-18}$. A nested refinement of radius $10^{-48}$ defines the same root $z_*$ and its last coordinate $b_*$. Define $\rho_{21}=1+b_*$. The rational isolation endpoints are
+\begin{gather*}
+5.25231747501024229154603216808305164184790306156466939657243741739,\\
+5.25231747501024229154603216808305164184790306156666939657243741739.
+\end{gather*}
+The strict bracket width is $2\cdot10^{-48}$. The complete packing includes the origin and an additional outer point with an exact rational unit direction. The recorded inactive pair margin is greater than $0.694$ in squared-distance gap, and the remaining containment constraints hold. Thus the exact root provides the upper bound.
+
+For any feasible projected framework in the local ball, the first 26 components of $G(z)$ are nonnegative and the last 11 vanish. The reported rational bound on $\norm{I-AM}_\infty$ is $0.000764$; the first 26 components of $w$ exceed $0.003358$, and the right-hand side of \eqref{eq:normrow} is below $0.000482$. Lemma~\ref{lem:secant} gives $b\ge b_*$. A hypothetical better packing can be enlarged to $[R_{\rm low},\rho_{21})$, projected and lifted. The five excluded profiles are impossible, and all remaining feasible representatives transfer into the local ball. This contradicts $b<b_*$. This is the global-to-local implication for $n=21$, conditional on the documented covers and certificate checks.
+
+\section{Twenty-two disks}\label{sec22}
+Set $R_0=5.4397189591$ and $R_{\rm low}=5.4397189590$. The wall bound gives $m\le13$. Oler's bound with $q(B)<3.54$ gives $k\le17$ (the expression is less than 18), so $m\ge5$; the archived search also covers the redundant profile $m=4$. The triple-graph search closes $m=4,\dots,11$ (24,035,128 recorded nodes). For $m=12$ and $m=13$ the proof instead uses the fixed-composition search. There are 14,938 classes for $12+10$ and 11,410 for $13+9$. Every class is excluded except class 11405 of word $(1,1,1,2,2,1,1,2,2)$. Its final grid-$2^{23}$ cover has 1,072,189 boxes and zero pending nodes. Two mirror-related hulls, with 536,095 and 536,094 boxes, cover this residual class. The incomplete triple-graph checkpoints for $m=12,13$ are not used as exclusions.
+
+The rational packing and ten angular inequalities checked by \code{verify\_upper.py} and \code{lower.py} give the bracket in Theorem~\ref{thm:main}. That argument alone does not yield exact equality. The additional verifier \code{verify\_n22\_algebraic.py} uses a monotonicity certificate, as follows.
+\subsection{Contact parameters and the closing residual}
+Write $Y_0,\dots,Y_{12}$ for the outer centers, $Y_7=(-b,0)$. Let $p_1,\dots,p_{12}$ be the twelve consecutive chain lengths on the path from $Y_1$ through $Y_7$ to $Y_{12},Y_0$, excluding the gap $Y_0Y_1$. A wall rotation through chord length $p$ has cosine $1-p^2/(2b^2)$ and positive sine $(p/b)\sqrt{1-p^2/(4b^2)}$. Starting at $Y_7$, reconstruct the two portions of the chain by these rotations or their inverses.
+
+For two earlier points $A,C$, put $D=C-A$ and
+\begin{equation}\label{eq:intersection}
+ X=A+tD+\sqrt{u^2/\norm D^2-t^2}\,JD,
+ \qquad t=\frac{u^2-v^2+\norm D^2}{2\norm D^2},
+\end{equation}
+where $J$ is the counterclockwise rotation by $\pi/2$; then $\norm{X-A}=u$, $\norm{X-C}=v$. The positive square-root branch is selected by the orientation determinant. Introduce $p_{13},\dots,p_{30}$ in pairs, reconstructing the nine core centers in this order:
+\begin{center}\small
+\begin{tabular}{@{}ccc@{}}\toprule
+New center & First reference & Second reference\\\midrule
+$X_6$&$Y_0$&$Y_1$\\
+$X_7$&$X_6$&$Y_2$\\
+$X_8$&$X_7$&$Y_3$\\
+$X_0$&$X_8$&$Y_5$\\
+$X_2$&$X_0$&$Y_7$\\
+$X_3$&$X_2$&$Y_9$\\
+$X_4$&$X_3$&$Y_{11}$\\
+$X_5$&$X_4$&$X_6$\\
+$X_1$&$X_0$&$X_2$\\\bottomrule
+\end{tabular}
+\end{center}
+Define $F(p,R)=\norm{X_1-X_5}^2-4$. All 30 lengths and the closing residual obey $p_j\ge2$ and $F\ge0$ for a feasible configuration represented by this construction.
+
+\subsection{Transfer from the global cover}
+Here we make explicit the geometric interpretation of the interval checks in the original algebraic verifier. The cover is at $B=R_0-1$. Write $\underline\alpha$ and $\underline h_6$ for the certified lower bounds on wall spacing and clearance of core center 6, and $\overline\tau$ for the certified upper full turn, in units of $10^{-8}$ radians. The verifier checks
+\begin{equation}\label{eq:slack}
+\overline\tau-12\underline\alpha-2\underline h_6=95\quad\text{(integer units)}.
+\end{equation}
+In the surviving word, choose the labeling of the wall chain so that $X_6$ lies between $Y_0$ and $Y_1$ on the complementary gap; the other twelve wall gaps form the chain. The sum of their excesses over the true spacing $\alpha$ and the two excess clearances of $X_6$ over $h(r_6)$ is $2\pi-12\alpha-2h(r_6)\le\epsilon_\theta=95\cdot10^{-8}$. Each excess is nonnegative. In particular every consecutive chain chord at $B$ is at most $2+B\epsilon_\theta<2.000005$ by the Lipschitz bound for chord length. It can only decrease on returning to the original wall radius. Feasibility gives the lower endpoint $2$.
+
+Anchor $Y_7$ on the negative horizontal axis. The two nominal endpoints of a chain of twelve minimum wall gaps are symmetric about the positive horizontal axis, at angles $\pm(\pi-6\alpha)$ modulo the full turn. Excesses in the six gaps on either side can change each endpoint angle by at most $\epsilon_\theta$; the clearance constraints on $X_6$ put its angle within $\epsilon_\theta$ of the positive horizontal ray. Indeed the two endpoint angles bordering the gap move inward toward it by nonnegative cumulative excesses, so the interval between them shrunk by $h(r_6)$ on each side lies within $[-(\pi-6\alpha-h(r_6)),\pi-6\alpha-h(r_6)]$. The absolute bound follows from \eqref{eq:slack}. This also explains the $\pm95$ unit inflation in the verifier's angular enclosure of the core.
+
+The verifier checks the mirrored radial boxes, builds $W$ from conservative angle entries on the hull, and closes it. The inequalities $W_{6i}\le\theta_i-\theta_6\le-W_{i6}$ in scaled units, with the above inflation, give Cartesian intervals for all core points by rational Taylor bounds. For an original wall center, the Euclidean deviation from the nominal wall coordinate computed at $B$ is at most $B\epsilon_\theta+(R_0-R_{\rm low})$. Core positions did not change in the lift. These are exactly the error mechanisms used in the checked boxes \code{XX} and \code{YY}. The script bounds all 18 core construction lengths above by $2.00007$, checks the positive orientation determinants of the nine intersections and the upper bound on the 12 chain lengths. Consequently the original feasible packing, after normalization and labeling, is represented in the parameter region
+\begin{equation}\label{eq:cube}
+\begin{split}
+2\le p_j\le 2.000005 &(1\le j\le12),\\
+2\le p_j\le 2.00007 &(13\le j\le30),\\
+R_{\rm low}\le R\le R_0.&
+\end{split}
+\end{equation}
+The identification of the wall gap and reflected word is part of the finite localization data. This transfer is a mathematical argument for the tested enclosure; it still relies on the correctness of its input global cover, the specified cyclic labeling and the interval computations.
+
+\subsection{Continuation and exact monotonicity}
+A sign computation at a single contact root would not suffice. The verifier uses interval implicit differentiation of each circle intersection on a Cartesian box of radius $0.002$ around the stored center. For $X$ determined by $\norm{X-A}^2=u^2$ and $\norm{X-C}^2=v^2$, differentiation gives
+\[
+\begin{pmatrix}(X-A)^T\\(X-C)^T\end{pmatrix}\partial X
+=\begin{pmatrix}u\,\partial u+(X-A)^T\partial A\\v\,\partial v+(X-C)^T\partial C\end{pmatrix}.
+\]
+All determinant intervals in this computation exclude zero. At the reference $(p,R)=(2\mathbf1,R_0)$, the core coordinates are within $10^{-8}$ of the stored nominal centers. Along any straight parameter segment from the reference to a point in \eqref{eq:cube}, the certified sum of each coordinate derivative bound times the corresponding parameter width is less than $0.0019$. Starting with the first intersection and proceeding in construction order, local continuation therefore cannot first reach the boundary of its $0.002$ coordinate box: integration of the derivative along the segment bounds its displacement by $0.0019+10^{-8}<0.002$. Nor can the orientation determinant vanish within the box. Compactness and the implicit function theorem extend the branch to the end of the segment. Formula \eqref{eq:intersection} identifies the unique positively oriented intersection whenever it exists; thus the reconstructed branch is the same one as that tested for the original configuration. This explains why derivatives on the whole parameter region are relevant.
+
+The rational interval computation establishes
+\begin{equation}\label{eq:mono}
+\frac{\partial F}{\partial p_j}<-1\quad(1\le j\le30),\qquad
+64<\frac{\partial F}{\partial R}<72.
+\end{equation}
+At $p=2\mathbf1$, the exact signs of the residual at $5.43971895907221345548$ and $5.43971895907221345549$ are negative and positive, respectively. Define $\rho_{22}$ as the unique zero of $F(2\mathbf1,R)$ between these rational endpoints. Continuity and \eqref{eq:mono} prove existence and uniqueness. The formula uses only algebraic operations and square roots, so the isolated radius is algebraic. The root satisfies all 31 contact equations, the 200 noncontact squared separations exceed $4.395$, and every core center lies strictly inside the wall radius, as verified on the enclosing root interval. Hence it gives a feasible packing.
+
+By monotonicity on the parameter cube, for any represented packing with $R<\rho_{22}$,
+\[
+0\le F(p,R)\le F(2\mathbf1,R)<F(2\mathbf1,\rho_{22})=0,
+\]
+a contradiction. Enlarging a putative better packing to $[R_{\rm low},\rho_{22})$, projecting, lifting, applying the residual cover and transferring as above completes the implication $R_{22}=\rho_{22}$. This is an exact local-to-global argument, not a limit of finite decimal exclusions. The separate $10^{-50}$ bracket provides an additional cross-check; the external reviewer did not fully audit the stronger exact identification.
+
+\section{Twenty-three disks}\label{sec23}
+Use $R_0=5.5452042226$; in a counterexample argument choose the original normalized radius within $10^{-10}$ of $\rho_{23}$, from below. Thus its wall radius lies in $[B-10^{-9},B]$. At $B$, Oler's bound is less than 19 and $15\alpha>2\pi$, so all profiles have $m=5,\dots,14$. The exact checks use rational angle tables at grids 128, 256 and 512. The original replay closes all ten root searches. The $m=12,14$ terminal covers are fully refined and excluded; for $m=13$ all root terminal boxes transfer to 2,467,169 boxes in ten ordered count words at grid 512. This is a necessary-condition cover. The refinement chain uses Lemma~\ref{lem:lp}, certified interval contractions, hull/support transfers, and stress inequalities as recorded in the original proof. A stress certificate can be formed from a nonnegative rational combination $H$ of actual quadratic packing residuals: $b(y)\ge b(y)-H(y)$ on feasible points, and an exact quadratic expansion of the right-hand side gives an interval lower bound. Such a bound above the target wall radius excludes the box.
+
+\subsection{The exact root and closing certificates}
+Anchor $P_0=(b,0)$ and take the coordinates of $P_1,\dots,P_{22}$ and $b$ as 45 variables. Define $G$ by 33 contact equations $\norm{P_i-P_j}^2-4=0$ for the following pairs:
+\begin{gather*}
+(1,0),(2,0),(3,1),(4,0),(5,1),(5,3),(6,2),(7,3),\\
+(8,4),(8,6),(9,5),(9,7),(10,4),(10,5),(11,6),(12,7),\\
+(13,8),(14,9),(15,10),(15,14),(16,11),(16,13),(17,12),(17,14),\\
+(18,13),(18,15),(19,15),(20,16),(20,18),(21,17),(21,19),(22,18),(22,19),
+\end{gather*}
+and the twelve boundary equations $b^2-\norm{P_i}^2=0$ with
+\[
+i\in\{1,2,3,6,7,11,12,16,17,20,21,22\}.
+\]
+The rational vector and matrix are in \code{n23\_focus/portable/local23\_data.json}; the contraction check \code{verify\_local23.py} uses a root ball of radius $10^{-90}$, verifies the residual and derivative conditions of Lemma~\ref{lem:root}, and certifies every inactive constraint. Define $\rho_{23}=1+b_*$ at this unique isolated root. The bracket has width $2\cdot10^{-90}$; full decimal endpoints are recorded in the original case proof, not truncated in the certificate itself.
+
+For candidate boxes, the fixed wall/core interleaving and complete angular graph give coordinate intervals for the original, not lifted, configurations. The wall radius is allowed to vary in $[B-10^{-9},B]$ when converting to Cartesian coordinates. At the midpoint with the isolated root, $A=DG((z+z_*)/2)$. The certificate computes $E\ge|I-AM|$ and positive rows satisfying Lemma~\ref{lem:weighted}. All contact gap inequalities are nonnegative on feasible configurations; the wall residuals have the feasible sign as well (and vanish at the corresponding projected boundary points). Therefore the verified inverse row yields $b(z)\ge b_*$ by Lemma~\ref{lem:secant}, even when the contact equations are not all tight at $z$. The anchor and relabeling are checked by the recorded localization; rotation and reflection preserve the constraints.
+
+The final six replay jobs start with 286 branches. Across 24,520 visits, 8,842 splits create one additional live branch each; 7,364 geometric exclusions, 786 empty support intersections and 978 exact radius certificates close them. The balance is
+\[
+286+8842-7364-786-978=0.
+\]
+The remaining 6,550 operations are contractions, not removals of an entire branch. These counts are bookkeeping, not substitutes for checking the proofs attached to each operation. Conditional on the complete inherited cover and soundness of all transfers and checks, every hypothetical better packing is rejected or shown to have $R\ge\rho_{23}$. The feasible isolated root supplies the other inequality.
+
+\section{Contact frameworks and computational record}
+Figure~\ref{fig:contacts} illustrates the three contact frameworks from the archived coordinates. Edges indicate the contact equations used in the local certificates, not all contacts of a full optimal packing. Coordinates are rounded for illustration only.
+\begin{figure}[htbp]\centering
+\begin{minipage}{0.32\linewidth}\centering
+\begin{tikzpicture}[scale=0.37]
+\path[use as bounding box] (-5.65,-5.65) rectangle (5.65,5.65);
+\draw[black,thick] (0,0) circle (5.252317);
+\coordinate (p0) at (1.5280966,1.6961831);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p0) circle (1);
+\coordinate (p1) at (-0.3828121,2.2864610);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p1) circle (1);
+\coordinate (p2) at (-2.0712320,1.2144357);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p2) circle (1);
+\coordinate (p3) at (-2.1822401,-0.7824812);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p3) circle (1);
+\coordinate (p4) at (-0.7339759,-2.1618038);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p4) circle (1);
+\coordinate (p5) at (1.2475660,-1.8907105);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p5) circle (1);
+\coordinate (p6) at (2.2591694,-0.1654110);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p6) circle (1);
+\coordinate (p7) at (4.2523175,0.0000000);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p7) circle (1);
+\coordinate (p8) at (3.7819857,1.9439105);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p8) circle (1);
+\coordinate (p9) at (2.4750334,3.4578047);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p9) circle (1);
+\coordinate (p10) at (0.6205741,4.2067911);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p10) circle (1);
+\coordinate (p11) at (-1.3711636,4.0251850);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p11) circle (1);
+\coordinate (p12) at (-3.0595836,2.9531597);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p12) circle (1);
+\coordinate (p13) at (-4.0711870,1.2278602);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p13) circle (1);
+\coordinate (p14) at (-4.1821951,-0.7690567);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p14) circle (1);
+\coordinate (p15) at (-3.3680516,-2.5958491);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p15) circle (1);
+\coordinate (p16) at (-1.8088547,-3.8484086);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p16) circle (1);
+\coordinate (p17) at (0.1504824,-4.2496540);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p17) circle (1);
+\coordinate (p18) at (2.0765311,-3.7108250);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p18) circle (1);
+\coordinate (p19) at (3.6682607,-2.1508294);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p19) circle (1);
+\coordinate (p20) at (0.0000000,0.0000000);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p20) circle (1);
+\draw[blue!65!black,line width=0.6pt] (p0) -- (p1);
+\draw[blue!65!black,line width=0.6pt] (p0) -- (p6);
+\draw[blue!65!black,line width=0.6pt] (p1) -- (p2);
+\draw[blue!65!black,line width=0.6pt] (p2) -- (p3);
+\draw[blue!65!black,line width=0.6pt] (p3) -- (p4);
+\draw[blue!65!black,line width=0.6pt] (p4) -- (p5);
+\draw[blue!65!black,line width=0.6pt] (p5) -- (p6);
+\draw[blue!65!black,line width=0.6pt] (p0) -- (p9);
+\draw[blue!65!black,line width=0.6pt] (p1) -- (p11);
+\draw[blue!65!black,line width=0.6pt] (p2) -- (p12);
+\draw[blue!65!black,line width=0.6pt] (p2) -- (p13);
+\draw[blue!65!black,line width=0.6pt] (p3) -- (p14);
+\draw[blue!65!black,line width=0.6pt] (p4) -- (p16);
+\draw[blue!65!black,line width=0.6pt] (p5) -- (p18);
+\draw[blue!65!black,line width=0.6pt] (p6) -- (p7);
+\draw[blue!65!black,line width=0.6pt] (p7) -- (p8);
+\draw[blue!65!black,line width=0.6pt] (p8) -- (p9);
+\draw[blue!65!black,line width=0.6pt] (p9) -- (p10);
+\draw[blue!65!black,line width=0.6pt] (p10) -- (p11);
+\draw[blue!65!black,line width=0.6pt] (p11) -- (p12);
+\draw[blue!65!black,line width=0.6pt] (p12) -- (p13);
+\draw[blue!65!black,line width=0.6pt] (p13) -- (p14);
+\draw[blue!65!black,line width=0.6pt] (p14) -- (p15);
+\draw[blue!65!black,line width=0.6pt] (p15) -- (p16);
+\draw[blue!65!black,line width=0.6pt] (p16) -- (p17);
+\draw[blue!65!black,line width=0.6pt] (p17) -- (p18);
+\fill[blue!65!black] (p0) circle (0.065);
+\fill[blue!65!black] (p1) circle (0.065);
+\fill[blue!65!black] (p2) circle (0.065);
+\fill[blue!65!black] (p3) circle (0.065);
+\fill[blue!65!black] (p4) circle (0.065);
+\fill[blue!65!black] (p5) circle (0.065);
+\fill[blue!65!black] (p6) circle (0.065);
+\fill[blue!65!black] (p7) circle (0.065);
+\fill[blue!65!black] (p8) circle (0.065);
+\fill[blue!65!black] (p9) circle (0.065);
+\fill[blue!65!black] (p10) circle (0.065);
+\fill[blue!65!black] (p11) circle (0.065);
+\fill[blue!65!black] (p12) circle (0.065);
+\fill[blue!65!black] (p13) circle (0.065);
+\fill[blue!65!black] (p14) circle (0.065);
+\fill[blue!65!black] (p15) circle (0.065);
+\fill[blue!65!black] (p16) circle (0.065);
+\fill[blue!65!black] (p17) circle (0.065);
+\fill[blue!65!black] (p18) circle (0.065);
+\fill[blue!65!black] (p19) circle (0.065);
+\fill[blue!65!black] (p20) circle (0.065);
+\end{tikzpicture}
+\small $n=21$
+\end{minipage}
+\begin{minipage}{0.32\linewidth}\centering
+\begin{tikzpicture}[scale=0.37]
+\path[use as bounding box] (-5.65,-5.65) rectangle (5.65,5.65);
+\draw[black,thick] (0,0) circle (5.439719);
+\coordinate (p0) at (-1.6743346,1.8025988);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p0) circle (1);
+\coordinate (p1) at (-0.4572605,0.2155479);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p1) circle (1);
+\coordinate (p2) at (-2.4402240,-0.0449437);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p2) circle (1);
+\coordinate (p3) at (-1.5923470,-1.8563257);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p3) circle (1);
+\coordinate (p4) at (0.3145883,-2.4593163);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p4) circle (1);
+\coordinate (p5) at (1.3084526,-0.7237375);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p5) circle (1);
+\coordinate (p6) at (3.1729108,0.0000000);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p6) circle (1);
+\coordinate (p7) at (1.9744882,1.6011819);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p7) circle (1);
+\coordinate (p8) at (0.1949006,2.5139073);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p8) circle (1);
+\coordinate (p9) at (4.0622742,-1.7913773);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p9) circle (1);
+\coordinate (p10) at (4.0622742,1.7913773);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p10) circle (1);
+\coordinate (p11) at (2.8638517,3.3925592);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p11) circle (1);
+\coordinate (p12) at (1.0842640,4.3052847);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p12) circle (1);
+\coordinate (p13) at (-0.9153547,4.3443331);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p13) circle (1);
+\coordinate (p14) at (-2.7292194,3.5017804);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p14) circle (1);
+\coordinate (p15) at (-3.9892400,1.9486069);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p15) circle (1);
+\coordinate (p16) at (-4.4397190,0.0000000);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p16) circle (1);
+\coordinate (p17) at (-3.9892400,-1.9486069);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p17) circle (1);
+\coordinate (p18) at (-2.7292194,-3.5017804);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p18) circle (1);
+\coordinate (p19) at (-0.9153547,-4.3443331);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p19) circle (1);
+\coordinate (p20) at (1.0842640,-4.3052847);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p20) circle (1);
+\coordinate (p21) at (2.8638517,-3.3925592);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p21) circle (1);
+\draw[blue!65!black,line width=0.6pt] (p6) -- (p9);
+\draw[blue!65!black,line width=0.6pt] (p6) -- (p10);
+\draw[blue!65!black,line width=0.6pt] (p7) -- (p6);
+\draw[blue!65!black,line width=0.6pt] (p7) -- (p11);
+\draw[blue!65!black,line width=0.6pt] (p8) -- (p7);
+\draw[blue!65!black,line width=0.6pt] (p8) -- (p12);
+\draw[blue!65!black,line width=0.6pt] (p0) -- (p8);
+\draw[blue!65!black,line width=0.6pt] (p0) -- (p14);
+\draw[blue!65!black,line width=0.6pt] (p2) -- (p0);
+\draw[blue!65!black,line width=0.6pt] (p2) -- (p16);
+\draw[blue!65!black,line width=0.6pt] (p3) -- (p2);
+\draw[blue!65!black,line width=0.6pt] (p3) -- (p18);
+\draw[blue!65!black,line width=0.6pt] (p4) -- (p3);
+\draw[blue!65!black,line width=0.6pt] (p4) -- (p20);
+\draw[blue!65!black,line width=0.6pt] (p5) -- (p4);
+\draw[blue!65!black,line width=0.6pt] (p5) -- (p6);
+\draw[blue!65!black,line width=0.6pt] (p1) -- (p0);
+\draw[blue!65!black,line width=0.6pt] (p1) -- (p2);
+\draw[blue!65!black,line width=0.6pt] (p1) -- (p5);
+\draw[blue!65!black,line width=0.6pt] (p10) -- (p11);
+\draw[blue!65!black,line width=0.6pt] (p11) -- (p12);
+\draw[blue!65!black,line width=0.6pt] (p12) -- (p13);
+\draw[blue!65!black,line width=0.6pt] (p13) -- (p14);
+\draw[blue!65!black,line width=0.6pt] (p14) -- (p15);
+\draw[blue!65!black,line width=0.6pt] (p15) -- (p16);
+\draw[blue!65!black,line width=0.6pt] (p16) -- (p17);
+\draw[blue!65!black,line width=0.6pt] (p17) -- (p18);
+\draw[blue!65!black,line width=0.6pt] (p18) -- (p19);
+\draw[blue!65!black,line width=0.6pt] (p19) -- (p20);
+\draw[blue!65!black,line width=0.6pt] (p20) -- (p21);
+\draw[blue!65!black,line width=0.6pt] (p21) -- (p9);
+\fill[blue!65!black] (p0) circle (0.065);
+\fill[blue!65!black] (p1) circle (0.065);
+\fill[blue!65!black] (p2) circle (0.065);
+\fill[blue!65!black] (p3) circle (0.065);
+\fill[blue!65!black] (p4) circle (0.065);
+\fill[blue!65!black] (p5) circle (0.065);
+\fill[blue!65!black] (p6) circle (0.065);
+\fill[blue!65!black] (p7) circle (0.065);
+\fill[blue!65!black] (p8) circle (0.065);
+\fill[blue!65!black] (p9) circle (0.065);
+\fill[blue!65!black] (p10) circle (0.065);
+\fill[blue!65!black] (p11) circle (0.065);
+\fill[blue!65!black] (p12) circle (0.065);
+\fill[blue!65!black] (p13) circle (0.065);
+\fill[blue!65!black] (p14) circle (0.065);
+\fill[blue!65!black] (p15) circle (0.065);
+\fill[blue!65!black] (p16) circle (0.065);
+\fill[blue!65!black] (p17) circle (0.065);
+\fill[blue!65!black] (p18) circle (0.065);
+\fill[blue!65!black] (p19) circle (0.065);
+\fill[blue!65!black] (p20) circle (0.065);
+\fill[blue!65!black] (p21) circle (0.065);
+\end{tikzpicture}
+\small $n=22$
+\end{minipage}
+\begin{minipage}{0.32\linewidth}\centering
+\begin{tikzpicture}[scale=0.37]
+\path[use as bounding box] (-5.65,-5.65) rectangle (5.65,5.65);
+\draw[black,thick] (0,0) circle (5.545204);
+\coordinate (p0) at (4.5452042,0.0000000);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p0) circle (1);
+\coordinate (p1) at (4.1051800,1.9509943);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p1) circle (1);
+\coordinate (p2) at (4.1051800,-1.9509943);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p2) circle (1);
+\coordinate (p3) at (2.8703054,3.5242345);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p3) circle (1);
+\coordinate (p4) at (2.6014869,-0.4711294);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p4) circle (1);
+\coordinate (p5) at (2.1252767,1.6681816);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p5) circle (1);
+\coordinate (p6) at (2.8703054,-3.5242345);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p6) circle (1);
+\coordinate (p7) at (1.0796784,4.4151077);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p7) circle (1);
+\coordinate (p8) at (1.4557140,-2.1103988);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p8) circle (1);
+\coordinate (p9) at (0.3346498,2.5590548);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p9) circle (1);
+\coordinate (p10) at (0.7302891,0.2350000);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p10) circle (1);
+\coordinate (p11) at (1.0796784,-4.4151077);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p11) circle (1);
+\coordinate (p12) at (-0.9199973,4.4511219);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p12) circle (1);
+\coordinate (p13) at (-0.5071140,-2.4942041);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p13) circle (1);
+\coordinate (p14) at (-1.5839702,1.9943449);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p14) circle (1);
+\coordinate (p15) at (-1.2582343,0.0210491);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p15) circle (1);
+\coordinate (p16) at (-0.9199973,-4.4511219);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p16) circle (1);
+\coordinate (p17) at (-2.7415419,3.6253040);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p17) circle (1);
+\coordinate (p18) at (-2.3286586,-1.6683862);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p18) circle (1);
+\coordinate (p19) at (-3.2439742,0.2594540);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p19) circle (1);
+\coordinate (p20) at (-2.7415419,-3.6253040);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p20) circle (1);
+\coordinate (p21) at (-4.0322656,2.0975500);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p21) circle (1);
+\coordinate (p22) at (-4.3143985,-1.4299813);
+\draw[gray!65,line width=0.3pt,fill=gray!5] (p22) circle (1);
+\draw[blue!65!black,line width=0.6pt] (p1) -- (p0);
+\draw[blue!65!black,line width=0.6pt] (p2) -- (p0);
+\draw[blue!65!black,line width=0.6pt] (p3) -- (p1);
+\draw[blue!65!black,line width=0.6pt] (p4) -- (p0);
+\draw[blue!65!black,line width=0.6pt] (p5) -- (p1);
+\draw[blue!65!black,line width=0.6pt] (p5) -- (p3);
+\draw[blue!65!black,line width=0.6pt] (p6) -- (p2);
+\draw[blue!65!black,line width=0.6pt] (p7) -- (p3);
+\draw[blue!65!black,line width=0.6pt] (p8) -- (p4);
+\draw[blue!65!black,line width=0.6pt] (p8) -- (p6);
+\draw[blue!65!black,line width=0.6pt] (p9) -- (p5);
+\draw[blue!65!black,line width=0.6pt] (p9) -- (p7);
+\draw[blue!65!black,line width=0.6pt] (p10) -- (p4);
+\draw[blue!65!black,line width=0.6pt] (p10) -- (p5);
+\draw[blue!65!black,line width=0.6pt] (p11) -- (p6);
+\draw[blue!65!black,line width=0.6pt] (p12) -- (p7);
+\draw[blue!65!black,line width=0.6pt] (p13) -- (p8);
+\draw[blue!65!black,line width=0.6pt] (p14) -- (p9);
+\draw[blue!65!black,line width=0.6pt] (p15) -- (p10);
+\draw[blue!65!black,line width=0.6pt] (p15) -- (p14);
+\draw[blue!65!black,line width=0.6pt] (p16) -- (p11);
+\draw[blue!65!black,line width=0.6pt] (p16) -- (p13);
+\draw[blue!65!black,line width=0.6pt] (p17) -- (p12);
+\draw[blue!65!black,line width=0.6pt] (p17) -- (p14);
+\draw[blue!65!black,line width=0.6pt] (p18) -- (p13);
+\draw[blue!65!black,line width=0.6pt] (p18) -- (p15);
+\draw[blue!65!black,line width=0.6pt] (p19) -- (p15);
+\draw[blue!65!black,line width=0.6pt] (p20) -- (p16);
+\draw[blue!65!black,line width=0.6pt] (p20) -- (p18);
+\draw[blue!65!black,line width=0.6pt] (p21) -- (p17);
+\draw[blue!65!black,line width=0.6pt] (p21) -- (p19);
+\draw[blue!65!black,line width=0.6pt] (p22) -- (p18);
+\draw[blue!65!black,line width=0.6pt] (p22) -- (p19);
+\fill[blue!65!black] (p0) circle (0.065);
+\fill[blue!65!black] (p1) circle (0.065);
+\fill[blue!65!black] (p2) circle (0.065);
+\fill[blue!65!black] (p3) circle (0.065);
+\fill[blue!65!black] (p4) circle (0.065);
+\fill[blue!65!black] (p5) circle (0.065);
+\fill[blue!65!black] (p6) circle (0.065);
+\fill[blue!65!black] (p7) circle (0.065);
+\fill[blue!65!black] (p8) circle (0.065);
+\fill[blue!65!black] (p9) circle (0.065);
+\fill[blue!65!black] (p10) circle (0.065);
+\fill[blue!65!black] (p11) circle (0.065);
+\fill[blue!65!black] (p12) circle (0.065);
+\fill[blue!65!black] (p13) circle (0.065);
+\fill[blue!65!black] (p14) circle (0.065);
+\fill[blue!65!black] (p15) circle (0.065);
+\fill[blue!65!black] (p16) circle (0.065);
+\fill[blue!65!black] (p17) circle (0.065);
+\fill[blue!65!black] (p18) circle (0.065);
+\fill[blue!65!black] (p19) circle (0.065);
+\fill[blue!65!black] (p20) circle (0.065);
+\fill[blue!65!black] (p21) circle (0.065);
+\fill[blue!65!black] (p22) circle (0.065);
+\end{tikzpicture}
+\small $n=23$
+\end{minipage}
+\caption{Archived packing coordinates and local certificate contact edges (rounded for illustration).}
+\label{fig:contacts}\end{figure}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lp{56mm}p{53mm}@{}}\toprule
+Case & Global finite result & Local result \\\midrule
+21 & 41,158 classes; seven localized; 596 fine retained boxes & Exact 37-variable root; norm-based inverse-row certificate \\
+22 & One surviving class; 1,072,189 grid-$2^{23}$ boxes & Rational bracket; 30-parameter monotonicity and feasible root \\
+23 & 123,501,444 replayed C++ visits; all final branches resolved & Exact 45-variable root; 978 final radius certificates \\\bottomrule
+\end{tabular}\caption{Recorded certificate stages. Search counts measure the size of verification, not mathematical validity on their own.}\end{table}
+For $n=23$, the replay record includes 86,816,717 root-search visits and 36,684,727 continuation/refinement visits in 326 batches, together with the 324-file provenance DAG and 183 nonempty terminal batches. The final certificate arithmetic was replayed without rerunning numerical proposals. The complete audit is preserved in \code{certificates/n23/AUDIT.md}. The original N=21 component computations and the N=23 individual replay commands were run; their assembled consolidated wrappers have not themselves been run end-to-end.
+
+\subsection{External verification and current audit}
+Brandon Hilde's separate implementation \cite{hilde21} rechecks the N=21 search at radial grid 300 with different interval estimates and pruning, excludes or localizes 3,449 fine boxes, and checks exact local feasibility and minimality. It corroborates the same argument, not an independently derived mathematical proof. Shared rational inputs and the prior geometric reading are disclosed. His N=22 report \cite{hilde22} independently enumerates the composition classes and tests the original lower-bound certificate on a separately computed hull. It reproduces the 50-digit enclosure and replays the algebraic verifier; it does not audit the original triple-graph kernel or the exact algebraic identification in depth. Its fine search above grid 300 uses double precision with a margin and exact spot checks. No analogous independent N=23 replay is claimed.
+
+In preparing this expanded draft, all three original archive SHA-256 values were checked against the recorded manifest. The N=22 local verifier was confirmed byte-identical to the archived copy, and the upper witness, angular-cycle lower bound and algebraic verifier were executed again successfully using the original archived data. This fresh check did not rerun the global search. The original proofs and external reports remain the evidence for N=21 and N=23; the expanded draft adds mathematical exposition, not a new independent search. The full global chain, its code-to-inequality correspondence and the transfer arguments require source-level scrutiny before an unqualified theorem claim. No claim of formal Lean verification of the global lower bounds, acceptance by Packomania, or priority over all literature is made.
+
+\section{Reproduction and availability}
+The repository review directory contains \code{REPRODUCE.md}, \code{SHA256SUMS}, \code{EXTERNAL\_REVIEW.md} and detailed original proof notes. The original ZIP files are listed below. Their bytes were located and checked during the present preparation; they are not yet uploaded to the branch. Until durable public archive links are supplied, the repository alone is not a self-contained reproduction package.
+\begin{itemize}\small
+\item \code{n21\_exact\_optimum\_candidate\_issue113.zip}: 9,268,798 bytes. The files \path{GLOBAL_EXACT.md}, \path{certify_lift.py}, \path{replay_global_exact.py}, \path{upper_cover/}, \path{local_exact.py}, and \path{refine_root.py} describe the full chain.
+\item \code{n22\_full\_research.zip}: 23,523,368 bytes. Extract the three nested archives and follow the top-level README. The final three checks are:\\
+\code{(cd n22\_certificate \&\& python verify\_upper.py)}\\
+\code{(cd n22\_certificate \&\& python lower.py --cover}\\
+\hspace*{1em}\code{../n22\_triple\_cpp/fixed\_cover/cover\_11405\_8388608.leaves)}\\
+\code{python verify\_n22\_algebraic.py n22\_triple\_cpp\_checkpoint\_issue113.zip}.
+\item \code{n23\_global\_optimality\_review.zip}: 141,921,638 bytes. Follow the included \code{PROOF.md}, \code{AUDIT.md}, exact table and provenance checks and recorded replay commands.
+\end{itemize}
+Use the original checksums before extraction, Python 3 and the specified NumPy/Numba/mpmath and C++17 environment; do not use Python's \code{-O} flag for assertion-based checkers. Replay every relevant global stage as well as the local scripts. Confirm enumeration, table correctness, no integer overflow, every split and checkpoint transfer, and certificate margins. For $n=22$, the three final checks do not replace the global replay. Distinguish same-source reproduction, independent implementation, mathematical review and formal proof-assistant verification. Any unresolved branch or missing dependency must be recorded explicitly.
+
+\begin{thebibliography}{99}\small
+\bibitem{packomania} E. Specht, \emph{The best known packings of equal circles in a circle}, Packomania, \url{https://www.packomania.com/cci/cci.html}.
+\bibitem{pirl} U. Pirl, Der Mindestabstand von $n$ in der Einheitskreisscheibe gelegenen Punkten, \emph{Mathematische Nachrichten} 40 (1969), 111--124.
+\bibitem{melissen} J. B. M. Melissen, Densest packings of eleven congruent circles in a circle, \emph{Geometriae Dedicata} 50 (1994), 15--25.
+\bibitem{fodor13} F. Fodor, The densest packing of 13 congruent circles in a circle, \emph{Contributions to Algebra and Geometry} 44 (2003), 431--440.
+\bibitem{fodor14} F. Fodor, Packing of 14 congruent circles in a circle, \emph{Studies of the University of \v{Z}ilina, Mathematical Series} 16(1) (2003), 25--34.
+\bibitem{ekanayake} D. B. Ekanayake and D. J. LaFountain, Tight partitions for packing circles in a circle, \emph{Italian Journal of Pure and Applied Mathematics} 51 (2024), 115--136.
+\bibitem{oler} N. Oler, A finite packing problem, \emph{Canadian Mathematical Bulletin} 4(2) (1961), 153--155. \href{https://doi.org/10.4153/CMB-1961-018-7}{doi:10.4153/CMB-1961-018-7}.
+\bibitem{nor} nor (norxornor), Computer-assisted circle-in-circle packing results for 15--20 disks, 11 October 2026, \url{https://nor-blog.pages.dev/posts/2026-10-11-circle-in-circle-packing-15-20/} (online research report).
+\bibitem{zii} Zii Fave, Fifteen equal disks: collected proof materials, \url{https://github.com/ziifave/unequal-circle-proof/tree/main/problems/packing-15-equal-disks-in-a-circle} (online certificate materials).
+\bibitem{record} D. Pokulevskii (555tery), Research and computational certificates for equal-circle packings, \url{https://github.com/555tery/quandle-orbit-series/issues/113}, December 2026. Consolidated records: comments 7392001667, 7399088809 and 7411565004.
+\bibitem{hilde21} B. Hilde, Is the best-known packing of 21 circles optimal? An independent re-check, \url{https://github.com/BrandonHilde/arc-chord-bench/tree/main/optimality-21} (online verification report).
+\bibitem{hilde22} B. Hilde, Is the best-known packing of 22 circles optimal? An independent re-check, \url{https://github.com/BrandonHilde/arc-chord-bench/tree/main/optimality-22} (online verification report).
+\end{thebibliography}
+\end{document}
