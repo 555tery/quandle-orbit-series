@@ -226,6 +226,60 @@ theorem gap_wall_at {k L : ℕ} (hk : 0 < k)
   · unfold gaps at hj
     omega
 
+
+/-- A nonempty gap gives a genuine geometric wall chain between its
+two consecutive core centers, including the last-to-first chain. -/
+theorem gap_chain {k L : ℕ} (hk : 0 < k)
+    (p : GeneralChains.Order L) (core : Fin k → ℕ)
+    (hc : ∀ i, core i < L) (hm : StrictMono core)
+    (hw : ∀ a : ℕ, a < L → (∀ j, core j ≠ a) → p.radius a = B)
+    (i : Fin k) (hg : 0 < gaps hk L core i) :
+    Nonempty (Polar.WallChain
+      (p.radius (nextCore hk L core i.val))
+      (p.radius (nextCore hk L core (i.val+1)))
+      (p.theta (nextCore hk L core (i.val+1)) -
+        p.theta (nextCore hk L core i.val))
+      (gaps hk L core i-1)) := by
+  let a := nextCore hk L core i.val
+  let b := nextCore hk L core (i.val+1)
+  let g := gaps hk L core i
+  let w : ℕ → ℕ := fun j => a+j+1
+  have hdef : g = b-a-1 := rfl
+  have hpos : 0 < g := hg
+  have hi := i.isLt
+  have ha : a = core i := by simp [a,nextCore,hi]
+  have hspan : b ≤ a+L := by
+    rw [ha]
+    by_cases hn : i.val+1 < k
+    · have he : b = core ⟨i.val+1,hn⟩ := by simp [b,nextCore,hn]
+      have hlt := hc ⟨i.val+1,hn⟩
+      omega
+    · have he : b = core ⟨0,hk⟩+L := by simp [b,nextCore,hn]
+      have hle := hm.monotone (show (⟨0,hk⟩ : Fin k) ≤ i by
+        change 0 ≤ i.val
+        omega)
+      omega
+  have hcap : b < 2*L := by
+    have hlt := hc i
+    omega
+  change Nonempty (Polar.WallChain (p.radius a) (p.radius b)
+    (p.theta b-p.theta a) (g-1))
+  apply GeneralChains.chain p a b w (g-1)
+  · dsimp [w]
+    omega
+  · dsimp [w]
+    omega
+  · intro j hj
+    dsimp [w]
+    omega
+  · intro j hj
+    have h : j < g := by omega
+    exact gap_wall_at hk p core hc hm hw i j h
+  · exact hspan
+  · exact hcap
+
+#print axioms gap_chain
+
 #print axioms gap_positions_wall
 #print axioms gap_wall_at
 
