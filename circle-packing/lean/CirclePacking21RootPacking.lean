@@ -59,7 +59,7 @@ theorem ref_abs (i : Fin 21) : |refX i| ≤ 5 ∧ |refY i| ≤ 5 := by
   fin_cases i <;> norm_num [refX,refY,originalWitnessCoords]
 
 theorem inner_ref (i : Fin 21) (hi : i.val < 7) : (refX i)^2+(refY i)^2 ≤ 9 := by
-  fin_cases i <;> first | (exfalso; omega) | norm_num [refX,refY,originalWitnessCoords]
+  fin_cases i <;> norm_num at hi <;> norm_num [refX,refY,originalWitnessCoords]
 
 theorem px_diff (z c : V) (i : Fin 21) : |px z i-px c i| ≤ ‖z-c‖ := by
   unfold px
@@ -190,7 +190,7 @@ theorem cap (z : V) (hz : z ∈ Metric.closedBall c (1/10^18)) (hf : F z = 0)
         · simp only [px,py,dif_neg h19,if_pos he]
           calc
             _ = (z 36)^2*(dirX^2+dirY^2) := by ring
-            _ = _ := by rw [dir_unit,mul_one]
+            _ ≤ _ := by rw [dir_unit,mul_one]
         · simp [px,py,h19,he,sq_nonneg]
 
 noncomputable def centers (z : V) (i : Fin 21) : Plane := !₂[px z i,py z i]
