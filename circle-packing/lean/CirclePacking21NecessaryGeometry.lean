@@ -1,0 +1,254 @@
+import CirclePacking21PruningGeometry
+import CirclePacking21PrefixBounds
+import CirclePacking21MomentPacking
+
+/-! Connect the certified angular interface to the physical core disks.
+This isolates the remaining smaller-order lower bounds from the rest
+of the geometry. -/
+namespace CirclePacking21.NecessaryGeometry
+
+open LeapsInBounds LeapsInBounds.CircleInCircle
+open CirclePacking21.Geometry CirclePacking21.PruningGeometry
+open CirclePacking21.ReplayRules
+open scoped BigOperators
+set_option maxHeartbeats 0
+
+local notation "B" => (CirclePacking21.Table.B : ℝ)
+local notation "q" => (CirclePacking21.Table.q : ℝ)
+
+noncomputable def point (r t : ℝ) : Plane := !₂[r*Real.cos t,r*Real.sin t]
+
+theorem point_sq (r t : ℝ) : centerSq (point r t) = r^2 := by
+  change (r*Real.cos t)^2+(r*Real.sin t)^2 = r^2
+  calc
+    _ = r^2*(Real.sin t^2+Real.cos t^2) := by ring
+    _ = _ := by rw [Real.sin_sq_add_cos_sq,mul_one]
+
+theorem point_norm (r t : ℝ) (hr : 0 ≤ r) : ‖point r t‖ = r := by
+  rw [EuclideanSpace.norm_eq,Fin.sum_univ_two]
+  simp only [Real.norm_eq_abs,sq_abs]
+  change Real.sqrt (centerSq (point r t)) = r
+  rw [point_sq,Real.sqrt_sq_eq_abs,abs_of_nonneg hr]
+
+theorem point_dist (r s a b : ℝ) :
+    distanceSq (point r a) (point s b) = sqDist r s (Real.cos (b-a)) := by
+  change (r*Real.cos a-s*Real.cos b)^2+(r*Real.sin a-s*Real.sin b)^2 = _
+  rw [Real.cos_sub]
+  unfold sqDist
+  calc
+    _ = r^2*(Real.sin a^2+Real.cos a^2)+
+        s^2*(Real.sin b^2+Real.cos b^2)-
+        2*r*s*(Real.cos b*Real.cos a+Real.sin b*Real.sin a) := by ring
+    _ = _ := by rw [Real.sin_sq_add_cos_sq,Real.sin_sq_add_cos_sq]; ring
+
+theorem cos_arc {n : ℕ} (t : Fin n → ℝ) (i j : Fin n) :
+    Real.cos (rarc t i j) = Real.cos (t j-t i) := by
+  by_cases h : j < i
+  · simp only [rarc,h,if_true,Real.cos_add_two_pi]
+  · simp [rarc,h]
+
+noncomputable def centers {n : ℕ} (N : ℕ) (x t : Fin n → ℝ) (i : Fin n) : Plane :=
+  point (CoarseTable.rad N (x i)) (t i)
+
+theorem centers_packing {n N m : ℕ} {C : Fin n → Fin n → ℕ}
+    {x t : Fin n → ℝ} (hg : Angular N m C x t) :
+    IsPacking (1+B) (centers N x t) := by
+  have hB : 0 ≤ B := by norm_num [CirclePacking21.Table.B]
+  apply packing_of_coordinates (by linarith)
+  · intro i
+    change centerSq (point _ _) ≤ _
+    rw [point_sq]
+    have h := hg.cap i
+    nlinarith
+  · intro i j hne
+    change 4 ≤ distanceSq (point _ _) (point _ _)
+    rw [point_dist,← cos_arc]
+    exact hg.pair i j hne
+
+/-- The original prefix tests apply to any selected subset, not just
+to a sorted list of upper endpoints. -/
+theorem prefix_radius {n N m : ℕ} {C : Fin n → Fin n → ℕ}
+    {x t : Fin n → ℝ} (hg : Angular N m C x t)
+    (s : Finset (Fin n)) (hs : s.Nonempty) (l : ℝ)
+    (hl : LowerBound s.card (1+l)) :
+    ∃ i ∈ s, l ≤ CoarseTable.rad N (x i) := by
+  classical
+  by_contra! hn
+  let c := centers N x t
+  let e := s.equivFin.symm
+  let d : Fin s.card → Plane := fun j => c (e j).val
+  have hsep : ∀ i j : Fin s.card, i ≠ j →
+      Disjoint (Metric.ball (d i) 1) (Metric.ball (d j) 1) := by
+    intro i j hij
+    apply (centers_packing hg).2.2
+    intro h
+    exact hij (e.injective (Subtype.ext h))
+  have hcard : 0 < s.card := Finset.card_pos.mpr hs
+  have hne : (Finset.univ : Finset (Fin s.card)).Nonempty :=
+    ⟨⟨0,hcard⟩,Finset.mem_univ _⟩
+  obtain ⟨j,hj,hmax⟩ := Finset.exists_max_image Finset.univ (fun j => ‖d j‖) hne
+  have hcap : ∀ i, ‖d i‖ ≤ ‖d j‖ := fun i => hmax i (Finset.mem_univ _)
+  have h := PrefixBounds.cap_lower d ‖d j‖ l (norm_nonneg _) hcap hsep hl
+  have he : ‖d j‖ = CoarseTable.rad N (x (e j).val) :=
+    point_norm _ _ (rad_nonneg hg _)
+  rw [he] at h
+  exact (not_lt_of_ge h) (hn _ (e j).property)
+
+theorem prefix_moment {n N m : ℕ} {C : Fin n → Fin n → ℕ}
+    {x t : Fin n → ℝ} (hg : Angular N m C x t)
+    (s : Finset (Fin n)) :
+    (s.card:ℝ)*((s.card:ℝ)-1)/2 ≤ ∑ i ∈ s, (CoarseTable.rad N (x i))^2 := by
+  classical
+  let c := centers N x t
+  let e := s.equivFin.symm
+  let d : Fin s.card → Plane := fun j => c (e j).val
+  have hsep : ∀ i j : Fin s.card, i ≠ j →
+      Disjoint (Metric.ball (d i) 1) (Metric.ball (d j) 1) := by
+    intro i j hij
+    apply (centers_packing hg).2.2
+    intro h
+    exact hij (e.injective (Subtype.ext h))
+  have h := MomentPacking.packing_moment d hsep
+  have he : (∑ j, ‖d j‖^2) =
+      ∑ i ∈ s, (CoarseTable.rad N (x i))^2 := by
+    calc
+      _ = ∑ j : Fin s.card, (CoarseTable.rad N (x (e j).val))^2 := by
+        apply Finset.sum_congr rfl
+        intro j _
+        rw [show ‖d j‖ = CoarseTable.rad N (x (e j).val) from
+          point_norm _ _ (rad_nonneg hg _)]
+      _ = ∑ j : s, (CoarseTable.rad N (x j.val))^2 := by
+        exact Fintype.sum_equiv e _ _ (fun _ => rfl)
+      _ = _ := by simp [Finset.sum_attach]
+  rwa [he] at h
+
+/-- The origin move retains the entire angular witness, including
+the full-turn chains needed for the archived wall-cap test. -/
+theorem origin {n N m : ℕ} {C : Fin n → Fin n → ℕ}
+    {x t : Fin n → ℝ} (hg : Angular N m C x t) (i : Fin n)
+    (hfar : ∀ j, j ≠ i → 2 ≤ CoarseTable.rad N (x j)) :
+    Angular N m C (Function.update x i 0) t := by
+  have hz : CoarseTable.rad N (Function.update x i 0 i) = 0 := by
+    simp [CoarseTable.rad]
+  have hy (j : Fin n) (hj : j ≠ i) :
+      CoarseTable.rad N (Function.update x i 0 j) = CoarseTable.rad N (x j) := by
+    simp [Function.update_of_ne hj]
+  have hB := OriginalPruning.B_ge_two
+  refine ⟨?_,?_,hg.gap,?_,?_,?_,hg.outer⟩
+  · intro j
+    by_cases hj : j = i
+    · subst j
+      simp
+    · simpa [Function.update_of_ne hj] using hg.nonneg j
+  · intro j
+    by_cases hj : j = i
+    · subst j
+      rw [hz]
+      nlinarith
+    · rw [hy j hj]
+      exact hg.cap j
+  · intro a b hab
+    by_cases ha : a = i
+    · subst a
+      rw [hz,hy b (Ne.symm hab)]
+      exact OriginalPruning.zero_sep_left _ _ (hfar b (Ne.symm hab))
+    · by_cases hb : b = i
+      · subst b
+        rw [hy a ha,hz]
+        exact OriginalPruning.zero_sep_right _ _ (hfar a ha)
+      · rw [hy a ha,hy b hb]
+        exact hg.pair a b hab
+  · intro a b hab hC
+    obtain ⟨ch⟩ := hg.chain a b hab hC
+    refine ⟨⟨ch.first,ch.last,ch.middle,ch.first_nonneg,ch.last_nonneg,
+      ch.middle_nonneg,?_,?_,ch.middle_sep,ch.sum_le⟩⟩
+    · by_cases ha : a = i
+      · subst a
+        rw [hz]
+        exact OriginalPruning.zero_sep_left _ _ hB
+      · rw [hy a ha]
+        exact ch.first_sep
+    · by_cases hb : b = i
+      · subst b
+        rw [hz]
+        exact OriginalPruning.zero_sep_left _ _ hB
+      · rw [hy b hb]
+        exact ch.last_sep
+  · intro a
+    obtain ⟨ch⟩ := hg.full a
+    refine ⟨⟨ch.first,ch.last,ch.middle,ch.first_nonneg,ch.last_nonneg,
+      ch.middle_nonneg,?_,?_,ch.middle_sep,ch.sum_le⟩⟩
+    · by_cases ha : a = i
+      · subst a
+        rw [hz]
+        exact OriginalPruning.zero_sep_left _ _ hB
+      · rw [hy a ha]
+        exact ch.first_sep
+    · by_cases ha : a = i
+      · subst a
+        rw [hz]
+        exact OriginalPruning.zero_sep_left _ _ hB
+      · rw [hy a ha]
+        exact ch.last_sep
+
+def Feasible {n : ℕ} (N : ℕ) (p : Params n) (x : Fin n → ℝ) : Prop :=
+  ∃ t : Fin n → ℝ, Angular N p.m p.C x t
+
+/-- One theorem supplies every field of the pruning verifier. All
+table and rounding conditions are explicit. The only external packing
+bounds used are the prefix lower bounds listed in hprefix. -/
+theorem necessary {n : ℕ} (N : ℕ) (p : Params n)
+    (h : Table.HTable) (d : Table.DTable)
+    (hh : ∀ e ∈ h, CoarseTable.wallOK N e)
+    (hd : ∀ e ∈ d, CoarseTable.pairOK N e)
+    (hH : p.H = CoarseTable.H h) (hD : p.D = CoarseTable.D d)
+    (ha : Table.validAngle Table.B Table.B (CoarseTable.angle p.alpha))
+    (hT : (100000000:ℝ)*(2*Real.pi) ≤ (p.tau:ℝ))
+    (hs : 0 < q/N)
+    (hpair : ((p.pairMin-1:ℤ):ℝ)*(q/N) < 2)
+    (horigin : 2 ≤ (p.pairMin:ℝ)*(q/N))
+    (hmoment : ∀ k ≤ n, ((p.moment k-1:ℤ):ℝ)*(q/N)^2 <
+      (k:ℝ)*((k:ℝ)-1)/2)
+    (hprefix : ∀ k, 0 < k → k ≤ n → ∃ l : ℝ,
+      LowerBound k (1+l) ∧ ((p.radGrid k-1:ℤ):ℝ)*(q/N) < l) :
+    Necessary p (Feasible N p) := by
+  constructor
+  · rintro x ⟨t,hg⟩
+    exact hg.nonneg
+  · rintro x ⟨t,hg⟩ i j hne
+    exact PruningGeometry.triangle hg p.pairMin hpair i j hne
+  · rintro x ⟨t,hg⟩ s hne
+    have hc : s.card ≤ n := by simpa using Finset.card_le_univ s
+    obtain ⟨l,hl,hr⟩ := hprefix s.card (Finset.card_pos.mpr hne) hc
+    obtain ⟨i,hi,hri⟩ := prefix_radius hg s hne l hl
+    refine ⟨i,hi,?_⟩
+    unfold CoarseTable.rad at hri
+    by_contra! hb
+    have ht := mul_le_mul_of_nonneg_right hb hs.le
+    nlinarith
+  · rintro x ⟨t,hg⟩ s
+    have hc : s.card ≤ n := by simpa using Finset.card_le_univ s
+    have hm := prefix_moment hg s
+    have hscale : (∑ i ∈ s, (CoarseTable.rad N (x i))^2) =
+        (q/N)^2 * ∑ i ∈ s, (x i)^2 := by
+      simp only [CoarseTable.rad,mul_pow,Finset.mul_sum]
+    rw [hscale] at hm
+    by_contra! hb
+    have ht := mul_le_mul_of_nonneg_left hb (sq_nonneg (q/N))
+    linarith [hmoment s.card hc]
+  · rintro x ⟨t,hg⟩ i hi
+    refine ⟨t,origin hg i ?_⟩
+    intro j hj
+    unfold CoarseTable.rad
+    have ht := mul_le_mul_of_nonneg_left (hi j hj) hs.le
+    linarith
+  · rintro x ⟨t,hg⟩
+    exact PruningGeometry.angles N p h d hh hd hH hD ha hT x t hg
+
+#print axioms centers_packing
+#print axioms prefix_radius
+#print axioms prefix_moment
+#print axioms origin
+#print axioms necessary
+
+end CirclePacking21.NecessaryGeometry
