@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Convert exact original pruning events to a Lean tree with path witnesses.
+This checks arithmetic only; Necessary p P is a separate geometric obligation."""
+import json,sys
+from pathlib import Path
+from collections import Counter
+import numpy as np
+
+def generate(root,trace,out):
+    z=np.load(root/'bounds.npz')
+    H=list(map(int,z['H']));D=[list(map(int,row)) for row in z['D']]
+    data=json.loads(trace.read_text());c=data['c'];n=len(c);N=data['grid']
+    A=data['alpha'];T=data['tau'];P=data['pair_min']
+    assert len(H)==N+1 and int(z['alpha'])==A and int(z['pair_min'])==P
+    C=[[sum(c[(i+s)%n] for s in range((j-i)%n)) for j in range(n)] for i in range(n)]
+    stats=Counter(); usedH=set(); usedD=set(); cache={}
+    def h(i):
+        assert 0<=i<=N
+        usedH.add(i);return H[i]
+    def d(i,j):
+        assert 0<=i<=N and 0<=j<=N
+        usedD.add((i,j));return D[i][j]
+    def pair(l,u,i,j):
+        return min(d(l[i],l[j]),d(l[i],u[j]),d(u[i],l[j]),d(u[i],u[j]))
+    def weights(l,u):
+        W=[[0]*n for _ in range(n)]
+        for i in range(n):
+            for j in range(n):
+                if i==j:continue
+                w=pair(l,u,i,j)
+                if C[i][j]:w=max(w,h(l[i])+h(l[j])+(C[i][j]-1)*A)
+                W[i][j]=w-(T if j<i else 0)
+        return W
+    def close(l,u):
+        key=tuple(l+u)
+        if key in cache:return cache[key]
+        W=weights(l,u);V=[r[:] for r in W]
+        paths=[[[] if i==j else [j] for j in range(n)] for i in range(n)]
+        cyc=None
+        for s in range(n):
+            for i in range(n):
+                for j in range(n):
+                    v=V[i][s]+V[s][j]
+                    if v>V[i][j]:
+                        pp=paths[i][s]+paths[s][j]
+                        V[i][j]=v;paths[i][j]=pp
+                        if i==j and v>0:
+                            cyc=(i,pp);break
+                if cyc:break
+            if cyc:break
+        result=(W,V,paths,cyc)
+        cache[key]=result
+        return result
+    def witness(W,i,path,j,v):
+        x=i;s=0
+        for y in path:s+=W[x][y];x=y
+        assert x==j and s==v
+        stats['paths']+=1;stats['path_edges']+=len(path)
+        stats['max_path']=max(stats['max_path'],len(path))
+    def vec(v):return '!['+','.join(map(str,v))+']'
+    def box(l,u):return '⟨'+vec(l)+','+vec(u)+'⟩'
+    def pathstr(p):return '['+','.join(map(str,p))+']'
+    def fmt_rule(l,u,r):
+        kind,*args=r;stats[kind]+=1
+        if kind=='empty':
+            i=args[0];assert u[i]<l[i];return f'(.empty {i})'
+        if kind=='triangle':
+            i,j=args;assert i!=j and u[i]+u[j]<P;return f'(.triangle {i} {j})'
+        if kind=='outer':
+            assert sum(c)*A>T;return '.outer'
+        if kind=='wall':
+            i=args[0];assert 2*h(l[i])+(sum(c)-1)*A>T;return f'(.wall {i})'
+        if kind=='radius':
+            ids=args[0];assert len(ids)==len(set(ids)) and all(u[i]<data['rad_grid'][len(ids)-1] for i in ids)
+            return '(.prefixRadius {'+','.join(map(str,ids))+'})'
+        if kind=='moment':
+            ids=args[0];assert len(ids)==len(set(ids)) and sum(u[i]**2 for i in ids)<data['moment'][len(ids)]
+            return '(.prefixMoment {'+','.join(map(str,ids))+'})'
+        if kind=='cycle':
+            W,V,paths,cyc=close(l,u)
+            if cyc is None:
+                a=0;path=list(range(1,n))+[0];v=sum(W[i][(i+1)%n] for i in range(n))
+            else:
+                a,path=cyc;v=V[a][a]
+            assert v>0;witness(W,a,path,a,v)
+            return f'(.cycle {a} {pathstr(path)})'
+        i,reason,pl,pu=args
+        assert all(a<=b<=c<=d for a,b,c,d in zip(pl,l,u,pu))
+        W,V,paths,cyc=close(pl,pu);assert cyc is None
+        if kind=='halfpair':
+            j=reason;assert i!=j
+            up=-V[j][i]+(T if j<i else 0)
+            co=T-V[i][j]-(T if j<i else 0)
+            assert min(up,co)<pair(l,u,i,j)
+            f=up<=co;a,b=(j,i) if f else (i,j);path=paths[a][b]
+            witness(W,a,path,b,V[a][b])
+            return f'(.halfPair {box(pl,pu)} {i} {j} {str(f).lower()} {pathstr(path)})'
+        if kind=='halfwall':
+            if reason[0]=='full':
+                assert 2*h(l[i])+(sum(c)-1)*A>T
+                return f'(.wall {i})'
+            _,a,b,x,y=reason;assert x==i and {a,b}=={x,y} and C[a][b]>0
+            assert -V[b][a]+(T if b<a else 0)<h(l[x])+h(pl[y])+(C[a][b]-1)*A
+            path=paths[b][a];witness(W,b,path,a,V[b][a])
+            return f'(.halfWall {box(pl,pu)} {a} {b} {str(x==a).lower()} {pathstr(path)})'
+        raise ValueError(r)
+    it=iter(data['trace'])
+    def tree(l,u):
+        kind,*args=next(it)
+        if kind=='reject':return '(.reject '+fmt_rule(l,u,args[0])+')'
+        if kind=='split':
+            i,mid=args;v=u[:];v[i]=mid;w=l[:];w[i]=mid
+            return f'(.split {i} {mid} '+tree(l[:],v)+' '+tree(w,u[:])+')'
+        if kind=='tighten':
+            i,cut,j=args;assert i!=j and cut<=P-1-u[j]
+            l[i]=cut
+            return f'(.tighten {i} {cut} (.triangle {i} {j}) '+tree(l,u)+')'
+        if kind=='origin':
+            i=args[0];assert all(l[j]>=P for j in range(n) if j!=i)
+            l[i]=u[i]=0
+            return f'(.origin {i} '+tree(l,u)+')'
+        i,cut,r=args
+        if kind=='shaveLo':
+            v=u[:];v[i]=cut;rule=fmt_rule(l,v,r);l[i]=cut
+        elif kind=='shaveHi':
+            v=l[:];v[i]=cut;rule=fmt_rule(v,u,r);u[i]=cut
+        else:raise ValueError(kind)
+        return f'(.{kind} {i} {cut} {rule} '+tree(l,u)+')'
+    tr=tree([0]*n,[N]*n);assert next(it,None) is None
+    # Sparse numerical table: all queried entries are kept, others are
+    # conservatively zero. Geometric certification of entries is separate.
+    arr=lambda a:'#['+','.join(map(str,a))+']'
+    hs=arr([H[i] if i in usedH else 0 for i in range(N+1)])
+    ds=arr([arr([D[i][j] if (i,j) in usedD else 0 for j in range(N+1)]) for i in range(N+1)])
+    source=f"""import CirclePacking21ReplayRules
+open CirclePacking21.Global CirclePacking21.ReplayRules
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+namespace CirclePacking21.PruningPilot
+def hs : Array ℤ := {hs}
+def ds : Array (Array ℤ) := {ds}
+def counts : Fin {n} → Fin {n} → ℕ := ![{','.join(vec(row) for row in C)}]
+def radGrid : Array ℤ := {arr([0]+data['rad_grid'])}
+def moments : Array ℤ := {arr(data['moment'])}
+def params : Params {n} := {{
+  H := fun i => hs[i.toNat]?.getD 0
+  D := fun i j => (ds[i.toNat]?.getD #[])[j.toNat]?.getD 0
+  C := counts
+  alpha := {A}
+  tau := {T}
+  pairMin := {P}
+  m := {sum(c)}
+  radGrid := fun i => radGrid[i]?.getD 0
+  moment := fun i => moments[i]?.getD 0 }}
+def root : Box {n} := {box([0]*n,[N]*n)}
+def tree : CirclePacking21.Replay.Tree {n} (Rule {n}) := {tr}
+theorem checked : CirclePacking21.Replay.verify (check params) (originOK params)
+    (fun _ => false) (tightenOK params) tree root = true := by decide
+theorem excluded (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P) :
+    ¬ CirclePacking21.Replay.HasPoint P root :=
+  exclusion params P h tree root checked
+#print axioms checked
+#print axioms excluded
+end CirclePacking21.PruningPilot
+"""
+    out.write_text(source)
+    print('path certificate:',dict(stats),'H',len(usedH),'D',len(usedD),'bytes',len(source.encode()))
+if __name__=='__main__':generate(*map(Path,sys.argv[1:]))

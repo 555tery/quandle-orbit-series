@@ -1,0 +1,46 @@
+name: N21 original pruning pilot
+on:
+  push:
+    branches: [circle-packing-lean-n21]
+    paths:
+      - '.github/workflows/circle-packing-pruning-pilot.yml'
+      - 'circle-packing/lean/generate_pruning_pilot.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy
+      - name: Replay archived search and produce path witnesses
+        run: |
+          curl -fL --retry 2 -o "$RUNNER_TEMP/n21.zip" https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip
+          echo '30a545595e13c09f9565f4e122ae95cafa2c0888af27759901f5adfaa6aee290  '"$RUNNER_TEMP/n21.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/n21.zip" -d "$RUNNER_TEMP"
+          python export_pruning_pilot.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/pilot.json"
+          python generate_pruning_pilot.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/pilot.json" "$RUNNER_TEMP/PruningPilot.lean"
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21ReplayRules
+      - name: Check pilot in Lean
+        run: lake env lean "$RUNNER_TEMP/PruningPilot.lean"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pruning-pilot
+          path: |
+            ${{ runner.temp }}/pilot.json
+            ${{ runner.temp }}/PruningPilot.lean
