@@ -55,6 +55,8 @@ Status: explicit extension and reported formal proof; not replayed here.
 - Historical commits: [e01a644 attribution correction](https://github.com/0thernes/erdos-142-atlas/commit/e01a64486036675fc82d5522017b279b12b104c1), [0bdf2c9 incorporation](https://github.com/0thernes/erdos-142-atlas/commit/0bdf2c9338cc668aba3ab7ab77853a329778ad0e), [830c244 result B050](https://github.com/0thernes/erdos-142-atlas/commit/830c24446b42349b953978ab71ddbd97c12cbaa3).
 - [Grok ledger](https://github.com/0thernes/erdos-142-atlas/blob/9cb3ee91a9c1da3fe4e3defa05c9cd80ec6c29b8/seats/grok-results-ledger.tsv) L01 explicitly marks our result external, not an atlas discovery.
 
+- Additional source (checked 2026-12-09, follow-up): [erdos-142-ten-frontiers, pinned README](https://github.com/0thernes/erdos-142-ten-frontiers/blob/52917eca5e12afcb3bfef1b970a97d9feede23de/README.md), theorem no. 6, `elsholtz_roth_T3_beats_EHPS_and_555tery`. The name explicitly credits the comparison benchmark; the reported exact grid count is 10,522/64,000, with the strict density comparison against (73/250)^3 (and (7/24)^3) after normalizing dimensions, i.e. (10522/64000)^2 > (73/250)^3. This is a formalized comparison with our bound, not a new independent proof of our original construction. The README reports standard Lean axioms; the theorem was not replayed for this registry.
+
 Verification caveat: the original Cairn upload failed in its pinned environment; the later corrected revision is the one reported replayed. Some dossier lanes still classify the claim as reported/partly verified; [conflict register](https://github.com/0thernes/erdos-142-atlas/blob/9cb3ee91a9c1da3fe4e3defa05c9cd80ec6c29b8/research_notes/Erd%C5%91s%20142%20Opus%20research%20dossier/95_conflicts_register.md). This is not a peer-review decision.
 
 ### EXT-005 — 0thernes: named references to rack and packing research
@@ -64,6 +66,8 @@ Verification caveat: the original Cairn upload failed in its pinned environment;
 - [TropicalDominance.lean](https://github.com/0thernes/quadirectional-topological-conduit/blob/fcc8698a9196d55757506fe2d15e74f3c9dfb086/lean/QuadConduit/TropicalDominance.lean) names Pokulevskii and issue #113. Reports same-radius multistep dominance and cross-radius obstruction; global packing optimality remains open.
 - Other discussed topics include rack kink-orbit fibres, derived rack separation, BCNW Q5.7 sharpness. [Research archive](https://github.com/0thernes/0thernes-research-archive/blob/1984b5fad8ca7977d8bb39e69536516aa4168e8b/README.md).
 - [Related quandle frontier glossary](https://github.com/0thernes/quandle-orbit-conduit-frontier/blob/60e2135fa0c9074486d839fd8d5c3f196309de3c/docs/glossary.md) describes BCNW Q5.25 part 2. This specific glossary entry is thematic overlap, not itself an attribution; verify theorem-by-theorem priority before making a stronger claim.
+
+- Additional source (checked 2026-12-09, follow-up): [central paper registry, PAPERS.md](https://github.com/0thernes/0thernes-research-archive/blob/1984b5fad8ca7977d8bb39e69536516aa4168e8b/registry/PAPERS.md), entry 0TH-2026-033. Explicitly cites `555tery/quandle-orbit-series` issue #113 and identifies issues #5 and #13 in the discussion of rack fibres, kink automorphisms and related results. The registry reports a six-kernel audit of its formalization; not independently replayed here. This is additional documentary evidence within EXT-005, not another independent author.
 
 ### EXT-006 — mvanhorn: beat-alphaevolve
 
@@ -106,6 +110,8 @@ Representative pinned commits with explicit attribution:
 | [bbfe941](https://github.com/1337isnot1337/collatz/commit/bbfe941e429284f6bc5e17f7b4c667c0d8587b70) | First-descent bypass |
 | [a6bd0e9](https://github.com/1337isnot1337/collatz/commit/a6bd0e93f8f187513ab7f562dff2b1d0b8422be6) | Unbounded one-halving return obstruction |
 | [b3ca17a](https://github.com/1337isnot1337/collatz/commit/b3ca17a0f8d4ac808e0757b34b36af7613b418be) | Exceptional-fall comparison |
+
+- Follow-up revision: [fe37403](https://github.com/1337isnot1337/collatz/blob/fe37403d95f04e86fc8786e15300c8584e781b39/docs/prior-art/mergers-and-sieves.md). Direct comparison against the previously indexed 4662e00 version found no new nonblank lines. Scoped commit search still returned the same 55 indexed attribution commits; no additional commits to append.
 
 External derivations may be independent of our generation equality. None of these references establishes Collatz or validates every statement of our index.
 
@@ -209,3 +215,5 @@ Full set returned by the scoped GitHub commit search on 2026-12-09 (UTC timestam
 ## 7. Search log
 
 - 2026-12-09: consolidated seven prior search passes (code, issue/comment searches, theorem and commit identifiers, direct source checks). Rechecked repository metadata and selected external issues. Added EXT-011 (sturdy4days external review); explicitly downgraded ElonSG to related research after inspecting issue and comment. Initial registry: 11 confirmed reference groups, 10 external authors/projects, 1 secondary reproduction, 4 related projects, 1 software contribution. Not an exhaustive GitHub-wide census.
+
+- 2026-12-09 (follow-up): repeated code searches for `555tery`, `quandle-orbit-series`, `Pokulevskii`, and `COLLATZ_RESULTS_INDEX` (213 returned file hits before deduplication across queries); inspected the newly recorded Donahue ten-frontiers theorem-list entry and central paper registry, and compared two pinned Cinna source revisions. Added documentary evidence to EXT-004 and EXT-005, and recorded the unchanged Collatz citation in EXT-009. No new distinct external author identified; totals remain 11 reference groups, 10 external authors/projects, and 55 indexed Collatz attribution commits. Two recent issue searches (since 2026-12-08) returned no results; the surname issue search hit a secondary API rate limit (403). Coverage remains incomplete.
