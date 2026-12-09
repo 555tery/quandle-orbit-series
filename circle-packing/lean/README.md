@@ -111,3 +111,23 @@ pruning and cover transfers, and an efficient kernel-checkable
 implementation. A cycle-only reference checker is not the full archived
 search. The exact root still requires the concrete real norm bridge.
 No unconditional lower bound or exact global optimality is claimed.
+
+
+## Explicit localization forest (2026-12-10)
+
+Run from any working directory, with the pinned original ZIP:
+
+    python export_n21_localization.py original.zip trace.json
+    python verify_n21_localization.py trace.json
+
+The second script independently checks the exported rational angle table,
+positive cycles, splits, and inclusion leaves without importing the search
+code. The export contains 976 roots, 407302 nodes (203163 splits, 203543
+positive cycles, 596 inclusion leaves, zero wall-only leaves), 567 H and
+13772 D entries. Independent exact replay passed; the 7873005-byte JSON
+SHA-256 is `8a954368d46be19705d930aa045a5f24b4ceb9828b3da14814f09c2833840544`.
+The verifier is an arithmetic audit, not a Lean kernel certificate; it
+does not independently establish the initial cover or the polar geometry.
+The Lean trace checker uses explicit cycles, with separate proofs per root
+planned. The degree-22 and degree-38 cosine bounds and the trace checker
+were added but their new CI runs have not yet been confirmed.
