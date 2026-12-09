@@ -1,0 +1,359 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 7 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 4125 >>
+stream
+0.23 0.35 0.49 rg BT /F2 10 Tf 1 0 0 1 48 800 Tm (CIRCLE PACKING | REVIEW DRAFT) Tj ET
+0.12 0.15 0.19 rg BT /F1 9 Tf 1 0 0 1 469 800 Tm (9 DEC 2026) Tj ET
+0.65 0.71 0.77 RG 48 787 m 547 787 l S
+0.12 0.15 0.19 rg BT /F2 19 Tf 1 0 0 1 48 756 Tm (1. Statement and scope) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 729 Tm (Danil Pokulevskii \(555tery\), with AI assistance | Review draft, 9 December 2026) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 707.9 Tm (Let R_N be the minimum radius of a disk containing N closed unit disks with pairwise) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 693.8 Tm (disjoint interiors. Equivalently, put b = R - 1 and require centers x_i in the plane) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 679.6999999999999 Tm (with |x_i| <= b and |x_i - x_j| >= 2 for i != j. Compactness ensures the minimum is) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 665.5999999999999 Tm (attained.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 644.4999999999999 Tm (We present a common computer-assisted proof architecture and three case-specific) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 630.3999999999999 Tm (certificates. The claimed contribution is certification of the known packings, not a) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 616.2999999999998 Tm (new numerical packing or a claim to the original configurations.) Tj ET
+0.12 0.15 0.19 rg BT /F2 12 Tf 1 0 0 1 48 595.1999999999998 Tm (Candidate exact optima) Tj ET
+0.12 0.15 0.19 rg BT /F3 9 Tf 1 0 0 1 48 575.1999999999998 Tm (N=21   5.2523174750102422915...) Tj ET
+0.12 0.15 0.19 rg BT /F3 9 Tf 1 0 0 1 48 561.1999999999998 Tm (N=22   5.4397189590722134555...) Tj ET
+0.12 0.15 0.19 rg BT /F3 9 Tf 1 0 0 1 48 547.1999999999998 Tm (N=23   5.5452042225748582685...) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 533.1999999999998 Tm (The exact values are defined by isolated contact-system roots, not by these rounded) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 519.0999999999998 Tm (decimals. For N=21 and N=23 the original records claim equality with their isolated) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 504.9999999999998 Tm (roots. For N=22 the externally corroborated result is a 50-digit enclosure; the) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 490.89999999999975 Tm (stronger exact claim uses the additional monotonicity certificate and requires an audit) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 476.7999999999997 Tm (of the global-to-local bridge.) Tj ET
+0.12 0.15 0.19 rg BT /F2 12 Tf 1 0 0 1 48 455.6999999999997 Tm (Status) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 435.6999999999997 Tm (This is a review manuscript, not an independently accepted theorem. All three original) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 421.5999999999997 Tm (proof chains are computer-assisted. N=21 has a separate-code external recheck of the) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 407.49999999999966 Tm (same argument; N=22 has a partial independent implementation and final-script replay;) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 393.39999999999964 Tm (N=23 has a consolidated same-source replay. No full Lean proof of global optimality is) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 379.2999999999996 Tm (claimed.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 358.1999999999996 Tm (The detailed original N=21 and N=23 proof notes, N=22 local verifier and N=23 audit are) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 344.09999999999957 Tm (preserved in certificates/. The three original ZIP files and their expected SHA-256) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 329.99999999999955 Tm (hashes are listed in SHA256SUMS. Those archives must be uploaded before this branch is) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 315.8999999999995 Tm (a self-contained reproducibility package.) Tj ET
+0.65 0.71 0.77 RG 48 42 m 547 42 l S
+0.35 0.4 0.45 rg BT /F1 8 Tf 1 0 0 1 48 27 Tm (555tery | quandle-orbit-series / circle-packing) Tj ET
+0.12 0.15 0.19 rg BT /F1 8 Tf 1 0 0 1 520 27 Tm (1 / 7) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 4795 >>
+stream
+0.23 0.35 0.49 rg BT /F2 10 Tf 1 0 0 1 48 800 Tm (CIRCLE PACKING | REVIEW DRAFT) Tj ET
+0.12 0.15 0.19 rg BT /F1 9 Tf 1 0 0 1 469 800 Tm (9 DEC 2026) Tj ET
+0.65 0.71 0.77 RG 48 787 m 547 787 l S
+0.12 0.15 0.19 rg BT /F2 19 Tf 1 0 0 1 48 756 Tm (2. Common geometric reduction) Tj ET
+0.12 0.15 0.19 rg BT /F2 12 Tf 1 0 0 1 48 729 Tm (Radial projection) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 709 Tm (For b > 2 put q = b - 4/b. If r = |x| >= q and |y| = s <= b, radial projection of x to) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 694.9 Tm (radius b changes its squared distance to y by \(b-r\)\(b+r-2s cos\(theta\)\). The initial) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 680.8 Tm (distance condition implies 2rs cos\(theta\) <= r^2+s^2-4. Hence b+r-2s cos\(theta\) >=) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 666.6999999999999 Tm (b+\(4-s^2\)/r >= b-\(b^2-4\)/r >= 0. Sequential projection preserves feasibility. The) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 652.5999999999999 Tm (remaining core radii are <= q.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 631.4999999999999 Tm (For a hypothetical better packing at radius R, lift the boundary points from b to B =) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 617.3999999999999 Tm (R0-1, where R0 is a fixed rational radius just above the candidate. Distances do not) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 603.2999999999998 Tm (decrease: boundary-boundary distances scale, and boundary-core squared distances are) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 589.1999999999998 Tm (nondecreasing in the boundary radius when that radius is >= the core radius. The cyclic) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 575.0999999999998 Tm (order and core positions persist. Thus a complete search at B covers the original) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 560.9999999999998 Tm (packing; local certificates must be applied at its original radius.) Tj ET
+0.12 0.15 0.19 rg BT /F2 12 Tf 1 0 0 1 48 539.8999999999997 Tm (Angular constraints) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 519.8999999999997 Tm (Define D\(r,s\) by the cosine law: D=0 when |r-s|>=2, and D=acos\(\(r^2+s^2-4\)/\(2rs\)\) in) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 505.7999999999997 Tm (the feasible nontrivial case. Reject r+s<2. Zero radii require a separate radial test.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 491.6999999999997 Tm (Let alpha=2 asin\(1/B\), h\(r\)=D\(r,B\). Order the core points cyclically and let c be the) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 477.5999999999997 Tm (number of outer points on an oriented arc i to j. Necessarily) Tj ET
+0.12 0.15 0.19 rg BT /F3 9 Tf 1 0 0 1 48 456.49999999999966 Tm (theta_j - theta_i + 2*pi*w >= D\(r_i,r_j\),) Tj ET
+0.12 0.15 0.19 rg BT /F3 9 Tf 1 0 0 1 48 442.49999999999966 Tm (theta_j - theta_i + 2*pi*w >= h\(r_i\)+h\(r_j\)+\(c-1\)*alpha) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 428.49999999999966 Tm (when c>=1, where w denotes the wrap. Also m*alpha<=2*pi and 2*h\(r_i\)+\(m-1\)*alpha<=2*pi.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 414.39999999999964 Tm (A feasible packing must satisfy these inequalities; sufficiency is unnecessary for) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 400.2999999999996 Tm (exclusions.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 379.1999999999996 Tm (For positive r,s the cosine-law argument has no interior maximum in either variable:) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 365.09999999999957 Tm (with s fixed it is r/\(2s\)+\(s^2-4\)/\(2sr\), monotone or convex. Corner bounds give) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 350.99999999999955 Tm (conservative lower angle bounds on radial rectangles. Exact Taylor and Machin bounds,) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 336.8999999999995 Tm (directed rounding, and upper bounds on the full turn certify the integer weights.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 322.7999999999995 Tm (Handle singular/zero/impossible corners conservatively.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 301.6999999999995 Tm (Additional safe constraints: published smaller-order radius bounds, pairwise radial) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 287.59999999999945 Tm (sums, and sum of squared radii for any j centers >= j\(j-1\)/2 \(compare the second moment) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 273.49999999999943 Tm (of their disjoint unit disks with a centered disk of equal area\).) Tj ET
+0.65 0.71 0.77 RG 48 42 m 547 42 l S
+0.35 0.4 0.45 rg BT /F1 8 Tf 1 0 0 1 48 27 Tm (555tery | quandle-orbit-series / circle-packing) Tj ET
+0.12 0.15 0.19 rg BT /F1 8 Tf 1 0 0 1 520 27 Tm (2 / 7) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 4909 >>
+stream
+0.23 0.35 0.49 rg BT /F2 10 Tf 1 0 0 1 48 800 Tm (CIRCLE PACKING | REVIEW DRAFT) Tj ET
+0.12 0.15 0.19 rg BT /F1 9 Tf 1 0 0 1 469 800 Tm (9 DEC 2026) Tj ET
+0.65 0.71 0.77 RG 48 787 m 547 787 l S
+0.12 0.15 0.19 rg BT /F2 19 Tf 1 0 0 1 48 756 Tm (3. Global search and exact certificates) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 729 Tm (For fixed cyclic order, the angular conditions are difference constraints. A positive) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 714.9 Tm (cycle in the lower-bound graph W is impossible, since summing the inequalities around) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 700.8 Tm (the cycle gives 0 >= a positive number. Floyd closure provides tighter upper and lower) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 686.6999999999999 Tm (angular bounds.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 665.5999999999999 Tm (For N=21 enumerate weak compositions of outer points among ordered core points modulo) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 651.4999999999999 Tm (dihedral symmetry. For larger cases introduce integer prefix counts p_i, with p_0=0 and) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 637.3999999999999 Tm (p_\(i+k\)=p_i+m. The count graph C gives upper bounds on p_j-p_i. With a a certified) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 623.2999999999998 Tm (lower bound for alpha, let T lower-bound differences of s_i=theta_i-a*p_i. The) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 609.1999999999998 Tm (following feedback rules are necessary:) Tj ET
+0.12 0.15 0.19 rg BT /F3 9 Tf 1 0 0 1 48 588.0999999999998 Tm (T_ij >= W_ij - a*C_ij) Tj ET
+0.12 0.15 0.19 rg BT /F3 9 Tf 1 0 0 1 48 574.0999999999998 Tm (C_ij <= floor\(\(-W_ji-T_ij\)/a\)) Tj ET
+0.12 0.15 0.19 rg BT /F3 9 Tf 1 0 0 1 48 560.0999999999998 Tm (W_ij >= T_ij - a*C_ji) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 546.0999999999998 Tm (Max-plus/min-plus closures and angular arc inequalities propagate these bounds. A) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 531.9999999999998 Tm (forbidden diagonal excludes a branch. A radial split covers the parent including its) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 517.8999999999997 Tm (shared endpoint; an integer count split partitions all possibilities. Shaving is) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 503.7999999999997 Tm (allowed only by a certified contradiction over the deleted subinterval. A terminal box) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 489.6999999999997 Tm (is not an exclusion unless its certificate proves a contradiction or R>=R*.) Tj ET
+0.12 0.15 0.19 rg BT /F2 12 Tf 1 0 0 1 48 468.5999999999997 Tm (Affine certificates and coverage) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 448.5999999999997 Tm (On radial boxes, interval Taylor bounds give conservative affine minorants of the) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 434.49999999999966 Tm (required angles. Combined necessary inequalities have form A x <= c. For rational) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 420.39999999999964 Tm (lambda>=0, feasibility implies \(lambda^T A\)x<=lambda^T c. If the minimum on the box) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 406.2999999999996 Tm (exceeds the right-hand side, the entire box is excluded. The same principle yields) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 392.1999999999996 Tm (certified contractions. Numerical LP can propose multipliers; exact rational/integer) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 378.09999999999957 Tm (arithmetic verifies them.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 356.99999999999955 Tm (A complete proof requires every initial profile, every subdivision and every checkpoint) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 342.8999999999995 Tm (transfer to be covered, including the original-radius lift. Hulls may enlarge support;) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 328.7999999999995 Tm (intersections and certified slabs must retain every point of the original support. No) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 314.6999999999995 Tm (unprocessed, deferred, or unresolved branch may be silently discarded.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 293.59999999999945 Tm (The original notes give the concrete table and search scripts. The certificates are) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 279.49999999999943 Tm (deterministic mathematical checks, conditional on the soundness of the stated) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 265.3999999999994 Tm (reductions and implementation; replay counts alone are not proof of these premises.) Tj ET
+0.65 0.71 0.77 RG 48 42 m 547 42 l S
+0.35 0.4 0.45 rg BT /F1 8 Tf 1 0 0 1 48 27 Tm (555tery | quandle-orbit-series / circle-packing) Tj ET
+0.12 0.15 0.19 rg BT /F1 8 Tf 1 0 0 1 520 27 Tm (3 / 7) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 4601 >>
+stream
+0.23 0.35 0.49 rg BT /F2 10 Tf 1 0 0 1 48 800 Tm (CIRCLE PACKING | REVIEW DRAFT) Tj ET
+0.12 0.15 0.19 rg BT /F1 9 Tf 1 0 0 1 469 800 Tm (9 DEC 2026) Tj ET
+0.65 0.71 0.77 RG 48 787 m 547 787 l S
+0.12 0.15 0.19 rg BT /F2 19 Tf 1 0 0 1 48 756 Tm (4. Twenty-one disks) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 729 Tm (Use R0=5.2523174751. The boundary count m is 8 through 13 by the angular bound and the) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 714.9 Tm (published 14-disk lower bound. Of 41,158 dihedral composition classes, 36,208 in five) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 700.8 Tm (profiles are excluded. In the 13+8 profile 4,943 of 4,950 are excluded; seven are) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 686.6999999999999 Tm (localized. The safe origin replacement and symmetry reduce these to 976 distinct) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 672.5999999999999 Tm (seven-radius boxes. Refinement at R0 gives 596 contained boxes and zero unresolved) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 658.4999999999999 Tm (branches.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 637.3999999999999 Tm (Full angular closure on 20 noncentral points gives a Cartesian enclosure of the 19) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 623.2999999999998 Tm (relevant centers and original wall radius within 2.596e-7 of the nominal vector, inside) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 609.1999999999998 Tm (the local ball of radius 1e-5.) Tj ET
+0.12 0.15 0.19 rg BT /F2 12 Tf 1 0 0 1 48 588.0999999999998 Tm (Exact local lower bound) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 568.0999999999998 Tm (Let z contain 14 inner coordinates, 22 coordinates of the outer chain \(anchor fixed at) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 553.9999999999998 Tm (\(b,0\)\), and b. Let F consist of the 26 quadratic contact gaps and 11 boundary) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 539.8999999999997 Tm (equalities specified in certificates/n21/GLOBAL_EXACT.md. A rational contraction x ->) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 525.7999999999997 Tm (x-M F\(x\) isolates a unique root z* in the given rational ball. All inactive pairs are) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 511.6999999999997 Tm (verified feasible; squared-distance surplus exceeds 0.694.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 490.5999999999997 Tm (For any feasible z in the local ball, put A = integral_0^1 DF\(z*+t\(z-z*\)\) dt. Then) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 476.49999999999966 Tm (F\(z\)=A\(z-z*\), and the rational estimates give ||I-AM||_inf < 0.000764. The first 26) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 462.39999999999964 Tm (components of the last row of A^-1 are positive: the reference entries exceed 0.003358) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 448.2999999999996 Tm (and the l1 error is <0.000482. The other 11 components of F\(z\) vanish. Consequently) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 434.1999999999996 Tm (b-b* = e_b^T A^-1 F\(z\) >= 0. This does not assume the candidate contacts remain active.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 413.09999999999957 Tm (The exact feasible root and global localization together establish the proposed) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 398.99999999999955 Tm (equality R_21=1+b*. The recorded rational bracket has width 2e-48 \(see original note) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 384.8999999999995 Tm (for endpoints\). Brandon Hilde independently implemented the search with grid 300 and) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 370.7999999999995 Tm (different angle bounds; his 3,449-box fine search and exact local checks corroborate) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 356.6999999999995 Tm (the argument. The published smaller-order optima remain dependencies.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 335.59999999999945 Tm (Proof record: issue #113, comment 7392001667. External report:) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 321.49999999999943 Tm (BrandonHilde/arc-chord-bench, optimality-21. The exact root is defined by the contact) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 307.3999999999994 Tm (system and isolating rational data, not by matching decimal digits.) Tj ET
+0.65 0.71 0.77 RG 48 42 m 547 42 l S
+0.35 0.4 0.45 rg BT /F1 8 Tf 1 0 0 1 48 27 Tm (555tery | quandle-orbit-series / circle-packing) Tj ET
+0.12 0.15 0.19 rg BT /F1 8 Tf 1 0 0 1 520 27 Tm (4 / 7) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 5067 >>
+stream
+0.23 0.35 0.49 rg BT /F2 10 Tf 1 0 0 1 48 800 Tm (CIRCLE PACKING | REVIEW DRAFT) Tj ET
+0.12 0.15 0.19 rg BT /F1 9 Tf 1 0 0 1 469 800 Tm (9 DEC 2026) Tj ET
+0.65 0.71 0.77 RG 48 787 m 547 787 l S
+0.12 0.15 0.19 rg BT /F2 19 Tf 1 0 0 1 48 756 Tm (5. Twenty-two disks) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 729 Tm (At R0=5.4397189591 the recorded profile exclusions leave the 13+9 composition) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 714.9 Tm (\(1,1,1,2,2,1,1,2,2\), class 11405. The final fixed-count cover contains 1,072,189 boxes) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 700.8 Tm (at grid 2^23 and no pending branch. Reflection reduces these to two mirror hulls) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 686.6999999999999 Tm (\(536,095 and 536,094 boxes\). The separate angular-cycle certificate gives the) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 672.5999999999999 Tm (enclosure:) Tj ET
+0.12 0.15 0.19 rg BT /F3 9 Tf 1 0 0 1 48 651.4999999999999 Tm (L = 5.43971895907221345548572088220456245009053985410225) Tj ET
+0.12 0.15 0.19 rg BT /F3 9 Tf 1 0 0 1 48 637.4999999999999 Tm (U = 5.43971895907221345548572088220456245009053985410226) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 623.4999999999999 Tm (L < R_22 <= U. The rational packing verifies U; ten angle inequalities and exact) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 609.3999999999999 Tm (combinations exclude L after localization. Width U-L = 10^-50. This is not by itself an) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 595.2999999999998 Tm (exact optimality proof.) Tj ET
+0.12 0.15 0.19 rg BT /F2 12 Tf 1 0 0 1 48 574.1999999999998 Tm (Additional exact monotonicity certificate) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 554.1999999999998 Tm (The original verify_n22_algebraic.py parameterizes the outer chain and the successive) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 540.0999999999998 Tm (intersections defining the nine inner centers by 30 contact lengths p_j and radius R.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 525.9999999999998 Tm (The closing function F\(p,R\)=|X_1-X_5|^2-4 must be nonnegative for feasibility. The) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 511.89999999999975 Tm (script bounds the first 12 lengths by 2.000005 and the remaining 18 by 2.00007, checks) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 497.7999999999997 Tm (the orientation of each intersection, and verifies the implicit interval derivatives) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 483.6999999999997 Tm (and continuation bounds on the stated parameter neighborhood.) Tj ET
+0.12 0.15 0.19 rg BT /F3 9 Tf 1 0 0 1 48 462.5999999999997 Tm (dF/dp_j < -1 \(all 30\),     64 < dF/dR < 72.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 448.5999999999997 Tm (At p=\(2,...,2\), sign changes at 5.43971895907221345548 and 5.43971895907221345549) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 434.49999999999966 Tm (isolate a root R*. The verifier checks 31 exact contacts, all 200 noncontact squared) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 420.39999999999964 Tm (distances >4.395, and core containment. Thus the root is feasible. For p_j>=2 and R<R*,) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 406.2999999999996 Tm (monotonicity yields F\(p,R\)<=F\(2,...,2,R\)<0, a contradiction, provided the original) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 392.1999999999996 Tm (packing lies in the certified parameter cube and continuation region.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 371.09999999999957 Tm (Audit requirement: establish that every projected packing at R<R* can be enlarged if) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 356.99999999999955 Tm (necessary into the radius interval used by the verifier, lifted to R0 for the cover,) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 342.8999999999995 Tm (and transferred back into the parameter cube with the correct intersection branches and) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 328.7999999999995 Tm (explicit slack margins. The local script assumes the previous global cover; its) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 314.6999999999995 Tm (successful replay is not a full proof of this bridge. The exact equality is therefore a) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 300.59999999999945 Tm (candidate, not an externally validated claim.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 279.49999999999943 Tm (External report: BrandonHilde/arc-chord-bench, optimality-22. The reviewer reproduced) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 265.3999999999994 Tm (the enclosure and ran the algebraic verifier but did not audit the exact identification) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 251.29999999999941 Tm (beyond replay.) Tj ET
+0.65 0.71 0.77 RG 48 42 m 547 42 l S
+0.35 0.4 0.45 rg BT /F1 8 Tf 1 0 0 1 48 27 Tm (555tery | quandle-orbit-series / circle-packing) Tj ET
+0.12 0.15 0.19 rg BT /F1 8 Tf 1 0 0 1 520 27 Tm (5 / 7) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 4760 >>
+stream
+0.23 0.35 0.49 rg BT /F2 10 Tf 1 0 0 1 48 800 Tm (CIRCLE PACKING | REVIEW DRAFT) Tj ET
+0.12 0.15 0.19 rg BT /F1 9 Tf 1 0 0 1 469 800 Tm (9 DEC 2026) Tj ET
+0.65 0.71 0.77 RG 48 787 m 547 787 l S
+0.12 0.15 0.19 rg BT /F2 19 Tf 1 0 0 1 48 756 Tm (6. Twenty-three disks) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 729 Tm (Use R0=5.5452042226. Oler's inequality bounds the core count by 18; 15 wall points) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 714.9 Tm (cannot fit by the angular budget. The ten profiles m=5,...,14 cover every normalized) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 700.8 Tm (packing. Root and refinement stages use exact rational angle tables at grids 128, 256) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 686.6999999999999 Tm (and 512 and the W/C/T graph. For m=13, 2,467,169 grid-512 boxes form a) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 672.5999999999999 Tm (necessary-condition cover in ten ordered words.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 651.4999999999999 Tm (The final stages use rational affine certificates, support-preserving hulls and slabs,) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 637.3999999999999 Tm (stress inequalities and exact secant bounds. The original replay records 123,501,444) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 623.2999999999998 Tm (C++ visits and 326 continuation/refinement batches, a 324-file provenance DAG, and) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 609.1999999999998 Tm (empty final frontiers. The final pass starts with 286 live branches, adds 8,842 splits,) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 595.0999999999998 Tm (excludes 7,364 geometric branches and 786 empty support branches, and closes 978 by) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 580.9999999999998 Tm (R>=R*. The balance is 286+8842-7364-786-978=0.) Tj ET
+0.12 0.15 0.19 rg BT /F2 12 Tf 1 0 0 1 48 559.8999999999997 Tm (Exact algebraic root and local closure) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 539.8999999999997 Tm (The candidate is defined by a 45-variable quadratic system \(33 contact equations and 12) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 525.7999999999997 Tm (boundary equations, with an anchored wall point\). The rational contraction and inactive) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 511.6999999999997 Tm (inequalities in verify_local23.py certify feasibility of the isolated root. The) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 497.5999999999997 Tm (reported root bracket has width 2e-90; see certificates/n23/PROOF.md for the full) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 483.49999999999966 Tm (endpoints.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 462.39999999999964 Tm (For an original feasible configuration y in a certified box, quadraticity gives) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 448.2999999999996 Tm (g\(y\)=A\(y-x*\) with A=J_g\(\(y+x*\)/2\). With the feasible sign convention, boundary) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 434.1999999999996 Tm (components are zero. A rational approximate inverse N gives E>=|I-A N| entrywise over) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 420.09999999999957 Tm (the midpoint box. If w=e_b^T N and 0<z<w satisfy \(w+z\)E<=z, a weighted Neumann-series) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 405.99999999999955 Tm (estimate bounds the last row of A^-1 below by w-z>0. Hence b\(y\)-b*=e_b^T A^-1 g\(y\)>=0.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 391.8999999999995 Tm (This excludes improvements without requiring all contact equalities in y.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 370.7999999999995 Tm (The final proof logs certify exclusions/contractions using exact integer/rational) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 356.6999999999995 Tm (inequalities; numerical LP proposes multipliers only. If the geometric reductions,) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 342.59999999999945 Tm (implementation and complete cover are sound, every better packing is contradicted and) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 328.49999999999943 Tm (R_23=R*. See the original proof and AUDIT.md for the replay scope. The consolidated) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 314.3999999999994 Tm (wrapper itself was not run end-to-end; no external independent recheck or Lean) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 300.2999999999994 Tm (verification of this global proof is claimed.) Tj ET
+0.65 0.71 0.77 RG 48 42 m 547 42 l S
+0.35 0.4 0.45 rg BT /F1 8 Tf 1 0 0 1 48 27 Tm (555tery | quandle-orbit-series / circle-packing) Tj ET
+0.12 0.15 0.19 rg BT /F1 8 Tf 1 0 0 1 520 27 Tm (6 / 7) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 5147 >>
+stream
+0.23 0.35 0.49 rg BT /F2 10 Tf 1 0 0 1 48 800 Tm (CIRCLE PACKING | REVIEW DRAFT) Tj ET
+0.12 0.15 0.19 rg BT /F1 9 Tf 1 0 0 1 469 800 Tm (9 DEC 2026) Tj ET
+0.65 0.71 0.77 RG 48 787 m 547 787 l S
+0.12 0.15 0.19 rg BT /F2 19 Tf 1 0 0 1 48 756 Tm (7. Reproducibility and references) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 729 Tm (This manuscript is a consolidated review narrative. It must be read with the detailed) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 714.9 Tm (original notes, data and source files. The original ZIP archives are not yet published) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 700.8 Tm (on this branch, and the present assembly has not rerun the full computation. SHA256SUMS) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 686.6999999999999 Tm (contains the expected original checksums, not fresh hashes of newly uploaded bytes.) Tj ET
+0.12 0.15 0.19 rg BT /F2 12 Tf 1 0 0 1 48 665.5999999999999 Tm (Package and review workflow) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 645.5999999999999 Tm (1. Obtain all three original archives and verify SHA256SUMS. Extract the exact version.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 631.4999999999999 Tm (Record software and hardware versions. Follow REPRODUCE.md and original per-case) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 617.3999999999999 Tm (instructions.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 596.2999999999998 Tm (2. Verify geometric reductions and published lower-radius dependencies, then every) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 582.1999999999998 Tm (root, table, pruning rule and subdivision transfer. Check integer overflow and) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 568.0999999999998 Tm (conservative rounding. Empty frontiers matter only with complete coverage.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 546.9999999999998 Tm (3. Verify root feasibility, local lower-bound inequalities, and the bridge from the) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 532.8999999999997 Tm (test radius to original-radius configurations. In N=22 audit the monotonicity) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 518.7999999999997 Tm (certificate and the original-radius parameter enclosure separately from the 50-digit) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 504.6999999999997 Tm (enclosure.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 483.5999999999997 Tm (4. Reproduce with distinct implementations if possible. Report any discrepancy,) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 469.49999999999966 Tm (unresolved branch or missing input. No claim of uniqueness, priority over all) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 455.39999999999964 Tm (literature, or acceptance by Packomania is made.) Tj ET
+0.12 0.15 0.19 rg BT /F2 12 Tf 1 0 0 1 48 434.2999999999996 Tm (References and public record) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 414.2999999999996 Tm ([1] Packomania, equal circles in a circle: https://www.packomania.com/cci/cci.html) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 393.1999999999996 Tm ([2] Research history: https://github.com/555tery/quandle-orbit-series/issues/113) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 372.09999999999957 Tm ([3] Brandon Hilde, independent rechecks:) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 357.99999999999955 Tm (https://github.com/BrandonHilde/arc-chord-bench/tree/main/optimality-21 and) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 343.8999999999995 Tm (/optimality-22.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 322.7999999999995 Tm ([4] nor, computer-assisted proofs for 15, 16, 17, 18 and 20 circles:) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 308.6999999999995 Tm (https://nor-blog.pages.dev/posts/2026-10-11-circle-in-circle-packing-15-20/) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 287.59999999999945 Tm ([5] Zii Fave, fifteen-disk collected proof materials:) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 273.49999999999943 Tm (https://github.com/ziifave/unequal-circle-proof) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 252.3999999999994 Tm ([6] Smaller-order results: Pirl, Melissen, Fodor, Ekanayake and LaFountain, Tight) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 238.29999999999941 Tm (partitions for packing circles in a circle, Italian Journal of Pure and Applied) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 224.19999999999942 Tm (Mathematics 51 \(2024\), 115-136; see original notes for dependencies. Oler's packing) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 210.09999999999943 Tm (inequality is used for N=23.) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 188.99999999999943 Tm (Author contact: GitHub 555tery. Research and this review manuscript were prepared with) Tj ET
+0.12 0.15 0.19 rg BT /F1 10.5 Tf 1 0 0 1 48 174.89999999999944 Tm (AI assistance.) Tj ET
+0.65 0.71 0.77 RG 48 42 m 547 42 l S
+0.35 0.4 0.45 rg BT /F1 8 Tf 1 0 0 1 48 27 Tm (555tery | quandle-orbit-series / circle-packing) Tj ET
+0.12 0.15 0.19 rg BT /F1 8 Tf 1 0 0 1 520 27 Tm (7 / 7) Tj ET
+endstream
+endobj
+xref
+0 20
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000156 00000 n 
+0000000226 00000 n 
+0000000301 00000 n 
+0000000369 00000 n 
+0000000515 00000 n 
+0000004691 00000 n 
+0000004837 00000 n 
+0000009683 00000 n 
+0000009831 00000 n 
+0000014792 00000 n 
+0000014940 00000 n 
+0000019593 00000 n 
+0000019741 00000 n 
+0000024860 00000 n 
+0000025008 00000 n 
+0000029820 00000 n 
+0000029968 00000 n 
+trailer
+<< /Size 20 /Root 1 0 R >>
+startxref
+35167
+%%EOF
