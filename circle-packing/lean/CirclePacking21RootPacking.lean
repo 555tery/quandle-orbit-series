@@ -45,12 +45,13 @@ theorem inactive_margin (i j : Fin 21) (hne : i ≠ j) (hn : ¬ active i j) :
 theorem ref_margin (i j : Fin 21) (hne : i ≠ j) (hn : ¬ active i j) :
     (9:ℝ)/2 ≤ (refX i-refX j)^2+(refY i-refY j)^2 := by
   have h : (9:ℝ)*100000000000000000000^2 ≤
-    2*((originalWitnessCoords i).1-(originalWitnessCoords j).1 : ℤ)^2+
-    2*((originalWitnessCoords i).2-(originalWitnessCoords j).2 : ℤ)^2 := by
+    2*(((originalWitnessCoords i).1 : ℝ)-(originalWitnessCoords j).1)^2+
+    2*(((originalWitnessCoords i).2 : ℝ)-(originalWitnessCoords j).2)^2 := by
     exact_mod_cast inactive_margin i j hne hn
   unfold refX refY
-  push_cast at h
-  nlinarith
+  rw [← sub_div,← sub_div,div_pow,div_pow,← add_div]
+  apply (le_div_iff₀ (by positivity : (0 : ℝ) < 100000000000000000000^2)).2
+  linarith
 
 theorem ref_abs (i : Fin 21) : |refX i| ≤ 5 ∧ |refY i| ≤ 5 := by
   fin_cases i <;> norm_num [refX,refY,originalWitnessCoords]
@@ -143,14 +144,14 @@ theorem active_sep (z : V) (hz : F z = 0) (i j : Fin 21) (ha : active i j) :
   change residual (decode z) l = 0 at hf
   simp only [residual,dif_pos hlt,gap,decode,l] at hf
   rcases hk with ⟨hi,hj⟩ | ⟨hj,hi⟩
-  · have h₁ : i.val < 19 := hi ▸ (contacts k).1.isLt
-    have h₂ : j.val < 19 := hj ▸ (contacts k).2.isLt
+  · have h₁ : i.val < 19 := by rw [hi]; exact (contacts k).1.isLt
+    have h₂ : j.val < 19 := by rw [hj]; exact (contacts k).2.isLt
     have ei : (⟨i.val,h₁⟩ : Fin 19) = (contacts k).1 := Fin.ext hi
     have ej : (⟨j.val,h₂⟩ : Fin 19) = (contacts k).2 := Fin.ext hj
     simp only [px,py,dif_pos h₁,dif_pos h₂,ei,ej]
     linarith
-  · have h₁ : j.val < 19 := hj ▸ (contacts k).1.isLt
-    have h₂ : i.val < 19 := hi ▸ (contacts k).2.isLt
+  · have h₁ : j.val < 19 := by rw [hj]; exact (contacts k).1.isLt
+    have h₂ : i.val < 19 := by rw [hi]; exact (contacts k).2.isLt
     have ej : (⟨j.val,h₁⟩ : Fin 19) = (contacts k).1 := Fin.ext hj
     have ei : (⟨i.val,h₂⟩ : Fin 19) = (contacts k).2 := Fin.ext hi
     simp only [px,py,dif_pos h₁,dif_pos h₂,ei,ej]
