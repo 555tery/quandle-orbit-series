@@ -190,7 +190,7 @@ theorem cap (z : V) (hz : z ∈ Metric.closedBall c (1/10^18)) (hf : F z = 0)
         · simp only [px,py,dif_neg h19,if_pos he]
           calc
             _ = (z 36)^2*(dirX^2+dirY^2) := by ring
-            _ ≤ _ := by rw [dir_unit,mul_one]
+            _ ≤ _ := by rw [dir_unit,mul_one] <;> exact le_rfl
         · simp [px,py,h19,he,sq_nonneg]
 
 noncomputable def centers (z : V) (i : Fin 21) : Plane := !₂[px z i,py z i]
