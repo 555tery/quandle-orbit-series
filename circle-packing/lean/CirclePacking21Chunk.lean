@@ -32,6 +32,19 @@ theorem merge (P : (Fin 7 → ℝ) → Prop) (target b : Box 7)
   · exact hl x (leftBox_cover b x i cut hx ha) hp
   · exact hr x (rightBox_cover b x i cut hx ha) hp
 
+theorem box_eq (b c : Box 7)
+    (hl : ∀ i, b.lo i = c.lo i)
+    (hh : ∀ i, b.hi i = c.hi i) : b = c := by
+  cases b with
+  | mk bl bh =>
+    cases c with
+    | mk cl ch =>
+      have h₁ : bl = cl := funext hl
+      have h₂ : bh = ch := funext hh
+      subst cl
+      subst ch
+      rfl
+
 theorem all_roots (P : (Fin 7 → ℝ) → Prop) (target : Box 7)
     (roots : List (Box 7)) (h : ∀ b ∈ roots, Covers P target b)
     (x : Fin 7 → ℝ) (hp : P x) (hc : ∃ b ∈ roots, InBox b x) :

@@ -64,14 +64,16 @@ def main():
         lines=[pre]+[f'theorem {nm} : {pred} {entry} := by decide\n' for nm,entry,pred in rows[k:k+64]]+['end CirclePacking21.Generated\n']
         (a.out/(name+'.lean')).write_text(''.join(lines))
     # Each chunk uses its own short lookup lists and imports the shared row proofs.
-    base=''.join('import '+n+'\n' for n in tablemods)+pre
-    base+=f'\ndef target : Box 7 := {box(*z["target"])}\n'
     (a.out/'TraceTarget.lean').write_text(pre+f'\ndef target : Box 7 := {box(*z["target"])}\nend CirclePacking21.Generated\n')
     # Use row proofs by direct name, not arithmetic again.
     chunkmods=[]
     for first in range(0,len(chunks),16):
         nm='TraceChunks'+str(first//16);chunkmods.append(nm)
-        lines=['import TraceTarget\n']+['import '+n+'\n' for n in tablemods]+[pre]
+        ids=set()
+        for _,hs,ds in chunks[first:first+16]:
+            ids.update(hi[x]//64 for x in hs)
+            ids.update((len(hi)+di[x])//64 for x in ds)
+        lines=['import TraceTarget\n']+['import '+tablemods[i]+'\n' for i in sorted(ids)]+[pre]
         for k in range(first,min(first+16,len(chunks))):
             n,h,d=chunks[k];name='c'+str(k)
             hlist='['+','.join(f'({x},{H[x]})' for x in h)+']';dlist='['+','.join(f'(({x},{y}),{D[x,y]})' for x,y in d)+']'
@@ -89,7 +91,7 @@ def main():
     # A separate merge module contains proof composition, not computational replay.
     lines=['import TraceTarget\n']+['import '+n+'\n' for n in chunkmods]+[pre]
     for nm,n,l,r in merges:
-        lines.append(f'\ntheorem {nm} (P : (Fin 7 → ℝ) → Prop) (hp : Bridge P) : Covers P target {box(n.lo,n.hi)} := by\n  apply merge P target _ {n.tag[1]} {n.tag[2]}\n  · exact {l} P hp\n  · exact {r} P hp\n')
+        lines.append(f'\ntheorem {nm} (P : (Fin 7 → ℝ) → Prop) (hp : Bridge P) : Covers P target {box(n.lo,n.hi)} := by\n  apply merge P target _ {n.tag[1]} {n.tag[2]}\n  · rw [show leftBox ({box(n.lo,n.hi)} : Box 7) {n.tag[1]} {n.tag[2]} = {box(n.left.lo,n.left.hi)} by apply box_eq <;> intro i <;> fin_cases i <;> decide]\n    exact {l} P hp\n  · rw [show rightBox ({box(n.lo,n.hi)} : Box 7) {n.tag[1]} {n.tag[2]} = {box(n.right.lo,n.right.hi)} by apply box_eq <;> intro i <;> fin_cases i <;> decide]\n    exact {r} P hp\n')
     for i,nm in names.items():lines.append(f'theorem root{i} (P : (Fin 7 → ℝ) → Prop) (hp : Bridge P) : Covers P target {box(roots[i].lo,roots[i].hi)} := {nm} P hp\n')
     lines.append('end CirclePacking21.Generated\n');(a.out/'TraceMerge.lean').write_text(''.join(lines))
     print('roots',len(selected),'nodes',sum(roots[i].size for i in selected),'chunks',len(chunks),'merges',len(merges),'rows',len(rows))

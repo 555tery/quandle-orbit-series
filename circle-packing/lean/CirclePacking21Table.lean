@@ -102,7 +102,7 @@ Differences modulo 13 implement the canonical word (1,2,2,2,2,2,2). -/
 def before (i : Fin 7) : ℤ := (![0,1,3,5,7,9,11] : Fin 7 → ℤ) i
 
 def arcCount (i j : Fin 7) : ℤ :=
-  before j - before i + if j < i then 13 else 0
+  before j - before i + (if j < i then 13 else 0)
 
 def lo (b : Box 7) (i : Fin 7) : ℤ := max 0 (b.lo i)
 def hi (b : Box 7) (i : Fin 7) : ℤ := max 0 (b.hi i)
@@ -114,7 +114,7 @@ def pairMin (d : DTable) (b : Box 7) (i j : Fin 7) : ℤ :=
 def weights (h : HTable) (d : DTable) (b : Box 7) : Weights 7 :=
   fun i j => if i=j then 0 else
     max (pairMin d b i j) (H h (lo b i)+H h (lo b j)+(arcCount i j-1)*alpha)
-      - if j<i then tau else 0
+      - (if j<i then tau else 0)
 
 /-- For an actual radial box, each checked corner entry supplies the
 necessary angular inequality. This does not yet identify the cyclic

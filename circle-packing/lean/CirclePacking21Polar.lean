@@ -19,8 +19,7 @@ theorem scale_pos : 0 < scale := by norm_num [scale,S]
 theorem B_ge : (2 : ℝ) ≤ (B : ℝ) := by norm_num [B]
 
 theorem radius_cast (i : ℤ) : (radius i : ℝ) = rad (i : ℝ) := by
-  simp [radius,rad,k]
-  ring
+  simp [radius,rad,k] <;> ring
 
 theorem angle_cast (w : ℤ) : (angle w : ℝ) = (w : ℝ)/scale := by
   simp [angle,scale]
@@ -118,7 +117,7 @@ structure WallChain (r s gap : ℝ) (n : ℕ) where
   sum_le : first+last+(∑ i, middle i) ≤ gap
 
 noncomputable def arc (t : Fin 7 → ℝ) (i j : Fin 7) : ℝ :=
-  t j - t i + if j<i then 2*Real.pi else 0
+  t j - t i + (if j<i then 2*Real.pi else 0)
 
 def nSteps (i j : Fin 7) : ℕ := (arcCount i j-1).toNat
 
@@ -144,9 +143,11 @@ theorem box_bounds (b : Box 7) (x : Fin 7 → ℝ) (hx : InBox b x)
   unfold rad lo hi
   constructor
   · apply mul_le_mul_of_nonneg_left _ k_pos.le
-    exact_mod_cast (show (max (0:ℤ) (b.lo i) : ℝ) ≤ x i by
-      push_cast
-      exact max_le (h0 i) (hx i).1)
+    rcases le_total (0:ℤ) (b.lo i) with h | h
+    · rw [max_eq_right h]
+      exact (hx i).1
+    · rw [max_eq_left h]
+      simpa using h0 i
   · apply mul_le_mul_of_nonneg_left _ k_pos.le
     have hu : (b.hi i : ℝ) ≤ ((max 0 (b.hi i) : ℤ) : ℝ) := by
       exact_mod_cast le_max_right (0:ℤ) (b.hi i)
@@ -162,8 +163,11 @@ theorem pair_bound (d : DTable) (hd : ∀ e ∈ d, pairOK e)
   have hmin (a c : ℤ) (ha : a = lo b i ∨ a = hi b i)
       (hc : c = lo b j ∨ c = hi b j) :
       pairMin d b i j ≤ D d a c := by
-    rcases ha with rfl|rfl <;> rcases hc with rfl|rfl <;>
-      unfold pairMin <;> exact le_trans (by first | exact min_le_left _ _ | exact min_le_right _ _) (by first | exact min_le_left _ _ | exact min_le_right _ _)
+    rcases ha with rfl|rfl <;> rcases hc with rfl|rfl
+    · exact (min_le_left _ _).trans (min_le_left _ _)
+    · exact (min_le_left _ _).trans (min_le_right _ _)
+    · exact (min_le_right _ _).trans (min_le_left _ _)
+    · exact (min_le_right _ _).trans (min_le_right _ _)
   have corner (a c : ℤ) (ha : a = lo b i ∨ a = hi b i)
       (hc : c = lo b j ∨ c = hi b j)
       (hsep : 4 ≤ sqDist (radius a : ℝ) (radius c : ℝ) (Real.cos theta)) :
