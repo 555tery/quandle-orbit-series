@@ -47,6 +47,7 @@ def main():
         return n
     roots=[parse(*r) for r in z['roots']];assert next(t,None) is None
     selected=list(range(len(roots))) if a.roots is None else list(map(int,a.roots.split(',')))
+    assert selected and len(set(selected))==len(selected) and all(0<=i<len(roots) for i in selected)
     a.out.mkdir(parents=True,exist_ok=True)
     chunks=[];merges=[];hkeys=set();dkeys=set()
     def plan(n):
@@ -89,10 +90,17 @@ def main():
             lines.append(f'theorem {name} (P : (Fin 7 → ℝ) → Prop) (hp : Bridge P) : Covers P target {name}B := chunk_sound P hp target {name}B {name}H {name}D {name}T {name}HOK {name}DOK {name}OK\n')
         lines.append('end CirclePacking21.Generated\n');(a.out/(nm+'.lean')).write_text(''.join(lines))
     # A separate merge module contains proof composition, not computational replay.
-    lines=['import TraceTarget\n']+['import '+n+'\n' for n in chunkmods]+[pre]
+    lines=['import TraceTarget\n','import CirclePacking21Polar\n']+['import '+n+'\n' for n in chunkmods]+[pre]
     for nm,n,l,r in merges:
         lines.append(f'\ntheorem {nm} (P : (Fin 7 → ℝ) → Prop) (hp : Bridge P) : Covers P target {box(n.lo,n.hi)} := by\n  apply merge P target _ {n.tag[1]} {n.tag[2]}\n  · rw [show leftBox ({box(n.lo,n.hi)} : Box 7) {n.tag[1]} {n.tag[2]} = {box(n.left.lo,n.left.hi)} by apply box_eq <;> intro i <;> fin_cases i <;> decide]\n    exact {l} P hp\n  · rw [show rightBox ({box(n.lo,n.hi)} : Box 7) {n.tag[1]} {n.tag[2]} = {box(n.right.lo,n.right.hi)} by apply box_eq <;> intro i <;> fin_cases i <;> decide]\n    exact {r} P hp\n')
     for i,nm in names.items():lines.append(f'theorem root{i} (P : (Fin 7 → ℝ) → Prop) (hp : Bridge P) : Covers P target {box(roots[i].lo,roots[i].hi)} := {nm} P hp\n')
+    # Assemble an explicit finite union of the chosen root boxes.
+    lines.append('def rootBoxes : List (Box 7) := ['+','.join(box(roots[i].lo,roots[i].hi) for i in selected)+']\n')
+    lines.append('theorem selected_checked (P : (Fin 7 → ℝ) → Prop) (hp : Bridge P) : ∀ b ∈ rootBoxes, Covers P target b := by\n  intro b hb\n  simp only [rootBoxes,List.mem_cons,List.not_mem_nil,or_false] at hb\n  rcases hb with '+' | '.join(['rfl']*len(selected))+'\n')
+    lines.extend(f'  · exact root{i} P hp\n' for i in selected)
+    lines.append('theorem alpha_cert : validAngle B B (angle alpha) := by\n  norm_num [validAngle,B,angle,alpha,S,CirclePacking21.Cosine.poly38]\n')
+    lines.append('theorem selected_localization (x : Fin 7 → ℝ) (hx : CirclePacking21.Polar.Feasible x) (hc : ∃ b ∈ rootBoxes, InBox b x) : InBox target x :=\n  all_roots _ target rootBoxes (selected_checked _ (CirclePacking21.Polar.bridge alpha_cert)) x hx hc\n')
+    lines.append('#print axioms selected_localization\n')
     lines.append('end CirclePacking21.Generated\n');(a.out/'TraceMerge.lean').write_text(''.join(lines))
     print('roots',len(selected),'nodes',sum(roots[i].size for i in selected),'chunks',len(chunks),'merges',len(merges),'rows',len(rows))
 if __name__=='__main__':main()
