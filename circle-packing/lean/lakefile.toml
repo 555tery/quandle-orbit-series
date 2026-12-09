@@ -1,0 +1,11 @@
+name = "CirclePacking21"
+defaultTargets = ["CirclePacking21"]
+
+[[require]]
+name = "LeapsInBounds"
+git = "https://github.com/daniel-munro/leaps-in-bounds.git"
+rev = "650d58e04c05df59d2b1134e299f6da5dac7ea83"
+subDir = "formal"
+
+[[lean_lib]]
+name = "CirclePacking21"
