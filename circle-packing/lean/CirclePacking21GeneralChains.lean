@@ -134,7 +134,6 @@ theorem outer_gaps {L m : ℕ} (p : Order L) (w : Fin m → ℕ)
     change (∑ i, g i) = f m-f 0 at h
     rw [h]
     simp [f,show 0 < m by omega]
-    linarith
 
 /-- The geometric reduction for every composition, with the actual
 index data and wall radii supplied. In particular both the full-turn
