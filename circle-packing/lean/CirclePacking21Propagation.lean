@@ -22,7 +22,7 @@ theorem step_sound {n : ℕ} (W : Weights n) (t : Fin n → ℝ)
   intro a b
   by_cases h : a = i ∧ b = j
   · obtain ⟨rfl,rfl⟩ := h
-    simpa [step,relax] using relax_sound W t ht s i j
+    simpa [step,relax] using relax_sound W t ht s a b
   · simpa [step,h] using ht a b
 
 def updates {n : ℕ} (W : Weights n) : List (Fin n × Fin n × Fin n) → Weights n
