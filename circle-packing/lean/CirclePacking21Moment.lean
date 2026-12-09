@@ -77,9 +77,7 @@ theorem centered_moment (r : ℝ) (hr : 0 ≤ r) :
   have hsub : (∫ y in Ioi (0:ℝ), (Iio r).indicator (fun y => y^3) y) =
       ∫ y in Ioo 0 r, y^3 := by
     rw [setIntegral_indicator measurableSet_Iio]
-    congr 1
-    ext y
-    simp [and_comm]
+    congr 1 <;> ext y <;> simp [and_comm]
   rw [hfun,hsub,← integral_Ioc_eq_integral_Ioo,
     ← intervalIntegral.integral_of_le hr] at hp
   rw [integral_pow] at hp
@@ -95,7 +93,7 @@ theorem moment_of_integrals (n : ℕ) (r : Fin n → ℝ) (I J : ℝ)
     (n:ℝ)*((n:ℝ)-1)/2 ≤ ∑ i, (r i)^2 := by
   rw [hI,hJ,← Finset.mul_sum,Finset.sum_add_distrib] at hcomp
   simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] at hcomp
-  have h := (mul_le_mul_left Real.pi_pos).mp
+  have h := (mul_le_mul_left₀ Real.pi_pos).mp
     (show Real.pi*((n:ℝ)^2/2) ≤ Real.pi*((∑ i, (r i)^2)+(n:ℝ)/2) by linarith)
   nlinarith
 
@@ -109,7 +107,7 @@ theorem grid_moment {n : ℕ} (x : Fin n → ℝ) (step : ℝ)
   have he : (∑ i, (step*x i)^2) = step^2*(∑ i, (x i)^2) := by
     simp only [mul_pow,Finset.mul_sum]
   rw [he] at hm
-  apply (mul_lt_mul_left (sq_pos_of_pos hs)).mp
+  apply (mul_lt_mul_left₀ (sq_pos_of_pos hs)).mp
   nlinarith
 
 
