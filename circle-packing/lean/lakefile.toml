@@ -1,5 +1,5 @@
 name = "CirclePacking21"
-defaultTargets = ["CirclePacking21", "CirclePacking21Data", "CirclePacking21Upper", "CirclePacking21Global", "CirclePacking21Root", "CirclePacking21Angle", "CirclePacking21OriginalUpper", "CirclePacking21Geometry", "CirclePacking21MatrixBounds", "CirclePacking21Pilot", "CirclePacking21Cosine", "CirclePacking21Trace", "CirclePacking21Table", "CirclePacking21TablePilot", "CirclePacking21Chunk"]
+defaultTargets = ["CirclePacking21", "CirclePacking21Data", "CirclePacking21Upper", "CirclePacking21Global", "CirclePacking21Root", "CirclePacking21Angle", "CirclePacking21OriginalUpper", "CirclePacking21Geometry", "CirclePacking21MatrixBounds", "CirclePacking21Pilot", "CirclePacking21Cosine", "CirclePacking21Trace", "CirclePacking21Table", "CirclePacking21TablePilot", "CirclePacking21Chunk", "CirclePacking21Polar"]
 
 [[require]]
 name = "LeapsInBounds"
@@ -51,3 +51,6 @@ name = "CirclePacking21TablePilot"
 
 [[lean_lib]]
 name = "CirclePacking21Chunk"
+
+[[lean_lib]]
+name = "CirclePacking21Polar"
