@@ -22,3 +22,8 @@ jobs:
       - run: lake update
       - run: lake exe cache get
       - run: lake build
+      - name: Check original local archive (pinned SHA-256)
+        run: |
+          curl -fL --retry 2 -o "$RUNNER_TEMP/n21.zip" https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip
+          python3 generate_original_data.py "$RUNNER_TEMP/n21.zip"
+          lake env lean CirclePacking21OriginalData.lean
