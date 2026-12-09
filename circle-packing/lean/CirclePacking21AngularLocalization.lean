@@ -127,7 +127,7 @@ theorem W_sound (r t : Fin 20 → ℝ) (h : Ordered r t) :
     have hp' := (div_le_iff₀ (show (0:ℝ)<10000000000000000 by norm_num)).mp hp
     have ht : 2*Real.pi*10000000000000000 ≤ (tau : ℝ) := by
       norm_num [tau] at ⊢
-      simpa using tau16
+      linarith [Real.pi_lt_d20]
     unfold W
     rw [if_neg hij]
     by_cases hj : j < i

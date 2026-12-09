@@ -240,7 +240,7 @@ theorem bridge (ha : validAngle B B (angle alpha)) : Bridge Feasible := by
         exact hd''
     have htau : 2*Real.pi*scale ≤ (tau : ℝ) := by
       norm_num [scale,S,tau]
-      simpa using tau16
+      linarith [Real.pi_lt_d20]
     unfold weights
     rw [if_neg hij]
     by_cases hw : j < i
