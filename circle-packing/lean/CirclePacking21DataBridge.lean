@@ -151,4 +151,79 @@ theorem root_from_identification
 
 #print axioms root_from_identification
 
+/-! Identification of the scaled integer formulas with the actual
+polynomial system; no 37-by-37 numerical equality is assumed. -/
+
+theorem index_match (p : Fin 19) (a : Fin 2) :
+    index p a = Data.idx p.val a.val := rfl
+
+theorem index_le (p : Fin 19) (a : Fin 2) : index p a ≤ 37 := by
+  fin_cases p <;> fin_cases a <;> decide
+
+theorem coord_scaled (p : Fin 19) (a : Fin 2) :
+    coord c p a = (Data.coord p.val a.val : ℝ)/(Data.D : ℝ) := by
+  unfold coord
+  split
+  · simp only [c,Data.coord,← index_match]
+  · rename_i h
+    have he : index p a = 37 := by have hh := index_le p a; omega
+    rw [Data.coord,← index_match,he]
+    have hz : Data.xN.getD 37 0 = 0 := by decide
+    simp [hz]
+
+theorem basis_scaled (p : Fin 19) (a : Fin 2) (k : I) :
+    (Data.basis p.val a.val k.val : ℝ) = LocalMatrix.basis p a k := by
+  unfold Data.basis LocalMatrix.basis
+  rw [← index_match]
+  split <;> simp
+
+theorem pair_indices (i : Fin 26) :
+    Data.pairs.getD i.val (0,0) =
+      ((contacts i).1.val,(contacts i).2.val) := by
+  fin_cases i <;> decide
+
+theorem b_scaled : c 36 = (Data.xB : ℝ)/(Data.D : ℝ) := rfl
+
+theorem wall_scaled (k : I) :
+    ((if k.val = 36 then 2*Data.xB else 0 : ℤ) : ℝ) =
+      2*(Data.xB : ℝ)*LocalMatrix.eB k := by
+  by_cases h : k.val = 36
+  · have hk : k = 36 := Fin.ext h
+    simp [h,hk,LocalMatrix.eB]
+  · have hk : k ≠ 36 := fun e => h (congrArg Fin.val e)
+    simp [h,hk,LocalMatrix.eB]
+
+theorem F_identified : F0 = F c := by
+  funext i
+  by_cases h : i.val < 26
+  · have hp := pair_indices ⟨i.val,h⟩
+    simp only [F0,Data.f,if_pos h,hp,F,residual,dif_pos h,gap,decode,coord_scaled]
+    push_cast
+    field_simp [Dpos.ne'] <;> ring
+  · have hwall : (wallIndex i).val = i.val-26+8 := rfl
+    simp only [F0,Data.f,if_neg h,F,residual,dif_neg h,normSq,decode,coord_scaled,
+      hwall,b_scaled]
+    push_cast
+    field_simp [Dpos.ne'] <;> ring
+
+theorem J_identified : J0 = LocalMatrix.J c := by
+  ext i k
+  by_cases h : i.val < 26
+  · have hp := pair_indices ⟨i.val,h⟩
+    simp only [J0,Data.j,if_pos h,hp,LocalMatrix.J,dif_pos h,coord_scaled]
+    push_cast
+    simp only [basis_scaled]
+    field_simp [Dpos.ne'] <;> ring
+  · have hwall : (wallIndex i).val = i.val-26+8 := rfl
+    simp only [J0,Data.j,if_neg h,LocalMatrix.J,dif_neg h,coord_scaled,hwall,b_scaled]
+    push_cast
+    simp only [basis_scaled,wall_scaled]
+    field_simp [Dpos.ne'] <;> ring
+
+theorem root_exists_unique :
+    ∃! z : V, z ∈ Metric.closedBall c (1/10^18) ∧ F z = 0 :=
+  root_from_identification J_identified F_identified
+
+#print axioms root_exists_unique
+
 end CirclePacking21.DataBridge
