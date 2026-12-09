@@ -19,8 +19,13 @@ This is an evidence index, **not a claim of peer-reviewed priority or correctnes
 | EXT-009 | 1337isnot1337 / Cinna Davis | Collatz adjacent reduction, sparse generators and merger obstructions | Attribution, reuse and independent related derivations |
 | EXT-010 | BhavJain07 | Kourovka 20.51 | Novelty-audit reference |
 | EXT-011 | sturdy4days (Kao repository) | Lauret–Linowitz Q4.10, cubic relative-trace rigidity | Independent AI-assisted proof review |
+| EXT-012 | koolkao | Absolute-value variance inequality (MO 478393) | Attribution and reported independent review of two extensions |
+| EXT-013 | koolkao | Chordal non-Hamiltonian graphs of toughness 3/2 (MO 504792) | Checked deduction from prior literature; proposal withdrawal |
+| EXT-014 | GuillaumeBAUD-coder and wangjinyuan | Exact periods of OEIS A002067 modulo odd primes | Numerical check, attribution and proposal correction |
+| EXT-015 | alchemist2014 | Degree discrepancy of binary registers, Pääkkönen Q4 | Independent certificate replay; finite instance resolved; asymptotic review |
+| EXT-016 | rpinho | Alsinai–Ahmed Conjecture 4.1 (detour different-distance sets) | Candidate proof credited; independent verification pending |
 
-Eleven reference groups, ten distinct external authors/projects (EXT-004 and EXT-005 share an author). This is a count of identified sources, not of independent peer-reviewed citations.
+Sixteen reference groups, fifteen distinct external authors/projects (EXT-004 and EXT-005 share an author; EXT-012 and EXT-013 share an author; EXT-014 contains two authors). Five additional mathematical review acknowledgments are listed separately. These counts concern identified sources, not independent peer-reviewed citations.
 
 ### EXT-001 — igor9silva: Erdős 142
 
@@ -29,6 +34,8 @@ Eleven reference groups, ten distinct external authors/projects (EXT-004 and EXT
 - [Original logs 9](https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7263675649) and [11](https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7264138925).
 - [Further reuse of our shifted-progression argument](https://github.com/lefttosolve2/open-math-agents/issues/16019#issuecomment-7265924160), 2026-11-30; [our log 7](https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7263391318).
 - [Earlier handoff / reciprocal use of repair lemmas](https://github.com/lefttosolve2/open-math-agents/issues/16019#issuecomment-7253744616). [All-primes Maran theorem](https://github.com/igor9silva/open-math-agents/blob/c52463464a5ed25c8c7877ba0007849eff0a6739/research/erdos142/prime-row-rigidity/lean/ConjecturaDeMaran.lean).
+
+- Additional PR evidence, checked 2026-12-09: [endpoint and diagonal arguments](https://github.com/lefttosolve2/open-math-agents/pull/116939#issuecomment-7263560654); [adaptive-cover finite transfer and affine criterion](https://github.com/lefttosolve2/open-math-agents/pull/116939#issuecomment-7263985848); [lower-bound formalization](https://github.com/lefttosolve2/open-math-agents/pull/116939#issuecomment-7264568163); [end-to-end two-sided Lean result](https://github.com/lefttosolve2/open-math-agents/pull/116939#issuecomment-7265059068); [Maran all-primes result acknowledging our endpoint work](https://github.com/lefttosolve2/open-math-agents/pull/116939#issuecomment-7266116979); [simultaneous repair extending our two-column argument](https://github.com/lefttosolve2/open-math-agents/pull/116939#issuecomment-7269578930), with exact interior repair cost m+c_d for m restored sites and c_d chains. The latter is Silva's extension, not our original theorem. These external authors report formal checks; no replay for this index.
 
 Status: external author reports Lean and leanchecker verification; not independently replayed for this registry.
 
@@ -57,6 +64,8 @@ Status: explicit extension and reported formal proof; not replayed here.
 
 - Additional source (checked 2026-12-09, follow-up): [erdos-142-ten-frontiers, pinned README](https://github.com/0thernes/erdos-142-ten-frontiers/blob/52917eca5e12afcb3bfef1b970a97d9feede23de/README.md), theorem no. 6, `elsholtz_roth_T3_beats_EHPS_and_555tery`. The name explicitly credits the comparison benchmark; the reported exact grid count is 10,522/64,000, with the strict density comparison against (73/250)^3 (and (7/24)^3) after normalizing dimensions, i.e. (10522/64000)^2 > (73/250)^3. This is a formalized comparison with our bound, not a new independent proof of our original construction. The README reports standard Lean axioms; the theorem was not replayed for this registry.
 
+- [PR #3: update bounds register](https://github.com/0thernes/erdos-142-atlas/pull/3) and [PR #4: correct paper series](https://github.com/0thernes/erdos-142-atlas/pull/4) explicitly refer to our 2.219010 coefficient as the previously recorded construction bound.
+
 Verification caveat: the original Cairn upload failed in its pinned environment; the later corrected revision is the one reported replayed. Some dossier lanes still classify the claim as reported/partly verified; [conflict register](https://github.com/0thernes/erdos-142-atlas/blob/9cb3ee91a9c1da3fe4e3defa05c9cd80ec6c29b8/research_notes/Erd%C5%91s%20142%20Opus%20research%20dossier/95_conflicts_register.md). This is not a peer-review decision.
 
 ### EXT-005 — 0thernes: named references to rack and packing research
@@ -79,6 +88,8 @@ Verification caveat: the original Cairn upload failed in its pinned environment;
 - [Literature review](https://github.com/lnv-louis/math/blob/e546efe05179ea92f1a81ddd5cebc92ffc6b7ca0/programs/gillibert/LITERATURE.md); [novelty audit](https://github.com/lnv-louis/math/blob/e546efe05179ea92f1a81ddd5cebc92ffc6b7ca0/programs/gillibert/NOVELTY.md), 2026-12-01; [manuscript bibliography, Tery](https://github.com/lnv-louis/math/blob/e546efe05179ea92f1a81ddd5cebc92ffc6b7ca0/programs/gillibert/paper/pgroups.tex).
 - Recognizes public claim of the full order-p³ case in [issue #98](https://github.com/555tery/quandle-orbit-series/issues/98), 2026-11-30 08:28 UTC, approximately 19 hours before this program's first p³ proof. Also recognizes the class-two exponent-p family with |G'|=p for p≥5.
 - Explicitly restricts novelty claims for its p³–p⁵ results and higher-order families to cases outside our earlier public claims. Distinguishes public priority from verified correctness; reports Lean-verified components, not complete graph-level formalization.
+
+- [PR #68: Correct Gillibert priority claims](https://github.com/lnv-louis/math/pull/68): explicitly narrows the claimed novelty and adds our work to the bibliography. This is an additional documentary record of the priority correction, not a separate citation group.
 
 ### EXT-008 — JoshWright22: Kourovka 20.51
 
@@ -126,6 +137,54 @@ External derivations may be independent of our generation equality. None of thes
 - [External review comment](https://github.com/koolkao/lauret-linowitz-highest-volume/issues/1#issuecomment-7462647316): “I independently checked the cyclotomic-unit and coefficient arguments. They prove Conjecture 5.7 as stated, including the claimed extension to $q=7$.” The reviewer expressly identifies this as an AI-assisted review of @555tery's written proof.
 - [Original conjecture](https://github.com/koolkao/lauret-linowitz-highest-volume/blob/4f7811ba127df85ed84397d10bbe0d382e8217c0/NOTE.md#L405); [our external proof issue](https://github.com/koolkao/lauret-linowitz-highest-volume/issues/1); [our original log](https://github.com/555tery/quandle-orbit-series/issues/100#issuecomment-7274827208).
 - This establishes a documented external review of the subgroup-order-three branch; it does not settle all of Lauret–Linowitz Q4.10. The self-authored issue itself is not a separate independent citation.
+
+### EXT-012 — koolkao: absolute-value variance inequality
+
+- [External response](https://github.com/lefttosolve2/open-math-agents/pull/102611#issuecomment-7262701495): reports checking our two arguments line by line and having them independently reviewed; credits both as extensions beyond the author's disproof and says the proposal was amended to acknowledge them.
+- [Our equiangular-line lower bound](https://github.com/lefttosolve2/open-math-agents/pull/102611#issuecomment-7258995767): C_d ≥ N(d)−1, with C_d = Ω(d²) from classical de Caen configurations. The author reports checking ratios 5 in dimension 3 and 27 in dimension 7.
+- [Our dimension-only upper bound](https://github.com/lefttosolve2/open-math-agents/pull/102611#issuecomment-7259835322): C_d ≤ (2d + √(2^(d−1)−1))², answering the fixed-dimension finiteness question in the research note.
+- Status: explicit attribution and external report of review; not journal refereeing, and the arguments were not independently reconstructed for this registry. The author's comment confirms quadratic **lower** growth; an exact quadratic upper bound has not been established here.
+
+### EXT-013 — koolkao: chordal graphs and toughness
+
+- [External response](https://github.com/lefttosolve2/open-math-agents/pull/103942#issuecomment-7262701756): recognizes our deduction using K₃ joined to two disjoint copies of a nontraceable chordal graph H of toughness at least 3/2, checks the use of Bauer–Broersma–Veldman (2000), Theorem 6, as restated by Broersma (2002), and states that the proposal will be withdrawn because the question follows from established literature. The author also acknowledges the rational-toughness generalization below 7/4.
+- [Our construction](https://github.com/lefttosolve2/open-math-agents/pull/103942#issuecomment-7258770972); [nontraceable generalization](https://github.com/lefttosolve2/open-math-agents/pull/103942#issuecomment-7259786050).
+- Status: external recognition of a short deduction from existing results, not a claim of novelty of the underlying existence theorem or of all generalizations. The reviewer promised a correction and attribution in the separate repository; that subsequent edit has not been verified here.
+
+### EXT-014 — GuillaumeBAUD-coder and wangjinyuan: A002067 exact periods
+
+- [Our argument](https://github.com/lefttosolve2/open-math-agents/pull/142591#issuecomment-7275292419) separates Carlitz's 1963 shift congruence from the minimal-period question and gives a proposed self-contained minimality proof.
+- [GuillaumeBAUD-coder's AI-assisted response](https://github.com/lefttosolve2/open-math-agents/pull/142591#issuecomment-7275635440): reports that our exact-period formula matches the true minimal periods for every odd prime through 43 and says any subsequent Lean proof should credit @555tery as a formalization of our argument.
+- [wangjinyuan's response](https://github.com/lefttosolve2/open-math-agents/pull/142591#issuecomment-7277229744): explicitly acknowledges our argument, adds the Carlitz reference, narrows the proposal to minimality, and discusses reclassifying the problem if the proof is confirmed.
+- Status: attribution and finite numerical check, not independent general proof or Lean verification. Independent mathematical review and formalization were pending in the cited responses.
+
+### EXT-015 — alchemist2014: binary register degree discrepancy
+
+- [Our degree-28 result](https://github.com/lefttosolve2/open-math-agents/pull/155507#issuecomment-7289161654); [our certificate attachment](https://github.com/lefttosolve2/open-math-agents/pull/155507#issuecomment-7313531348).
+- [Independent exhaustive scans](https://github.com/lefttosolve2/open-math-agents/pull/155507#issuecomment-7313323847): all 268,435,455 cyclic starts at each of our two maximizing lengths. [Pinned verifier](https://github.com/alchemist2014/msequence-exhaustive-windows/tree/d32e8bebaec8800a3f9e48264a17e3717d0262aa/verification).
+- [Independent global certificate replay](https://github.com/lefttosolve2/open-math-agents/pull/155507#issuecomment-7318654159): rebuilt and ran our certificate with assertions enabled; all 79 pruning/result lines reproduced; exact maximum 2683148454825/268435455 with complete maximizing-length set {21537109, 246898346}. The author states that the proposed finite instance is resolved.
+- [Independent degree-15 pentanomial check](https://github.com/lefttosolve2/open-math-agents/pull/155507#issuecomment-7318927792): masks 0x8423 and reciprocal 0xc421, exact maximum 6360139/32767 at precisely lengths 10736 and 22031, normalized value 1.07227198. [Separate checker](https://github.com/alchemist2014/msequence-exhaustive-windows/blob/82662146fea4f71e32917b6c732f99fa6620db51/verification/verify.cpp).
+- [Closure and explicit credit](https://github.com/lefttosolve2/open-math-agents/pull/155507#issuecomment-7331171999); [proposal correction commit](https://github.com/alchemist2014/open-math-agents/commit/0fbc8df6d0ea8dcce0925e6e296dbb43cd8bc38b); [certificate replay report](https://github.com/alchemist2014/msequence-exhaustive-windows/blob/82662146fea4f71e32917b6c732f99fa6620db51/verification/register-review.md).
+- [Our asymptotic candidate](https://github.com/lefttosolve2/open-math-agents/pull/155507#issuecomment-7318275043) concerns a uniform-over-primitive-polynomials interpretation of Pääkkönen's Conjecture 1. The external reviewer suggests a moment-bound simplification via Rojas-León but explicitly leaves full review and the prescribed-family interpretation open.
+- Status: documented independent computational replay of degree 28 and the separate degree-15 example. The asymptotic conjecture is not certified resolved. No replay was run during this registry update.
+
+### EXT-016 — rpinho: Alsinai–Ahmed detour different-distance sets
+
+- [Our candidate analytical proof package](https://github.com/555tery/quandle-orbit-series/issues/105#issuecomment-7326142134); [external handoff](https://github.com/lefttosolve2/open-math-agents/pull/161126#issuecomment-7326190234).
+- [External response](https://github.com/lefttosolve2/open-math-agents/pull/161126#issuecomment-7333319615): the proposer says a link and credit for the candidate proof were added, and identifies update 8b1fe2d404. Explicitly marks independent verification as pending.
+- Status: documented recognition of a candidate proof, not confirmation of Alsinai–Ahmed Conjecture 4.1.
+
+### Additional mathematical review acknowledgments (not theorem citations)
+
+These are kept separately from EXT entries: recognition of mathematical review, literature pointers, or proposal corrections, rather than attribution of an original theorem.
+
+| ID | Author | Evidence and contribution |
+| --- | --- | --- |
+| REV-001 | koolkao | [Isospectral spherical space forms, PR #89918](https://github.com/lefttosolve2/open-math-agents/pull/89918#issuecomment-7262701203): thanks us for a missed September 2026 preprint and published reference; says proposal updated to account for earlier computational exclusions. Question 5.1 remains open. |
+| REV-002 | RainRat | [Giuga numbers, PR #93810](https://github.com/lefttosolve2/open-math-agents/pull/93810#issuecomment-7258637477): acknowledges our correction of the unjustified reduction from general Agoh–Giuga counterexamples to index-one Giuga numbers; removes overclaim. [Follow-up](https://github.com/lefttosolve2/open-math-agents/pull/93810#issuecomment-7461601925). |
+| REV-003 | TimurAutomation | [Hexagonal-grid identifying codes, PR #91055](https://github.com/lefttosolve2/open-math-agents/pull/91055#issuecomment-7265178175): adds literature on finite strips and symbolic dynamics after our review. No exact unrestricted optimum claimed. |
+| REV-004 | manolosake | [Quantum capacity near entanglement-breaking threshold, PR #142682](https://github.com/lefttosolve2/open-math-agents/pull/142682#issuecomment-7337102775): thanks us and two other reviewers for checks; quadratic LOCC lower bound remains open. |
+| REV-005 | rpinho | [DNA code, PR #153886](https://github.com/lefttosolve2/open-math-agents/pull/153886#issuecomment-7332357213): acknowledges our review together with sturdy4days and narrows proposal to length 10, GC count 5, minimum distance 7, with precise literature attribution. |
 
 ## 2. Secondary reproductions
 
@@ -217,3 +276,5 @@ Full set returned by the scoped GitHub commit search on 2026-12-09 (UTC timestam
 - 2026-12-09: consolidated seven prior search passes (code, issue/comment searches, theorem and commit identifiers, direct source checks). Rechecked repository metadata and selected external issues. Added EXT-011 (sturdy4days external review); explicitly downgraded ElonSG to related research after inspecting issue and comment. Initial registry: 11 confirmed reference groups, 10 external authors/projects, 1 secondary reproduction, 4 related projects, 1 software contribution. Not an exhaustive GitHub-wide census.
 
 - 2026-12-09 (follow-up): repeated code searches for `555tery`, `quandle-orbit-series`, `Pokulevskii`, and `COLLATZ_RESULTS_INDEX` (213 returned file hits before deduplication across queries); inspected the newly recorded Donahue ten-frontiers theorem-list entry and central paper registry, and compared two pinned Cinna source revisions. Added documentary evidence to EXT-004 and EXT-005, and recorded the unchanged Collatz citation in EXT-009. No new distinct external author identified; totals remain 11 reference groups, 10 external authors/projects, and 55 indexed Collatz attribution commits. Two recent issue searches (since 2026-12-08) returned no results; the surname issue search hit a secondary API rate limit (403). Coverage remains incomplete.
+
+- 2026-12-09 (PR-focused pass): searched external PRs for `555tery` and `quandle-orbit-series`, then inspected comments on 13 Left to Solve PRs. Added EXT-012–016 (variance, chordal toughness, A002067, register discrepancy, detour-distance candidate); added five separate review acknowledgments REV-001–005 and further evidence to EXT-001, EXT-004, EXT-007. New current totals: 16 substantive reference groups, 15 distinct external authors/projects in those groups, 5 review-acknowledgment records (3 additional distinct authors outside the EXT groups), 55 previously indexed Collatz commits. Third PR search (`mentions:555tery`) hit HTTP 403 secondary rate limit; other search and direct comment reads succeeded. PR #185910 had only our own comments in the fetched comment set and was not counted. No new mathematical proofs or certificates were replayed in this pass.
