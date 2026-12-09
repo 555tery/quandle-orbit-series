@@ -21,8 +21,7 @@ theorem poly22_le_cos (x : ℝ) (hx : 0 ≤ x) (hpi : x ≤ Real.pi) :
   have hy' : y ∈ Set.Ioo 0 x := by simpa [Set.uIoo_of_le hx] using hy
   have hdy : iteratedDeriv (22 + 1) Real.cos y = Real.sin y := by
     have h := congrFun (Real.iteratedDeriv_odd_cos 11) y
-    norm_num at h ⊢
-    exact h
+    norm_num at h ⊢ <;> exact h
   have hsin := Real.sin_nonneg_of_nonneg_of_le_pi hy'.1.le (hy'.2.le.trans hpi)
   rw [hdy, sub_zero] at hrem
   have hnonneg : 0 ≤ Real.cos x -
@@ -38,93 +37,71 @@ theorem poly22_le_cos (x : ℝ) (hx : 0 ≤ x) (hpi : x ≤ Real.pi) :
   have d0 : iteratedDeriv 0 Real.cos 0 = (1 : ℝ) := by
     simp
   have d1 : iteratedDeriv 1 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 0) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 0 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d2 : iteratedDeriv 2 Real.cos 0 = (-1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 1) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d3 : iteratedDeriv 3 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 1) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 1 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d4 : iteratedDeriv 4 Real.cos 0 = (1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 2) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 2) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d5 : iteratedDeriv 5 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 2) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 2 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d6 : iteratedDeriv 6 Real.cos 0 = (-1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 3) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 3) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d7 : iteratedDeriv 7 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 3) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 3 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d8 : iteratedDeriv 8 Real.cos 0 = (1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 4) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 4) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d9 : iteratedDeriv 9 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 4) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 4 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d10 : iteratedDeriv 10 Real.cos 0 = (-1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 5) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 5) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d11 : iteratedDeriv 11 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 5) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 5 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d12 : iteratedDeriv 12 Real.cos 0 = (1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 6) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 6) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d13 : iteratedDeriv 13 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 6) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 6 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d14 : iteratedDeriv 14 Real.cos 0 = (-1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 7) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 7) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d15 : iteratedDeriv 15 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 7) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 7 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d16 : iteratedDeriv 16 Real.cos 0 = (1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 8) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 8) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d17 : iteratedDeriv 17 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 8) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 8 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d18 : iteratedDeriv 18 Real.cos 0 = (-1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 9) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 9) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d19 : iteratedDeriv 19 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 9) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 9 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d20 : iteratedDeriv 20 Real.cos 0 = (1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 10) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 10) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d21 : iteratedDeriv 21 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 10) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 10 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d22 : iteratedDeriv 22 Real.cos 0 = (-1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 11) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 11) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have heq : taylorWithinEval Real.cos 22 (Set.uIcc 0 x) 0 x = poly22 x := by
     rw [taylor_within_apply]
     simp only [hwithin, sub_zero, smul_eq_mul, Finset.sum_range_succ,
@@ -152,8 +129,7 @@ theorem poly38_le_cos (x : ℝ) (hx : 0 ≤ x) (hpi : x ≤ Real.pi) :
   have hy' : y ∈ Set.Ioo 0 x := by simpa [Set.uIoo_of_le hx] using hy
   have hdy : iteratedDeriv (38 + 1) Real.cos y = Real.sin y := by
     have h := congrFun (Real.iteratedDeriv_odd_cos 19) y
-    norm_num at h ⊢
-    exact h
+    norm_num at h ⊢ <;> exact h
   have hsin := Real.sin_nonneg_of_nonneg_of_le_pi hy'.1.le (hy'.2.le.trans hpi)
   rw [hdy, sub_zero] at hrem
   have hnonneg : 0 ≤ Real.cos x -
@@ -169,157 +145,119 @@ theorem poly38_le_cos (x : ℝ) (hx : 0 ≤ x) (hpi : x ≤ Real.pi) :
   have d0 : iteratedDeriv 0 Real.cos 0 = (1 : ℝ) := by
     simp
   have d1 : iteratedDeriv 1 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 0) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 0 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d2 : iteratedDeriv 2 Real.cos 0 = (-1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 1) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d3 : iteratedDeriv 3 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 1) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 1 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d4 : iteratedDeriv 4 Real.cos 0 = (1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 2) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 2) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d5 : iteratedDeriv 5 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 2) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 2 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d6 : iteratedDeriv 6 Real.cos 0 = (-1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 3) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 3) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d7 : iteratedDeriv 7 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 3) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 3 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d8 : iteratedDeriv 8 Real.cos 0 = (1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 4) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 4) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d9 : iteratedDeriv 9 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 4) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 4 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d10 : iteratedDeriv 10 Real.cos 0 = (-1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 5) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 5) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d11 : iteratedDeriv 11 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 5) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 5 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d12 : iteratedDeriv 12 Real.cos 0 = (1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 6) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 6) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d13 : iteratedDeriv 13 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 6) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 6 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d14 : iteratedDeriv 14 Real.cos 0 = (-1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 7) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 7) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d15 : iteratedDeriv 15 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 7) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 7 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d16 : iteratedDeriv 16 Real.cos 0 = (1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 8) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 8) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d17 : iteratedDeriv 17 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 8) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 8 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d18 : iteratedDeriv 18 Real.cos 0 = (-1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 9) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 9) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d19 : iteratedDeriv 19 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 9) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 9 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d20 : iteratedDeriv 20 Real.cos 0 = (1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 10) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 10) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d21 : iteratedDeriv 21 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 10) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 10 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d22 : iteratedDeriv 22 Real.cos 0 = (-1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 11) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 11) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d23 : iteratedDeriv 23 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 11) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 11 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d24 : iteratedDeriv 24 Real.cos 0 = (1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 12) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 12) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d25 : iteratedDeriv 25 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 12) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 12 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d26 : iteratedDeriv 26 Real.cos 0 = (-1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 13) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 13) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d27 : iteratedDeriv 27 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 13) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 13 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d28 : iteratedDeriv 28 Real.cos 0 = (1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 14) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 14) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d29 : iteratedDeriv 29 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 14) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 14 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d30 : iteratedDeriv 30 Real.cos 0 = (-1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 15) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 15) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d31 : iteratedDeriv 31 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 15) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 15 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d32 : iteratedDeriv 32 Real.cos 0 = (1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 16) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 16) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d33 : iteratedDeriv 33 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 16) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 16 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d34 : iteratedDeriv 34 Real.cos 0 = (-1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 17) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 17) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d35 : iteratedDeriv 35 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 17) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 17 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d36 : iteratedDeriv 36 Real.cos 0 = (1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 18) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 18) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have d37 : iteratedDeriv 37 Real.cos 0 = (0 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_odd_cos 18) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 18 + 1) Real.cos 0 = _
+    rw [Real.iteratedDeriv_odd_cos] <;> norm_num
   have d38 : iteratedDeriv 38 Real.cos 0 = (-1 : ℝ) := by
-    have h := congrFun (Real.iteratedDeriv_even_cos 19) (0 : ℝ)
-    norm_num at h
-    exact h
+    change iteratedDeriv (2 * 19) Real.cos 0 = _
+    rw [Real.iteratedDeriv_even_cos] <;> norm_num
   have heq : taylorWithinEval Real.cos 38 (Set.uIcc 0 x) 0 x = poly38 x := by
     rw [taylor_within_apply]
     simp only [hwithin, sub_zero, smul_eq_mul, Finset.sum_range_succ,
@@ -346,9 +284,13 @@ theorem rat38_sound (a c : ℚ) (ha : 0 ≤ a)
     (hc : c ≤ poly38 a) : (c : ℝ) ≤ Real.cos (a : ℝ) := by
   have h1 : (0 : ℝ) ≤ (a : ℝ) := by exact_mod_cast ha
   have h2 : (a : ℝ) ≤ (314159265358979323846 / 100000000000000000000 : ℝ) := by
-    exact_mod_cast hpi
+    have h' : (a : ℝ) ≤ ((314159265358979323846 / 100000000000000000000 : ℚ) : ℝ) := by
+      exact_mod_cast hpi
+    norm_num at h' ⊢
+    exact h'
   have h3 : (c : ℝ) ≤ (poly38 a : ℚ) := by exact_mod_cast hc
   rw [poly38_cast] at h3
-  exact h3.trans (poly38_le_cos _ h1 (h2.trans Real.pi_gt_d20.le))
+  have hpi' : (a : ℝ) ≤ Real.pi := by linarith [Real.pi_gt_d20]
+  exact h3.trans (poly38_le_cos _ h1 hpi')
 
 end CirclePacking21.Cosine
