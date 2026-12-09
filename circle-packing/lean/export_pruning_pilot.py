@@ -1,0 +1,133 @@
+"""Exact event trace for archived propagation class 10+11, batch row 0.
+Run with extracted n21_phase directory and output JSON path.
+The second pass interprets the events and validates every proposed cut.
+The Lean geometric obligations are not discharged by this Python replay.
+"""
+import numpy as np, json, hashlib, sys
+from pathlib import Path
+from collections import Counter
+from fractions import Fraction as F
+import math
+root=Path(sys.argv[1]);z=np.load(root/'bounds.npz');H=list(map(int,z['H']));D=[list(map(int,r)) for r in z['D']];A=int(z['alpha']);P=int(z['pair_min']);M=list(map(int,z['moment']));T=628318531;N=len(H)-1
+oldQ=F('4.2523174750')-4/F('4.2523174750')
+R=[math.ceil(F(x)*N/oldQ) for x in ('0','1','1.1547','1.4142','1.7013','2','2','2.3047','2.6131','2.8130','2.9238','3.0296','3.2360','3.3284')]
+batch=np.load(root/'batch_10_11_3000.npz'); c=list(map(int,batch['compositions'][0]));k=len(c);m=sum(c)
+C=[[sum(c[(i+t)%k] for t in range((j-i)%k)) for j in range(k)] for i in range(k)]
+def matrix(l,u):
+ w=[[0]*k for _ in range(k)]
+ for i in range(k):
+  for j in range(k):
+   if i==j:continue
+   d=min(D[l[i]][l[j]],D[l[i]][u[j]],D[u[i]][l[j]],D[u[i]][u[j]])
+   if C[i][j]:d=max(d,H[l[i]]+H[l[j]]+(C[i][j]-1)*A)
+   w[i][j]=d-(T if j<i else 0)
+ return w
+def closed(w):
+ for s in range(k):
+  for i in range(k):
+   for j in range(k):w[i][j]=max(w[i][j],w[i][s]+w[s][j])
+   if w[i][i]>0:return False
+ return True
+def base_bad(l,u):
+ if any(a>b for a,b in zip(l,u)):return ['empty',next(i for i in range(k) if l[i]>u[i])]
+ if m*A>T:return ['outer']
+ ids=sorted(range(k),key=lambda i:u[i]);s=0
+ for j,i in enumerate(ids):
+  s+=u[i]**2
+  if u[i]<R[j]:return ['radius',ids[:j+1]]
+  if s<M[j+1]:return ['moment',ids[:j+1]]
+ if u[ids[0]]+u[ids[1]]<P:return ['triangle',*ids[:2]]
+ for i in range(k):
+  if 2*H[l[i]]+(m-1)*A>T:return ['wall',i]
+ return None
+def limits(l,u):
+ w=matrix(l,u)
+ if sum(w[i][(i+1)%k] for i in range(k))>0:return None
+ if not closed(w):return None
+ upper=[[0]*k for _ in range(k)];hu=[(T-(m-1)*A)//2]*k;why=[['full',i] for i in range(k)]
+ for i in range(k):
+  for step in range(1,k):
+   j=(i+step)%k;up=-w[j][i]+(T if j<i else 0)
+   upper[i][j]=min(up,T-w[i][j]-(T if j<i else 0))
+   if C[i][j]:
+    for a,b in ((i,j),(j,i)):
+     h=up-(C[i][j]-1)*A-H[l[b]]
+     if h<hu[a]:hu[a]=h;why[a]=['chain',i,j,a,b]
+ return w,upper,hu,why
+def half_bad(i,a,b,l,u,par,lim):
+ w,upper,hu,why=lim
+ if H[a]>hu[i]:return ['halfwall',i,why[i],*par]
+ for j in range(k):
+  if j==i:continue
+  if b+u[j]<P:return ['triangle',i,j]
+  if min(D[a][l[j]],D[a][u[j]],D[b][l[j]],D[b][u[j]])>upper[i][j]:return ['halfpair',i,j,*par]
+ return None
+E=[];stats=Counter();cap=N
+while cap>0 and 2*H[cap-1]+(m-1)*A>T:cap-=1
+assert cap==N
+def search(l,u):
+ stats['nodes']+=1
+ for _ in range(3):
+  for i in range(k):
+   j=min((j for j in range(k) if j!=i),key=lambda j:u[j]);v=P-1-u[j]
+   if v>l[i]:E.append(['tighten',i,v,j]);l[i]=v
+  bad=base_bad(l,u)
+  if bad and bad[0]=='empty':E.append(['reject',bad]);return
+  for i in range(k):
+   if u[i]>0 and all(l[j]>=P for j in range(k) if j!=i):
+    E.append(['origin',i]);l[i]=u[i]=0;break
+  bad=base_bad(l,u)
+  if bad:E.append(['reject',bad]);return
+  par=[l[:],u[:]];lim=limits(*par)
+  if lim is None:E.append(['reject',['cycle']]);return
+  stats['closures']+=1;change=False
+  for i in range(k):
+   if u[i]-l[i]<=1:continue
+   mid=(l[i]+u[i])//2
+   a=half_bad(i,l[i],mid,l,u,par,lim);b=half_bad(i,mid,u[i],l,u,par,lim)
+   if a and b:
+    E.append(['split',i,mid]);E.append(['reject',a]);E.append(['reject',b]);return
+   if a:E.append(['shaveLo',i,mid,a]);l[i]=mid;change=True;stats['shaves']+=1
+   elif b:E.append(['shaveHi',i,mid,b]);u[i]=mid;change=True;stats['shaves']+=1
+  if not change:break
+ i=max(range(k),key=lambda i:u[i]-l[i]);assert u[i]-l[i]>1,'unresolved terminal'
+ mid=(l[i]+u[i])//2;E.append(['split',i,mid]);v=u[:];v[i]=mid;w=l[:];w[i]=mid
+ search(l[:],v);search(w,u[:])
+search([0]*k,[N]*k)
+it=iter(E);counts=Counter();cache={}
+def subbox(l,u,a,b):return all(x<=y<=z<=w for x,y,z,w in zip(a,l,u,b))
+def reject(l,u,r):
+ kind,*args=r
+ if kind=='empty':return l[args[0]]>u[args[0]]
+ if kind=='outer':return m*A>T
+ if kind=='triangle':i,j=args;return i!=j and u[i]+u[j]<P
+ if kind=='radius':ids=args[0];return len(set(ids))==len(ids) and all(u[i]<R[len(ids)-1] for i in ids)
+ if kind=='moment':ids=args[0];return len(set(ids))==len(ids) and sum(u[i]**2 for i in ids)<M[len(ids)]
+ if kind=='wall':return 2*H[l[args[0]]]+(m-1)*A>T
+ if kind=='cycle':return not closed(matrix(l,u))
+ if kind in ('halfwall','halfpair'):
+  i,reason,pl,pu=args;assert subbox(l,u,pl,pu)
+  key=tuple(pl+pu)
+  if key not in cache:cache[key]=limits(pl,pu)
+  W,up,hu,why=cache[key]
+  if kind=='halfwall':
+   if reason[0]=='full':return H[l[i]]>(T-(m-1)*A)//2
+   _,a,b,x,y=reason
+   assert x==i and {x,y}=={a,b} and C[a][b]>0
+   return H[l[i]]>-W[b][a]+(T if b<a else 0)-(C[a][b]-1)*A-H[pl[y]]
+  j=reason;return min(D[l[i]][l[j]],D[l[i]][u[j]],D[u[i]][l[j]],D[u[i]][u[j]])>min(-W[j][i]+(T if j<i else 0),T-W[i][j]-(T if j<i else 0))
+ raise ValueError(r)
+def verify(l,u):
+ e=next(it);kind,*args=e;counts[kind]+=1
+ if kind=='reject':assert reject(l,u,args[0]),(l,u,e);counts['reason_'+args[0][0]]+=1;return
+ if kind=='split':i,mid=args;v=u[:];v[i]=mid;w=l[:];w[i]=mid;verify(l[:],v);verify(w,u[:]);return
+ if kind=='tighten':i,cut,j=args;assert i!=j and cut<=P-1-u[j];l[i]=cut
+ elif kind=='origin':i=args[0];assert all(l[j]>=P for j in range(k) if i!=j);l[i]=u[i]=0
+ elif kind=='shaveLo':i,cut,r=args;v=u[:];v[i]=cut;assert reject(l,v,r);l[i]=cut;counts['reason_'+r[0]]+=1
+ elif kind=='shaveHi':i,cut,r=args;v=l[:];v[i]=cut;assert reject(v,u,r);u[i]=cut;counts['reason_'+r[0]]+=1
+ else:raise ValueError(e)
+ verify(l,u)
+verify([0]*k,[N]*k);assert next(it,None) is None
+out={'c':c,'grid':N,'scale':10**8,'alpha':A,'tau':T,'pair_min':P,'moment':M,'rad_grid':R,'trace':E,'counts':dict(counts),'stats':dict(stats)}
+p=Path(sys.argv[2]);p.write_text(json.dumps(out,separators=(',',':'))+'\n')
+print('archived',batch['results'][0].tolist(),'replay',dict(stats),'events',len(E),'counts',dict(counts),'sha256',hashlib.sha256(p.read_bytes()).hexdigest())
