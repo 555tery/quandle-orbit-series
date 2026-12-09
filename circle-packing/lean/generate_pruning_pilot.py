@@ -130,21 +130,32 @@ def generate(root,trace,out):
     # Sparse numerical table: all queried entries are kept, others are
     # conservatively zero. Geometric certification of entries is separate.
     arr=lambda a:'#['+','.join(map(str,a))+']'
-    hs=arr([H[i] if i in usedH else 0 for i in range(N+1)])
-    ds=arr([arr([D[i][j] if (i,j) in usedD else 0 for j in range(N+1)]) for i in range(N+1)])
+    hs='['+','.join(f'({i},{H[i]})' for i in sorted(usedH))+']'
+    ds='['+','.join(f'(({i},{j}),{D[i][j]})' for i,j in sorted(usedD))+']'
+    def check_rows(name, predicate, count):
+        cases=' | '.join(['rfl']*count)
+        return (f'theorem {name}_valid : ∀ e ∈ {name}, CirclePacking21.CoarseTable.{predicate} {N} e := by\n'
+                f'  intro e he\n  simp only [{name},List.mem_cons,List.not_mem_nil,or_false] at he\n'
+                f'  rcases he with {cases} <;>\n'
+                f'    norm_num [CirclePacking21.CoarseTable.{predicate},CirclePacking21.CoarseTable.radius,'
+                'CirclePacking21.CoarseTable.angle,CirclePacking21.Table.validAngle,'
+                'CirclePacking21.Table.q,CirclePacking21.Table.B,CirclePacking21.Cosine.poly38]\n')
+    rows_proofs=check_rows('hs','wallOK',len(usedH))+check_rows('ds','pairOK',len(usedD))
     source=f"""import CirclePacking21ReplayRules
+import CirclePacking21CoarseTable
 open CirclePacking21.Global CirclePacking21.ReplayRules
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 namespace CirclePacking21.PruningPilot
-def hs : Array ℤ := {hs}
-def ds : Array (Array ℤ) := {ds}
+def hs : CirclePacking21.Table.HTable := {hs}
+def ds : CirclePacking21.Table.DTable := {ds}
+{rows_proofs}
 def counts : Fin {n} → Fin {n} → ℕ := ![{','.join(vec(row) for row in C)}]
 def radGrid : Array ℤ := {arr([0]+data['rad_grid'])}
 def moments : Array ℤ := {arr(data['moment'])}
 def params : Params {n} := {{
-  H := fun i => hs[i.toNat]?.getD 0
-  D := fun i j => (ds[i.toNat]?.getD #[])[j.toNat]?.getD 0
+  H := CirclePacking21.CoarseTable.H hs
+  D := CirclePacking21.CoarseTable.D ds
   C := counts
   alpha := {A}
   tau := {T}
@@ -159,6 +170,8 @@ theorem checked : CirclePacking21.Replay.verify (check params) (originOK params)
 theorem excluded (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P) :
     ¬ CirclePacking21.Replay.HasPoint P root :=
   exclusion params P h tree root checked
+#print axioms hs_valid
+#print axioms ds_valid
 #print axioms checked
 #print axioms excluded
 end CirclePacking21.PruningPilot
