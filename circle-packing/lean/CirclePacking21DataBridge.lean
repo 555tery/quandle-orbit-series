@@ -6,6 +6,8 @@ real matrix inequalities. The remaining identification is J0 = J c
 and F0 = F c, i.e. correspondence of the two residual formulas. -/
 namespace CirclePacking21.DataBridge
 
+noncomputable section
+
 open CirclePacking21.MatrixBounds CirclePacking21.LocalVector
 open Matrix
 open scoped BigOperators
@@ -34,7 +36,12 @@ theorem sum37_eq (g : ℕ → ℤ) : Data.sum37 g = ∑ i : I, g i.val :=
   sumRange_eq 37 g
 
 theorem absZ_cast (z : ℤ) : (Data.absZ z : ℝ) = |(z : ℝ)| := by
-  cases z <;> simp [Data.absZ]
+  cases z with
+  | ofNat n => simp [Data.absZ]
+  | negSucc n =>
+    simp [Data.absZ]
+    rw [abs_of_nonpos (by linarith [Nat.cast_nonneg (α := ℝ) n])]
+    ring
 
 theorem sum_scaled (g : ℕ → ℤ) (d : ℝ) (hd : 0 < d) :
     (∑ i : I, |(g i.val : ℝ)/d|) =
@@ -87,7 +94,7 @@ theorem MJ_defect (i k : I) :
     simp [he]
     field_simp [Dpos.ne',MDpos.ne']
   · have he : i ≠ k := fun h' => h (congrArg Fin.val h')
-    simp [h,he]
+    simp [h,he,neg_div]
 
 theorem JM_defect (i k : I) :
     (1-J0*M) i k = (Data.errJM i.val k.val : ℝ)/
@@ -100,7 +107,7 @@ theorem JM_defect (i k : I) :
     simp [he]
     field_simp [Dpos.ne',MDpos.ne']
   · have he : i ≠ k := fun h' => h (congrArg Fin.val h')
-    simp [h,he]
+    simp [h,he,neg_div]
 
 theorem left_bound (i : I) : (∑ k : I, |(1-M*J0) i k|) ≤ 9/10^13 := by
   simp_rw [MJ_defect]
@@ -125,7 +132,8 @@ theorem residual_product (i : I) :
   rw [sum37_eq,Int.cast_sum,Finset.sum_div]
   apply Finset.sum_congr rfl
   intro k _
-  simp only [M,F0,Int.cast_mul]
+  change ((Data.m i.val k.val : ℝ)/(Data.MD : ℝ))*F0 k = _
+  simp only [F0,Int.cast_mul]
   rw [div_mul_div_comm]
 
 theorem residual_bound : ‖M *ᵥ F0‖ ≤ 424/10^21 := by
@@ -177,6 +185,22 @@ theorem basis_scaled (p : Fin 19) (a : Fin 2) (k : I) :
   rw [← index_match]
   split <;> simp
 
+theorem coord_scaled0 (p : Fin 19) :
+    coord c p 0 = (Data.coord p.val 0 : ℝ)/(Data.D : ℝ) := by
+  simpa using coord_scaled p 0
+
+theorem coord_scaled1 (p : Fin 19) :
+    coord c p 1 = (Data.coord p.val 1 : ℝ)/(Data.D : ℝ) := by
+  simpa using coord_scaled p 1
+
+theorem basis_scaled0 (p : Fin 19) (k : I) :
+    (Data.basis p.val 0 k.val : ℝ) = LocalMatrix.basis p 0 k := by
+  simpa using basis_scaled p 0 k
+
+theorem basis_scaled1 (p : Fin 19) (k : I) :
+    (Data.basis p.val 1 k.val : ℝ) = LocalMatrix.basis p 1 k := by
+  simpa using basis_scaled p 1 k
+
 theorem pair_indices (i : Fin 26) :
     Data.pairs.getD i.val (0,0) =
       ((contacts i).1.val,(contacts i).2.val) := by
@@ -197,11 +221,11 @@ theorem F_identified : F0 = F c := by
   funext i
   by_cases h : i.val < 26
   · have hp := pair_indices ⟨i.val,h⟩
-    simp only [F0,Data.f,if_pos h,hp,F,residual,dif_pos h,gap,decode,coord_scaled]
+    simp only [F0,Data.f,if_pos h,hp,F,residual,dif_pos h,gap,decode,coord_scaled0,coord_scaled1]
     push_cast
     field_simp [Dpos.ne'] <;> ring
   · have hwall : (wallIndex i).val = i.val-26+8 := rfl
-    simp only [F0,Data.f,if_neg h,F,residual,dif_neg h,normSq,decode,coord_scaled,
+    simp only [F0,Data.f,if_neg h,F,residual,dif_neg h,normSq,decode,coord_scaled0,coord_scaled1,
       hwall,b_scaled]
     push_cast
     field_simp [Dpos.ne'] <;> ring
@@ -210,14 +234,12 @@ theorem J_identified : J0 = LocalMatrix.J c := by
   ext i k
   by_cases h : i.val < 26
   · have hp := pair_indices ⟨i.val,h⟩
-    simp only [J0,Data.j,if_pos h,hp,LocalMatrix.J,dif_pos h,coord_scaled]
-    push_cast
-    simp only [basis_scaled]
+    simp only [J0,Data.j,if_pos h,hp,LocalMatrix.J,dif_pos h,coord_scaled0,coord_scaled1]
+    simp only [Int.cast_add,Int.cast_sub,Int.cast_mul,Int.cast_ofNat,basis_scaled0,basis_scaled1]
     field_simp [Dpos.ne'] <;> ring
   · have hwall : (wallIndex i).val = i.val-26+8 := rfl
-    simp only [J0,Data.j,if_neg h,LocalMatrix.J,dif_neg h,coord_scaled,hwall,b_scaled]
-    push_cast
-    simp only [basis_scaled,wall_scaled]
+    simp only [J0,Data.j,if_neg h,LocalMatrix.J,dif_neg h,coord_scaled0,coord_scaled1,hwall,b_scaled]
+    simp only [Int.cast_add,Int.cast_sub,Int.cast_mul,Int.cast_ofNat,basis_scaled0,basis_scaled1,wall_scaled]
     field_simp [Dpos.ne'] <;> ring
 
 theorem root_exists_unique :
@@ -251,5 +273,7 @@ theorem root_radius_interval (z : V) (hz : z ∈ Metric.closedBall c (1/10^18)) 
   rw [hD] at hd h1 h2
   obtain ⟨hl,hu⟩ := abs_le.mp hd
   constructor <;> linarith
+
+end
 
 end CirclePacking21.DataBridge
