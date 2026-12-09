@@ -1,5 +1,5 @@
 name = "CirclePacking21"
-defaultTargets = ["CirclePacking21", "CirclePacking21Data", "CirclePacking21Upper", "CirclePacking21Global", "CirclePacking21Root", "CirclePacking21Angle", "CirclePacking21OriginalUpper", "CirclePacking21Geometry", "CirclePacking21MatrixBounds", "CirclePacking21Pilot", "CirclePacking21Cosine", "CirclePacking21Trace", "CirclePacking21Table", "CirclePacking21TablePilot", "CirclePacking21Chunk", "CirclePacking21Polar", "CirclePacking21PolarPilot", "CirclePacking21AngularLocalization", "CirclePacking21ChunkSmoke", "CirclePacking21TrigError", "CirclePacking21CartesianLocalization", "CirclePacking21LocalVector", "CirclePacking21LocalMatrix", "CirclePacking21DataBridge", "CirclePacking21LocalOptimality"]
+defaultTargets = ["CirclePacking21", "CirclePacking21Data", "CirclePacking21Upper", "CirclePacking21Global", "CirclePacking21Root", "CirclePacking21Angle", "CirclePacking21OriginalUpper", "CirclePacking21Geometry", "CirclePacking21MatrixBounds", "CirclePacking21Pilot", "CirclePacking21Cosine", "CirclePacking21Trace", "CirclePacking21Table", "CirclePacking21TablePilot", "CirclePacking21Chunk", "CirclePacking21Polar", "CirclePacking21PolarPilot", "CirclePacking21AngularLocalization", "CirclePacking21ChunkSmoke", "CirclePacking21TrigError", "CirclePacking21CartesianLocalization", "CirclePacking21LocalVector", "CirclePacking21LocalMatrix", "CirclePacking21DataBridge", "CirclePacking21LocalOptimality", "CirclePacking21RootPacking"]
 
 [[require]]
 name = "LeapsInBounds"
@@ -81,3 +81,6 @@ name = "CirclePacking21DataBridge"
 
 [[lean_lib]]
 name = "CirclePacking21LocalOptimality"
+
+[[lean_lib]]
+name = "CirclePacking21RootPacking"
