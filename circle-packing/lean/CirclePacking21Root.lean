@@ -26,7 +26,7 @@ theorem closedBall_fixedPoint {V : Type*} [MetricSpace V] [CompleteSpace V]
     have h1 := hlip u x hu hx
     have h2 := dist_triangle (T u) (T x) x
     have hu' := Metric.mem_closedBall.mp hu
-    have h3 := mul_le_mul_of_nonneg_left hu' NNReal.coe_nonneg K
+    have h3 := mul_le_mul_of_nonneg_left hu' (show 0 ≤ (K : ℝ) by positivity)
     apply Metric.mem_closedBall.mpr
     linarith
   have hcontract : ContractingWith K (hmaps.restrict T _ _) := by
