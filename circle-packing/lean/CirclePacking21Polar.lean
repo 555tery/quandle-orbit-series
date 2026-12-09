@@ -117,7 +117,7 @@ structure WallChain (r s gap : ℝ) (n : ℕ) where
   sum_le : first+last+(∑ i, middle i) ≤ gap
 
 noncomputable def arc (t : Fin 7 → ℝ) (i j : Fin 7) : ℝ :=
-  t j - t i + (if j<i then 2*Real.pi else 0)
+  t j - t i + (if j < i then 2*Real.pi else 0)
 
 def nSteps (i j : Fin 7) : ℕ := (arcCount i j-1).toNat
 
@@ -218,7 +218,7 @@ theorem bridge (ha : validAngle B B (angle alpha)) : Bridge Feasible := by
   obtain ⟨hr,t,ht⟩ := hp
   refine ⟨fun i => scale*t i, ?_⟩
   intro i j
-  by_cases hij : i=j
+  by_cases hij : i = j
   · subst j
     simp [weights]
   · obtain ⟨hgap,hsep,⟨c⟩⟩ := ht i j hij
@@ -243,7 +243,7 @@ theorem bridge (ha : validAngle B B (angle alpha)) : Bridge Feasible := by
       exact tau16
     unfold weights
     rw [if_neg hij]
-    by_cases hw : j<i
+    by_cases hw : j < i
     · rw [if_pos hw]
       push_cast
       rw [arc,if_pos hw] at hmax

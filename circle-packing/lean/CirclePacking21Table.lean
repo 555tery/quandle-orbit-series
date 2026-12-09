@@ -112,9 +112,9 @@ def pairMin (d : DTable) (b : Box 7) (i j : Fin 7) : ℤ :=
       (min (D d (hi b i) (lo b j)) (D d (hi b i) (hi b j)))
 
 def weights (h : HTable) (d : DTable) (b : Box 7) : Weights 7 :=
-  fun i j => if i=j then 0 else
+  fun i j => if i = j then 0 else
     max (pairMin d b i j) (H h (lo b i)+H h (lo b j)+(arcCount i j-1)*alpha)
-      - (if j<i then tau else 0)
+      - (if j < i then tau else 0)
 
 /-- For an actual radial box, each checked corner entry supplies the
 necessary angular inequality. This does not yet identify the cyclic
