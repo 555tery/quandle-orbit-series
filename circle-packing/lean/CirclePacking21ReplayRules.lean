@@ -1,0 +1,260 @@
+import CirclePacking21Replay
+import CirclePacking21Trace
+
+/-! Concrete rule dispatch for the archived integer-grid search. A
+certificate names the discarded region and its reason, never a success
+counter. A parent graph bound can be supplied as a checked path. -/
+namespace CirclePacking21.ReplayRules
+
+open CirclePacking21.Global CirclePacking21.Propagation CirclePacking21.Replay
+open scoped BigOperators
+
+structure Params (n : ℕ) where
+  H : ℤ → ℤ
+  D : ℤ → ℤ → ℤ
+  C : Fin n → Fin n → ℕ
+  alpha : ℤ
+  tau : ℤ
+  pairMin : ℤ
+  m : ℕ
+  radGrid : ℕ → ℤ
+  moment : ℕ → ℤ
+
+def pairLower {n : ℕ} (p : Params n) (b : Box n) (i j : Fin n) : ℤ :=
+  min (min (p.D (b.lo i) (b.lo j)) (p.D (b.lo i) (b.hi j)))
+      (min (p.D (b.hi i) (b.lo j)) (p.D (b.hi i) (b.hi j)))
+
+def weights {n : ℕ} (p : Params n) (b : Box n) : Weights n := fun i j =>
+  if i = j then 0 else
+    CirclePacking21.Geometry.arcWeight (pairLower p b i j)
+      (p.H (b.lo i)) (p.H (b.lo j)) p.alpha p.tau
+      (p.C i j) (decide (j < i))
+
+def Subbox {n : ℕ} (child parent : Box n) : Prop :=
+  ∀ i, parent.lo i ≤ child.lo i ∧ child.hi i ≤ parent.hi i
+
+instance {n : ℕ} (b c : Box n) : Decidable (Subbox b c) := by
+  unfold Subbox
+  infer_instance
+
+theorem subbox_sound {n : ℕ} (b c : Box n) (x : Fin n → ℝ)
+    (h : Subbox b c) (hx : InBox b x) : InBox c x := by
+  intro i
+  exact ⟨(show (c.lo i:ℝ) ≤ b.lo i by exact_mod_cast (h i).1).trans (hx i).1,
+    (hx i).2.trans (show (b.hi i:ℝ) ≤ c.hi i by exact_mod_cast (h i).2)⟩
+
+noncomputable def arc {n : ℕ} (t : Fin n → ℝ) (T : ℝ) (i j : Fin n) : ℝ :=
+  t j-t i+(if j < i then T else 0)
+
+/-- Exact interface to the original geometric and rounding lemmas.
+It is a hypothesis of the checker soundness theorem, not an axiom.
+A common t and wall-angle vector v must serve every subbox of x. -/
+structure Necessary {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop) : Prop where
+  nonneg : ∀ x, P x → ∀ i, 0 ≤ x i
+  triangle : ∀ x, P x → ∀ i j, i ≠ j →
+    ((p.pairMin-1:ℤ):ℝ) < x i+x j
+  prefixRadius : ∀ x, P x → ∀ s : Finset (Fin n), s.Nonempty →
+    ∃ i ∈ s, ((p.radGrid s.card-1:ℤ):ℝ) < x i
+  prefixMoment : ∀ x, P x → ∀ s : Finset (Fin n),
+    ((p.moment s.card-1:ℤ):ℝ) < ∑ i ∈ s, (x i)^2
+  origin : ∀ x, P x → ∀ i, (∀ j, j ≠ i → (p.pairMin:ℝ) ≤ x j) →
+    P (Function.update x i 0)
+  angles : ∀ x, P x → ∃ t v : Fin n → ℝ, ∃ T : ℝ,
+    T ≤ (p.tau:ℝ) ∧ (p.m:ℝ)*(p.alpha:ℝ) ≤ T ∧
+    (∀ i, 2*v i+((p.m-1:ℕ):ℝ)*(p.alpha:ℝ) ≤ T) ∧
+    (∀ i j, i ≠ j → p.C i j ≠ 0 →
+      v i+v j+((p.C i j-1:ℕ):ℝ)*(p.alpha:ℝ) ≤ arc t T i j) ∧
+    (∀ b, InBox b x →
+      Respects (weights p b) t ∧
+      (∀ i, (p.H (b.lo i):ℝ) ≤ v i) ∧
+      (∀ i j, i ≠ j →
+        (pairLower p b i j:ℝ) ≤ arc t T i j ∧
+        (pairLower p b i j:ℝ) ≤ T-arc t T i j))
+
+inductive Rule (n : ℕ) where
+  | empty (i : Fin n)
+  | triangle (i j : Fin n)
+  | prefixRadius (s : Finset (Fin n))
+  | prefixMoment (s : Finset (Fin n))
+  | outer
+  | wall (i : Fin n)
+  | cycle (a : Fin n) (path : List (Fin n))
+  | halfPair (parent : Box n) (i j : Fin n)
+      (forward : Bool) (path : List (Fin n))
+  | halfWall (parent : Box n) (i j : Fin n) (first : Bool)
+      (path : List (Fin n))
+
+/-- The path from j to i certifies an upper bound on the oriented arc.
+The path from i to j certifies an upper bound on its complement. -/
+def upperPath {n : ℕ} (p : Params n) (b : Box n)
+    (i j : Fin n) (path : List (Fin n)) : ℤ :=
+  -CirclePacking21.Trace.weight (weights p b) j path+wrap i j p.tau
+
+def compPath {n : ℕ} (p : Params n) (b : Box n)
+    (i j : Fin n) (path : List (Fin n)) : ℤ :=
+  p.tau-CirclePacking21.Trace.weight (weights p b) i path-wrap i j p.tau
+
+def check {n : ℕ} (p : Params n) (b : Box n) : Rule n → Bool
+  | .empty i => decide (b.hi i < b.lo i)
+  | .triangle i j => decide (i ≠ j ∧ b.hi i+b.hi j < p.pairMin)
+  | .prefixRadius s => decide (s.Nonempty ∧ ∀ i ∈ s, b.hi i < p.radGrid s.card)
+  | .prefixMoment s => decide ((∑ i ∈ s, (b.hi i)^2) < p.moment s.card)
+  | .outer => decide ((p.m:ℤ)*p.alpha > p.tau)
+  | .wall i => decide (2*p.H (b.lo i)+((p.m-1:ℕ):ℤ)*p.alpha > p.tau)
+  | .cycle a path => CirclePacking21.Trace.cycleOK (weights p b) a path
+  | .halfPair par i j f path => decide (Subbox b par ∧ i ≠ j ∧
+      (if f then CirclePacking21.Trace.endpoint j path = i ∧
+        upperPath p par i j path < pairLower p b i j
+      else CirclePacking21.Trace.endpoint i path = j ∧
+        compPath p par i j path < pairLower p b i j))
+  | .halfWall par i j f path => decide (Subbox b par ∧ i ≠ j ∧
+      p.C i j ≠ 0 ∧ CirclePacking21.Trace.endpoint j path = i ∧
+      upperPath p par i j path <
+        p.H (b.lo (if f then i else j))+
+        p.H (par.lo (if f then j else i))+((p.C i j-1:ℕ):ℤ)*p.alpha)
+
+def originOK {n : ℕ} (p : Params n) (b : Box n) (i : Fin n) : Bool :=
+  decide (∀ j, j ≠ i → p.pairMin ≤ b.lo j)
+
+def tightenOK {n : ℕ} (p : Params n) (b : Box n) (i : Fin n)
+    (c : ℤ) : Rule n → Bool
+  | .triangle a j => decide (a = i ∧ i ≠ j ∧ c ≤ p.pairMin-1-b.hi j)
+  | _ => false
+
+theorem upperPath_sound {n : ℕ} (p : Params n) (b : Box n) (t : Fin n → ℝ)
+    (T : ℝ) (hT : T ≤ p.tau) (ht : Respects (weights p b) t)
+    (i j : Fin n) (path : List (Fin n))
+    (h : CirclePacking21.Trace.endpoint j path = i) :
+    arc t T i j ≤ (upperPath p b i j path:ℝ) := by
+  have hp := CirclePacking21.Trace.weight_le (weights p b) t ht j path
+  rw [h] at hp
+  by_cases hw : j < i <;> simp [arc,upperPath,wrap,hw] <;> push_cast <;> linarith
+
+theorem compPath_sound {n : ℕ} (p : Params n) (b : Box n) (t : Fin n → ℝ)
+    (T : ℝ) (hT : T ≤ p.tau) (ht : Respects (weights p b) t)
+    (i j : Fin n) (path : List (Fin n))
+    (h : CirclePacking21.Trace.endpoint i path = j) :
+    T-arc t T i j ≤ (compPath p b i j path:ℝ) := by
+  have hp := CirclePacking21.Trace.weight_le (weights p b) t ht i path
+  rw [h] at hp
+  by_cases hw : j < i <;> simp [arc,compPath,wrap,hw] <;> push_cast <;> linarith
+
+theorem check_sound {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop)
+    (N : Necessary p P) (b : Box n) (r : Rule n)
+    (hc : check p b r = true) : ¬ HasPoint P b := by
+  rintro ⟨x,hx,hP⟩
+  cases r with
+  | empty i =>
+    exact empty_reject P b i (of_decide_eq_true hc) ⟨x,hx,hP⟩
+  | triangle i j =>
+    obtain ⟨hne,hbad⟩ : i ≠ j ∧ b.hi i+b.hi j < p.pairMin :=
+      of_decide_eq_true hc
+    have h := N.triangle x hP i j hne
+    have h' : (b.hi i:ℝ)+(b.hi j:ℝ) ≤ ((p.pairMin-1:ℤ):ℝ) :=
+      by exact_mod_cast (show b.hi i+b.hi j ≤ p.pairMin-1 by omega)
+    linarith [(hx i).2,(hx j).2]
+  | prefixRadius s =>
+    obtain ⟨hne,hbad⟩ : s.Nonempty ∧ ∀ i ∈ s, b.hi i < p.radGrid s.card :=
+      of_decide_eq_true hc
+    obtain ⟨i,hi,h⟩ := N.prefixRadius x hP s hne
+    have h' : (b.hi i:ℝ) ≤ ((p.radGrid s.card-1:ℤ):ℝ) :=
+      by exact_mod_cast (show b.hi i ≤ p.radGrid s.card-1 by have hh := hbad i hi; omega)
+    linarith [(hx i).2]
+  | prefixMoment s =>
+    have hbad : (∑ i ∈ s, (b.hi i)^2) < p.moment s.card := of_decide_eq_true hc
+    have hh : (∑ i ∈ s, (x i)^2) ≤ ∑ i ∈ s, (b.hi i:ℝ)^2 := by
+      apply Finset.sum_le_sum
+      intro i _
+      have h0 := N.nonneg x hP i
+      have hu := (hx i).2
+      have hu0 := h0.trans hu
+      nlinarith [mul_nonneg (sub_nonneg.mpr hu) (add_nonneg hu0 h0)]
+    have h' : (∑ i ∈ s, (b.hi i:ℝ)^2) ≤ ((p.moment s.card-1:ℤ):ℝ) :=
+      by exact_mod_cast (show (∑ i ∈ s, (b.hi i)^2) ≤ p.moment s.card-1 by omega)
+    linarith [N.prefixMoment x hP s]
+  | outer =>
+    have hbad : (p.tau:ℝ) < (p.m:ℝ)*(p.alpha:ℝ) := by
+      exact_mod_cast (show (p.m:ℤ)*p.alpha > p.tau from of_decide_eq_true hc)
+    obtain ⟨t,v,T,hT,hm,_⟩ := N.angles x hP
+    linarith
+  | wall i =>
+    have hbad : p.tau < 2*p.H (b.lo i)+((p.m-1:ℕ):ℤ)*p.alpha :=
+      of_decide_eq_true hc
+    obtain ⟨t,v,T,hT,hm,hfull,hchain,hboxes⟩ := N.angles x hP
+    exact fullTurn_reject (p.H (b.lo i)) p.alpha p.tau p.m (v i) T
+      ((hboxes b hx).2.1 i) hT (hfull i) hbad
+  | cycle a path =>
+    obtain ⟨t,v,T,hT,hm,hfull,hchain,hboxes⟩ := N.angles x hP
+    exact CirclePacking21.Trace.cycleOK_sound _ _ _ hc ⟨t,(hboxes b hx).1⟩
+  | halfPair par i j f path =>
+    have hcheck : Subbox b par ∧ i ≠ j ∧
+      (if f then CirclePacking21.Trace.endpoint j path = i ∧
+        upperPath p par i j path < pairLower p b i j
+      else CirclePacking21.Trace.endpoint i path = j ∧
+        compPath p par i j path < pairLower p b i j) := of_decide_eq_true hc
+    obtain ⟨hsub,hne,hp⟩ := hcheck
+    obtain ⟨t,v,T,hT,hm,hfull,hchain,hboxes⟩ := N.angles x hP
+    have hW := (hboxes par (subbox_sound b par x hsub hx)).1
+    obtain ⟨h1,h2⟩ := (hboxes b hx).2.2 i j hne
+    cases f with
+    | false =>
+      obtain ⟨he,hbad⟩ := hp
+      have hu := compPath_sound p par t T hT hW i j path he
+      have hh : (compPath p par i j path:ℝ) < pairLower p b i j := by exact_mod_cast hbad
+      linarith
+    | true =>
+      obtain ⟨he,hbad⟩ := hp
+      have hu := upperPath_sound p par t T hT hW i j path he
+      have hh : (upperPath p par i j path:ℝ) < pairLower p b i j := by exact_mod_cast hbad
+      linarith
+  | halfWall par i j f path =>
+    obtain ⟨hsub,hne,hC,he,hbad⟩ : Subbox b par ∧ i ≠ j ∧
+      p.C i j ≠ 0 ∧ CirclePacking21.Trace.endpoint j path = i ∧
+      upperPath p par i j path <
+        p.H (b.lo (if f then i else j))+
+        p.H (par.lo (if f then j else i))+((p.C i j-1:ℕ):ℤ)*p.alpha :=
+      of_decide_eq_true hc
+    obtain ⟨t,v,T,hT,hm,hfull,hchain,hboxes⟩ := N.angles x hP
+    have hpar := hboxes par (subbox_sound b par x hsub hx)
+    have hch := hchain i j hne hC
+    have hu := upperPath_sound p par t T hT hpar.1 i j path he
+    have hh : (upperPath p par i j path:ℝ) <
+      (p.H (b.lo (if f then i else j)):ℝ)+
+      (p.H (par.lo (if f then j else i)):ℝ)+
+      ((p.C i j-1:ℕ):ℝ)*(p.alpha:ℝ) := by exact_mod_cast hbad
+    have hl := (hboxes b hx).2.1 (if f then i else j)
+    have hr := hpar.2.1 (if f then j else i)
+    cases f <;> simp at hh hl hr <;> linarith
+
+theorem origin_sound {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop)
+    (N : Necessary p P) (b : Box n) (i : Fin n)
+    (hc : originOK p b i = true) : HasPoint P b → HasPoint P (zeroBox b i) := by
+  have h : ∀ j, j ≠ i → p.pairMin ≤ b.lo j := of_decide_eq_true hc
+  apply origin_existence P b i
+  intro x hx hp
+  apply N.origin x hp i
+  intro j hj
+  exact (show (p.pairMin:ℝ) ≤ b.lo j by exact_mod_cast h j hj).trans (hx j).1
+
+theorem tighten_sound {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop)
+    (N : Necessary p P) (b : Box n) (i : Fin n) (c : ℤ) (r : Rule n)
+    (hc : tightenOK p b i c r = true) :
+    HasPoint P b → HasPoint P (rightBox b i c) := by
+  cases r <;> try simp [tightenOK] at hc
+  case triangle a j =>
+    obtain ⟨he,hne,hc'⟩ : a = i ∧ i ≠ j ∧ c ≤ p.pairMin-1-b.hi j :=
+      of_decide_eq_true hc
+    exact tighten_triangle P b i j p.pairMin c hne
+      (fun x hp => (N.triangle x hp i j hne).le) hc'
+
+theorem exclusion {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop)
+    (N : Necessary p P) (tr : Replay.Tree n (Rule n)) (b : Box n)
+    (hc : Replay.verify (check p) (originOK p) (fun _ => false) (tightenOK p) tr b = true) :
+    ¬ HasPoint P b :=
+  Replay.excluded P (check p) (originOK p) (tightenOK p)
+    (check_sound p P N) (origin_sound p P N) (tighten_sound p P N) tr b hc
+
+#print axioms check_sound
+#print axioms exclusion
+
+end CirclePacking21.ReplayRules
