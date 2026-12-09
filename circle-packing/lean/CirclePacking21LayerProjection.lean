@@ -1,3 +1,4 @@
+import CirclePacking21
 import CirclePacking21NecessaryGeometry
 
 /-! Global layer projection, exactly as in GLOBAL_EXACT.md §1.
@@ -58,8 +59,8 @@ theorem project_one (b r s c : ℝ) (hb : 2 < b)
     have hs2 : s^2 ≤ b^2 := by
       nlinarith [mul_nonneg (sub_nonneg.mpr hs.2) (show 0 ≤ b+s by linarith [hs.1])]
     unfold sqDist at hsep ⊢
-    have hh := CirclePacking21.radial_projection b r s (s*c) hp hr.2 hs2 hq (by linarith)
-    linarith
+    have hh := CirclePacking21.radial_projection b r s (s*c) hp hr.2 hs2 hq (by nlinarith)
+    nlinarith
   next h => exact hsep
 
 /-- Pairwise projection simultaneously produces a feasible packing. -/
@@ -84,8 +85,8 @@ theorem lift_one (b B s c : ℝ) (hb : 0 ≤ b) (hB : b ≤ B)
       _ = s := mul_one _
       _ ≤ b := hs.2
   unfold sqDist at hsep ⊢
-  have h := CirclePacking21.boundary_lift B b s (s*c) hB ht (by linarith)
-  linarith
+  have h := CirclePacking21.boundary_lift B b s (s*c) hB ht (by nlinarith)
+  nlinarith
 
 theorem lift_pair (b B r s c : ℝ) (hb : 2 < b) (hB : b ≤ B)
     (hr : 0 ≤ r ∧ r ≤ b) (hs : 0 ≤ s ∧ s ≤ b)

@@ -1,3 +1,4 @@
+import CirclePacking21
 import CirclePacking21PruningGeometry
 import CirclePacking21PrefixBounds
 import CirclePacking21MomentPacking
@@ -119,7 +120,7 @@ theorem prefix_moment {n N m : ℕ} {C : Fin n → Fin n → ℕ}
           point_norm _ _ (rad_nonneg hg _)]
       _ = ∑ j : s, (CoarseTable.rad N (x j.val))^2 := by
         exact Fintype.sum_equiv e _ _ (fun _ => rfl)
-      _ = _ := by simp [Finset.sum_attach]
+      _ = _ := Finset.sum_coe_sort s (fun i => (CoarseTable.rad N (x i))^2)
   rwa [he] at h
 
 /-- The origin move retains the entire angular witness, including
