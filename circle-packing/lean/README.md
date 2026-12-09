@@ -131,3 +131,32 @@ does not independently establish the initial cover or the polar geometry.
 The Lean trace checker uses explicit cycles, with separate proofs per root
 planned. The degree-22 and degree-38 cosine bounds and the trace checker
 were added but their new CI runs have not yet been confirmed.
+
+
+## Generated localization proofs (2026-12-10)
+
+CI [48410096433](https://github.com/555tery/quandle-orbit-series/actions/runs/48410096433)
+passed for the degree-22/38 cosine theorems and the explicit cycle/tree checker.
+New modules Table, Chunk, Polar and PolarPilot connect the rational row
+checks to real angular constraints and the first original box. Their
+current compilation is not yet confirmed. The geometric interface
+`Polar.Feasible` specifies an ordered polar representation with actual
+pair separations and outer wall chains; deriving it from arbitrary
+Cartesian packings with the canonical gap word is still an obligation.
+
+The generator was executed locally on the hash-pinned JSON trace. After
+fixing a pair-key indexing bug, full generation succeeded:
+976 roots, 407302 nodes, 8357 bounded computational chunks (<=127 nodes),
+7381 merge nodes, 8475 distinct used angle rows, 658 Lean source files.
+A first-root smoke set with limit 3 also generated (2 chunks, 1 merge,
+44 angle rows). This is source generation, not completed Lean checking.
+
+    python3 generate_trace_lean.py trace.json generated --roots 0 --limit 3
+    lake build
+    bash check_generated.sh generated
+
+Omit `--roots` for the complete forest. Use a fresh output directory for
+each generation. The full run has not been compiled; the emitted source
+files are about 66 MB before compression. The checker uses only ordinary
+`decide` and proved composition, not native_decide. The final global
+cover and local root/optimality bridges remain incomplete.
