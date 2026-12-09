@@ -131,7 +131,7 @@ theorem residual_product (i : I) :
 theorem residual_bound : ‖M *ᵥ F0‖ ≤ 424/10^21 := by
   apply (pi_norm_le_iff_of_nonneg (by norm_num)).2
   intro i
-  rw [Real.norm_eq_abs,residual_product,abs_div,abs_of_pos (by positivity : 0 < (Data.MD : ℝ)*(Data.D : ℝ)^2),
+  rw [Real.norm_eq_abs,residual_product,abs_div,abs_of_pos (mul_pos MDpos (pow_pos Dpos 2)),
     ← absZ_cast]
   apply (div_le_iff₀ (mul_pos MDpos (pow_pos Dpos 2))).2
   have h : (Data.absZ (Data.residualM i.val) : ℝ)*10^21

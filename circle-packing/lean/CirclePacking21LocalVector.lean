@@ -67,7 +67,8 @@ theorem contact_diff_le (u v : V) (p q : Fin 19) (a : Fin 2) :
     |(coord u p a-coord u q a)-(coord v p a-coord v q a)| ≤ 2*‖u-v‖ := by
   rw [show coord u p a-coord u q a-(coord v p a-coord v q a) =
     (coord u p a-coord v p a)-(coord u q a-coord v q a) by ring]
-  have h := abs_sub (coord u p a-coord v p a) (coord u q a-coord v q a)
+  have h := abs_sub_le (coord u p a-coord v p a) 0 (coord u q a-coord v q a)
+  simp only [sub_zero,zero_sub,abs_neg] at h
   have h₁ := coord_diff_le u v p a
   have h₂ := coord_diff_le u v q a
   exact h.trans (by linarith)
@@ -133,7 +134,8 @@ theorem remainder (u v c : V) (rho : ℝ) (hrho : 0 ≤ rho)
         e,p,eB,Pi.sub_apply]
       ring
     rw [heq]
-    have h := abs_sub (e 0+e 1) eB
+    have h := abs_sub_le (e 0+e 1) 0 eB
+    simp only [sub_zero,zero_sub,abs_neg] at h
     have h' := abs_add_le (e 0) (e 1)
     have hn : 0 ≤ rho*‖u-v‖ := mul_nonneg hrho (norm_nonneg _)
     exact h.trans (by linarith [he 0,he 1])
