@@ -1,4 +1,4 @@
-import CirclePacking21LocalMatrix
+import CirclePacking21DataBridge
 
 /-! Direct local optimality from a certified approximate inverse.
 The Cartesian localization is sufficiently narrow that no exact
@@ -92,5 +92,26 @@ theorem local_minimum (c z x : V) (M : A)
   linarith
 
 #print axioms local_minimum
+
+/-- Apply the direct sign theorem to the checked reconstructed data. -/
+theorem reconstructed_local_minimum :
+    ∃ z : V, F z = 0 ∧
+      (5252317475 : ℝ)/1000000000 < 1+z 36 ∧
+      1+z 36 < (52523174751 : ℝ)/10000000000 ∧
+      ∀ x : V, LocalFeasible (decode x) →
+        ‖x-DataBridge.c‖ ≤ 1/10^6 → z 36 ≤ x 36 := by
+  obtain ⟨z,hz,_⟩ := DataBridge.root_exists_unique
+  obtain ⟨hl,hu⟩ := DataBridge.root_radius_interval z hz.1
+  refine ⟨z,hz.2,hl,hu,?_⟩
+  intro x hx hxc
+  have hzc : ‖z-DataBridge.c‖ ≤ 1/10^18 := by
+    simpa [Metric.mem_closedBall,dist_eq_norm] using hz.1
+  apply local_minimum DataBridge.c z x DataBridge.M hz.2 hx hxc
+    (hzc.trans (by norm_num)) DataBridge.M_bound
+  · rw [← DataBridge.J_identified]
+    exact DataBridge.left_bound
+  · exact DataBridge.radius_row_positive
+
+#print axioms reconstructed_local_minimum
 
 end CirclePacking21.LocalOptimality
