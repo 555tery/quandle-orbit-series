@@ -682,6 +682,89 @@ theorem cyclicCount_relabel {n : ℕ} (s : Fin n) (rev : Bool)
   · simpa [arcIndices,List.map_map,Function.comp_def] using hi
   · simpa [arcIndices,List.map_map,Function.comp_def,List.map_reverse,List.sum_reverse] using hi
 
+
+/-- Reflection of the gap index in a word followed by a rotation. -/
+theorem reflectedGap_index {n : ℕ} (s : Fin n) (k : ℕ) (hk : k < n) :
+    dihedralGap s true k = n-1-(k+s.val)%n := by
+  have hs := s.isLt
+  have hn : 0 < n := by omega
+  unfold dihedralGap
+  simp only [if_true]
+  by_cases h : k+s.val < n
+  · rw [Nat.mod_eq_of_lt h]
+    have he : 2*n-1-s.val-k = (n-1-(k+s.val))+n := by omega
+    rw [he]
+    simp [Nat.add_mod,Nat.mod_eq_of_lt (show n-1-(k+s.val) < n by omega)]
+  · have hle : n ≤ k+s.val := by omega
+    have he : k+s.val = (k+s.val-n)+n := by omega
+    have hmod : (k+s.val)%n = k+s.val-n := by
+      conv_lhs => rw [he]
+      simp [Nat.add_mod,Nat.mod_eq_of_lt (show k+s.val-n < n by omega)]
+    rw [hmod,Nat.mod_eq_of_lt (show 2*n-1-s.val-k < n by omega)]
+    omega
+
+/-- The numerical gap map agrees with Python's literal
+`rotateWord` of the original or reversed list. -/
+theorem dihedral_entries {n : ℕ} (s : Fin n) (rev : Bool)
+    (c : List ℕ) (hc : c.length = n)
+    (k : ℕ) (hk : k < n) :
+    ((if rev then c.reverse else c).rotate s.val).getD k 0 =
+      c.getD (dihedralGap s rev k) 0 := by
+  have hs := s.isLt
+  have hn : 0 < n := by omega
+  cases rev
+  · change (c.rotate s.val).getD k 0 = _
+    simp only [List.getD_eq_getElem?_getD]
+    rw [List.getElem?_rotate (by omega : k < c.length)]
+    simp [dihedralGap,hc,Nat.add_comm]
+  · change (c.reverse.rotate s.val).getD k 0 = _
+    rw [reflectedGap_index s k hk]
+    simp only [List.getD_eq_getElem?_getD]
+    have hlen : c.reverse.length = n := by simp [hc]
+    rw [List.getElem?_rotate (by omega : k < c.reverse.length)]
+    rw [hlen]
+    have hmod : (k+s.val)%n < n := Nat.mod_lt _ hn
+    have hrev : (k+s.val)%n < c.reverse.length := by omega
+    have hidx : n-1-(k+s.val)%n < c.length := by omega
+    rw [List.getElem?_eq_getElem hrev,List.getElem?_eq_getElem hidx]
+    simp [List.getElem_reverse,hc]
+
+/-- Every original canonical orbit representative comes with a
+specific core permutation and exact directed-count transport. -/
+theorem orbit_exclusion_transport {n : ℕ} (hn : 8 ≤ n ∧ n ≤ 13)
+    (c d : List ℕ) (hc : c.length = n)
+    (horbit : d ∈ Composition.orbitWords c)
+    (hex : PhysicalExclusion n d) : PhysicalExclusion n c := by
+  have hp : 0 < c.length := by omega
+  have hperm := Composition.orbit_perm hp horbit
+  have hd : d.length = n := hperm.length_eq.trans hc
+  have hm : c.sum = d.sum := hperm.sum_eq.symm
+  have he : ∃ s : Fin n, ∃ rev : Bool,
+      d = (if rev then c.reverse else c).rotate s.val := by
+    rcases (Composition.mem_orbitWords hp).mp horbit with h | h
+    · obtain ⟨j,hj⟩ := h
+      let s : Fin n := ⟨j%n,Nat.mod_lt _ (by omega)⟩
+      refine ⟨s,false,?_⟩
+      change d = c.rotate (j%n)
+      rw [← hc,List.rotate_mod,hj]
+    · obtain ⟨j,hj⟩ := h
+      let s : Fin n := ⟨j%n,Nat.mod_lt _ (by omega)⟩
+      refine ⟨s,true,?_⟩
+      change d = c.reverse.rotate (j%n)
+      have hlen : c.reverse.length = n := by simp [hc]
+      rw [← hlen,List.rotate_mod,hj]
+  obtain ⟨s,rev,he⟩ := he
+  let a : Fin n := ⟨0,by omega⟩
+  obtain ⟨hinj,hw,hindex⟩ := dihedralIndex_checked n hn a s rev rfl
+  apply physical_exclusion_relabel c d (dihedralCore s rev) a rev hinj hw hm _ hex
+  intro i j
+  apply cyclicCount_relabel s rev c d hc hd _ hindex
+  intro k hk
+  rw [he]
+  exact dihedral_entries s rev c hc k hk
+
+#print axioms orbit_exclusion_transport
+
 #print axioms dihedralIndex_checked
 #print axioms cyclicCount_relabel
 
