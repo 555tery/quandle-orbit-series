@@ -259,9 +259,29 @@ def canon14 (m : ℕ) : Bool :=
     decide (m ≤ maskCode14 (rotateMask14 s a false)) &&
       decide (m ≤ maskCode14 (rotateMask14 s a true))
 
+/-- Explicit certificate manifest. Completeness is checked separately
+against every possible mask, so its contents are not a trusted premise. -/
 def canonical14 : List ℕ :=
-  (List.range 16384).filter fun m =>
-    decide (7 ≤ (walls14 m).card ∧ (walls14 m).card ≤ 10) && canon14 m
+  [127,191,223,239,255,319,351,367,375,379,381,383,415,431,439,443,447,463,471,479,
+   495,511,575,607,623,631,635,637,639,671,687,695,699,701,703,719,727,731,733,735,
+   743,747,751,755,759,763,765,767,799,815,823,827,831,847,855,859,863,871,879,887,
+   891,895,911,919,927,943,951,959,975,991,1023,1119,1135,1143,1151,1183,1199,1207,1211,1213,
+   1215,1231,1239,1243,1245,1247,1255,1259,1261,1263,1267,1269,1271,1273,1275,1277,1279,1311,1327,1335,
+   1339,1341,1343,1359,1367,1371,1373,1375,1383,1387,1389,1391,1395,1397,1399,1403,1405,1407,1423,1431,
+   1435,1437,1439,1447,1451,1453,1455,1459,1463,1467,1469,1471,1479,1483,1487,1491,1495,1499,1501,1503,
+   1507,1511,1515,1519,1523,1527,1531,1533,1535,1591,1599,1615,1623,1627,1631,1639,1643,1647,1651,1655,
+   1659,1663,1687,1691,1695,1703,1707,1711,1719,1723,1727,1735,1743,1751,1755,1759,1767,1775,1783,1787,
+   1791,1823,1831,1839,1847,1855,1871,1879,1887,1903,1911,1919,1935,1951,1967,1983,2015,2351,2359,2367,
+   2383,2391,2395,2397,2399,2407,2411,2413,2415,2419,2423,2427,2429,2431,2455,2459,2463,2471,2475,2479,
+   2487,2491,2495,2511,2519,2527,2543,2559,2647,2651,2653,2655,2663,2667,2671,2679,2687,2711,2715,2719,
+   2727,2731,2733,2735,2739,2741,2743,2747,2749,2751,2763,2765,2767,2771,2775,2779,2781,2783,2791,2795,
+   2797,2799,2803,2805,2807,2811,2813,2815,2861,2863,2867,2871,2875,2877,2879,2895,2903,2907,2909,2911,
+   2919,2923,2925,2927,2931,2935,2939,2941,2943,2967,2971,2973,2975,2983,2987,2991,2995,2999,3003,3005,
+   3007,3023,3027,3031,3035,3039,3047,3051,3055,3059,3063,3067,3069,3279,3287,3291,3295,3303,3311,3327,
+   3415,3419,3423,3431,3435,3439,3447,3451,3455,3483,3487,3503,3511,3515,3519,3535,3543,3551,3559,3567,
+   3575,3579,3703,3711,3759,3767,3775,3807,3823,3831,3903,3935,3951,3999,5461,5463,5467,5471,5483,5487,
+   5495,5503,5547,5551,5559,5563,5567,5591,5599,5615,5815,5823,5847,5851,5855,5871,5879,5883,5983,5999,
+   6007,6063,7023,7031,7095]
 
 /-- Exact cardinality of the independent binary-mask enumeration. -/
 theorem canonical14_count : canonical14.length = 385 := by decide +kernel
@@ -306,13 +326,9 @@ assignments. These conditions can be checked in independent numeric
 shards; no statement about real packings is evaluated by decide. -/
 def maskCoverage14 (m : ℕ) : Prop :=
   7 ≤ (walls14 m).card → (walls14 m).card ≤ 10 →
-  ∃ (a : Fin 14) (rev : Bool),
-    let k := maskCode14 (rotateMask14 (walls14 m) a rev)
+  ∃ (k : ℕ), ∃ (a : Fin 14) (rev : Bool),
     k ∈ canonical14 ∧ walls14 k = rotateMask14 (walls14 m) a rev
 
-instance (m : ℕ) : Decidable (maskCoverage14 m) := by
-  unfold maskCoverage14
-  infer_instance
 
 theorem lower14_of_canonical
     (hall : ∀ s : Finset (Fin 14), ∃ m < 16384, walls14 m = s)
@@ -322,12 +338,76 @@ theorem lower14_of_canonical
   apply lower14_of_boxes
   intro s hmin hmax hp
   obtain ⟨m,hm,rfl⟩ := hall s
-  obtain ⟨a,rev,hcan,he⟩ := hcover m hm hmin hmax
+  obtain ⟨k,a,rev,hcan,he⟩ := hcover m hm hmin hmax
   apply hex _ hcan
   rw [he]
   exact feasible14_rotate _ a rev hp
 
 #print axioms feasible14_rotate
 #print axioms lower14_of_canonical
+
+
+/-- All layer subsets have a binary encoding. Injectivity follows
+symbolically from equality of bits; equal finite cardinalities imply
+surjectivity, without enumerating 2^14 subsets in the kernel. -/
+theorem walls14_surjective : ∀ s : Finset (Fin 14), ∃ m < 16384, walls14 m = s := by
+  let f : Fin 16384 → Finset (Fin 14) := fun m => walls14 m.val
+  have hi : Function.Injective f := by
+    intro a b h
+    apply Fin.ext
+    apply Nat.eq_of_testBit_eq
+    intro i
+    by_cases hi : i < 14
+    · let j : Fin 14 := ⟨i,hi⟩
+      have hh := congrArg (fun s : Finset (Fin 14) => decide (j ∈ s)) h
+      simpa [f,walls14,mask14,bits14,j] using hh
+    · have hp : (2:ℕ)^14 ≤ 2^i := Nat.pow_le_pow_right (by decide) (by omega)
+      rw [Nat.testBit_lt_two_pow (lt_of_lt_of_le a.isLt (by simpa using hp)),
+          Nat.testBit_lt_two_pow (lt_of_lt_of_le b.isLt (by simpa using hp))]
+  have hs : Function.Surjective f := by
+    by_contra hn
+    have hh := Fintype.card_lt_of_injective_not_surjective f hi hn
+    norm_num [Fintype.card_finset] at hh
+  intro s
+  obtain ⟨m,hm⟩ := hs s
+  exact ⟨m.val,m.isLt,hm⟩
+
+abbrev MaskWitness14 := ℕ × Fin 14 × Bool
+
+/-- Check one explicit witness, avoiding a search over 28 rotations
+and avoiding recomputation of the entire canonical manifest. -/
+def maskRowOK14 (m : ℕ) (w : MaskWitness14) : Prop :=
+  (7 ≤ (walls14 m).card ∧ (walls14 m).card ≤ 10) →
+    w.1 ∈ canonical14 ∧ ∀ i : Fin 14,
+      bits14 w.1 i = bits14 m (rotate14 w.2.1 i w.2.2)
+
+instance (m : ℕ) (w : MaskWitness14) : Decidable (maskRowOK14 m w) := by
+  unfold maskRowOK14
+  infer_instance
+
+def maskBlockOK14 (base : ℕ) (ws : Array MaskWitness14) : Prop :=
+  ∀ i : Fin ws.size, maskRowOK14 (base+i.val) ws[i]
+
+instance (base : ℕ) (ws : Array MaskWitness14) : Decidable (maskBlockOK14 base ws) := by
+  unfold maskBlockOK14
+  infer_instance
+
+theorem maskBlock_sound14 (base : ℕ) (ws : Array MaskWitness14)
+    (h : maskBlockOK14 base ws) (m : ℕ)
+    (hlo : base ≤ m) (hhi : m < base+ws.size) : maskCoverage14 m := by
+  intro hmin hmax
+  let i : Fin ws.size := ⟨m-base,by omega⟩
+  have hh := h i
+  have he : base+i.val = m := by dsimp [i]; omega
+  rw [he] at hh
+  obtain ⟨hk,hbits⟩ := hh ⟨hmin,hmax⟩
+  refine ⟨ws[i].1,ws[i].2.1,ws[i].2.2,hk,?_⟩
+  ext j
+  simp only [walls14,mask14,rotateMask14,Finset.mem_filter,Finset.mem_univ,true_and]
+  change bits14 ws[i].1 j = true ↔ bits14 m (rotate14 ws[i].2.1 j ws[i].2.2) = true
+  rw [hbits j]
+
+#print axioms walls14_surjective
+#print axioms maskBlock_sound14
 
 end CirclePacking21.SmallReplay
