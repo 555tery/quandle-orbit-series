@@ -4,47 +4,109 @@ on:
     branches: [circle-packing-lean-n21]
     paths:
       - '.github/workflows/circle-packing-small14.yml'
-      - 'circle-packing/lean/generate_small14.py'
-      - 'circle-packing/lean/generate_small14_masks.py'
-      - 'circle-packing/lean/CirclePacking21SmallReplay.lean'
+      - 'circle-packing/lean/small14-plan.json'
   workflow_dispatch:
     inputs:
       full:
-        description: Check all 385 canonical classes
+        description: Check all 385 radial classes and 16384 masks
         type: boolean
         default: false
 permissions:
   contents: read
 jobs:
-  export:
+  plan:
     runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      full: ${{ steps.plan.outputs.full }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          FULL: ${{ inputs.full }}
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path('circle-packing/lean/small14-plan.json')
+          plan=json.loads(p.read_text()) if p.exists() else {'radial':32,'masks':1024}
+          radial=385 if os.getenv('FULL')=='true' else plan['radial']
+          masks=16384 if os.getenv('FULL')=='true' else plan['masks']
+          assert 0<radial<=385 and 0<masks<=16384
+          assert radial==385 or radial%32==0
+          assert masks%1024==0
+          jobs=[dict(type=t,start=i,count=min(s,n-i)) for t,n,s in [('radial',radial,32),('masks',masks,1024)] for i in range(0,n,s)]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('matrix='+json.dumps({'include':jobs},separators=(',',':')),file=f)
+              print('full='+str(radial==385 and masks==16384).lower(),file=f)
+          PY
+  check:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        working-directory: circle-packing/lean
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Export all canonical certificates and exact precheck
+      - name: Generate exact candidate certificate shard
         run: |
-          python circle-packing/lean/generate_small14.py "$RUNNER_TEMP/all"
-          python circle-packing/lean/generate_small14_masks.py "$RUNNER_TEMP/masks"
+          if [ "${{ matrix.type }}" = masks ]; then
+            python generate_small14_masks.py "$RUNNER_TEMP/modules" --start ${{ matrix.start }} --limit ${{ matrix.count }}
+          else
+            python generate_small14.py "$RUNNER_TEMP/modules" --start ${{ matrix.start }} --limit ${{ matrix.count }}
+          fi
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - id: fingerprint
+        run: echo "key=$(python cover_environment_key.py)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            circle-packing/lean/.lake/build
+            circle-packing/lean/.lake/packages/LeapsInBounds/formal/.lake/build
+          key: small14-library-v1-${{ runner.os }}-${{ steps.fingerprint.outputs.key }}
+      - run: lake build CirclePacking21SmallReplay
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/registry
+          key: small14-proof-v1-${{ runner.os }}-${{ steps.fingerprint.outputs.key }}-${{ matrix.type }}-${{ matrix.start }}-${{ github.run_id }}
+          restore-keys: |
+            small14-proof-v1-${{ runner.os }}-${{ steps.fingerprint.outputs.key }}-${{ matrix.type }}-${{ matrix.start }}-
+      - name: Verify independently using the Lean kernel
+        run: lake env python check_cover_modules.py "$RUNNER_TEMP/modules" --jobs 1 --registry "$RUNNER_TEMP/registry" --environment-key "${{ steps.fingerprint.outputs.key }}"
+      - uses: actions/cache/save@v4
+        if: always() && steps.fingerprint.outcome == 'success'
+        with:
+          path: ${{ runner.temp }}/registry
+          key: small14-proof-v1-${{ runner.os }}-${{ steps.fingerprint.outputs.key }}-${{ matrix.type }}-${{ matrix.start }}-${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         with:
-          name: small14-export
-          path: ${{ runner.temp }}/all
+          name: small14-checked-${{ matrix.type }}-${{ matrix.start }}
+          path: ${{ runner.temp }}/modules
           retention-days: 90
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: small14-mask-export
-          path: ${{ runner.temp }}/masks
-          retention-days: 90
-  check:
-    needs: export
-    strategy:
-      fail-fast: false
-      matrix:
-        type: [radial, masks]
+          name: small14-progress-${{ matrix.type }}-${{ matrix.start }}
+          path: ${{ runner.temp }}/modules/progress.json
+          if-no-files-found: ignore
+  join:
+    needs: [plan,check]
+    if: needs.plan.outputs.full == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: circle-packing/lean
@@ -55,25 +117,9 @@ jobs:
           python-version: '3.11'
       - uses: actions/download-artifact@v4
         with:
-          name: small14-export
-          path: ${{ runner.temp }}/all
-      - uses: actions/download-artifact@v4
-        with:
-          name: small14-mask-export
-          path: ${{ runner.temp }}/masks
-      - name: Select bounded pilot or complete exported certificate
-        run: |
-          if [ "${{ matrix.type }}" = masks ]; then
-            if [ "${{ inputs.full }}" = true ]; then
-              cp -r "$RUNNER_TEMP/masks" "$RUNNER_TEMP/modules"
-            else
-              python generate_small14_masks.py "$RUNNER_TEMP/modules" --limit 1024
-            fi
-          elif [ "${{ inputs.full }}" = true ]; then
-            cp -r "$RUNNER_TEMP/all" "$RUNNER_TEMP/modules"
-          else
-            python generate_small14.py "$RUNNER_TEMP/modules" --limit 8
-          fi
+          pattern: small14-checked-*
+          path: ${{ runner.temp }}/shards
+      - run: python assemble_small14.py "$RUNNER_TEMP/shards" "$RUNNER_TEMP/joined"
       - name: Install elan
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -81,10 +127,13 @@ jobs:
       - run: lake update
       - run: lake exe cache get
       - run: lake build CirclePacking21SmallReplay
-      - name: Check exported proofs with the Lean kernel
-        run: lake env python check_cover_modules.py "$RUNNER_TEMP/modules" --jobs 1
+      - name: Kernel check unconditional lower bound
+        run: |
+          envkey=$(python cover_environment_key.py)
+          python -c 'import json,sys,pathlib; assert all(json.loads(p.read_text())["environment_key"] == sys.argv[1] for p in pathlib.Path(sys.argv[2]).glob("*/verification.json"))' "$envkey" "$RUNNER_TEMP/shards"
+          lake env python check_cover_modules.py "$RUNNER_TEMP/joined" --jobs 1
       - uses: actions/upload-artifact@v4
         with:
-          name: small14-checked-${{ matrix.type }}
-          path: ${{ runner.temp }}/modules
+          name: small14-final-proof
+          path: ${{ runner.temp }}/joined
           retention-days: 90
