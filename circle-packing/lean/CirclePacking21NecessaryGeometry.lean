@@ -294,7 +294,9 @@ theorem gridPoint_radius {n : ℕ} (N : ℕ) (hN : 0 < N)
     CoarseTable.rad N (gridPoint N r i) = r i := by
   unfold CoarseTable.rad gridPoint
   have hs := ne_of_gt (grid_step_pos N hN)
-  field_simp
+  calc
+    (q/N)*(r i/(q/N)) = (r i/(q/N))*(q/N) := mul_comm _ _
+    _ = r i := div_mul_cancel₀ _ hs
 
 /-- An excluded certificate applies to the original gap word itself,
 including arbitrary physical radii in its allowed core interval. -/
