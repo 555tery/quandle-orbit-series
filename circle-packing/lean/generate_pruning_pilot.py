@@ -214,6 +214,10 @@ theorem covered (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P)
         source=source.replace('#print axioms excluded','')
     if geometric:
         proof = f"""open LeapsInBounds LeapsInBounds.CircleInCircle
+theorem root_eq : root = CirclePacking21.NecessaryGeometry.initialBox {n} {N} := by
+  unfold root CirclePacking21.NecessaryGeometry.initialBox
+  congr 1 <;> funext i <;> fin_cases i <;> rfl
+
 theorem lower_one_any (k : ℕ) (hk : 0 < k) : LowerBound k 1 := by
   intro R c hc
   exact (LeapsInBounds.Proofs.CircleInCircleBasic.center_norm_sq (hc.2.1 ⟨0,hk⟩)).1
@@ -244,6 +248,16 @@ theorem necessary_geometry : Necessary params (CirclePacking21.NecessaryGeometry
         proof+=f"""theorem geometric_exclusion :
     ¬ CirclePacking21.Replay.HasPoint (CirclePacking21.NecessaryGeometry.Feasible {N} params) root :=
   excluded _ necessary_geometry
+theorem original_word_exclusion (r : Fin {n} → ℝ)
+    (hr : ∀ i, 0 ≤ r i ∧ r i ≤ (CirclePacking21.Table.q:ℝ)) :
+    ¬ CirclePacking21.NecessaryGeometry.WordFeasible {N} gapWord
+      (CirclePacking21.NecessaryGeometry.gridPoint {N} r) := by
+  apply CirclePacking21.NecessaryGeometry.word_excluded {N} gapWord params profile_checked
+  · rw [← root_eq]
+    exact geometric_exclusion
+  · decide
+  · exact hr
+#print axioms original_word_exclusion
 #print axioms necessary_geometry
 #print axioms geometric_exclusion
 """
