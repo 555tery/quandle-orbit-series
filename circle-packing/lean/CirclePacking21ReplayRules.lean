@@ -396,6 +396,26 @@ theorem stream_exclusion {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop)
   · exact h
   · simp at hd
 
+
+/-- Check a consecutive portion of the exported stream. The next
+stack must itself be proved infeasible; no unprocessed box is dropped. -/
+theorem stream_chunk_exclusion {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop)
+    (N : Necessary p P) (es : List (Replay.Event n (Rule n)))
+    (bs cs : List (Box n))
+    (hc : Replay.runEvents (check p) (originOK p) (fun _ => false)
+      (tightenOK p) es bs = some cs)
+    (hn : ¬ ∃ d ∈ cs, HasPoint P d) :
+    ¬ ∃ d ∈ bs, HasPoint P d := by
+  intro hp
+  rcases Replay.runEvents_sound P False (check p) (originOK p)
+    (fun _ => false) (tightenOK p) (check_sound p P N)
+    (origin_sound p P N) (by intro d hd; simp at hd)
+    (tighten_sound p P N) es bs cs hc hp with hf | hs
+  · exact hf
+  · exact hn hs
+
+#print axioms stream_chunk_exclusion
+
 #print axioms stream_exclusion
 
 #print axioms chunk_exclusion
