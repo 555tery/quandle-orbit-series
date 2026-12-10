@@ -248,6 +248,56 @@ theorem necessary {n : ℕ} (N : ℕ) (p : Params n)
 
 
 
+theorem necessary_of_valid {n : ℕ} (N : ℕ) (p : Params n)
+    (hh : ∀ i, Table.validAngle (CoarseTable.radius N (max 0 i))
+      Table.B (CoarseTable.angle (p.H i)))
+    (hd : ∀ i j, Table.validAngle (CoarseTable.radius N (max 0 i))
+      (CoarseTable.radius N (max 0 j)) (CoarseTable.angle (p.D i j)))
+    (ha : Table.validAngle Table.B Table.B (CoarseTable.angle p.alpha))
+    (hT : (100000000:ℝ)*(2*Real.pi) ≤ (p.tau:ℝ))
+    (hs : 0 < q/N)
+    (hpair : ((p.pairMin-1:ℤ):ℝ)*(q/N) < 2)
+    (horigin : 2 ≤ (p.pairMin:ℝ)*(q/N))
+    (hmoment : ∀ k ≤ n, ((p.moment k-1:ℤ):ℝ)*(q/N)^2 <
+      (k:ℝ)*((k:ℝ)-1)/2)
+    (hprefix : ∀ k, 0 < k → k ≤ n → ∃ l : ℝ,
+      LowerBound k (1+l) ∧ ((p.radGrid k-1:ℤ):ℝ)*(q/N) < l) :
+    Necessary p (Feasible N p) := by
+  constructor
+  · rintro x ⟨t,hg⟩
+    exact hg.nonneg
+  · rintro x ⟨t,hg⟩ i j hne
+    exact PruningGeometry.triangle hg p.pairMin hpair i j hne
+  · rintro x ⟨t,hg⟩ s hne
+    have hc : s.card ≤ n := by simpa using Finset.card_le_univ s
+    obtain ⟨l,hl,hr⟩ := hprefix s.card (Finset.card_pos.mpr hne) hc
+    obtain ⟨i,hi,hri⟩ := prefix_radius hg s hne l hl
+    refine ⟨i,hi,?_⟩
+    unfold CoarseTable.rad at hri
+    by_contra! hb
+    have ht := mul_le_mul_of_nonneg_right hb hs.le
+    nlinarith
+  · rintro x ⟨t,hg⟩ s
+    have hc : s.card ≤ n := by simpa using Finset.card_le_univ s
+    have hm := prefix_moment hg s
+    have hscale : (∑ i ∈ s, (CoarseTable.rad N (x i))^2) =
+        (q/N)^2 * ∑ i ∈ s, (x i)^2 := by
+      simp only [CoarseTable.rad,mul_pow,Finset.mul_sum]
+    rw [hscale] at hm
+    by_contra! hb
+    have ht := mul_le_mul_of_nonneg_left hb (sq_nonneg (q/N))
+    linarith [hmoment s.card hc]
+  · rintro x ⟨t,hg⟩ i hi
+    refine ⟨t,origin hg i ?_⟩
+    intro j hj
+    unfold CoarseTable.rad
+    have ht := mul_le_mul_of_nonneg_left (hi j hj) hs.le
+    linarith
+  · rintro x ⟨t,hg⟩
+    exact PruningGeometry.angles_of_valid N p hh hd ha hT x t hg
+
+
+
 /-- A profile's geometric statement depends only on its gap word,
 not on the sparse tables chosen to replay an individual search. -/
 def WordFeasible {n : ℕ} (N : ℕ) (c : List ℕ) (x : Fin n → ℝ) : Prop :=
