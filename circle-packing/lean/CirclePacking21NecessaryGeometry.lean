@@ -731,10 +731,15 @@ theorem dihedral_entries {n : ℕ} (s : Fin n) (rev : Bool)
 
 /-- Every original canonical orbit representative comes with a
 specific core permutation and exact directed-count transport. -/
-theorem orbit_exclusion_transport {n : ℕ} (hn : 8 ≤ n ∧ n ≤ 13)
+theorem orbit_relabel_data {n : ℕ} (hn : 8 ≤ n ∧ n ≤ 13)
     (c d : List ℕ) (hc : c.length = n)
-    (horbit : d ∈ Composition.orbitWords c)
-    (hex : PhysicalExclusion n d) : PhysicalExclusion n c := by
+    (horbit : d ∈ Composition.orbitWords c) :
+    c.sum = d.sum ∧
+      ∃ e : Fin n → Fin n, ∃ a : Fin n, ∃ rev : Bool,
+        Function.Injective e ∧ wordWinding e a rev ∧
+        ∀ i j : Fin n, cyclicCount d i.val j.val =
+          if rev then cyclicCount c (e j).val (e i).val
+          else cyclicCount c (e i).val (e j).val := by
   have hp : 0 < c.length := by omega
   have hperm := Composition.orbit_perm hp horbit
   have hd : d.length = n := hperm.length_eq.trans hc
@@ -756,12 +761,57 @@ theorem orbit_exclusion_transport {n : ℕ} (hn : 8 ≤ n ∧ n ≤ 13)
   obtain ⟨s,rev,he⟩ := he
   let a : Fin n := ⟨0,by omega⟩
   obtain ⟨hinj,hw,hindex⟩ := dihedralIndex_checked n hn a s rev rfl
-  apply physical_exclusion_relabel c d (dihedralCore s rev) a rev hinj hw hm _ hex
+  refine ⟨hm,dihedralCore s rev,a,rev,hinj,hw,?_⟩
   intro i j
   apply cyclicCount_relabel s rev c d hc hd _ hindex
   intro k hk
   rw [he]
   exact dihedral_entries s rev c hc k hk
+
+/-- Transport a feasible word, not only its exclusion. In particular
+this preserves all the data needed by the seven remaining classes. -/
+theorem orbit_feasible_transport {n : ℕ} (hn : 8 ≤ n ∧ n ≤ 13)
+    (c d : List ℕ) (hc : c.length = n)
+    (horbit : d ∈ Composition.orbitWords c)
+    (r : Fin n → ℝ) (hr : ∀ i, 0 ≤ r i ∧ r i ≤ q)
+    (hp : PhysicalWordFeasible c r) :
+    ∃ e : Fin n → Fin n,
+      Function.Injective e ∧
+      (∀ i, 0 ≤ r (e i) ∧ r (e i) ≤ q) ∧
+      PhysicalWordFeasible d (fun i => r (e i)) := by
+  obtain ⟨hm,e,a,rev,hinj,hw,hcount⟩ := orbit_relabel_data hn c d hc horbit
+  obtain ⟨t,ht⟩ := hp
+  refine ⟨e,hinj,fun i => hr (e i),?_⟩
+  change WordFeasible 1 d (gridPoint 1 (fun i => r (e i)))
+  unfold WordFeasible
+  rw [← hm]
+  exact ⟨wordAngles t e a rev,
+    angular_relabel _ _ e a rev hinj hw hcount _ t ht⟩
+
+theorem orbit_exclusion_transport {n : ℕ} (hn : 8 ≤ n ∧ n ≤ 13)
+    (c d : List ℕ) (hc : c.length = n)
+    (horbit : d ∈ Composition.orbitWords c)
+    (hex : PhysicalExclusion n d) : PhysicalExclusion n c := by
+  intro r hr hp
+  obtain ⟨e,_,he,hp'⟩ := orbit_feasible_transport hn c d hc horbit r hr hp
+  exact hex _ he hp'
+
+/-- The canonicalization used in the original Python archive is
+existence-preserving for the necessary geometric interface. -/
+theorem canonical_feasible {n m : ℕ} (hn : 8 ≤ n ∧ n ≤ 13)
+    (c : List ℕ) (hc : c ∈ Composition.words n m)
+    (r : Fin n → ℝ) (hr : ∀ i, 0 ≤ r i ∧ r i ≤ q)
+    (hp : PhysicalWordFeasible c r) :
+    ∃ d ∈ Composition.canonicalWords n m, ∃ u : Fin n → ℝ,
+      (∀ i, 0 ≤ u i ∧ u i ≤ q) ∧ PhysicalWordFeasible d u := by
+  obtain ⟨d,hd,horbit⟩ := Composition.canonicalWords_complete (by omega : 0 < n) hc
+  obtain ⟨e,_,he,hp'⟩ := orbit_feasible_transport hn c d
+    (Composition.mem_words.mp hc).1 horbit r hr hp
+  exact ⟨d,hd,fun i => r (e i),he,hp'⟩
+
+#print axioms orbit_relabel_data
+#print axioms orbit_feasible_transport
+#print axioms canonical_feasible
 
 #print axioms orbit_exclusion_transport
 
