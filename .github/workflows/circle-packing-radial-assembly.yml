@@ -50,6 +50,7 @@ jobs:
           name: n21-small-${{ matrix.shard }}
           path: |
             ${{ runner.temp }}/generated/*.olean*
+            ${{ runner.temp }}/generated/*.lean
             ${{ runner.temp }}/generated/*Selection.json
       - uses: actions/upload-artifact@v4
         if: matrix.shard == 0
@@ -87,7 +88,15 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - run: lake update
       - run: lake exe cache get
-      - run: lake build CirclePacking21Polar
+      - run: lake build CirclePacking21Polar CirclePacking21NecessaryGeometry CirclePacking21TablePilot
+      - name: Recover the exact original root definitions
+        run: |
+          curl -fL --retry 2 -o "$RUNNER_TEMP/n21.zip" https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip
+          echo "30a545595e13c09f9565f4e122ae95cafa2c0888af27759901f5adfaa6aee290  $RUNNER_TEMP/n21.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/n21.zip" -d "$RUNNER_TEMP"
+          python -m pip install numpy
+          python -c 'import sys; from pathlib import Path; from generate_original_cover_modules import write_roots; write_roots(Path(sys.argv[1]),Path(sys.argv[2]))' "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/assembled"
+          lake env bash -euo pipefail -c 'cd "$1"; export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"; lean -o CoverRoots.olean CoverRoots.lean' _ "$RUNNER_TEMP/assembled"
       - name: Check single theorem for all roots
         run: |
           python assemble_radial.py "$RUNNER_TEMP/trace.json" "$RUNNER_TEMP/assembled"
@@ -98,3 +107,5 @@ jobs:
           path: |
             ${{ runner.temp }}/assembled/AssembleRadial.lean
             ${{ runner.temp }}/assembled/AssembleRadial.olean*
+            ${{ runner.temp }}/assembled/CoverRoots.lean
+            ${{ runner.temp }}/assembled/CoverRoots.olean*
