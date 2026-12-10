@@ -41,6 +41,50 @@ instance {n : ℕ} (c : List ℕ) (p : Params n) : Decidable (profileOK c p) := 
   unfold profileOK
   infer_instance
 
+
+/-- The prefix and wall-index construction in audit_cyclic_layouts.py. -/
+def before (c : List ℕ) (i : ℕ) : ℕ := (c.take i).sum
+
+def coreAt (c : List ℕ) (i : ℕ) : ℕ := i + before c i
+
+def wallPositions (c : List ℕ) : List ℕ :=
+  (List.range c.length).flatMap fun i =>
+    (List.range (c.getD i 0)).map fun j => coreAt c i + 1 + j
+
+def wallAt (c : List ℕ) (j : ℕ) : ℕ :=
+  (wallPositions c).getD (j % c.sum) 0 +
+    (c.length+c.sum)*(j / c.sum)
+
+def arcWallAt (c : List ℕ) (i j : ℕ) : ℕ :=
+  wallAt c (before c i+j)
+
+/-- Finite checks of the actual integer layout. All quantified
+indices are finite, so the certificate is checked by the kernel.
+The geometric chain construction consumes these exact fields. -/
+def layoutOK {n : ℕ} (c : List ℕ) (p : Params n) : Prop :=
+  c.length = n ∧ c.sum = p.m ∧ 0 < p.m ∧
+  (wallPositions c).length = p.m ∧
+  (∀ i : Fin n, coreAt c i.val < n+p.m) ∧
+  (∀ i j : Fin n, i < j → coreAt c i.val < coreAt c j.val) ∧
+  (∀ j : Fin p.m, (wallPositions c).getD j.val 0 < n+p.m) ∧
+  (∀ i j : Fin p.m, i < j →
+    (wallPositions c).getD i.val 0 < (wallPositions c).getD j.val 0) ∧
+  (∀ i j : Fin n, i ≠ j → p.C i j ≠ 0 →
+    coreAt c i.val < arcWallAt c i.val 0 ∧
+    arcWallAt c i.val (p.C i j-1) <
+      coreAt c j.val+(if j < i then n+p.m else 0) ∧
+    (∀ k : Fin (p.C i j-1),
+      arcWallAt c i.val k.val < arcWallAt c i.val (k.val+1))) ∧
+  (∀ i : Fin n,
+    coreAt c i.val < arcWallAt c i.val 0 ∧
+    arcWallAt c i.val (p.m-1) < coreAt c i.val+(n+p.m) ∧
+    (∀ k : Fin (p.m-1),
+      arcWallAt c i.val k.val < arcWallAt c i.val (k.val+1)))
+
+instance {n : ℕ} (c : List ℕ) (p : Params n) : Decidable (layoutOK c p) := by
+  unfold layoutOK
+  infer_instance
+
 def pairLower {n : ℕ} (p : Params n) (b : Box n) (i j : Fin n) : ℤ :=
   min (min (p.D (b.lo i) (b.lo j)) (p.D (b.lo i) (b.hi j)))
       (min (p.D (b.hi i) (b.lo j)) (p.D (b.hi i) (b.hi j)))
