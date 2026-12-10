@@ -150,6 +150,51 @@ end CirclePacking21.{name}
 """
     (out/(name+'.lean')).write_text(text)
 
+def write_complete(out,top,n,N):
+    name='CompleteCover'
+    src=f"""import {top}
+open CirclePacking21.Global CirclePacking21.NecessaryGeometry
+namespace CirclePacking21.CompleteCover
+open CirclePacking21.{top}
+theorem root_coverage (r : Fin {n} → ℝ)
+    (hr : ∀ i, 0 ≤ r i ∧ r i ≤ (CirclePacking21.Table.q:ℝ))
+    (hp : PhysicalWordFeasible gapWord r) :
+    ∃ d ∈ streamTerminals0, ∃ x, InBox d x ∧ WordFeasible {N} gapWord x ∧
+      (∃ i : Fin {n}, x i = 0) := by
+  have hroot : CirclePacking21.Replay.HasPoint (WordFeasible {N} gapWord)
+      (initialBox {n} {N}) :=
+    ⟨gridPoint {N} r,gridPoint_in {N} (by decide) r hr,
+      (word_grid_iff {N} (by decide) gapWord r).mpr hp⟩
+  have hinit : streamStack0 = [initialBox {n} {N}] := by decide +kernel
+  have hfinal : streamStack1 = [] := by decide +kernel
+  have h : ∃ d ∈ streamStack0, CirclePacking21.Replay.HasPoint (WordFeasible {N} gapWord) d :=
+    ⟨initialBox {n} {N},by rw [hinit];simp,hroot⟩
+  rcases checked_word_segment h with ⟨d,hd,_⟩ | ht
+  · rw [hfinal] at hd
+    simp at hd
+  · exact ht
+#print axioms root_coverage
+theorem fine_root_coverage (r : Fin {n} → ℝ)
+    (hr : ∀ i, 0 ≤ r i ∧ r i ≤ (CirclePacking21.Table.q:ℝ))
+    (hp : PhysicalWordFeasible gapWord r) :
+    CirclePacking21.OriginalCoverRoots.Localized := by
+  have hroot : CirclePacking21.Replay.HasPoint (WordFeasible {N} gapWord)
+      (initialBox {n} {N}) :=
+    ⟨gridPoint {N} r,gridPoint_in {N} (by decide) r hr,
+      (word_grid_iff {N} (by decide) gapWord r).mpr hp⟩
+  have hinit : streamStack0 = [initialBox {n} {N}] := by decide +kernel
+  have hfinal : streamStack1 = [] := by decide +kernel
+  have h : ∃ d ∈ streamStack0, CirclePacking21.Replay.HasPoint (WordFeasible {N} gapWord) d :=
+    ⟨initialBox {n} {N},by rw [hinit];simp,hroot⟩
+  rcases checked_fine_segment h with ⟨d,hd,_⟩ | ht
+  · rw [hfinal] at hd
+    simp at hd
+  · exact ht
+#print axioms fine_root_coverage
+end CirclePacking21.CompleteCover
+"""
+    (out/(name+'.lean')).write_text(src);return name
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('root',type=Path);p.add_argument('trace',type=Path);p.add_argument('out',type=Path)
@@ -202,7 +247,7 @@ def main():
         parts=names[offset:offset+args.group]
         if len(parts)==1:
             groups.append(parts[0]);order.append(parts[0]);continue
-        files=parts[:];active=parts[:];lev=0;g=offset//args.group
+        files=parts[:];active=parts[:];lev=0;g=first+offset
         while len(active)>1:
             nxt=[]
             for i in range(0,len(active),2):
@@ -228,55 +273,12 @@ def main():
         for i in range(0,len(names),2):
             if i+1==len(names):
                 nxt.append(names[i]);continue
-            name=f'CoverMerge{level:03d}_{i//2:06d}'
+            name=f'CoverMerge{first:06d}_{level:03d}_{i//2:06d}'
             merge(out,name,names[i],names[i+1],n,N)
             order.append(name);nxt.append(name)
         names=nxt;level+=1
     top=names[0]
-    if complete:
-        name='CompleteCover'
-        src=f"""import {top}
-open CirclePacking21.Global CirclePacking21.NecessaryGeometry
-namespace CirclePacking21.CompleteCover
-open CirclePacking21.{top}
-theorem root_coverage (r : Fin {n} → ℝ)
-    (hr : ∀ i, 0 ≤ r i ∧ r i ≤ (CirclePacking21.Table.q:ℝ))
-    (hp : PhysicalWordFeasible gapWord r) :
-    ∃ d ∈ streamTerminals0, ∃ x, InBox d x ∧ WordFeasible {N} gapWord x ∧
-      (∃ i : Fin {n}, x i = 0) := by
-  have hroot : CirclePacking21.Replay.HasPoint (WordFeasible {N} gapWord)
-      (initialBox {n} {N}) :=
-    ⟨gridPoint {N} r,gridPoint_in {N} (by decide) r hr,
-      (word_grid_iff {N} (by decide) gapWord r).mpr hp⟩
-  have hinit : streamStack0 = [initialBox {n} {N}] := by decide +kernel
-  have hfinal : streamStack1 = [] := by decide +kernel
-  have h : ∃ d ∈ streamStack0, CirclePacking21.Replay.HasPoint (WordFeasible {N} gapWord) d :=
-    ⟨initialBox {n} {N},by rw [hinit];simp,hroot⟩
-  rcases checked_word_segment h with ⟨d,hd,_⟩ | ht
-  · rw [hfinal] at hd
-    simp at hd
-  · exact ht
-#print axioms root_coverage
-theorem fine_root_coverage (r : Fin {n} → ℝ)
-    (hr : ∀ i, 0 ≤ r i ∧ r i ≤ (CirclePacking21.Table.q:ℝ))
-    (hp : PhysicalWordFeasible gapWord r) :
-    CirclePacking21.OriginalCoverRoots.Localized := by
-  have hroot : CirclePacking21.Replay.HasPoint (WordFeasible {N} gapWord)
-      (initialBox {n} {N}) :=
-    ⟨gridPoint {N} r,gridPoint_in {N} (by decide) r hr,
-      (word_grid_iff {N} (by decide) gapWord r).mpr hp⟩
-  have hinit : streamStack0 = [initialBox {n} {N}] := by decide +kernel
-  have hfinal : streamStack1 = [] := by decide +kernel
-  have h : ∃ d ∈ streamStack0, CirclePacking21.Replay.HasPoint (WordFeasible {N} gapWord) d :=
-    ⟨initialBox {n} {N},by rw [hinit];simp,hroot⟩
-  rcases checked_fine_segment h with ⟨d,hd,_⟩ | ht
-  · rw [hfinal] at hd
-    simp at hd
-  · exact ht
-#print axioms fine_root_coverage
-end CirclePacking21.CompleteCover
-"""
-        (out/(name+'.lean')).write_text(src);order.append(name)
+    if complete:order.append(write_complete(out,top,n,N))
     (out/'build-order.txt').write_text('\n'.join(order)+'\n')
     (out/'summary.json').write_text(json.dumps(dict(complete=complete,segments_generated=min(total-first,args.limit or total),segments_total=total,first_segment=first,
         terminals=len(terms),group_size=args.group,top=top),indent=2)+'\n')
