@@ -154,7 +154,8 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
     assert not cover_smoke or (is_cover and stream_nodes)
     if stream_nodes:
         assert not chunk_nodes, 'choose one replay format'
-        stack=[([0]*n,[N]*n)]
+        stack=[(lo[:],hi[:]) for lo,hi in data.get('initial_stack',[([0]*n,[N]*n)])]
+        assert 'initial_stack' not in data or cover_smoke
         def snapshot():return [(lo[:],hi[:]) for lo,hi in stack]
         initial=snapshot(); events=[]; accepted=[]
         smoke_start=((cover_chunk if cover_chunk is not None else next(i for i,e in enumerate(data['trace']) if e[0]=='terminal')//stream_nodes)*stream_nodes if cover_smoke else 0)
@@ -225,7 +226,7 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
             tag=f'{name}Block{i//size}'
             lines.append(f'def {tag} : {typ} := ['+','.join(rows[i:i+size])+']')
             lines.append(f'theorem {tag}_valid : ∀ e ∈ {tag}, CirclePacking21.CoarseTable.{predicate} {N} e :=\n'
-                         f'  CirclePacking21.CoarseTable.{sound} {N} {tag} (by decide)')
+                         f'  CirclePacking21.CoarseTable.{sound} {N} {tag} (by decide +kernel)')
             names.append(tag)
         if not names:
             lines.append(f'def {name} : {typ} := []')
@@ -325,7 +326,7 @@ def streamEvents{idx} : List (CirclePacking21.Replay.Event {n} (Rule {n})) := [{
   exact streamExcluded0 P h ⟨root,by simp [root,streamStack0],hp⟩
 """)
         source=source[:start]+'\n'.join(blocks)+source[end:]
-        source=source.replace('#print axioms checked','#print axioms streamChecked0')
+        source=source.replace('#print axioms checked\n','#print axioms streamChecked0\n')
         print('linear replay chunks',last,'events per chunk',stream_nodes,flush=True)
 
     if stream_nodes and is_cover:
@@ -401,7 +402,7 @@ theorem covered (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P)
             # links in exactly that same order, not the original DFS order.
             terminal_boxes=[[l,u] for _,_,_,ts in stream_chunks for l,u in reversed(ts)]
         source=source[:start]+'\n'.join(blocks)+source[end:]
-        source=source.replace('#print axioms checked','#print axioms streamChecked0')
+        source=source.replace('#print axioms checked\n','#print axioms streamChecked0\n')
         source=source.replace('#print axioms excluded','')
         print('linear cover chunks',last,'events per chunk',stream_nodes,'smoke',cover_smoke,flush=True)
     if chunk_nodes:
