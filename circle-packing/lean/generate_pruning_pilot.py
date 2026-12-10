@@ -6,7 +6,7 @@ from pathlib import Path
 from collections import Counter
 import numpy as np
 
-def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0):
+def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_smoke=False):
     data=json.loads(trace.read_text())
     z=np.load(root/data.get('table','bounds.npz'))
     H=list(map(int,z['H']));D=[list(map(int,row)) for row in z['D']]
@@ -149,16 +149,23 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0):
             return '.terminal',1,[idx]
         return expr,size,deps
     stream_chunks=[]
+    is_cover=data.get('cover',False)
+    assert not cover_smoke or (is_cover and stream_nodes)
     if stream_nodes:
-        assert not chunk_nodes and not data.get('cover',False), 'stream exclusion only'
+        assert not chunk_nodes, 'choose one replay format'
         stack=[([0]*n,[N]*n)]
         def snapshot():return [(lo[:],hi[:]) for lo,hi in stack]
-        initial=snapshot(); events=[]
+        initial=snapshot(); events=[]; accepted=[]
         for kind,*args in data['trace']:
             assert stack, 'extra event after empty stack'
             l,u=stack.pop()
             if kind=='reject':
                 event='(.reject '+fmt_rule(l,u,args[0])+')'
+            elif kind=='terminal':
+                assert is_cover and any(a==b==0 for a,b in zip(l,u))
+                terminal_boxes.append([l[:],u[:]])
+                accepted.append((l[:],u[:]))
+                event='.terminal'
             elif kind=='split':
                 i,mid=args
                 v=u[:];v[i]=mid;w=l[:];w[i]=mid
@@ -180,19 +187,26 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0):
                     v=l[:];v[i]=cut;rr=fmt_rule(v,u,rule);u[i]=cut
                 stack.append((l,u))
                 event=f'(.{kind} {i} {cut} {rr})'
-            else:raise ValueError(('invalid exclusion event',kind))
+            else:raise ValueError(('invalid stream event',kind))
             events.append(event)
             if len(events)>=stream_nodes:
-                end=snapshot();stream_chunks.append((initial,events,end))
-                initial=end;events=[]
-        if events:stream_chunks.append((initial,events,snapshot()))
-        assert not stack and stream_chunks, 'incomplete exclusion stream'
+                end=snapshot();stream_chunks.append((initial,events,end,accepted))
+                if cover_smoke and accepted:break
+                initial=end;events=[];accepted=[]
+        else:
+            if events:stream_chunks.append((initial,events,snapshot(),accepted))
+        if cover_smoke:
+            assert stream_chunks and stream_chunks[-1][3], 'no terminal-bearing chunk found'
+            stream_chunks=stream_chunks[-1:]
+            terminal_boxes=[[l,u] for l,u in stream_chunks[0][3]]
+        else:
+            assert not stack and stream_chunks, 'incomplete stream'
         tr='.terminal' # placeholder removed from emitted source below
     else:
         tr,sz,ds0=tree([0]*n,[N]*n);assert next(it,None) is None
         if chunk_nodes:
             chunks.append(([0]*n,[N]*n,tr,ds0))
-    assert terminal_boxes==data.get('terminals',[])
+    if not cover_smoke:assert terminal_boxes==data.get('terminals',[])
     # Sparse numerical table: all queried entries are kept, others are
     # conservatively zero. Geometric certification of entries is separate.
     arr=lambda a:'#['+','.join(map(str,a))+']'
@@ -253,12 +267,12 @@ theorem excluded (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P) :
 #print axioms excluded
 end CirclePacking21.PruningPilot
 """
-    if stream_nodes:
+    if stream_nodes and not is_cover:
         start=source.index('def tree :')
         end=source.index('#print axioms hs_valid',start)
         blocks=[]
         def stack_text(st):return '['+','.join(box(l,u) for l,u in reversed(st))+']'
-        for idx,(before,events,after) in enumerate(stream_chunks):
+        for idx,(before,events,after,accepted) in enumerate(stream_chunks):
             blocks.append(f"""def streamStack{idx} : List (Box {n}) := {stack_text(before)}
 def streamEvents{idx} : List (CirclePacking21.Replay.Event {n} (Rule {n})) := [{','.join(events)}]
 """)
@@ -287,6 +301,83 @@ def streamEvents{idx} : List (CirclePacking21.Replay.Event {n} (Rule {n})) := [{
         source=source[:start]+'\n'.join(blocks)+source[end:]
         source=source.replace('#print axioms checked','#print axioms streamChecked0')
         print('linear replay chunks',last,'events per chunk',stream_nodes,flush=True)
+
+    if stream_nodes and is_cover:
+        start=source.index('def tree :')
+        end=source.index('#print axioms hs_valid',start)
+        blocks=[]
+        def stack_text(st):return '['+','.join(box(l,u) for l,u in reversed(st))+']'
+        for idx,(before,events,after,accepted) in enumerate(stream_chunks):
+            blocks.append(f"""def streamStack{idx} : List (Box {n}) := {stack_text(before)}
+def streamEvents{idx} : List (CirclePacking21.Replay.Event {n} (Rule {n})) := [{','.join(events)}]
+def streamTerminals{idx} : List (Box {n}) := {stack_text(accepted)}
+""")
+        last=len(stream_chunks)
+        blocks.append(f'def streamStack{last} : List (Box {n}) := {stack_text(stream_chunks[-1][2])}\n')
+        for idx in range(last):
+            blocks.append(f"""theorem streamChecked{idx} : CirclePacking21.Replay.runCover (check params)
+    (originOK params) originTerminal (tightenOK params) streamEvents{idx}
+    (streamStack{idx},[]) = some (streamStack{idx+1},streamTerminals{idx}) := by decide
+theorem streamOrigin{idx} : ∀ b ∈ streamTerminals{idx}, originTerminal b = true := by
+  intro b hb
+  simp only [streamTerminals{idx},List.mem_cons,List.not_mem_nil,or_false] at hb
+""")
+            nterm=len(stream_chunks[idx][3])
+            if nterm==0:
+                blocks[-1]+='  contradiction\n'
+            elif nterm==1:
+                blocks[-1]+='  subst b\n  decide\n'
+            else:
+                blocks[-1]+='  rcases hb with '+' | '.join(['rfl']*nterm)+' <;> decide\n'
+        if cover_smoke:
+            blocks.append(f"""theorem checked_segment (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P)
+    (hp : ∃ b ∈ streamStack0, CirclePacking21.Replay.HasPoint P b) :
+    (∃ b ∈ streamStack1, CirclePacking21.Replay.HasPoint P b) ∨
+      (∃ b ∈ streamTerminals0, ∃ x, InBox b x ∧ P x ∧ (∃ i : Fin {n}, x i = 0)) := by
+  apply stream_chunk_cover params P _ h streamEvents0 streamStack0 streamStack1 streamTerminals0 streamChecked0
+  · exact Or.inl
+  · intro b hb hp'
+    obtain ⟨x,hx,hP⟩ := hp'
+    exact Or.inr ⟨b,hb,x,hx,hP,originTerminal_sound b x (streamOrigin0 b hb) hx⟩
+  · exact hp
+#print axioms checked_segment
+""")
+        else:
+            blocks.append(f'def streamAll{last} : List (Box {n}) := []\n')
+            blocks.append(f"""theorem streamCovered{last} (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P)
+    (hp : ∃ d ∈ streamStack{last}, CirclePacking21.Replay.HasPoint P d) :
+    ∃ d ∈ streamAll{last}, ∃ x, InBox d x ∧ P x ∧ (∃ i : Fin {n}, x i = 0) := by
+  simp [streamStack{last}] at hp
+""")
+            for idx in reversed(range(last)):
+                blocks.append(f"""def streamAll{idx} : List (Box {n}) := streamTerminals{idx} ++ streamAll{idx+1}
+theorem streamCovered{idx} (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P)
+    (hp : ∃ d ∈ streamStack{idx}, CirclePacking21.Replay.HasPoint P d) :
+    ∃ d ∈ streamAll{idx}, ∃ x, InBox d x ∧ P x ∧ (∃ i : Fin {n}, x i = 0) := by
+  apply stream_chunk_cover params P _ h streamEvents{idx} streamStack{idx}
+    streamStack{idx+1} streamTerminals{idx} streamChecked{idx}
+  · intro hn
+    obtain ⟨d,hd,x,hx,hP,hz⟩ := streamCovered{idx+1} P h hn
+    exact ⟨d,List.mem_append_right _ hd,x,hx,hP,hz⟩
+  · intro d hd hp'
+    obtain ⟨x,hx,hP⟩ := hp'
+    exact ⟨d,List.mem_append_left _ hd,x,hx,hP,originTerminal_sound d x (streamOrigin{idx} d hd) hx⟩
+  · exact hp
+""")
+            blocks.append(f"""def terminalBoxes : List (Box {n}) := streamAll0
+theorem covered (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P)
+    (hp : CirclePacking21.Replay.HasPoint P root) :
+    ∃ d ∈ terminalBoxes, ∃ x, InBox d x ∧ P x ∧ (∃ i : Fin {n}, x i = 0) :=
+  streamCovered0 P h ⟨root,by simp [root,streamStack0],hp⟩
+#print axioms covered
+""")
+            # runCover prepends terminals within each chunk. Keep transfer
+            # links in exactly that same order, not the original DFS order.
+            terminal_boxes=[[l,u] for _,_,_,ts in stream_chunks for l,u in reversed(ts)]
+        source=source[:start]+'\n'.join(blocks)+source[end:]
+        source=source.replace('#print axioms checked','#print axioms streamChecked0')
+        source=source.replace('#print axioms excluded','')
+        print('linear cover chunks',last,'events per chunk',stream_nodes,'smoke',cover_smoke,flush=True)
     if chunk_nodes:
         start=source.index('def tree :')
         end=source.index('#print axioms hs_valid',start)
@@ -320,7 +411,7 @@ theorem chunkExcluded{idx} (P : (Fin {n} → ℝ) → Prop) (h : Necessary param
         source=source[:start]+'\n'.join(blocks)+source[end:]
         source=source.replace('#print axioms checked','#print axioms chunkChecked'+str(last))
         print('bounded replay chunks',len(chunks), 'limit',chunk_nodes,flush=True)
-    if data.get('cover',False):
+    if is_cover and not stream_nodes:
         start=source.index('theorem checked :')
         end=source.index('#print axioms hs_valid',start)
         source=source[:start]+f"""theorem checked : CirclePacking21.Replay.verify (check params) (originOK params)
@@ -336,7 +427,7 @@ theorem covered (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P)
 #print axioms covered
 """+source[end:]
         source=source.replace('#print axioms excluded','')
-    if geometric:
+    if geometric and not cover_smoke:
         proof = f"""open LeapsInBounds LeapsInBounds.CircleInCircle
 theorem root_eq : root = CirclePacking21.NecessaryGeometry.initialBox {n} {N} := by
   unfold root CirclePacking21.NecessaryGeometry.initialBox
@@ -398,7 +489,7 @@ theorem physical_word_exclusion : CirclePacking21.NecessaryGeometry.PhysicalExcl
 #print axioms geometric_cover
 """
         source=source.replace("end CirclePacking21.PruningPilot",proof+"end CirclePacking21.PruningPilot")
-    if data.get('cover',False) and terminal_boxes:
+    if is_cover and terminal_boxes and not cover_smoke:
         assert n==8 and sum(c)==13 and N==1024, 'transfer requires archived 13+8 fine grid'
         raw=np.load(root/'upper_cover'/'unique_core_boxes.npy',allow_pickle=False)
         assert raw.shape==(976,2,7)
@@ -491,4 +582,5 @@ if __name__=='__main__':
     p.add_argument('root',type=Path);p.add_argument('trace',type=Path);p.add_argument('out',type=Path)
     p.add_argument('--chunk-nodes',type=int,default=0)
     p.add_argument('--stream-nodes',type=int,default=0)
-    a=p.parse_args();generate(a.root,a.trace,a.out,chunk_nodes=a.chunk_nodes,stream_nodes=a.stream_nodes)
+    p.add_argument('--cover-smoke',action='store_true')
+    a=p.parse_args();generate(a.root,a.trace,a.out,chunk_nodes=a.chunk_nodes,stream_nodes=a.stream_nodes,cover_smoke=a.cover_smoke)
