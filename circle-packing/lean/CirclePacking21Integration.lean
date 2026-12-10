@@ -280,6 +280,131 @@ def GlobalLocalization : Prop :=
           (ra (pos i)*Real.cos (t (pos i)),ra (pos i)*Real.sin (t (pos i))))
 
 
+
+/-! Radius-preserving refinement of the replay predicate. The ordinary
+word feasibility is sufficient for all exclusions. The additional
+actual witness is carried through the only nontrivial modification
+of the radii, namely the origin move. -/
+namespace ActualReplay
+
+open CirclePacking21.Global CirclePacking21.ReplayRules
+open CirclePacking21.NecessaryGeometry CirclePacking21.Geometry
+
+noncomputable def radius {n m : ℕ} (N : ℕ) (b : ℝ)
+    (x : Fin n → ℝ) : Fin n ⊕ Fin m → ℝ :=
+  Sum.elim (fun i => CirclePacking21.CoarseTable.rad N (x i)) (fun _ => b)
+
+/-- All original-radius pair constraints, with an explicit cyclic
+layout. The angle witness includes every wall, not just the core. -/
+def Witness {n m : ℕ} (N : ℕ) (b : ℝ)
+    (e : (Fin n ⊕ Fin m) ≃ Fin (n+m)) (x : Fin n → ℝ) : Prop :=
+  (∀ i, 0 ≤ CirclePacking21.CoarseTable.rad N (x i) ∧
+    CirclePacking21.CoarseTable.rad N (x i) ≤ b) ∧
+  ∃ t : Fin n ⊕ Fin m → ℝ,
+    (∀ i j, e i ≤ e j → t i ≤ t j) ∧
+    (∀ i j, t j-t i ≤ 2*Real.pi) ∧
+    (∀ i j, i ≠ j → 4 ≤ sqDist (radius N b x i) (radius N b x j)
+      (Real.cos (t j-t i)))
+
+/-- The exact same angles and cyclic layout work after moving a core
+disk to the origin, provided all other radii are at least two. -/
+theorem witness_origin {n m N : ℕ} {b : ℝ}
+    {e : (Fin n ⊕ Fin m) ≃ Fin (n+m)} {x : Fin n → ℝ}
+    (h : Witness N b e x) (hb : 2 ≤ b) (i : Fin n)
+    (hfar : ∀ j, j ≠ i → 2 ≤ CirclePacking21.CoarseTable.rad N (x j)) :
+    Witness N b e (Function.update x i 0) := by
+  obtain ⟨hr,t,hm,ht,hs⟩ := h
+  let z : Fin n ⊕ Fin m := Sum.inl i
+  have hz : radius N b (Function.update x i 0) z = 0 := by
+    simp [radius,z,CirclePacking21.CoarseTable.rad]
+  have he (a : Fin n ⊕ Fin m) (ha : a ≠ z) :
+      radius N b (Function.update x i 0) a = radius N b x a := by
+    cases a with
+    | inl j =>
+      have hj : j ≠ i := fun h => ha (by simp [z,h])
+      simp [radius,Function.update_of_ne hj]
+    | inr j => rfl
+  have hf (a : Fin n ⊕ Fin m) (ha : a ≠ z) : 2 ≤ radius N b x a := by
+    cases a with
+    | inl j =>
+      have hj : j ≠ i := fun h => ha (by simp [z,h])
+      exact hfar j hj
+    | inr j => exact hb
+  refine ⟨?_,t,hm,ht,?_⟩
+  · intro j
+    by_cases hj : j = i
+    · subst j
+      simp [CirclePacking21.CoarseTable.rad,show 0 ≤ b by linarith]
+    · simpa [Function.update_of_ne hj] using hr j
+  · intro a d had
+    by_cases ha : a = z
+    · subst a
+      rw [hz,he d (Ne.symm had)]
+      exact CirclePacking21.OriginalPruning.zero_sep_left _ _ (hf d (Ne.symm had))
+    · by_cases hd : d = z
+      · subst d
+        rw [he a ha,hz]
+        exact CirclePacking21.OriginalPruning.zero_sep_right _ _ (hf a ha)
+      · rw [he a ha,he d hd]
+        exact hs a d had
+
+def Feasible {n m : ℕ} (N : ℕ) (c : List ℕ) (b : ℝ)
+    (e : (Fin n ⊕ Fin m) ≃ Fin (n+m)) (x : Fin n → ℝ) : Prop :=
+  WordFeasible N c x ∧ Witness N b e x
+
+/-- Refine the existing necessary-conditions interface without
+changing any numerical check or certificate. -/
+theorem necessary {n m N : ℕ} (c : List ℕ) (p : Params n) (b : ℝ)
+    (e : (Fin n ⊕ Fin m) ≃ Fin (n+m))
+    (h : Necessary p (WordFeasible N c))
+    (hb : 2 ≤ b) (hN : 0 < N)
+    (hround : 2 ≤ (p.pairMin:ℝ)*(CirclePacking21.Table.q/N)) :
+    Necessary p (Feasible N c b e) := by
+  constructor
+  · intro x hx
+    exact h.nonneg x hx.1
+  · intro x hx
+    exact h.triangle x hx.1
+  · intro x hx
+    exact h.prefixRadius x hx.1
+  · intro x hx
+    exact h.prefixMoment x hx.1
+  · intro x hx i hi
+    refine ⟨h.origin x hx.1 i hi,witness_origin hx.2 hb i ?_⟩
+    intro j hj
+    unfold CirclePacking21.CoarseTable.rad
+    have hh := mul_le_mul_of_nonneg_right (hi j hj) (grid_step_pos N hN).le
+    linarith
+  · intro x hx
+    exact h.angles x hx.1
+
+/-- Apply an already checked stream to the stronger predicate. The
+proof term hc is exactly the one used by the existing replay. -/
+theorem chunk {n m N : ℕ} (c : List ℕ) (p : Params n) (b : ℝ)
+    (e : (Fin n ⊕ Fin m) ≃ Fin (n+m))
+    (h : Necessary p (WordFeasible N c))
+    (hb : 2 ≤ b) (hN : 0 < N)
+    (hround : 2 ≤ (p.pairMin:ℝ)*(CirclePacking21.Table.q/N))
+    (es : List (CirclePacking21.Replay.Event n (Rule n)))
+    (bs cs ts : List (Box n))
+    (hc : CirclePacking21.Replay.runCover (check p) (originOK p) originTerminal
+      (tightenOK p) es (bs,[]) = some (cs,ts))
+    (hp : ∃ d ∈ bs, CirclePacking21.Replay.HasPoint (Feasible N c b e) d) :
+    (∃ d ∈ cs, CirclePacking21.Replay.HasPoint (Feasible N c b e) d) ∨
+    (∃ d ∈ ts, CirclePacking21.Replay.HasPoint (Feasible N c b e) d) := by
+  apply stream_chunk_cover p (Feasible N c b e) _
+    (necessary c p b e h hb hN hround) es bs cs ts hc
+  · exact Or.inl
+  · intro d hd hh
+    exact Or.inr ⟨d,hd,hh⟩
+  · exact hp
+
+#print axioms witness_origin
+#print axioms necessary
+#print axioms chunk
+
+end ActualReplay
+
 /-- The precise radius-preserving output required of the global replay.
 An existential feasible configuration at the enlarged radius B alone
 does not imply this statement. -/
