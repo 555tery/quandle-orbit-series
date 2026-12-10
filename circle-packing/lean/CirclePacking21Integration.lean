@@ -626,15 +626,19 @@ theorem word_terminal_coverage (c : List ℕ) (hword : wordRankOK c)
     (hlinks : TerminalTransfer.linksOK p roots bs ls = true)
     (hfull : wordLinksOK c ls = true)
     (d : Box 8) (hd : d ∈ bs) (x : Fin 8 → ℝ) (hx : InBox d x)
-    (b : ℝ) (hw : Witness 1024 b (wordEquiv c hword) x) :
-    ∃ y : Fin 7 → ℝ, FineWitness b y ∧ ∃ q ∈ roots, InBox q y := by
+    (b : ℝ) (hw : Feasible 1024 c b (wordEquiv c hword) x)
+    (hprofile : profileOK c p) :
+    ∃ y : Fin 7 → ℝ, FineWitness b y ∧ Polar.Feasible y ∧ ∃ q ∈ roots, InBox q y := by
   obtain ⟨l,hl,hcert⟩ := linked_mem p roots bs ls hlinks d hd
   have hf : wordFullLinkOK c l.zero l.core l.reversed :=
     of_decide_eq_true (List.all_eq_true.mp hfull l hl)
-  obtain ⟨y,hy,hw'⟩ := actual_terminal_transfer p roots d l x b
-    (wordEquiv c hword) (fullMap c l.zero l.core l.reversed)
-    hcert (wordFullLink_sound c hword l.zero l.core l.reversed hf) hx hw
-  exact ⟨y,hw',roots.get l.target,List.get_mem _ _,hy⟩
+  have hw' := fullLink_witness b x (wordEquiv c hword) l.core l.reversed
+    (fullMap c l.zero l.core l.reversed)
+    (wordFullLink_sound c hword l.zero l.core l.reversed hf) hw.2
+  have hp := (word_feasible_iff 1024 c p hprofile x).mp hw.1
+  exact ⟨TerminalTransfer.projectedPoint x l.core,hw',
+    TerminalTransfer.projected_feasible p roots d l x hcert hp,
+    roots.get l.target,List.get_mem _ _,(TerminalTransfer.link_sound p roots d l x hcert hx).2.1⟩
 
 #print axioms wordFullLink_sound
 #print axioms word_terminal_coverage
