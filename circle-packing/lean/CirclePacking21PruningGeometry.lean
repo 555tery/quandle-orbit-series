@@ -145,6 +145,80 @@ theorem angles {n : ℕ} (N : ℕ) (p : Params n)
         have h'' := hv j
         by_cases hw : j < i <;> simp [arc,hw] at h ⊢ <;> linarith
 
+theorem angles_of_valid {n : ℕ} (N : ℕ) (p : Params n)
+    (hh : ∀ i, CirclePacking21.Table.validAngle (CoarseTable.radius N (max 0 i))
+      CirclePacking21.Table.B (CoarseTable.angle (p.H i)))
+    (hd : ∀ i j, CirclePacking21.Table.validAngle (CoarseTable.radius N (max 0 i))
+      (CoarseTable.radius N (max 0 j)) (CoarseTable.angle (p.D i j)))
+    (ha : CirclePacking21.Table.validAngle CirclePacking21.Table.B CirclePacking21.Table.B
+      (CoarseTable.angle p.alpha))
+    (hT : S*(2*Real.pi) ≤ (p.tau:ℝ))
+    (x t : Fin n → ℝ) (hg : Angular N p.m p.C x t) :
+    ∃ u v : Fin n → ℝ, ∃ T : ℝ,
+      T ≤ (p.tau:ℝ) ∧ (p.m:ℝ)*(p.alpha:ℝ) ≤ T ∧
+      (∀ i, 2*v i+((p.m-1:ℕ):ℝ)*(p.alpha:ℝ) ≤ T) ∧
+      (∀ i j, i ≠ j → p.C i j ≠ 0 →
+        v i+v j+((p.C i j-1:ℕ):ℝ)*(p.alpha:ℝ) ≤ arc u T i j) ∧
+      (∀ b, InBox b x →
+        Respects (weights p b) u ∧
+        (∀ i, (p.H (b.lo i):ℝ) ≤ v i) ∧
+        (∀ i j, i ≠ j →
+          (pairLower p b i j:ℝ) ≤ arc u T i j ∧
+          (pairLower p b i j:ℝ) ≤ T-arc u T i j)) := by
+  let u : Fin n → ℝ := fun k => S*t k
+  let v : Fin n → ℝ := fun k => S*WallMinimum.v (CoarseTable.rad N (x k))
+  let T : ℝ := S*(2*Real.pi)
+  have hc (i j : Fin n) (hne : i ≠ j) (hn : p.C i j ≠ 0) :
+      v i+v j+((p.C i j-1:ℕ):ℝ)*(p.alpha:ℝ) ≤ arc u T i j := by
+    obtain ⟨ch⟩ := hg.chain i j hne hn
+    have hp := WallMinimum.chain_min _ _ _ (p.C i j) p.alpha
+      (rad_nonneg hg i) (rad_nonneg hg j) ha ch
+    change _ ≤ arc (fun k => S*t k) (S*(2*Real.pi)) i j
+    rw [scaled_arc]
+    dsimp [v]
+    linarith
+  refine ⟨u,v,T,hT,outer_bound hg _ ha,?_,hc,?_⟩
+  · intro i
+    obtain ⟨ch⟩ := hg.full i
+    exact WallMinimum.full_turn _ _ _ (rad_nonneg hg i) ha ch
+  · intro b hx
+    have hv (i : Fin n) : (p.H (b.lo i):ℝ) ≤ v i := by
+      exact WallMinimum.table_le_of_valid N p.H hh b x hx hg.nonneg i (hg.cap i)
+    have hp (i j : Fin n) (hne : i ≠ j) :
+        (pairLower p b i j:ℝ) ≤ arc u T i j ∧
+        (pairLower p b i j:ℝ) ≤ T-arc u T i j := by
+      have he : Real.cos (2*Real.pi-rarc t i j) = Real.cos (rarc t i j) := by
+        rw [Real.cos_sub,Real.cos_two_pi,Real.sin_two_pi]
+        ring
+      have h1 := CoarseTable.pair_bound_of_valid N p.D hd b x hx hg.nonneg i j _
+        (hg.gap i j hne).1 (hg.pair i j hne)
+      have h2 := CoarseTable.pair_bound_of_valid N p.D hd b x hx hg.nonneg i j _
+        (sub_nonneg.mpr (hg.gap i j hne).2) (by rw [he]; exact hg.pair i j hne)
+      rw [CoarseTable.ang_cast] at h1 h2
+      unfold pairLower
+      change (CoarseTable.pairLowerFn p.D b i j:ℝ) ≤ arc u T i j ∧
+        (CoarseTable.pairLower d b i j:ℝ) ≤ T-arc u T i j
+      have harc : arc u T i j = S*rarc t i j := scaled_arc t i j
+      rw [harc]
+      change _ ≤ _ ∧ _ ≤ S*(2*Real.pi)-_
+      constructor <;> linarith
+    refine ⟨?_,hv,hp⟩
+    intro i j
+    by_cases he : i = j
+    · subst j
+      simp [weights]
+    · unfold weights
+      rw [if_neg he]
+      apply arcWeight_sound (pairLower p b i j) (p.H (b.lo i)) (p.H (b.lo j))
+        p.alpha p.tau (p.C i j) (decide (j < i)) (u i) (u j) T hT
+      · have h := (hp i j he).1
+        by_cases hw : j < i <;> simpa [arc,hw] using h
+      · intro hn
+        have h := hc i j he hn
+        have h' := hv i
+        have h'' := hv j
+        by_cases hw : j < i <;> simp [arc,hw] at h ⊢ <;> linarith
+
 /-- Safe strict lower sum bound at the original integer scale. -/
 theorem triangle {n : ℕ} {N m : ℕ} {C : Fin n → Fin n → ℕ}
     {x t : Fin n → ℝ} (hg : Angular N m C x t) (p : ℤ)
