@@ -634,6 +634,136 @@ theorem cyclicCount_eq_arc {k L : ℕ} (hk : 0 < k)
     (by have hi := i.isLt; omega)]
   simp [List.getD_eq_getElem?_getD,Nat.mod_lt _ hk]
 
+
+/-- Original GLOBAL_EXACT.md, sections 1--2: the physical ordered
+configuration satisfies every necessary angular constraint of its
+gap word, including all directed arcs and full turns. -/
+theorem physical_word_of_order {k m L : ℕ} (hk : 0 < k) (hm2 : 2 ≤ m)
+    (hkm : k+m = L)
+    (p : GeneralChains.Order L) (core : Fin k → ℕ) (wall : Fin m → ℕ)
+    (hc : ∀ i, core i < L) (hcs : StrictMono core)
+    (hwl : ∀ i, wall i < L) (hws : StrictMono wall)
+    (hwall : ∀ i, p.radius (wall i) = B)
+    (hr : ∀ i, 0 ≤ p.radius (core i) ∧ p.radius (core i) ≤ q)
+    (hw : ∀ a : ℕ, a < L → (∀ j, core j ≠ a) → p.radius a = B)
+    (hfull : ∀ i, (GeneralChains.arcWalls p (core i) (core i+L)).card = m) :
+    NecessaryGeometry.PhysicalWordFeasible (List.ofFn (gaps hk L core))
+      (fun i => p.radius (core i)) := by
+  let c := List.ofFn (gaps hk L core)
+  let r : Fin k → ℝ := fun i => p.radius (core i)
+  let t : Fin k → ℝ := fun i => p.theta (core i)
+  have hcn (i : Fin k) : p.radius (core i) ≠ B := by
+    have hq : q < B := by norm_num [Table.q,Table.B]
+    exact ne_of_lt ((hr i).2.trans_lt hq)
+  have hsum : c.sum = m := by
+    dsimp [c]
+    rw [ofFn_sum]
+    have hh := gap_sum hk L core hc hcs
+    omega
+  change NecessaryGeometry.WordFeasible 1 c (NecessaryGeometry.gridPoint 1 r)
+  unfold NecessaryGeometry.WordFeasible
+  rw [hsum]
+  refine ⟨t,?_,?_,?_,?_,?_,?_,GeneralChains.outer_gaps p wall hm2 hwl hws hwall⟩
+  · intro i
+    exact (NecessaryGeometry.gridPoint_nonneg_iff 1 (by decide) r i).2 (hr i).1
+  · intro i
+    rw [NecessaryGeometry.gridPoint_radius 1 (by decide : 0 < 1)]
+    have hq : 0 ≤ q := by norm_num [Table.q]
+    have hb : q^2 ≤ B^2-4 := by norm_num [Table.q,Table.B]
+    have hi := hr i
+    have hh := mul_nonneg (sub_nonneg.mpr hi.2) (add_nonneg hq hi.1)
+    dsimp [r]
+    nlinarith
+  · intro i j hij
+    let e := core j+(if j < i then L else 0)
+    have hb : core i < e ∧ e < core i+L ∧ e < 2*L := by
+      have hi := hc i
+      have hj := hc j
+      by_cases h : j < i
+      · have hh := hcs h
+        simp [e,h]
+        omega
+      · have hh := hcs (lt_of_le_of_ne (le_of_not_gt h) hij)
+        simp [e,h]
+        omega
+    have he : p.theta e-p.theta (core i) = PruningGeometry.rarc t i j := by
+      by_cases h : j < i
+      · simp only [e,h,if_true,PruningGeometry.rarc,t]
+        rw [p.theta_period _ (hc j)]
+        ring
+      · simp [e,h,PruningGeometry.rarc,t]
+    rw [← he]
+    have h₁ := p.mono hb.1.le
+    have h₂ := p.mono hb.2.1.le
+    rw [p.theta_period _ (hc i)] at h₂
+    constructor <;> linarith
+  · intro i j hij
+    let e := core j+(if j < i then L else 0)
+    have hb : core i < e ∧ e < core i+L ∧ e < 2*L := by
+      have hi := hc i
+      have hj := hc j
+      by_cases h : j < i
+      · have hh := hcs h
+        simp [e,h]
+        omega
+      · have hh := hcs (lt_of_le_of_ne (le_of_not_gt h) hij)
+        simp [e,h]
+        omega
+    have he : p.theta e-p.theta (core i) = PruningGeometry.rarc t i j := by
+      by_cases h : j < i
+      · simp only [e,h,if_true,PruningGeometry.rarc,t]
+        rw [p.theta_period _ (hc j)]
+        ring
+      · simp [e,h,PruningGeometry.rarc,t]
+    have hrad : p.radius e = r j := by
+      by_cases h : j < i
+      · simp only [e,h,if_true,r]
+        exact p.radius_period _ (hc j)
+      · simp [e,h,r]
+    rw [NecessaryGeometry.gridPoint_radius 1 (by decide : 0 < 1),
+      NecessaryGeometry.gridPoint_radius 1 (by decide : 0 < 1),← he]
+    have hh := p.sep (core i) e hb.1 hb.2.1 hb.2.2
+    rw [hrad] at hh
+    exact hh
+  · intro i j hij hC
+    let e := core j+(if j < i then L else 0)
+    have hb : core i < e ∧ e < core i+L ∧ e < 2*L := by
+      have hi := hc i
+      have hj := hc j
+      by_cases h : j < i
+      · have hh := hcs h
+        simp [e,h]
+        omega
+      · have hh := hcs (lt_of_le_of_ne (le_of_not_gt h) hij)
+        simp [e,h]
+        omega
+    have he : p.theta e-p.theta (core i) = PruningGeometry.rarc t i j := by
+      by_cases h : j < i
+      · simp only [e,h,if_true,PruningGeometry.rarc,t]
+        rw [p.theta_period _ (hc j)]
+        ring
+      · simp [e,h,PruningGeometry.rarc,t]
+    have hrad : p.radius e = r j := by
+      by_cases h : j < i
+      · simp only [e,h,if_true,r]
+        exact p.radius_period _ (hc j)
+      · simp [e,h,r]
+    have hcount : (GeneralChains.arcWalls p (core i) e).card =
+        ReplayRules.cyclicCount c i.val j.val :=
+      cyclicCount_eq_arc hk p core hc hcs hcn hw i j
+    have hh := GeneralChains.arc_chain p (core i) e
+      (by rw [hcount]; omega) hb.2.1.le hb.2.2
+    rw [hcount,hrad,he] at hh
+    simpa only [NecessaryGeometry.gridPoint_radius 1 (by decide : 0 < 1),r] using hh
+  · intro i
+    have hh := GeneralChains.arc_chain p (core i) (core i+L)
+      (by rw [hfull i]; omega) le_rfl (by have hi := hc i; omega)
+    rw [hfull i,p.radius_period _ (hc i),p.theta_period _ (hc i)] at hh
+    rw [show p.theta (core i)+2*Real.pi-p.theta (core i) = 2*Real.pi by ring] at hh
+    simpa only [NecessaryGeometry.gridPoint_radius 1 (by decide : 0 < 1),r] using hh
+
+#print axioms physical_word_of_order
+
 #print axioms cyclic_gap_count
 #print axioms cyclicCount_eq_arc
 
