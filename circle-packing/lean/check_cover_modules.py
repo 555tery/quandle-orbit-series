@@ -8,6 +8,9 @@ External modules are supplied by lake env. This does not use native_decide.
 import argparse
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 import json
+import hashlib
+import shutil
+import tempfile
 import os
 from pathlib import Path
 import re
@@ -18,7 +21,12 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('directory',type=Path)
     p.add_argument('--jobs',type=int,default=2)
+    p.add_argument('--registry',type=Path,help='content-addressed cache of checked modules')
+    p.add_argument('--environment-key',help='hash of pinned Lean toolchain, actual lake manifest and verifier sources')
     a=p.parse_args()
+    if a.registry:
+        assert a.environment_key and re.fullmatch(r'[0-9a-f]{64}',a.environment_key)
+        a.registry=a.registry.resolve();a.registry.mkdir(parents=True,exist_ok=True)
     root=a.directory.resolve()
     names=(root/'build-order.txt').read_text().splitlines()
     assert names and len(names)==len(set(names)) and a.jobs>0
@@ -32,30 +40,76 @@ def main():
         deps[name]=set(imports)&expected
         # Rebuild even if stale output was left by a failed invocation.
         (root/(name+'.olean')).unlink(missing_ok=True)
+    keys={}
+    def digest(path):
+        with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+    def module_key(name):
+        if name not in keys:
+            material={'environment':a.environment_key,'checker':digest(Path(__file__)),
+                'name':name,'source':digest(root/(name+'.lean')),
+                'imports':{d:module_key(d) for d in sorted(deps[name])}}
+            keys[name]=hashlib.sha256(json.dumps(material,sort_keys=True).encode()).hexdigest()
+        return keys[name]
+    if a.registry:
+        # Precompute keys in dependency order; source hashes transitively
+        # cover all generated modules. Cache is only a build optimization.
+        for name in names:module_key(name)
     env=dict(os.environ)
     env['LEAN_PATH']=str(root)+os.pathsep+env.get('LEAN_PATH','')
     forbidden=re.compile(r'\b(?:sorryAx|ofReduceBool|native_decide)\b')
     allowed={'propext','Classical.choice','Quot.sound'}
+    def audit(output,name):
+        if forbidden.search(output):raise RuntimeError(name+' forbidden axiom')
+        audits=re.findall(r'depends on axioms: \[([^\]]*)\]',output)
+        for row in audits:
+            actual={x.strip() for x in row.split(',') if x.strip()}
+            if actual-allowed:raise RuntimeError(name+' unexpected axioms: '+str(actual-allowed))
+        return len(audits)
     def build(name):
         start=time.monotonic()
         log=root/(name+'.log')
+        olean=root/(name+'.olean')
+        key=keys.get(name)
+        entry=a.registry/key if a.registry else None
+        if entry and entry.is_dir():
+            try:
+                record=json.loads((entry/'record.json').read_text())
+                assert record['key']==key and record['module']==name
+                assert record['source_sha256']==digest(root/(name+'.lean'))
+                assert record['olean_sha256']==digest(entry/'module.olean')
+                assert record['log_sha256']==digest(entry/'module.log')
+                audits=audit((entry/'module.log').read_text(),name)
+                assert audits==record['audits']
+                shutil.copy2(entry/'module.olean',olean)
+                shutil.copy2(entry/'module.log',log)
+                print('Reused',name,key,flush=True)
+                return {'module':name,'seconds':round(time.monotonic()-start,3),'audits':audits,'reused':True,'key':key}
+            except (OSError,ValueError,KeyError,AssertionError,RuntimeError) as exc:
+                print('Discard invalid cache entry',name,str(exc),flush=True)
+                shutil.rmtree(entry)
         with log.open('w') as f:
             r=subprocess.run(['/usr/bin/time','-f','kernel check wall=%e sec maxrss=%M KiB',
                 'lean','--root='+str(root),'-o',str(root/(name+'.olean')),
                 str(root/(name+'.lean'))],stdout=f,stderr=subprocess.STDOUT,env=env)
         output=log.read_text()
-        if r.returncode or forbidden.search(output):
-            raise RuntimeError(name+' failed:\n'+output[-12000:])
-        audits=re.findall(r'depends on axioms: \[([^\]]*)\]',output)
-        for row in audits:
-            actual={x.strip() for x in row.split(',') if x.strip()}
-            if actual-allowed:
-                raise RuntimeError(name+' unexpected axioms: '+str(actual-allowed))
+        if r.returncode:raise RuntimeError(name+' failed:\n'+output[-12000:])
+        audits=audit(output,name)
         for line in output.splitlines():
             if 'kernel check wall=' in line or 'depends on axioms:' in line:
                 print(name,line,flush=True)
         assert (root/(name+'.olean')).is_file()
-        return {'module':name,'seconds':round(time.monotonic()-start,3),'audits':len(audits)}
+        if entry:
+            # Only a successful Lean process with the axiom audit can
+            # publish a record. Rename the complete entry atomically.
+            tmp=Path(tempfile.mkdtemp(prefix=key+'.',dir=a.registry))
+            shutil.copy2(olean,tmp/'module.olean');shutil.copy2(log,tmp/'module.log')
+            record={'key':key,'module':name,'source_sha256':digest(root/(name+'.lean')),
+                'olean_sha256':digest(tmp/'module.olean'),'log_sha256':digest(tmp/'module.log'),
+                'audits':audits}
+            (tmp/'record.json').write_text(json.dumps(record,sort_keys=True)+'\n')
+            try:tmp.rename(entry)
+            except FileExistsError:shutil.rmtree(tmp)
+        return {'module':name,'seconds':round(time.monotonic()-start,3),'audits':audits,'reused':False,'key':key}
     pending=set(names);finished=set();running={};results=[]
     started=time.monotonic()
     with ThreadPoolExecutor(max_workers=a.jobs) as pool:
@@ -75,7 +129,8 @@ def main():
                 print('Checked',name,len(finished),'/',len(names),flush=True)
     assert finished==expected
     (root/'verification.json').write_text(json.dumps({'modules':results,
-        'jobs':a.jobs,'elapsed':round(time.monotonic()-started,3)},indent=2)+'\n')
+        'jobs':a.jobs,'environment_key':a.environment_key,'reused':sum(r['reused'] for r in results),
+        'elapsed':round(time.monotonic()-started,3)},indent=2)+'\n')
     print('All generated modules checked:',len(finished),flush=True)
 if __name__=='__main__':
     main()
