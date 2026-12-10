@@ -309,6 +309,61 @@ theorem word_excluded {n : ℕ} (N : ℕ) (c : List ℕ) (p : Params n)
   exact hex ⟨gridPoint N r,gridPoint_in N hN r hr,
     (word_feasible_iff N c p h _).mp hw⟩
 
+
+/-- The physical predicate used when combining certificates produced on
+different integer grids. No assumption of a fixed grid resolution
+enters the assembled statement. -/
+def PhysicalWordFeasible {n : ℕ} (c : List ℕ) (r : Fin n → ℝ) : Prop :=
+  WordFeasible 1 c (gridPoint 1 r)
+
+theorem gridPoint_nonneg_iff {n : ℕ} (N : ℕ) (hN : 0 < N)
+    (r : Fin n → ℝ) (i : Fin n) :
+    0 ≤ gridPoint N r i ↔ 0 ≤ r i := by
+  unfold gridPoint
+  rw [le_div_iff₀ (grid_step_pos N hN),zero_mul]
+
+theorem angular_grid_change {n m N M : ℕ} {C : Fin n → Fin n → ℕ}
+    (hN : 0 < N) (hM : 0 < M) (r t : Fin n → ℝ)
+    (h : Angular N m C (gridPoint N r) t) :
+    Angular M m C (gridPoint M r) t := by
+  constructor
+  · intro i
+    exact (gridPoint_nonneg_iff M hM r i).2
+      ((gridPoint_nonneg_iff N hN r i).1 (h.nonneg i))
+  · intro i
+    simpa only [gridPoint_radius M hM,gridPoint_radius N hN] using h.cap i
+  · exact h.gap
+  · intro i j hij
+    simpa only [gridPoint_radius M hM,gridPoint_radius N hN] using h.pair i j hij
+  · intro i j hij hc
+    simpa only [gridPoint_radius M hM,gridPoint_radius N hN] using h.chain i j hij hc
+  · intro i
+    simpa only [gridPoint_radius M hM,gridPoint_radius N hN] using h.full i
+  · exact h.outer
+
+theorem word_grid_iff {n : ℕ} (N : ℕ) (hN : 0 < N)
+    (c : List ℕ) (r : Fin n → ℝ) :
+    WordFeasible N c (gridPoint N r) ↔ PhysicalWordFeasible c r := by
+  constructor
+  · rintro ⟨t,ht⟩
+    exact ⟨t,angular_grid_change hN (by decide : 0 < 1) r t ht⟩
+  · rintro ⟨t,ht⟩
+    exact ⟨t,angular_grid_change (by decide : 0 < 1) hN r t ht⟩
+
+def PhysicalExclusion (n : ℕ) (c : List ℕ) : Prop :=
+  ∀ r : Fin n → ℝ, (∀ i, 0 ≤ r i ∧ r i ≤ q) → ¬ PhysicalWordFeasible c r
+
+theorem physical_excluded {n : ℕ} (N : ℕ) (hN : 0 < N)
+    (c : List ℕ)
+    (h : ∀ r : Fin n → ℝ, (∀ i, 0 ≤ r i ∧ r i ≤ q) →
+      ¬ WordFeasible N c (gridPoint N r)) : PhysicalExclusion n c := by
+  intro r hr hp
+  exact h r hr ((word_grid_iff N hN c r).mpr hp)
+
+#print axioms angular_grid_change
+#print axioms word_grid_iff
+#print axioms physical_excluded
+
 #print axioms word_feasible_iff
 #print axioms gridPoint_in
 #print axioms gridPoint_radius
