@@ -334,6 +334,37 @@ theorem arcWalls_card_gap {L : ℕ} (p : Order L) (a b : ℕ)
 #print axioms finite_chain
 #print axioms arc_chain
 
+
+/-- Consume the exact finite layout checks from the original algorithm.
+No geometric claim follows merely from the arithmetic check: the
+actual wall-radius and core-radius hypotheses are still explicit
+in the subsequent theorem angular. -/
+def layout_of_checked {n : ℕ} (c : List ℕ)
+    (p : CirclePacking21.ReplayRules.Params n)
+    (h : CirclePacking21.ReplayRules.layoutOK c p) :
+    Layout n p.m (n+p.m) p.C := by
+  open CirclePacking21.ReplayRules in
+  obtain ⟨_,_,_,_,hc,hcs,hw,hws,ha,hf⟩ := h
+  exact {
+    core := fun i => coreAt c i.val
+    core_lt := hc
+    core_strict := hcs
+    walls := fun i => (wallPositions c).getD i.val 0
+    wall_lt := hw
+    wall_strict := hws
+    arcWall := fun i _ k => arcWallAt c i.val k
+    fullWall := fun i k => arcWallAt c i.val k
+    arc_bounds := by
+      intro i j hij hC
+      obtain ⟨h1,h2,h3⟩ := ha i j hij hC
+      exact ⟨h1,h2,fun k hk => h3 ⟨k,hk⟩⟩
+    full_bounds := by
+      intro i
+      obtain ⟨h1,h2,h3⟩ := hf i
+      exact ⟨h1,h2,fun k hk => h3 ⟨k,hk⟩⟩ }
+
+#print axioms layout_of_checked
+
 #print axioms chain
 #print axioms outer_gaps
 #print axioms angular
