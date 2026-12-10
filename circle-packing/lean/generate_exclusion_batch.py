@@ -12,7 +12,7 @@ import subprocess
 import sys
 import numpy as np
 from audit_cyclic_layouts import words,canonical
-from generate_pruning_pilot import generate
+from generate_pruning_pilot import generate,angle_source,load_table
 
 SURVIVORS={
 (0,1,2,2,2,2,2,2),(0,2,1,2,2,2,2,2),(0,2,2,1,2,2,2,2),
@@ -25,6 +25,8 @@ def main():
     p.add_argument('--start',type=int,default=0);p.add_argument('--limit',type=int,default=8)
     p.add_argument('--budget',type=int,default=300000)
     p.add_argument('--chunk',type=int,default=64)
+    p.add_argument('--group',type=int,default=8)
+    p.add_argument('--group-events',type=int,default=4096)
     a=p.parse_args();m=a.walls;n=21-m;root=a.root.resolve();out=a.out.resolve()
     out.mkdir(parents=True,exist_ok=False)
     expected=[w for w in words(n,m) if canonical(w) and not (m==13 and w in SURVIVORS)]
@@ -37,7 +39,8 @@ def main():
                 w=tuple(map(int,row))
                 if w in rows:rows[w].append((f.name,j,list(map(int,z['results'][j]))))
     exporter=Path(__file__).with_name('export_pruning_pilot.py')
-    names=[];stats=[];failures=[]
+    names=[];stats=[];failures=[];rowsets={};tables={}
+    assert a.group>0 and a.group_events>0
     for i,w in enumerate(selected,a.start):
         name=f'ExcludeM{m}I{i:05d}'
         trace=out/(name+'.json')
@@ -60,23 +63,68 @@ def main():
             continue
         d=json.loads(trace.read_text())
         assert tuple(d['c'])==w and d['grid']==256 and not d.get('cover',False)
-        generate(root,trace,out/(name+'.lean'),namespace=name,stream_nodes=a.chunk,allow_large_prefix=True)
+        rowsets[name]=generate(root,trace,out/(name+'.lean'),namespace=name,stream_nodes=a.chunk,allow_large_prefix=True)
+        tables[name]=(root/d.get('table','bounds.npz')).resolve()
         src=(out/(name+'.lean')).read_text()
         assert 'theorem physical_word_exclusion' in src
         needs_large='theorem physical_word_exclusion (hlarge' in src
         names.append((name,needs_large));stats.append({'index':i,'word':w,'events':len(d['trace']),'large':needs_large})
+    # Group small classes, sharing exactly the union of their used
+    # angle rows. Heavy classes retain their own standalone module.
+    # The generated geometry/theorem namespaces do not change.
+    groups=[];pending=[];cost=0
+    for row,(name,large) in zip(stats,names):
+        if pending and (len(pending)>=a.group or cost+row['events']>a.group_events or tables[name]!=tables[pending[0]]):
+            groups.append(pending);pending=[];cost=0
+        pending.append(name);cost+=row['events']
+    if pending:groups.append(pending)
+    imports=[];row_before=0;row_after=0
+    for j,group in enumerate(groups):
+        row_before+=sum(len(rowsets[x][0])+len(rowsets[x][1]) for x in group)
+        if len(group)==1:
+            imports+=group
+            row_after+=len(rowsets[group[0]][0])+len(rowsets[group[0]][1])
+            continue
+        hu=set().union(*(rowsets[x][0] for x in group))
+        du=set().union(*(rowsets[x][1] for x in group))
+        row_after+=len(hu)+len(du)
+        tab=load_table(tables[group[0]])
+        tag=f'ExcludeGroupM{m}I{a.start:05d}G{j:03d}'
+        ns='CirclePacking21.'+tag+'Angles'
+        shared=angle_source(256,tab['H'],tab['D'],hu,du)
+        bodies=['set_option maxHeartbeats 0\nset_option maxRecDepth 100000\nnamespace '+ns+'\n'+shared+
+                '\n#print axioms hsTree_valid\n#print axioms dsTree_valid\nend '+ns]
+        headers=set()
+        for name in group:
+            f=out/(name+'.lean');src=f.read_text()
+            marker='namespace CirclePacking21.'+name+'\n'
+            begin=src.index(marker)+len(marker)
+            end=src.index('def counts :',begin)
+            src=src[:begin]+'open '+ns+'\n'+src[end:]
+            headers.update(x for x in src.splitlines() if x.startswith('import '))
+            bodies.append('\n'.join(x for x in src.splitlines() if not x.startswith('import ')))
+            f.unlink()
+        (out/(tag+'.lean')).write_text('\n'.join(sorted(headers))+'\n\n'+'\n\n'.join(bodies)+'\n')
+        imports.append(tag)
+    print('angle row checks',row_before,'->',row_after,'arithmetic modules',len(imports),flush=True)
     (out/'summary.json').write_text(json.dumps({'walls':m,'start':a.start,'total':len(expected),
-        'selected':len(selected),'certificates':stats,'failures':failures},indent=2))
+        'selected':len(selected),'certificates':stats,'failures':failures,'row_checks_before':row_before,'row_checks_after':row_after,'arithmetic_modules':len(imports)},indent=2))
     batch=f'ExclusionBatchM{m}I{a.start:05d}'
-    lines=['import CirclePacking21PrefixBridge']+['import '+name for name,_ in names]
+    lines=['import CirclePacking21PrefixBridge']+['import '+name for name in imports]
     lines+=['open CirclePacking21.Composition CirclePacking21.NecessaryGeometry CirclePacking21.PrefixBounds',
         'set_option maxHeartbeats 0','set_option maxRecDepth 100000',f'namespace {batch}',
         f'def cases (h : LargePrefixBounds) : List {{w // PhysicalExclusion {n} w}} := [']
     lines += ['  ⟨CirclePacking21.'+name+'.gapWord, CirclePacking21.'+name+'.physical_word_exclusion'+(' h' if large else '')+'⟩'+(',' if j+1<len(names) else '') for j,(name,large) in enumerate(names)]
     lines+= [']',f'theorem excluded (h : LargePrefixBounds) (w : List ℕ) (hw : w ∈ certifiedWords (PhysicalExclusion {n}) (cases h)) : PhysicalExclusion {n} w :=',
              '  certifiedWords_sound (cases h) hw','#print axioms excluded',f'end {batch}']
+    if not failures:
+        lines.pop() # namespace end
+        lines += ['def expected : List (List ℕ) := ['+','.join('['+','.join(map(str,w))+']' for w in selected)+']',
+                  f'theorem manifest (h : LargePrefixBounds) : certifiedWords (PhysicalExclusion {n}) (cases h) = expected := by rfl',
+                  f'theorem complete (h : LargePrefixBounds) (w : List ℕ) (hw : w ∈ expected) : PhysicalExclusion {n} w := by',
+                  '  rw [← manifest h] at hw','  exact excluded h w hw','#print axioms complete',f'end {batch}']
     (out/(batch+'.lean')).write_text('\n'.join(lines)+'\n')
-    (out/'build-order.txt').write_text('\n'.join([name for name,_ in names]+[batch])+'\n')
+    (out/'build-order.txt').write_text('\n'.join(imports+[batch])+'\n')
     print('selected',len(selected),'certificates',len(names),'failures',len(failures),'events',sum(x['events'] for x in stats),flush=True)
     # Preserve partial evidence, but never label an incomplete batch complete.
     if failures:raise SystemExit(2)
