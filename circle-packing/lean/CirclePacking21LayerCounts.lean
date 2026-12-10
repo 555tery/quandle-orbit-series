@@ -340,7 +340,9 @@ theorem select_layers {L : ℕ} (p : GeneralChains.Order L) :
     have he : ∃ j, ec j = (⟨a,ha⟩ : Fin L) := by
       have hr : Set.range ec = (↑(sᶜ : Finset (Fin L)) : Set (Fin L)) :=
         Finset.range_orderEmbOfFin _ _
-      exact hr.symm ▸ hm
+      change (⟨a,ha⟩ : Fin L) ∈ Set.range ec
+      rw [hr]
+      exact hm
     obtain ⟨j,hj⟩ := he
     exact hnot j (congrArg Fin.val hj)
 
@@ -387,7 +389,8 @@ theorem full_arc_count {L : ℕ} (p : GeneralChains.Order L)
       by_cases h : i.val ≤ a
       · have hne : i.val ≠ a := by
           intro heq
-          exact hn (heq ▸ hir)
+          rw [heq] at hir
+          exact hn hir
         simp only [if_pos h]
         exact ⟨by omega,by omega,(p.radius_period _ hil).trans hir⟩
       · simp only [if_neg h]
