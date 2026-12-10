@@ -6,7 +6,7 @@ any weak gap composition. The geometric proof is independent of the
 word, grid, and number of core centers. -/
 namespace CirclePacking21.GeneralChains
 
-open CirclePacking21.Geometry CirclePacking21.PruningGeometry
+open CirclePacking21.Geometry CirclePacking21.PruningGeometry CirclePacking21.ReplayRules
 open scoped BigOperators
 set_option maxHeartbeats 0
 
@@ -343,15 +343,14 @@ def layout_of_checked {n : ℕ} (c : List ℕ)
     (p : CirclePacking21.ReplayRules.Params n)
     (h : CirclePacking21.ReplayRules.layoutOK c p) :
     Layout n p.m (n+p.m) p.C := by
-  open CirclePacking21.ReplayRules in
   obtain ⟨_,_,_,_,hc,hcs,hw,hws,ha,hf⟩ := h
   exact {
     core := fun i => coreAt c i.val
     core_lt := hc
-    core_strict := hcs
+    core_strict := fun _ _ hij => hcs _ _ hij
     walls := fun i => (wallPositions c).getD i.val 0
     wall_lt := hw
-    wall_strict := hws
+    wall_strict := fun _ _ hij => hws _ _ hij
     arcWall := fun i _ k => arcWallAt c i.val k
     fullWall := fun i k => arcWallAt c i.val k
     arc_bounds := by
