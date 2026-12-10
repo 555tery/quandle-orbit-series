@@ -294,8 +294,8 @@ theorem canonical14_count : canonical14.length = 385 := by decide +kernel
 preserves the radial feasibility predicate. -/
 theorem rotation14_checked : ∀ (a : Fin 14) (rev : Bool),
     Function.Injective (rotate14 a · rev) ∧
-    TerminalTransfer.wordWinding (rotate14 a · rev) 0 rev := by
-  unfold Function.Injective TerminalTransfer.wordWinding
+    CirclePacking21.NecessaryGeometry.TerminalTransfer.wordWinding (rotate14 a · rev) 0 rev := by
+  unfold Function.Injective CirclePacking21.NecessaryGeometry.TerminalTransfer.wordWinding
   decide +kernel
 
 theorem feasible14_rotate (s : Finset (Fin 14)) (a : Fin 14) (rev : Bool)
@@ -305,16 +305,16 @@ theorem feasible14_rotate (s : Finset (Fin 14)) (a : Fin 14) (rev : Bool)
   let e : Fin 14 → Fin 14 := fun i => rotate14 a i rev
   have he := (rotation14_checked a rev).1
   have hw := (rotation14_checked a rev).2
-  refine ⟨fun i => x (e i),?_,TerminalTransfer.wordAngles t e 0 rev,?_,?_⟩
+  refine ⟨fun i => x (e i),?_,CirclePacking21.NecessaryGeometry.TerminalTransfer.wordAngles t e 0 rev,?_,?_⟩
   · intro i
     simpa [root14,rotateMask14,e] using hx (e i)
   · intro i j hij
-    rw [TerminalTransfer.wordAngles_arc t e 0 rev hw]
+    rw [CirclePacking21.NecessaryGeometry.TerminalTransfer.wordAngles_arc t e 0 rev hw]
     cases rev
     · exact ha _ _ (fun h => hij (he h))
     · exact ha _ _ (fun h => hij (he h.symm))
   · intro i j hij
-    rw [TerminalTransfer.wordAngles_arc t e 0 rev hw]
+    rw [CirclePacking21.NecessaryGeometry.TerminalTransfer.wordAngles_arc t e 0 rev hw]
     cases rev
     · exact hs _ _ (fun h => hij (he h))
     · simp only [if_true]
@@ -359,8 +359,10 @@ theorem walls14_surjective : ∀ s : Finset (Fin 14), ∃ m < 16384, walls14 m =
     intro i
     by_cases hi : i < 14
     · let j : Fin 14 := ⟨i,hi⟩
-      have hh := congrArg (fun s : Finset (Fin 14) => decide (j ∈ s)) h
-      simpa [f,walls14,mask14,bits14,j] using hh
+      have hh : j ∈ f a ↔ j ∈ f b := by rw [h]
+      have hbit : (a.val.testBit i = true) ↔ (b.val.testBit i = true) := by
+        simpa only [f,walls14,mask14,Finset.mem_filter,Finset.mem_univ,true_and,bits14,j] using hh
+      cases ha : a.val.testBit i <;> cases hb : b.val.testBit i <;> simp_all
     · have hp : (2:ℕ)^14 ≤ 2^i := Nat.pow_le_pow_right (by decide) (by omega)
       rw [Nat.testBit_lt_two_pow (lt_of_lt_of_le a.isLt (by simpa using hp)),
           Nat.testBit_lt_two_pow (lt_of_lt_of_le b.isLt (by simpa using hp))]
