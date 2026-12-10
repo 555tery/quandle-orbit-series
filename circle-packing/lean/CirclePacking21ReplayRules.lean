@@ -350,6 +350,37 @@ theorem origin_cover {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop)
   obtain ⟨x,hx,hxP⟩ := hP
   exact ⟨d,hd,x,hx,hxP,originTerminal_sound d x hT hx⟩
 
+
+/-- A terminal in a partial tree is not accepted on its own: it must
+be contained in a box for which another checked chunk proves exclusion. -/
+def chunkTerminal {n : ℕ} (closed : List (Box n)) (b : Box n) : Bool :=
+  closed.any (fun d => decide (Subbox b d))
+
+theorem chunkTerminal_sound {n : ℕ} (P : (Fin n → ℝ) → Prop)
+    (closed : List (Box n)) (hclosed : ∀ d ∈ closed, ¬ HasPoint P d)
+    (b : Box n) (h : chunkTerminal closed b = true) : ¬ HasPoint P b := by
+  obtain ⟨d,hd,hsub⟩ := List.any_eq_true.mp h
+  rintro ⟨x,hx,hp⟩
+  exact hclosed d hd ⟨x,subbox_sound b d x (of_decide_eq_true hsub) hx,hp⟩
+
+/-- Compose independently checked subtrees. This permits the original
+large trace to be split into small kernel reductions. Every terminal
+must be justified by an actual child proof; a budget exhaustion cannot
+be accepted as a terminal. -/
+theorem chunk_exclusion {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop)
+    (N : Necessary p P) (closed : List (Box n))
+    (hclosed : ∀ d ∈ closed, ¬ HasPoint P d)
+    (tr : Replay.Tree n (Rule n)) (b : Box n)
+    (hc : Replay.verify (check p) (originOK p) (chunkTerminal closed)
+      (tightenOK p) tr b = true) : ¬ HasPoint P b := by
+  intro hp
+  exact Replay.verify_sound P False (check p) (originOK p) (chunkTerminal closed)
+    (tightenOK p) (check_sound p P N) (origin_sound p P N)
+    (fun d hd hP => chunkTerminal_sound P closed hclosed d hd hP)
+    (tighten_sound p P N) tr b hc hp
+
+#print axioms chunk_exclusion
+
 #print axioms originTerminal_sound
 #print axioms origin_cover
 
