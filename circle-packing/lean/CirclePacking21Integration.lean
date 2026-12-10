@@ -1231,4 +1231,44 @@ theorem exact_optimum_of_actual_target (h : ActualTargetCoverage) :
 #print axioms exact_optimum_of_global
 #print axioms exact_optimum_of_actual_target
 
+
+/-- The final assembly consumes three independent families of checked
+certificates: exclusions, surviving-class coverage, and fine coverage.
+The remaining small-packing lower bound is explicit. -/
+theorem exact_optimum_of_certificates
+    (h14 : LowerBound 14 (1+(3312:ℝ)/1000))
+    (survivors : List (List ℕ)) (roots : List (CirclePacking21.Global.Box 7))
+    (hex : ∀ m k : ℕ, 8 ≤ m → m ≤ 13 → 8 ≤ k → k ≤ 13 → m+k = 21 →
+      ∀ w ∈ Composition.canonicalWords k m,
+        (m ≠ 13 ∨ w ∉ survivors) → NecessaryGeometry.PhysicalExclusion k w)
+    (hranks : ∀ d ∈ survivors, ActualReplay.survivorRanksOK d)
+    (hcover : ∀ d ∈ survivors, ∀ hd : ActualReplay.wordRankOK d,
+      ∀ b : ℝ, 2 ≤ b → ∀ x : Fin 8 → ℝ,
+      CirclePacking21.Global.InBox (NecessaryGeometry.initialBox 8 1024) x →
+      ActualReplay.Feasible 1024 d b (ActualReplay.wordEquiv d hd) x →
+      ∃ y : Fin 7 → ℝ, ActualReplay.FineWitness b y ∧ Polar.Feasible y ∧
+        ∃ q ∈ roots, CirclePacking21.Global.InBox q y)
+    (hfine : ∀ q ∈ roots, CirclePacking21.Chunk.Covers Polar.Feasible TablePilot.target q) :
+    ∃ z : V, F z = 0 ∧
+      IsPacking (1+z 36) (centers z) ∧ LowerBound 21 (1+z 36) ∧
+      (5252317475 : ℝ)/1000000000 < 1+z 36 ∧
+      1+z 36 < (52523174751 : ℝ)/10000000000 := by
+  apply exact_optimum_of_global
+  intro R p hp hlo hhi
+  let b := R-1
+  have hb : 2 < b := by dsimp [b]; linarith
+  have hb0 : (170092699:ℝ)/40000000 ≤ b := by dsimp [b]; linarith
+  have hB : b ≤ (Table.B:ℝ) := by
+    norm_num [Table.B,b]
+    linarith
+  have hp' : IsPacking (1+b) p := by
+    have he : 1+b = R := by dsimp [b]; ring
+    rwa [he]
+  obtain ⟨d,hd,hr,x,hx,hp''⟩ :=
+    ActualReplay.packing_actual_surviving_word b p hb hB hp' h14 survivors hex hranks
+  exact ActualReplay.fine_to_framework roots hfine b hb0 hB
+    (hcover d hd hr b hb.le x hx hp'')
+
+#print axioms exact_optimum_of_certificates
+
 end CirclePacking21.Integration
