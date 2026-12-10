@@ -1,0 +1,12 @@
+Local exact generator and independent replay, 2026-12-10 (GCC C++17, UBSan, little endian 64-bit).
+iteration 0 margin -4555096301
+iteration 1 margin -325929184
+iteration 2 margin -21119764
+iteration 3 margin -445042
+iteration 4 margin -29245
+iteration 5 margin -2835
+iteration 6 margin -301
+iteration 7 margin 4
+nodes 4227201 min f 1169628590 max f 10000000000 Ls 15832645632 Lt 15441088 allowance 20 minimum margin 4 fails 0
+e71f02c4b5ca851cae7b874908db8380e8381edb8b72bf0f473b2bff0af0d6b2  new_witness.bin
+PASS exact log comparison C < 2.5053671906

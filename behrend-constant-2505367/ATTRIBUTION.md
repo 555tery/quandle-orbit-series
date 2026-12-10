@@ -1,0 +1,9 @@
+# Attribution and verification status
+
+- Deldor14: [pinned two-state window construction](https://github.com/Deldor14/open-math-agents/blob/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window/README.md), [displacement refinement](https://github.com/Deldor14/open-math-agents/blob/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window/Displacement.md), [height proof](https://github.com/Deldor14/open-math-agents/blob/8387ad6134916ccf25ae3387a72315b3cd721883/research/erdos142-geometry-dossiers/clipped-state/README.md). The original two-state geometry, reflection-doubling and height mechanism are not claimed as ours.
+- Elsholtz, Hunter, Proske and Sauermann: [arXiv:2406.12290](https://arxiv.org/abs/2406.12290), torus block and progression-free construction framework.
+- Elsholtz and Roth: [arXiv:2611.40206](https://arxiv.org/abs/2611.40206), recent tower construction.
+- dhrstrijker: [reflection-doubling cone towers](https://github.com/dhrstrijker/roth-cone-tower-diamond), related lattice-potential transfer and formalization.
+- 555tery: rational displacement refinement (step 61), explicit written two-state extension and random-affine shell/alteration bridge (step 65), reconstruction of certificates (step 66 and current package). The random-affine shell/alteration approach is standard, not a claim of novelty for the general method.
+
+AI disclosure: ChatGPT contributed substantially to research, derivation, code generation, computational checking, and this write-up. The public source package supports verification but is not evidence that the human submitter or an unrelated reviewer has reviewed it. No Lean proof is provided. Do not remove the catalogue's provisional marker without satisfying its verification criteria.
