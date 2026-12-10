@@ -1,0 +1,73 @@
+name: N21 original cover end-to-end
+on:
+  workflow_dispatch:
+    inputs:
+      events:
+        description: Events per kernel proof module
+        default: '64'
+        required: true
+      limit:
+        description: Limit number of consecutive modules (0 = complete original class)
+        default: '0'
+        required: true
+  push:
+    branches: [circle-packing-lean-n21]
+    paths:
+      - '.github/workflows/circle-packing-cover-end-to-end.yml'
+      - 'circle-packing/lean/generate_original_cover_modules.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    env:
+      EVENTS: ${{ inputs.events || '64' }}
+      LIMIT: ${{ github.event_name == 'push' && '2' || inputs.limit || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy numba mpmath
+      - name: Export the original smallest surviving class
+        run: |
+          curl -fL --retry 2 -o "$RUNNER_TEMP/n21.zip" https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip
+          echo '30a545595e13c09f9565f4e122ae95cafa2c0888af27759901f5adfaa6aee290  '"$RUNNER_TEMP/n21.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/n21.zip" -d "$RUNNER_TEMP"
+          row=$(python -c 'import numpy as np,sys; z=np.load(sys.argv[1]); print(min(range(len(z["compositions"])),key=lambda i:len(z["boxes_"+str(i)])))' "$RUNNER_TEMP/n21_phase/upper_cover/terminal_boxes.npz")
+          python export_pruning_pilot.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/cover.json" --batch upper_cover/terminal_boxes.npz --table upper_cover/bounds_fine.npz --row "$row" --mode 0 --max-nodes 3000000 --max-prefix 8 --cover --original-cover
+      - name: Generate contiguous certificate modules and balanced joins
+        run: |
+          python generate_original_cover_modules.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/cover.json" "$RUNNER_TEMP/modules" --events "$EVENTS" --limit "$LIMIT"
+          cat "$RUNNER_TEMP/modules/summary.json"
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21NecessaryGeometry
+      - name: Check every module with Lean kernel
+        run: |
+          export CERT_DIR="$RUNNER_TEMP/modules"
+          lake env bash -e -o pipefail -c '
+            export LEAN_PATH="$CERT_DIR:$LEAN_PATH"
+            while IFS= read -r module; do
+              echo "Checking $module"
+              lean --root="$CERT_DIR" -o "$CERT_DIR/$module.olean" "$CERT_DIR/$module.lean" 2>&1 | tee "$CERT_DIR/$module.log"
+              if grep -E "sorryAx|Lean.ofReduceBool|ofReduceBool|native_decide" "$CERT_DIR/$module.log"; then exit 1; fi
+            done < "$CERT_DIR/build-order.txt"
+          '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-cover-modules
+          path: |
+            ${{ runner.temp }}/modules/*.lean
+            ${{ runner.temp }}/modules/*.log
+            ${{ runner.temp }}/modules/summary.json
+            ${{ runner.temp }}/modules/build-order.txt
