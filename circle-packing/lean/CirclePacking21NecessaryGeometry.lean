@@ -281,6 +281,48 @@ theorem projected_radius (x : Fin 8 → ℝ) (e : Fin 7 → Fin 8) (i : Fin 7) :
   norm_num [scaleFactor,Table.grid]
   <;> ring
 
+
+/-- Integer winding offset for the archived rotation or reflection. -/
+def phase (e : Fin 7 → Fin 8) (rev : Bool) (i : Fin 7) : ℤ :=
+  if rev then (if e 0 < e i then 1 else 0)
+  else (if e i < e 0 then 1 else 0)
+
+def windingOK (e : Fin 7 → Fin 8) (rev : Bool) : Prop :=
+  ∀ i j : Fin 7,
+    phase e rev j-phase e rev i+(if j < i then (1:ℤ) else 0) =
+      (if rev then (if e i < e j then 1 else 0)
+       else (if e j < e i then 1 else 0))
+
+instance (e : Fin 7 → Fin 8) (rev : Bool) : Decidable (windingOK e rev) := by
+  unfold windingOK
+  infer_instance
+
+noncomputable def relabelAngles (t : Fin 8 → ℝ) (e : Fin 7 → Fin 8)
+    (rev : Bool) (i : Fin 7) : ℝ :=
+  (if rev then -t (e i) else t (e i))+(phase e rev i:ℝ)*(2*Real.pi)
+
+/-- Equality of the actual oriented arcs, not just equality modulo 2π. -/
+theorem relabel_arc (t : Fin 8 → ℝ) (e : Fin 7 → Fin 8)
+    (rev : Bool) (h : windingOK e rev) (i j : Fin 7) :
+    Polar.arc (relabelAngles t e rev) i j =
+      if rev then rarc t (e j) (e i) else rarc t (e i) (e j) := by
+  have hw := h i j
+  cases rev <;>
+    by_cases hij : j < i <;>
+    by_cases hab : e i < e j <;>
+    by_cases hba : e j < e i <;>
+    simp only [Bool.false_eq_true, Bool.true_eq_true, if_true, if_false,
+      hij,hab,hba] at hw ⊢ <;>
+    unfold Polar.arc relabelAngles rarc <;>
+    simp only [Bool.false_eq_true, Bool.true_eq_true, if_true, if_false,
+      hij,hab,hba] <;>
+    have hr := congrArg (fun z : ℤ => (z:ℝ)) hw <;>
+    push_cast at hr <;>
+    have hp := congrArg (fun z : ℝ => z*(2*Real.pi)) hr <;>
+    linarith [mul_sub (phase e false j:ℝ) (phase e false i:ℝ) (2*Real.pi),
+      mul_sub (phase e true j:ℝ) (phase e true i:ℝ) (2*Real.pi)] 
+
+
 structure Link (roots : List (Box 7)) where
   zero : Fin 8
   core : Fin 7 → Fin 8
@@ -298,6 +340,7 @@ def linkOK (p : Params 8) (roots : List (Box 7))
   (∀ i j : Fin 7,
     ((if l.reversed then p.C (l.core j) (l.core i)
       else p.C (l.core i) (l.core j) : ℕ):ℤ) = Table.arcCount i j) ∧
+  windingOK l.core l.reversed ∧
   CirclePacking21.Global.inside (projectedBox b l.core) (roots.get l.target) = true
 
 instance (p : Params 8) (roots : List (Box 7)) (b : Box 8) (l : Link roots) :
@@ -312,7 +355,7 @@ theorem link_sound (p : Params 8) (roots : List (Box 7))
     InBox (roots.get l.target) (projectedPoint x l.core) ∧
     (∀ i : Fin 7, Polar.rad (projectedPoint x l.core i) =
       CoarseTable.rad 1024 (x (l.core i))) := by
-  obtain ⟨hl,hu,_,_,_,hbox⟩ := h
+  obtain ⟨hl,hu,_,_,_,_,hbox⟩ := h
   have h0 := hx l.zero
   rw [hl,hu] at h0
   refine ⟨by exact le_antisymm (by simpa using h0.2) (by simpa using h0.1),
