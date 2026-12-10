@@ -516,6 +516,104 @@ def reverseChain {r s g : ℝ} {k : ℕ} (ch : Polar.WallChain r s g k) :
     ch.middle_nonneg,ch.last_sep,ch.first_sep,ch.middle_sep,
     by linarith [ch.sum_le]⟩
 
+
+/-- The same winding identity as the seven-core terminal transfer,
+but before deleting any center. This is the rotation/reflection step
+of the original global proof, independent of the grid. -/
+def wordPhase {n : ℕ} (e : Fin n → Fin n) (a : Fin n)
+    (rev : Bool) (i : Fin n) : ℤ :=
+  if rev then (if e a < e i then 1 else 0)
+  else (if e i < e a then 1 else 0)
+
+def wordWinding {n : ℕ} (e : Fin n → Fin n) (a : Fin n) (rev : Bool) : Prop :=
+  ∀ i j : Fin n,
+    wordPhase e a rev j-wordPhase e a rev i+(if j < i then (1:ℤ) else 0) =
+      (if rev then (if e i < e j then 1 else 0)
+       else (if e j < e i then 1 else 0))
+
+noncomputable def wordAngles {n : ℕ} (t : Fin n → ℝ) (e : Fin n → Fin n)
+    (a : Fin n) (rev : Bool) (i : Fin n) : ℝ :=
+  (if rev then -t (e i) else t (e i))+(wordPhase e a rev i:ℝ)*(2*Real.pi)
+
+theorem wordAngles_arc {n : ℕ} (t : Fin n → ℝ) (e : Fin n → Fin n)
+    (a : Fin n) (rev : Bool) (h : wordWinding e a rev) (i j : Fin n) :
+    rarc (wordAngles t e a rev) i j =
+      if rev then rarc t (e j) (e i) else rarc t (e i) (e j) := by
+  have hw := h i j
+  cases rev <;>
+    by_cases hij : j < i <;>
+    by_cases hab : e i < e j <;>
+    by_cases hba : e j < e i <;>
+    simp [hij,hab,hba] at hw <;>
+    simp [wordAngles,rarc,hij,hab,hba] <;>
+    have hr := congrArg (fun z : ℤ => (z:ℝ)) hw <;>
+    push_cast at hr <;>
+    have hp := congrArg (fun z : ℝ => z*(2*Real.pi)) hr <;>
+    nlinarith only [hp]
+
+/-- A rotation/reflection preserving the directed wall counts
+transports every angular constraint of the original word. -/
+theorem angular_relabel {n m N : ℕ} (C D : Fin n → Fin n → ℕ)
+    (e : Fin n → Fin n) (a : Fin n) (rev : Bool)
+    (hinj : Function.Injective e)
+    (hw : wordWinding e a rev)
+    (hc : ∀ i j, D i j = if rev then C (e j) (e i) else C (e i) (e j))
+    (x t : Fin n → ℝ) (h : Angular N m C x t) :
+    Angular N m D (fun i => x (e i)) (wordAngles t e a rev) := by
+  constructor
+  · intro i
+    exact h.nonneg (e i)
+  · intro i
+    exact h.cap (e i)
+  · intro i j hij
+    have hne : e i ≠ e j := fun he => hij (hinj he)
+    rw [wordAngles_arc t e a rev hw i j]
+    cases rev
+    · exact h.gap _ _ hne
+    · exact h.gap _ _ (Ne.symm hne)
+  · intro i j hij
+    have hne : e i ≠ e j := fun he => hij (hinj he)
+    rw [wordAngles_arc t e a rev hw i j]
+    cases rev
+    · exact h.pair _ _ hne
+    · simp only [if_true]
+      rw [sqDist_symm]
+      exact h.pair _ _ (Ne.symm hne)
+  · intro i j hij hD
+    have hne : e i ≠ e j := fun he => hij (hinj he)
+    rw [wordAngles_arc t e a rev hw i j,hc i j]
+    cases rev
+    · exact h.chain _ _ hne (by simpa [hc i j] using hD)
+    · simp only [if_true]
+      obtain ⟨ch⟩ := h.chain _ _ (Ne.symm hne) (by simpa [hc i j] using hD)
+      exact ⟨reverseChain ch⟩
+  · intro i
+    exact h.full (e i)
+  · exact h.outer
+
+/-- The original exclusion result transports back to the
+uncanonicalized physical word under the certified relabeling. -/
+theorem physical_exclusion_relabel {n : ℕ} (c d : List ℕ)
+    (e : Fin n → Fin n) (a : Fin n) (rev : Bool)
+    (hinj : Function.Injective e) (hw : wordWinding e a rev)
+    (hm : c.sum = d.sum)
+    (hc : ∀ i j : Fin n, cyclicCount d i.val j.val =
+      if rev then cyclicCount c (e j).val (e i).val
+      else cyclicCount c (e i).val (e j).val)
+    (hd : PhysicalExclusion n d) : PhysicalExclusion n c := by
+  intro r hr hp
+  obtain ⟨t,ht⟩ := hp
+  apply hd (fun i => r (e i)) (fun i => hr (e i))
+  change WordFeasible 1 d (gridPoint 1 (fun i => r (e i)))
+  unfold WordFeasible
+  rw [← hm]
+  exact ⟨wordAngles t e a rev,
+    angular_relabel _ _ e a rev hinj hw hc _ t ht⟩
+
+#print axioms wordAngles_arc
+#print axioms angular_relabel
+#print axioms physical_exclusion_relabel
+
 /-- Delete the fixed origin and relabel the retained core angles exactly
 as in the archived canonicalization. The resulting fine-grid point
 satisfies the seven-core geometric interface of the radial certificate. -/
