@@ -81,6 +81,20 @@ theorem table_le {n : ℕ} (N : ℕ) (h : CirclePacking21.Table.HTable)
   rw [CirclePacking21.CoarseTable.ang_cast] at ha
   linarith
 
+theorem table_le_of_valid {n : ℕ} (N : ℕ) (H' : ℤ → ℤ)
+    (hh : ∀ i, CirclePacking21.Table.validAngle (CirclePacking21.CoarseTable.radius N (max 0 i))
+      B (CirclePacking21.CoarseTable.angle (H' i)))
+    (b : Box n) (x : Fin n → ℝ) (hx : InBox b x)
+    (h0 : ∀ i, 0 ≤ x i) (i : Fin n)
+    (hu : (CirclePacking21.CoarseTable.rad N (x i))^2 ≤ B^2-4) :
+    (H' (b.lo i):ℝ) ≤
+      100000000*v (CirclePacking21.CoarseTable.rad N (x i)) := by
+  have hr := mul_nonneg (CirclePacking21.CoarseTable.step_nonneg N) (h0 i)
+  have ha := CirclePacking21.CoarseTable.wall_bound_of_valid N H' hh b x hx h0 i
+    _ hu (v_nonneg _) (v_separated _ hr)
+  rw [CirclePacking21.CoarseTable.ang_cast] at ha
+  linarith
+
 /-- A chain with C wall centers has C-1 consecutive wall-wall gaps.
 It works for the whole revolution too, with both end radii equal. -/
 theorem chain_min (r s theta : ℝ) (C : ℕ) (a : ℤ)
