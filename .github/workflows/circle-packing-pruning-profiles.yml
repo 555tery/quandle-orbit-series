@@ -31,7 +31,6 @@ jobs:
           unzip -q "$RUNNER_TEMP/n21.zip" -d "$RUNNER_TEMP"
           mkdir -p "$RUNNER_TEMP/profiles"
           python audit_cyclic_layouts.py --archive "$RUNNER_TEMP/n21_phase" --manifests "$RUNNER_TEMP/profiles/manifests" --smoke
-          python audit_cyclic_layouts.py --archive "$RUNNER_TEMP/n21_phase" --manifests "$RUNNER_TEMP/profiles/certified" --certified-shard 11 1 1
           for spec in '8 batch_8_13_3000.npz 1' '9 batch_9_12_3000.npz 1' '10 batch_10_11_3000.npz 1' '11 v3_11_10_10000.npz 0' '12 v3_12_9_10000.npz 0' '13 search_13_8_1000.npz 0' '20 batch_10_11_3000.npz 2'; do
             read -r tag batch mode <<< "$spec"
             python export_pruning_pilot.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/profiles/P$tag.json" --batch "$batch" --mode "$mode" --max-nodes 10000
@@ -50,6 +49,13 @@ jobs:
             echo "Checking $f"
             lake env lean "$f"
           done
+      - name: Test chunked verification on the original pilot
+        run: |
+          python generate_pruning_pilot.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/profiles/P10.json" "$RUNNER_TEMP/profiles/ChunkedPilot.lean" --chunk-nodes 32
+          lake env lean "$RUNNER_TEMP/profiles/ChunkedPilot.lean"
+      - name: Generate complete proof-bearing shard
+        run: |
+          python audit_cyclic_layouts.py --archive "$RUNNER_TEMP/n21_phase" --manifests "$RUNNER_TEMP/profiles/certified" --certified-shard 11 1 1
       - name: Check complete proof-bearing shard
         run: |
           export CERT_DIR="$RUNNER_TEMP/profiles/certified"
