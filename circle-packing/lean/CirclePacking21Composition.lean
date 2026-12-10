@@ -227,6 +227,7 @@ theorem shard_complete {k m : ℕ} {w : List ℕ}
     | cons b u =>
       simp only [List.length_cons,List.sum_cons] at hl hs
       refine ⟨⟨a,by omega⟩,⟨b,by omega⟩,?_⟩
+      change a::b::u ∈ canonicalShard k m a b
       exact mem_canonicalShard.mpr ⟨by omega,by omega,hc⟩
 
 /-- A separately generated manifest is accepted only if its actual
