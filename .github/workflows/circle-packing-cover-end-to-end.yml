@@ -6,6 +6,10 @@ on:
         description: Events per kernel proof module
         default: '64'
         required: true
+      group:
+        description: Independent decide segments per Lean module
+        default: '8'
+        required: true
       limit:
         description: Limit number of consecutive modules (0 = complete original class)
         default: '0'
@@ -26,7 +30,8 @@ jobs:
         working-directory: circle-packing/lean
     env:
       EVENTS: ${{ inputs.events || '64' }}
-      LIMIT: ${{ github.event_name == 'push' && '2' || inputs.limit || '0' }}
+      GROUP: ${{ inputs.group || '8' }}
+      LIMIT: ${{ github.event_name == 'push' && '16' || inputs.limit || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,7 +47,7 @@ jobs:
           python export_pruning_pilot.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/cover.json" --batch upper_cover/terminal_boxes.npz --table upper_cover/bounds_fine.npz --row "$row" --mode 0 --max-nodes 3000000 --max-prefix 8 --cover --original-cover
       - name: Generate contiguous certificate modules and balanced joins
         run: |
-          python generate_original_cover_modules.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/cover.json" "$RUNNER_TEMP/modules" --events "$EVENTS" --limit "$LIMIT"
+          python generate_original_cover_modules.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/cover.json" "$RUNNER_TEMP/modules" --events "$EVENTS" --limit "$LIMIT" --group "$GROUP"
           cat "$RUNNER_TEMP/modules/summary.json"
       - name: Install elan
         run: |
@@ -58,7 +63,7 @@ jobs:
             export LEAN_PATH="$CERT_DIR:$LEAN_PATH"
             while IFS= read -r module; do
               echo "Checking $module"
-              lean --root="$CERT_DIR" -o "$CERT_DIR/$module.olean" "$CERT_DIR/$module.lean" 2>&1 | tee "$CERT_DIR/$module.log"
+              /usr/bin/time -f "kernel check wall=%e sec maxrss=%M KiB" lean --root="$CERT_DIR" -o "$CERT_DIR/$module.olean" "$CERT_DIR/$module.lean" 2>&1 | tee "$CERT_DIR/$module.log"
               if grep -E "sorryAx|Lean.ofReduceBool|ofReduceBool|native_decide" "$CERT_DIR/$module.log"; then exit 1; fi
             done < "$CERT_DIR/build-order.txt"
           '
