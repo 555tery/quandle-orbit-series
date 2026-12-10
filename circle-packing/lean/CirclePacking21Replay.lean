@@ -395,6 +395,124 @@ theorem runEvents_append {n : ℕ} {R : Type}
       simp only [List.cons_append,runEvents,hs] at ha ⊢
       exact ih ts ha
 
+
+/-! A streaming cover certificate retains accepted terminal boxes.
+The pending stack and the terminal accumulator are separate: a terminal
+cannot disappear, and accepted terminals are never processed again. -/
+
+def coverStep {n : ℕ} {R : Type} (reject : Box n → R → Bool)
+    (originOK : Box n → Fin n → Bool) (terminalOK : Box n → Bool)
+    (tightenOK : Box n → Fin n → ℤ → R → Bool)
+    (e : Event n R) (state : List (Box n) × List (Box n)) :
+    Option (List (Box n) × List (Box n)) :=
+  match e with
+  | .terminal =>
+    match state.1 with
+    | [] => none
+    | b :: bs => if terminalOK b then some (bs,b :: state.2) else none
+  | e =>
+    (step reject originOK terminalOK tightenOK e state.1).map
+      (fun bs => (bs,state.2))
+
+
+theorem coverStep_nonterminal {n : ℕ} {R : Type}
+    (reject : Box n → R → Bool) (originOK : Box n → Fin n → Bool)
+    (terminalOK : Box n → Bool) (tightenOK : Box n → Fin n → ℤ → R → Bool)
+    (e : Event n R) (hne : e ≠ .terminal) (bs ts : List (Box n)) :
+    coverStep reject originOK terminalOK tightenOK e (bs,ts) =
+      (step reject originOK (fun _ => false) tightenOK e bs).map
+        (fun cs => (cs,ts)) := by
+  cases bs <;> cases e <;> simp_all [coverStep,step]
+
+/-- Every accepted cover event preserves existence in the union of
+the pending and already accepted boxes. -/
+theorem coverStep_sound {n : ℕ} {R : Type}
+    (P : (Fin n → ℝ) → Prop)
+    (reject : Box n → R → Bool) (originOK : Box n → Fin n → Bool)
+    (terminalOK : Box n → Bool) (tightenOK : Box n → Fin n → ℤ → R → Bool)
+    (hreject : ∀ b r, reject b r = true → ¬ HasPoint P b)
+    (horigin : ∀ b i, originOK b i = true → HasPoint P b → HasPoint P (zeroBox b i))
+    (htighten : ∀ b i c r, tightenOK b i c r = true →
+      HasPoint P b → HasPoint P (rightBox b i c))
+    (e : Event n R) (s t : List (Box n) × List (Box n))
+    (h : coverStep reject originOK terminalOK tightenOK e s = some t)
+    (hp : ∃ b ∈ s.1 ++ s.2, HasPoint P b) :
+    ∃ b ∈ t.1 ++ t.2, HasPoint P b := by
+  rcases s with ⟨bs,ts⟩
+  rcases t with ⟨cs,us⟩
+  by_cases he : e = .terminal
+  · subst e
+    cases bs with
+    | nil => simp [coverStep] at h
+    | cons b bs =>
+      by_cases ht : terminalOK b = true
+      · simp [coverStep,ht] at h
+        obtain ⟨he₁,he₂⟩ := h
+        subst cs
+        subst us
+        obtain ⟨d,hd,hp⟩ := hp
+        refine ⟨d,?_,hp⟩
+        simpa [List.mem_append,List.mem_cons,or_assoc,or_left_comm,or_comm] using hd
+      · simp [coverStep,ht] at h
+  · rw [coverStep_nonterminal reject originOK terminalOK tightenOK e he bs ts] at h
+    cases hs : step reject originOK (fun _ => false) tightenOK e bs with
+    | none => simp [hs] at h
+    | some ds =>
+      simp [hs] at h
+      obtain ⟨he₁,he₂⟩ := h
+      subst cs
+      subst us
+      obtain ⟨d,hd,hp⟩ := hp
+      rcases List.mem_append.mp hd with hd | hd
+      · rcases step_sound P False reject originOK (fun _ => false) tightenOK
+          hreject horigin (by intro b hb; simp at hb) htighten e bs ds hs
+          ⟨d,hd,hp⟩ with hf | he
+        · contradiction
+        · obtain ⟨b,hb,hp⟩ := he
+          exact ⟨b,List.mem_append_left _ hb,hp⟩
+      · exact ⟨d,List.mem_append_right _ hd,hp⟩
+
+/-- Tail-recursive streaming replay with an explicit terminal accumulator. -/
+def runCover {n : ℕ} {R : Type} (reject : Box n → R → Bool)
+    (originOK : Box n → Fin n → Bool) (terminalOK : Box n → Bool)
+    (tightenOK : Box n → Fin n → ℤ → R → Bool) :
+    List (Event n R) → (List (Box n) × List (Box n)) →
+      Option (List (Box n) × List (Box n))
+  | [], s => some s
+  | e :: es, s =>
+    match coverStep reject originOK terminalOK tightenOK e s with
+    | none => none
+    | some t => runCover reject originOK terminalOK tightenOK es t
+
+theorem runCover_sound {n : ℕ} {R : Type}
+    (P : (Fin n → ℝ) → Prop)
+    (reject : Box n → R → Bool) (originOK : Box n → Fin n → Bool)
+    (terminalOK : Box n → Bool) (tightenOK : Box n → Fin n → ℤ → R → Bool)
+    (hreject : ∀ b r, reject b r = true → ¬ HasPoint P b)
+    (horigin : ∀ b i, originOK b i = true → HasPoint P b → HasPoint P (zeroBox b i))
+    (htighten : ∀ b i c r, tightenOK b i c r = true →
+      HasPoint P b → HasPoint P (rightBox b i c))
+    (es : List (Event n R)) (s t : List (Box n) × List (Box n))
+    (h : runCover reject originOK terminalOK tightenOK es s = some t)
+    (hp : ∃ b ∈ s.1 ++ s.2, HasPoint P b) :
+    ∃ b ∈ t.1 ++ t.2, HasPoint P b := by
+  induction es generalizing s with
+  | nil =>
+    simp [runCover] at h
+    subst t
+    exact hp
+  | cons e es ih =>
+    cases hs : coverStep reject originOK terminalOK tightenOK e s with
+    | none => simp [runCover,hs] at h
+    | some u =>
+      have hh : runCover reject originOK terminalOK tightenOK es u = some t := by
+        simpa [runCover,hs] using h
+      exact ih u hh (coverStep_sound P reject originOK terminalOK tightenOK
+        hreject horigin htighten e s u hs hp)
+
+#print axioms coverStep_sound
+#print axioms runCover_sound
+
 #print axioms step_sound
 #print axioms runEvents_sound
 #print axioms runEvents_append
