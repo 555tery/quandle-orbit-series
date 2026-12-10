@@ -143,7 +143,7 @@ if opt.original_cover:
  # processes the left child first; only the serialized order changes.
  import importlib.util,inspect,textwrap
  spec=importlib.util.spec_from_file_location('original_n21_leaves',root/'upper_cover'/'leaves.py')
- mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+ mod=importlib.util.module_from_spec(spec);sys.modules[spec.name]=mod;spec.loader.exec_module(mod)
  src=textwrap.dedent(inspect.getsource(mod.search.py_func))
  src=src[src.index('def search('):].replace('def search(','def traced_search(',1)
  def replace_once(old,new):
