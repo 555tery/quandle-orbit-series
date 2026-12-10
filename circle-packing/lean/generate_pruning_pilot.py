@@ -15,6 +15,59 @@ def load_table(path):
     with np.load(path,allow_pickle=False) as z:
         return {key:z[key] for key in ('H','D','alpha','pair_min')}
 
+def angle_source(N,H,D,usedH,usedD):
+    def checked_rows(name,typ,predicate,checker,sound,rows):
+        # Small independent kernel reductions; combine them by a balanced
+        # append proof rather than a massive tactic-generated disjunction.
+        lines=[]; size=32; names=[]
+        for i in range(0,len(rows),size):
+            tag=f'{name}Block{i//size}'
+            lines.append(f'def {tag} : {typ} := ['+','.join(rows[i:i+size])+']')
+            lines.append(f'theorem {tag}_valid : ∀ e ∈ {tag}, CirclePacking21.CoarseTable.{predicate} {N} e :=\n'
+                         f'  CirclePacking21.CoarseTable.{sound} {N} {tag} (by decide +kernel)')
+            names.append(tag)
+        if not names:
+            lines.append(f'def {name} : {typ} := []')
+            lines.append(f'theorem {name}_valid : ∀ e ∈ {name}, CirclePacking21.CoarseTable.{predicate} {N} e := by simp [{name}]')
+            return '\n'.join(lines)
+        level=0
+        while len(names)>1:
+            nxt=[]
+            for i in range(0,len(names),2):
+                if i+1==len(names):nxt.append(names[i]);continue
+                a,b=names[i:i+2];tag=f'{name}Merge{level}_{i//2}'
+                lines.append(f'def {tag} : {typ} := {a} ++ {b}')
+                lines.append(f'theorem {tag}_valid : ∀ e ∈ {tag}, CirclePacking21.CoarseTable.{predicate} {N} e :=\n'
+                             f'  CirclePacking21.CoarseTable.rows_append _ {a} {b} {a}_valid {b}_valid')
+                nxt.append(tag)
+            names=nxt;level+=1
+        lines.append(f'def {name} : {typ} := {names[0]}')
+        lines.append(f'theorem {name}_valid : ∀ e ∈ {name}, CirclePacking21.CoarseTable.{predicate} {N} e := {names[0]}_valid')
+        return '\n'.join(lines)
+    rows_proofs=checked_rows('hs','CirclePacking21.Table.HTable','wallOK','wallRowsOK','wallRows_sound',
+                            [f'({i},{H[i]})' for i in sorted(usedH)])+'\n'+checked_rows(
+                            'ds','CirclePacking21.Table.DTable','pairOK','pairRowsOK','pairRows_sound',
+                            [f'(({i},{j}),{D[i][j]})' for i,j in sorted(usedD)])
+    # Keep the certified entries, but use a balanced sparse integer tree
+    # during each event check. Its inorder entries are exactly the rows
+    # checked above; the kernel checks these equalities as well.
+    def bst(rows):
+        if not rows:return '.empty'
+        m=len(rows)//2;k,v=rows[m]
+        return f'(.node {bst(rows[:m])} {k} {v} {bst(rows[m+1:])})'
+    htree=bst([(str(i),str(int(H[i]))) for i in sorted(usedH)])
+    dtree=bst([(f'({i},{j})',str(int(D[i,j]))) for i,j in sorted(usedD)])
+    return f"""{rows_proofs}
+def hsTree : CirclePacking21.CoarseTable.SearchTree ℤ := {htree}
+def dsTree : CirclePacking21.CoarseTable.SearchTree (ℤ × ℤ) := {dtree}
+theorem hsTree_valid : ∀ e ∈ hsTree.entries, CirclePacking21.CoarseTable.wallOK {N} e := by
+  change ∀ e ∈ hs, CirclePacking21.CoarseTable.wallOK {N} e
+  exact hs_valid
+theorem dsTree_valid : ∀ e ∈ dsTree.entries, CirclePacking21.CoarseTable.pairOK {N} e := by
+  change ∀ e ∈ ds, CirclePacking21.CoarseTable.pairOK {N} e
+  exact ds_valid
+"""
+
 def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_smoke=False,cover_chunk=None):
     data=json.loads(trace.read_text())
     z=load_table((root/data.get('table','bounds.npz')).resolve())
@@ -245,47 +298,7 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
     arr=lambda a:'#['+','.join(map(str,a))+']'
     hs='['+','.join(f'({i},{H[i]})' for i in sorted(usedH))+']'
     ds='['+','.join(f'(({i},{j}),{D[i][j]})' for i,j in sorted(usedD))+']'
-    def checked_rows(name,typ,predicate,checker,sound,rows):
-        # Small independent kernel reductions; combine them by a balanced
-        # append proof rather than a massive tactic-generated disjunction.
-        lines=[]; size=32; names=[]
-        for i in range(0,len(rows),size):
-            tag=f'{name}Block{i//size}'
-            lines.append(f'def {tag} : {typ} := ['+','.join(rows[i:i+size])+']')
-            lines.append(f'theorem {tag}_valid : ∀ e ∈ {tag}, CirclePacking21.CoarseTable.{predicate} {N} e :=\n'
-                         f'  CirclePacking21.CoarseTable.{sound} {N} {tag} (by decide +kernel)')
-            names.append(tag)
-        if not names:
-            lines.append(f'def {name} : {typ} := []')
-            lines.append(f'theorem {name}_valid : ∀ e ∈ {name}, CirclePacking21.CoarseTable.{predicate} {N} e := by simp [{name}]')
-            return '\n'.join(lines)
-        level=0
-        while len(names)>1:
-            nxt=[]
-            for i in range(0,len(names),2):
-                if i+1==len(names):nxt.append(names[i]);continue
-                a,b=names[i:i+2];tag=f'{name}Merge{level}_{i//2}'
-                lines.append(f'def {tag} : {typ} := {a} ++ {b}')
-                lines.append(f'theorem {tag}_valid : ∀ e ∈ {tag}, CirclePacking21.CoarseTable.{predicate} {N} e :=\n'
-                             f'  CirclePacking21.CoarseTable.rows_append _ {a} {b} {a}_valid {b}_valid')
-                nxt.append(tag)
-            names=nxt;level+=1
-        lines.append(f'def {name} : {typ} := {names[0]}')
-        lines.append(f'theorem {name}_valid : ∀ e ∈ {name}, CirclePacking21.CoarseTable.{predicate} {N} e := {names[0]}_valid')
-        return '\n'.join(lines)
-    rows_proofs=checked_rows('hs','CirclePacking21.Table.HTable','wallOK','wallRowsOK','wallRows_sound',
-                            [f'({i},{H[i]})' for i in sorted(usedH)])+'\n'+checked_rows(
-                            'ds','CirclePacking21.Table.DTable','pairOK','pairRowsOK','pairRows_sound',
-                            [f'(({i},{j}),{D[i][j]})' for i,j in sorted(usedD)])
-    # Keep the certified entries, but use a balanced sparse integer tree
-    # during each event check. Its inorder entries are exactly the rows
-    # checked above; the kernel checks these equalities as well.
-    def bst(rows):
-        if not rows:return '.empty'
-        m=len(rows)//2;k,v=rows[m]
-        return f'(.node {bst(rows[:m])} {k} {v} {bst(rows[m+1:])})'
-    htree=bst([(str(i),str(int(H[i]))) for i in sorted(usedH)])
-    dtree=bst([(f'({i},{j})',str(int(D[i,j]))) for i,j in sorted(usedD)])
+    angle_tables=angle_source(N,H,D,usedH,usedD)
     # Retain precisely the prefix thresholds actually cited in the
     # certificate. Dropping unused thresholds cannot invalidate a rule.
     # No change to the search or its recorded tree.
@@ -298,15 +311,7 @@ open CirclePacking21.Global CirclePacking21.ReplayRules
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 namespace CirclePacking21.PruningPilot
-{rows_proofs}
-def hsTree : CirclePacking21.CoarseTable.SearchTree ℤ := {htree}
-def dsTree : CirclePacking21.CoarseTable.SearchTree (ℤ × ℤ) := {dtree}
-theorem hsTree_valid : ∀ e ∈ hsTree.entries, CirclePacking21.CoarseTable.wallOK {N} e := by
-  change ∀ e ∈ hs, CirclePacking21.CoarseTable.wallOK {N} e
-  exact hs_valid
-theorem dsTree_valid : ∀ e ∈ dsTree.entries, CirclePacking21.CoarseTable.pairOK {N} e := by
-  change ∀ e ∈ ds, CirclePacking21.CoarseTable.pairOK {N} e
-  exact ds_valid
+{angle_tables}
 def counts : Fin {n} → Fin {n} → ℕ := ![{','.join(vec(row) for row in C)}]
 def radGrid : Array ℤ := {arr(prefix_values)}
 def moments : Array ℤ := {arr(data['moment'])}
@@ -662,6 +667,7 @@ theorem terminal_transfer (d : Box 8) (hd : d ∈ terminalBoxes)
     out.write_text(source)
     print('path certificate:',dict(stats),'H',len(usedH),'D',len(usedD),'bytes',len(source.encode()),
           'uncompressed H',len(searchH|usedH),'uncompressed D',len(searchD|usedD))
+    return usedH,usedD
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser()
