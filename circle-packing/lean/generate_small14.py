@@ -110,7 +110,7 @@ def module(mask,root,events,size):
     for a in range(0,len(events),size):
         chunk=events[a:a+size]
         for e in chunk:
-            l,h=bs.pop()
+            l,h=bs.pop(0)
             if e[0]=='split':
                 i,c=e[1:]
                 bs[0:0]=[(l,h[:i]+(c,)+h[i+1:]),(l[:i]+(c,)+l[i+1:],h)]
