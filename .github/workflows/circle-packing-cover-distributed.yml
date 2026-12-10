@@ -6,6 +6,10 @@ on:
         description: Verify the entire smallest surviving class
         type: boolean
         default: false
+      prefix_segments:
+        description: Number of consecutive 64-event segments from the start (ignored in full mode)
+        type: number
+        default: 128
   push:
     branches: [circle-packing-lean-n21]
     paths:
@@ -17,6 +21,7 @@ env:
   ARCHIVE_URL: https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip
   ARCHIVE_SHA: 30a545595e13c09f9565f4e122ae95cafa2c0888af27759901f5adfaa6aee290
   FULL: ${{ inputs.full && '1' || '0' }}
+  PREFIX_SEGMENTS: ${{ inputs.prefix_segments || '128' }}
 jobs:
   export:
     runs-on: ubuntu-latest
@@ -44,8 +49,9 @@ jobs:
           from pathlib import Path
           d=json.loads((Path(os.environ['RUNNER_TEMP'])/'cover.json').read_text())
           n=(len(d['trace'])+63)//64
-          size=512 if os.environ['FULL']=='1' else 8
-          limit=n if os.environ['FULL']=='1' else min(16,n)
+          size=64
+          limit=n if os.environ['FULL']=='1' else min(n,int(os.environ['PREFIX_SEGMENTS']))
+          assert limit>0
           shards=[dict(start=i,count=min(size,limit-i)) for i in range(0,limit,size)]
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               print('matrix='+json.dumps({'include':shards},separators=(',',':')),file=f)
@@ -60,7 +66,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     strategy:
-      fail-fast: true
+      fail-fast: false
       max-parallel: 4
       matrix: ${{ fromJSON(needs.export.outputs.matrix) }}
     defaults:
@@ -89,8 +95,29 @@ jobs:
       - run: lake update
       - run: lake exe cache get
       - run: lake build CirclePacking21NecessaryGeometry
+      - name: Fingerprint proof environment
+        id: fingerprint
+        run: |
+          envkey=$(python cover_environment_key.py)
+          tracekey=$(sha256sum "$RUNNER_TEMP/cover.json" | cut -d' ' -f1)
+          echo "environment=$envkey" >> "$GITHUB_OUTPUT"
+          echo "trace=$tracekey" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: restore
+        with:
+          path: ${{ runner.temp }}/checked-registry
+          key: n21-proof-v1-${{ runner.os }}-${{ steps.fingerprint.outputs.environment }}-${{ steps.fingerprint.outputs.trace }}-${{ matrix.start }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            n21-proof-v1-${{ runner.os }}-${{ steps.fingerprint.outputs.environment }}-${{ steps.fingerprint.outputs.trace }}-${{ matrix.start }}-
       - name: Kernel verification
-        run: lake env python check_cover_modules.py "$RUNNER_TEMP/modules" --jobs 2
+        run: |
+          lake env python check_cover_modules.py "$RUNNER_TEMP/modules" --jobs 1 --registry "$RUNNER_TEMP/checked-registry" --environment-key "${{ steps.fingerprint.outputs.environment }}"
+      - name: Save successful modules, even after a later module fails
+        if: always() && steps.fingerprint.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/checked-registry
+          key: n21-proof-v1-${{ runner.os }}-${{ steps.fingerprint.outputs.environment }}-${{ steps.fingerprint.outputs.trace }}-${{ matrix.start }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         with:
           name: checked-shard-${{ matrix.start }}
@@ -100,7 +127,7 @@ jobs:
             ${{ runner.temp }}/modules/*.log
             ${{ runner.temp }}/modules/*.json
             ${{ runner.temp }}/modules/build-order.txt
-          retention-days: 7
+          retention-days: 90
   join:
     needs: shard
     runs-on: ubuntu-latest
@@ -133,7 +160,10 @@ jobs:
       - run: lake exe cache get
       - run: lake build CirclePacking21NecessaryGeometry
       - name: Verify cross-shard joins
-        run: lake env python check_cover_modules.py "$RUNNER_TEMP/joined" --jobs 2
+        run: |
+          envkey=$(python cover_environment_key.py)
+          python -c 'import json,sys,pathlib; assert all(json.loads(p.read_text())["environment_key"] == sys.argv[1] for p in pathlib.Path(sys.argv[2]).glob("*/verification.json"))' "$envkey" "$RUNNER_TEMP/shards"
+          lake env python check_cover_modules.py "$RUNNER_TEMP/joined" --jobs 1
       - uses: actions/upload-artifact@v4
         with:
           name: joined-cover
