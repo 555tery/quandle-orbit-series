@@ -56,7 +56,8 @@ theorem core_card {L : ℕ} (r t : Fin L → ℝ) (s : Finset (Fin L))
   have hinj : Function.Injective f := by
     intro i j h
     have h' := e.injective h
-    exact Fin.ext (congrArg Fin.val h')
+    apply Fin.ext
+    exact congrArg (fun x : Fin s.card => x.val) h'
   let c : Fin 14 → Plane := fun i => NecessaryGeometry.point (r (f i)) (t (f i))
   have hq : 0 ≤ q := by norm_num [Table.q]
   have hp : IsPacking (1+q) c := by
@@ -130,7 +131,10 @@ theorem gap_sum {k : ℕ} (hk : 0 < k) (L : ℕ) (core : Fin k → ℕ)
   have h := sum_steps f k (fun i hi => (hs i hi).le)
   have h0 : f 0 = core ⟨0,hk⟩ := by simp [f,nextCore,hk]
   have hk' : f k = core ⟨0,hk⟩+L := by simp [f,nextCore]
-  rw [h0,hk'] at h
+  have ht : (∑ i : Fin k, (f (i.val+1)-f i.val)) = L := by
+    calc
+      _ = f k-f 0 := by omega
+      _ = L := by rw [hk',h0]; omega
   have he : (∑ i : Fin k, (gaps hk L core i+1)) =
       ∑ i : Fin k, (f (i.val+1)-f i.val) := by
     apply Finset.sum_congr rfl
@@ -138,9 +142,10 @@ theorem gap_sum {k : ℕ} (hk : 0 < k) (L : ℕ) (core : Fin k → ℕ)
     have hstep := hs i.val i.isLt
     change f (i.val+1)-f i.val-1+1 = f (i.val+1)-f i.val
     omega
-  rw [Finset.sum_add_distrib] at he
-  simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,mul_one] at he
-  omega
+  calc
+    _ = ∑ i : Fin k, (gaps hk L core i+1) := by simp [Finset.sum_add_distrib]
+    _ = _ := he
+    _ = L := ht
 
 private theorem ofFn_sum {k : ℕ} (f : Fin k → ℕ) :
     (List.ofFn f).sum = ∑ i, f i := by
@@ -174,6 +179,7 @@ theorem gap_positions_wall {k L : ℕ} (hk : 0 < k)
     p.radius a = B := by
   have hi := i.isLt
   simp only [nextCore,dif_pos hi] at ha
+  change core i < a at ha
   by_cases hn : i.val+1 < k
   · simp only [nextCore,dif_pos hn] at hb
     have hcap := hc ⟨i.val+1,hn⟩
