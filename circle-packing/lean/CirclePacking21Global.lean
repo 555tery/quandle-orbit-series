@@ -67,6 +67,26 @@ structure Box (n : ℕ) where
   lo : Fin n → ℤ
   hi : Fin n → ℤ
 
+
+/-- Decidable box equality compares all integer endpoints, rather than
+relying on classical equality of functions. This is used by the kernel
+to check intermediate stack checkpoints of a certificate. -/
+instance {n : ℕ} : DecidableEq (Box n) := fun a b =>
+  decidable_of_iff (∀ i : Fin n, a.lo i = b.lo i ∧ a.hi i = b.hi i) (by
+    constructor
+    · intro h
+      cases a with
+      | mk al ah =>
+        cases b with
+        | mk bl bh =>
+          have hl : al = bl := funext fun i => (h i).1
+          have hh : ah = bh := funext fun i => (h i).2
+          subst bl
+          subst bh
+          rfl
+    · rintro rfl i
+      exact ⟨rfl,rfl⟩)
+
 def InBox {n : ℕ} (b : Box n) (r : Fin n → ℝ) : Prop :=
   ∀ i, (b.lo i : ℝ) ≤ r i ∧ r i ≤ (b.hi i : ℝ)
 
