@@ -216,6 +216,76 @@ theorem pair_lookup (N : ℕ) (d : DTable) (hd : ∀ e ∈ d, pairOK N e) (i j :
   have hv := lookup_sound (fun p w => pairOK N (p,w)) d (max 0 i,max 0 j) h0 hd
   simpa [pairOK,D,max_assoc] using hv
 
+
+/-- A generated balanced search tree. Soundness needs no sorting
+assumption: an unsuccessful lookup returns the certified zero bound.
+A malformed tree can weaken pruning but cannot create a false bound. -/
+inductive SearchTree (K : Type) where
+  | empty
+  | node (left : SearchTree K) (key : K) (value : ℤ) (right : SearchTree K)
+
+def SearchTree.entries {K : Type} : SearchTree K → List (K × ℤ)
+  | .empty => []
+  | .node l k v r => l.entries ++ (k,v) :: r.entries
+
+def SearchTree.get {K : Type} [DecidableEq K] (lt : K → K → Bool)
+    (k : K) : SearchTree K → ℤ
+  | .empty => 0
+  | .node l a v r => if k = a then v else if lt k a then l.get lt k else r.get lt k
+
+theorem SearchTree.get_sound {K : Type} [DecidableEq K] (lt : K → K → Bool)
+    (P : K → ℤ → Prop) (k : K) (hz : P k 0) (t : SearchTree K)
+    (h : ∀ e ∈ t.entries, P e.1 e.2) : P k (t.get lt k) := by
+  induction t with
+  | empty => exact hz
+  | node l a v r ihl ihr =>
+    by_cases he : k = a
+    · subst a
+      simpa [SearchTree.get] using h (k,v) (by simp [SearchTree.entries])
+    · by_cases ht : lt k a = true
+      · simp [SearchTree.get,he,ht]
+        apply ihl
+        intro e hm
+        exact h e (by simp [SearchTree.entries,hm])
+      · simp [SearchTree.get,he,ht]
+        apply ihr
+        intro e hm
+        exact h e (by simp [SearchTree.entries,hm])
+
+def fastH (h : SearchTree ℤ) (i : ℤ) : ℤ :=
+  h.get (fun a b => decide (a < b)) (max 0 i)
+
+def fastD (d : SearchTree (ℤ × ℤ)) (i j : ℤ) : ℤ :=
+  d.get (fun a b => decide (a.1 < b.1 ∨ (a.1 = b.1 ∧ a.2 < b.2)))
+    (max 0 i,max 0 j)
+
+theorem fastH_valid (N : ℕ) (h : SearchTree ℤ)
+    (hh : ∀ e ∈ h.entries, wallOK N e) (i : ℤ) :
+    validAngle (radius N (max 0 i)) B (angle (fastH h i)) := by
+  have h0 : wallOK N (max 0 i,0) := by
+    unfold wallOK
+    refine ⟨radius_nonneg _ _ (le_max_left _ _),by norm_num [B],
+      by norm_num [angle],Or.inl (by norm_num [angle])⟩
+  have hv := SearchTree.get_sound (fun a b : ℤ => decide (a < b))
+    (fun j w => wallOK N (j,w)) (max 0 i) h0 h hh
+  simpa [wallOK,fastH,max_assoc] using hv
+
+theorem fastD_valid (N : ℕ) (d : SearchTree (ℤ × ℤ))
+    (hd : ∀ e ∈ d.entries, pairOK N e) (i j : ℤ) :
+    validAngle (radius N (max 0 i)) (radius N (max 0 j)) (angle (fastD d i j)) := by
+  have h0 : pairOK N ((max 0 i,max 0 j),0) := by
+    unfold pairOK
+    refine ⟨radius_nonneg _ _ (le_max_left _ _),radius_nonneg _ _ (le_max_left _ _),
+      by norm_num [angle],Or.inl (by norm_num [angle])⟩
+  have hv := SearchTree.get_sound
+    (fun a b : ℤ × ℤ => decide (a.1 < b.1 ∨ (a.1 = b.1 ∧ a.2 < b.2)))
+    (fun p w => pairOK N (p,w)) (max 0 i,max 0 j) h0 d hd
+  simpa [pairOK,fastD,max_assoc] using hv
+
+#print axioms SearchTree.get_sound
+#print axioms fastH_valid
+#print axioms fastD_valid
+
 theorem bounds {n : ℕ} (N : ℕ) (b : Box n) (x : Fin n → ℝ)
     (hx : InBox b x) (h0 : ∀ i, 0 ≤ x i) (i : Fin n) :
     (radius N (max 0 (b.lo i)) : ℝ) ≤ rad N (x i) ∧
@@ -276,6 +346,51 @@ theorem wall_bound {n : ℕ} (N : ℕ) (h : HTable) (hh : ∀ e ∈ h, wallOK N 
     (angle (H h (b.lo i)):ℝ) ≤ theta :=
   Polar.wall_angle _ _ _ _ (bounds N b x hx h0 i).1 hu ht hs
     (wall_lookup N h hh (b.lo i))
+
+def pairLowerFn {n : ℕ} (D' : ℤ → ℤ → ℤ) (b : Box n) (i j : Fin n) : ℤ :=
+  min (min (D' (b.lo i) (b.lo j)) (D' (b.lo i) (b.hi j)))
+      (min (D' (b.hi i) (b.lo j)) (D' (b.hi i) (b.hi j)))
+
+theorem pair_bound_of_valid {n : ℕ} (N : ℕ) (D' : ℤ → ℤ → ℤ)
+    (hd : ∀ i j, validAngle (radius N (max 0 i)) (radius N (max 0 j)) (angle (D' i j)))
+    (b : Box n) (x : Fin n → ℝ) (hx : InBox b x) (h0 : ∀ i, 0 ≤ x i)
+    (i j : Fin n) (theta : ℝ) (ht : 0 ≤ theta)
+    (hs : 4 ≤ sqDist (rad N (x i)) (rad N (x j)) (Real.cos theta)) :
+    (angle (pairLowerFn D' b i j):ℝ) ≤ theta := by
+  have bi := bounds N b x hx h0 i
+  have bj := bounds N b x hx h0 j
+  have hmin (a c : ℤ) (ha : a = b.lo i ∨ a = b.hi i)
+      (hc : c = b.lo j ∨ c = b.hi j) :
+      pairLowerFn D' b i j ≤ D' a c := by
+    rcases ha with rfl|rfl <;> rcases hc with rfl|rfl
+    · exact (min_le_left _ _).trans (min_le_left _ _)
+    · exact (min_le_left _ _).trans (min_le_right _ _)
+    · exact (min_le_right _ _).trans (min_le_left _ _)
+    · exact (min_le_right _ _).trans (min_le_right _ _)
+  have corner (a c : ℤ) (ha : a = b.lo i ∨ a = b.hi i)
+      (hc : c = b.lo j ∨ c = b.hi j)
+      (hsep : 4 ≤ sqDist (radius N (max 0 a):ℝ) (radius N (max 0 c):ℝ) (Real.cos theta)) :
+      (angle (pairLowerFn D' b i j):ℝ) ≤ theta := by
+    have hv := validAngle_sound _ _ _ theta (hd a c) ht hsep
+    apply le_trans _ hv
+    rw [ang_cast,ang_cast]
+    exact div_le_div_of_nonneg_right (by exact_mod_cast hmin a c ha hc) (by norm_num)
+  apply interval_angle _ _ _ _ _ _ theta _ bi.1 bi.2 bj.1 bj.2 hs
+  · exact corner _ _ (Or.inl rfl) (Or.inl rfl)
+  · exact corner _ _ (Or.inl rfl) (Or.inr rfl)
+  · exact corner _ _ (Or.inr rfl) (Or.inl rfl)
+  · exact corner _ _ (Or.inr rfl) (Or.inr rfl)
+
+theorem wall_bound_of_valid {n : ℕ} (N : ℕ) (H' : ℤ → ℤ)
+    (hh : ∀ i, validAngle (radius N (max 0 i)) B (angle (H' i)))
+    (b : Box n) (x : Fin n → ℝ) (hx : InBox b x) (h0 : ∀ i, 0 ≤ x i)
+    (i : Fin n) (theta : ℝ)
+    (hu : (rad N (x i))^2 ≤ (B:ℝ)^2-4)
+    (ht : 0 ≤ theta)
+    (hs : 4 ≤ sqDist (rad N (x i)) (B:ℝ) (Real.cos theta)) :
+    (angle (H' (b.lo i)):ℝ) ≤ theta :=
+  Polar.wall_angle _ _ _ _ (bounds N b x hx h0 i).1 hu ht hs
+    (hh (b.lo i))
 
 #print axioms pair_bound
 #print axioms wall_bound
