@@ -105,9 +105,9 @@ theorem intAngle_sound (d r s a : ℤ) (h : intAngleOK d r s a) :
       rw [polyNum_cast] at hc
       have hscl : (r:ℚ)^2+(s:ℚ)^2-4*(d:ℚ)^2 ≤
           2*(r:ℚ)*(s:ℚ)*CirclePacking21.Cosine.poly38 ((a:ℚ)/100000000) := by
-        apply (mul_le_mul_right hden).mp
+        apply le_of_mul_le_mul_right _ hden
         convert hc using 1 <;> ring
-      apply (mul_le_mul_right (pow_pos hd' 2)).mp
+      apply le_of_mul_le_mul_right _ (pow_pos hd' 2)
       convert hscl using 1 <;> field_simp <;> ring
 
 def radiusDen (N : ℕ) : ℤ := 425231747510000000000 * (N:ℤ)
@@ -182,7 +182,7 @@ theorem wallRows_sound (N : ℕ) (h : HTable) (hc : wallRowsOK N h = true) :
 theorem pairRows_sound (N : ℕ) (d : DTable) (hc : pairRowsOK N d = true) :
     ∀ e ∈ d, pairOK N e := by
   intro e he
-  exact of_decide_eq_true (List.all_eq_true.mp hc e he)
+  exact pairInt_sound N e (of_decide_eq_true (List.all_eq_true.mp hc e he))
 
 theorem rows_append {α : Type} (P : α → Prop) (a b : List α)
     (ha : ∀ e ∈ a, P e) (hb : ∀ e ∈ b, P e) :
