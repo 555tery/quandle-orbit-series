@@ -246,6 +246,107 @@ theorem necessary {n : ℕ} (N : ℕ) (p : Params n)
   · rintro x ⟨t,hg⟩
     exact PruningGeometry.angles N p h d hh hd hH hD ha hT x t hg
 
+
+/-! The original upper_cover reduces an eight-core terminal box by
+deleting the origin, applying a cyclic shift/reflection, and scaling
+the 1024-grid indices by 2^25. The target list must be the actual
+seven-core localization roots. This section checks the integer
+transfer without relying on the reported number of unique boxes. -/
+
+namespace TerminalTransfer
+
+def scaleFactor : ℤ := 33554432
+
+def projectedBox (b : Box 8) (e : Fin 7 → Fin 8) : Box 7 :=
+  ⟨fun i => scaleFactor*b.lo (e i),fun i => scaleFactor*b.hi (e i)⟩
+
+noncomputable def projectedPoint (x : Fin 8 → ℝ) (e : Fin 7 → Fin 8) :
+    Fin 7 → ℝ := fun i => (scaleFactor:ℝ)*x (e i)
+
+theorem projected_in (b : Box 8) (x : Fin 8 → ℝ) (e : Fin 7 → Fin 8)
+    (hx : InBox b x) : InBox (projectedBox b e) (projectedPoint x e) := by
+  intro i
+  change ((scaleFactor*b.lo (e i):ℤ):ℝ) ≤ (scaleFactor:ℝ)*x (e i) ∧
+    (scaleFactor:ℝ)*x (e i) ≤ ((scaleFactor*b.hi (e i):ℤ):ℝ)
+  push_cast
+  exact ⟨mul_le_mul_of_nonneg_left (hx (e i)).1 (by norm_num [scaleFactor]),
+    mul_le_mul_of_nonneg_left (hx (e i)).2 (by norm_num [scaleFactor])⟩
+
+/-- The rescaling changes only the integer grid, not physical radii. -/
+theorem projected_radius (x : Fin 8 → ℝ) (e : Fin 7 → Fin 8) (i : Fin 7) :
+    Polar.rad (projectedPoint x e i) = CoarseTable.rad 1024 (x (e i)) := by
+  unfold Polar.rad Polar.k projectedPoint CoarseTable.rad
+  norm_num [scaleFactor,Table.grid]
+  <;> ring
+
+structure Link (roots : List (Box 7)) where
+  zero : Fin 8
+  core : Fin 7 → Fin 8
+  reversed : Bool
+  target : Fin roots.length
+
+/-- The map deletes exactly the specified origin and preserves the
+directed wall counts of the canonical seven-core word (1,2,2,2,2,2,2),
+with orientation reversal when indicated. -/
+def linkOK (p : Params 8) (roots : List (Box 7))
+    (b : Box 8) (l : Link roots) : Prop :=
+  b.lo l.zero = 0 ∧ b.hi l.zero = 0 ∧
+  (∀ i : Fin 7, l.core i ≠ l.zero) ∧
+  (∀ i j : Fin 7, l.core i = l.core j → i = j) ∧
+  (∀ i j : Fin 7,
+    ((if l.reversed then p.C (l.core j) (l.core i)
+      else p.C (l.core i) (l.core j) : ℕ):ℤ) = Table.arcCount i j) ∧
+  CirclePacking21.Global.inside (projectedBox b l.core) (roots.get l.target) = true
+
+instance (p : Params 8) (roots : List (Box 7)) (b : Box 8) (l : Link roots) :
+    Decidable (linkOK p roots b l) := by
+  unfold linkOK
+  infer_instance
+
+theorem link_sound (p : Params 8) (roots : List (Box 7))
+    (b : Box 8) (l : Link roots) (x : Fin 8 → ℝ)
+    (h : linkOK p roots b l) (hx : InBox b x) :
+    x l.zero = 0 ∧
+    InBox (roots.get l.target) (projectedPoint x l.core) ∧
+    (∀ i : Fin 7, Polar.rad (projectedPoint x l.core i) =
+      CoarseTable.rad 1024 (x (l.core i))) := by
+  obtain ⟨hl,hu,_,_,_,hbox⟩ := h
+  have h0 := hx l.zero
+  rw [hl,hu] at h0
+  refine ⟨by exact le_antisymm (by simpa using h0.2) (by simpa using h0.1),
+    CirclePacking21.Global.inside_sound _ _ _ hbox (projected_in b x l.core),?_⟩
+  exact projected_radius x l.core
+
+/-- Check a supplied archive link for every terminal box, in the exact
+frontier order. Extra or missing links are rejected. -/
+def linksOK (p : Params 8) (roots : List (Box 7)) :
+    List (Box 8) → List (Link roots) → Bool
+  | [], [] => true
+  | b::bs, l::ls => decide (linkOK p roots b l) && linksOK p roots bs ls
+  | _, _ => false
+
+theorem links_sound (p : Params 8) (roots : List (Box 7))
+    (bs : List (Box 8)) (ls : List (Link roots))
+    (h : linksOK p roots bs ls = true) (b : Box 8) (hb : b ∈ bs) :
+    ∃ l : Link roots, linkOK p roots b l := by
+  induction bs generalizing ls with
+  | nil => simp at hb
+  | cons a as ih =>
+    cases ls with
+    | nil => simp [linksOK] at h
+    | cons l ls =>
+      simp only [linksOK,Bool.and_eq_true,decide_eq_true_eq] at h
+      simp only [List.mem_cons] at hb
+      rcases hb with rfl|hb
+      · exact ⟨l,h.1⟩
+      · exact ih ls h.2 hb
+
+#print axioms projected_radius
+#print axioms link_sound
+#print axioms links_sound
+
+end TerminalTransfer
+
 #print axioms centers_packing
 #print axioms prefix_radius
 #print axioms prefix_moment
