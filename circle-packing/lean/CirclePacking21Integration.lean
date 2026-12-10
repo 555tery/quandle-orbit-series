@@ -1083,6 +1083,91 @@ theorem witness_of_orbit (b : ℝ) (c d : List ℕ)
 #print axioms rank_from_physical_word
 #print axioms witness_of_orbit
 
+
+/-- Every orbit representative has the original word in its own
+orbit, including the reflection case. -/
+theorem orbit_symmetric {c d : List ℕ} (hc : 0 < c.length)
+    (h : d ∈ Composition.orbitWords c) : c ∈ Composition.orbitWords d := by
+  have hd : 0 < d.length := by rw [(Composition.orbit_perm hc h).length_eq]; exact hc
+  apply (Composition.mem_orbitWords hd).mpr
+  rcases (Composition.mem_orbitWords hc).mp h with h | h
+  · exact Or.inl h.symm
+  · exact Or.inr (by simpa using h.symm.reverse)
+
+/-- Global initial coverage with the stronger original-radius predicate.
+All exclusions remain those of the original physical certificate.
+Only surviving words need the extra, finite rank checks. -/
+theorem packing_actual_surviving_word (b : ℝ) (c : Fin 21 → Plane)
+    (hb : 2 < b) (hB : b ≤ (Table.B:ℝ)) (hp : IsPacking (1+b) c)
+    (h14 : LowerBound 14 (1+(3312:ℝ)/1000))
+    (survivors : List (List ℕ))
+    (hex : ∀ m k : ℕ, 8 ≤ m → m ≤ 13 → 8 ≤ k → k ≤ 13 → m+k = 21 →
+      ∀ w ∈ Composition.canonicalWords k m,
+        (m ≠ 13 ∨ w ∉ survivors) → PhysicalExclusion k w)
+    (hcert : ∀ d ∈ survivors, survivorRanksOK d) :
+    ∃ d ∈ survivors, ∃ hd : wordRankOK d, ∃ x : Fin 8 → ℝ,
+      InBox (initialBox 8 1024) x ∧ Feasible 1024 d b (wordEquiv d hd) x := by
+  obtain ⟨m,k,hm1,hm2,hk1,hk2,hmk,w,hw,r,hr,hphys,a,t,co,wa,hco,hwa,
+    hdis,⟨hk,hgap⟩,hra,haw,htmono,htrange,hsep⟩ :=
+    packing_actual_layers b c hb hB hp h14
+  obtain ⟨d,hd,horbit⟩ := Composition.canonicalWords_complete hk hw
+  have hlen := (Composition.mem_words.mp hw).1
+  have hlen' : d.length = k :=
+    (Composition.orbit_perm (by omega : 0 < w.length) horbit).length_eq.trans hlen
+  have hsum : w.sum = d.sum :=
+    (Composition.orbit_perm (by omega : 0 < w.length) horbit).sum_eq.symm
+  obtain ⟨s,rev,hdrot⟩ : ∃ s : Fin k, ∃ rev : Bool,
+      d = (if rev then w.reverse else w).rotate s.val := by
+    rcases (Composition.mem_orbitWords (by omega : 0 < w.length)).mp horbit with h | h
+    · obtain ⟨j,hj⟩ := h
+      let s : Fin k := ⟨j%k,Nat.mod_lt _ hk⟩
+      refine ⟨s,false,?_⟩
+      change d = w.rotate (j%k)
+      rw [← hlen,List.rotate_mod,hj]
+    · obtain ⟨j,hj⟩ := h
+      let s : Fin k := ⟨j%k,Nat.mod_lt _ hk⟩
+      refine ⟨s,true,?_⟩
+      change d = w.reverse.rotate (j%k)
+      have hl : w.reverse.length = k := by simp [hlen]
+      rw [← hl,List.rotate_mod,hj]
+  let perm := TerminalTransfer.dihedralCore s rev
+  obtain ⟨hinj,hwinding,hindices⟩ :=
+    TerminalTransfer.dihedralIndex_checked k ⟨hk1,hk2⟩ (⟨0,hk⟩ : Fin k) s rev rfl
+  have hcount (i j : Fin k) :
+      cyclicCount d i.val j.val =
+        if rev then cyclicCount w (perm j).val (perm i).val
+        else cyclicCount w (perm i).val (perm j).val := by
+    apply TerminalTransfer.cyclicCount_relabel s rev w d hlen hlen' _ hindices
+    intro l hl
+    rw [hdrot]
+    exact TerminalTransfer.dihedral_entries s rev w hlen l hl
+  let u : Fin k → ℝ := fun i => r (perm i)
+  have hu : ∀ i, 0 ≤ u i ∧ u i ≤ (Table.q:ℝ) := fun i => hr (perm i)
+  have hf : PhysicalWordFeasible d u := by
+    obtain ⟨tt,htt⟩ := hphys
+    change WordFeasible 1 d (gridPoint 1 u)
+    unfold WordFeasible
+    rw [← hsum]
+    exact ⟨TerminalTransfer.wordAngles tt perm ⟨0,hk⟩ rev,
+      TerminalTransfer.angular_relabel _ _ perm ⟨0,hk⟩ rev hinj hwinding hcount _ tt htt⟩
+  have hm : m = 13 := by
+    by_contra h
+    exact hex m k hm1 hm2 hk1 hk2 hmk d hd (Or.inl h) u hu hf
+  have hmem : d ∈ survivors := by
+    by_contra h
+    exact hex m k hm1 hm2 hk1 hk2 hmk d hd (Or.inr h) u hu hf
+  have hk8 : k = 8 := by omega
+  subst m
+  subst k
+  have hcd : w ∈ Composition.orbitWords d := orbit_symmetric (by omega) horbit
+  have hcert' := hcert d hmem
+  refine ⟨d,hmem,hcert'.1,gridPoint 1024 u,gridPoint_in 1024 (by decide) u hu,?_⟩
+  refine ⟨(word_grid_iff 1024 (by decide) d u).mpr hf,?_⟩
+  exact witness_of_orbit b w d hcert'.1 1024 (by decide) r a t co wa hco hwa hdis
+    hgap hra haw htmono htrange hsep s rev (hcert'.2 w hcd s rev hdrot)
+
+#print axioms packing_actual_surviving_word
+
 end ActualReplay
 
 /-- The precise radius-preserving output required of the global replay.
