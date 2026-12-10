@@ -1175,6 +1175,34 @@ theorem packing_actual_surviving_word (b : ℝ) (c : Fin 21 → Plane)
 
 #print axioms packing_actual_surviving_word
 
+
+/-- The seven canonical words are the possible splits of a gap of
+(1,2,2,2,2,2,2) by insertion of the deleted origin. Their coverage is
+NOT inferred from this list: the original exclusions and cover proofs
+remain explicit inputs to exact_optimum_of_certificates. -/
+def survivors21 : List (List ℕ) :=
+  [[0,1,2,2,2,2,2,2],
+   [0,2,1,2,2,2,2,2],
+   [0,2,2,1,2,2,2,2],
+   [0,2,2,2,1,2,2,2],
+   [1,1,1,2,2,2,2,2],
+   [1,1,2,1,2,2,2,2],
+   [1,1,2,2,1,2,2,2]]
+
+theorem survivors21_ranks (d : List ℕ) (hd : d ∈ survivors21) :
+    survivorRanksOK d := by
+  simp only [survivors21,List.mem_cons,List.not_mem_nil,or_false] at hd
+  rcases hd with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+
+theorem survivors21_canonical (d : List ℕ) (hd : d ∈ survivors21) :
+    d ∈ Composition.canonicalWords 8 13 := by
+  apply Composition.mem_canonicalWords.mpr
+  simp only [survivors21,List.mem_cons,List.not_mem_nil,or_false] at hd
+  rcases hd with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+
+#print axioms survivors21_ranks
+#print axioms survivors21_canonical
+
 end ActualReplay
 
 /-- The precise radius-preserving output required of the global replay.
