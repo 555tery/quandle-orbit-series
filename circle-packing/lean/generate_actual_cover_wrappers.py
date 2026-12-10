@@ -83,6 +83,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('original',type=Path)
     p.add_argument('out',type=Path)
+    p.add_argument('--complete-top',help='namespace of the completely checked original replay')
     a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=False)
     files=sorted(a.original.glob('*.lean'))
@@ -111,6 +112,35 @@ def main():
             '\n'.join('import '+x for x in sorted(imports))+
             '\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\n'+
             '\n'.join(pieces))
+        order.append(name)
+    if a.complete_top:
+        top=a.complete_top
+        owner=owners[top]
+        name='CompleteActualCover'
+        src=f"""import Actual{owner}
+open CirclePacking21.Global CirclePacking21.NecessaryGeometry
+open CirclePacking21.Integration.ActualReplay
+open CirclePacking21.OriginalCoverRoots
+namespace CirclePacking21.CompleteActualCover
+open CirclePacking21.{top}
+theorem cover (hd : wordRankOK gapWord) (b : ℝ) (hb : 2 ≤ b)
+    (x : Fin 8 → ℝ) (hx : InBox (initialBox 8 1024) x)
+    (hp : Feasible 1024 gapWord b (wordEquiv gapWord hd) x) :
+    ∃ y : Fin 7 → ℝ, FineWitness b y ∧ CirclePacking21.Polar.Feasible y ∧
+      ∃ q ∈ roots, InBox q y := by
+  have hinit : streamStack0 = [initialBox 8 1024] := by decide +kernel
+  have hfinal : streamStack1 = [] := by decide +kernel
+  have h : ∃ d ∈ streamStack0, CirclePacking21.Replay.HasPoint
+      (Feasible 1024 gapWord b (wordEquiv gapWord hd)) d :=
+    ⟨initialBox 8 1024,by rw [hinit];simp,x,hx,hp⟩
+  rcases CirclePacking21.Actual{top}.checked_actual_fine_segment b hb h with hn | hf
+  · rw [hfinal] at hn
+    simp at hn
+  · exact hf
+#print axioms cover
+end CirclePacking21.CompleteActualCover
+"""
+        (a.out/(name+'.lean')).write_text(src)
         order.append(name)
     assert order
     (a.out/'build-order.txt').write_text('\n'.join(order)+'\n')
