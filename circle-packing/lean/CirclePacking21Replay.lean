@@ -139,6 +139,75 @@ theorem empty_reject {n : ℕ} (P : (Fin n → ℝ) → Prop)
   have hh : (b.hi i:ℝ) < (b.lo i:ℝ) := by exact_mod_cast h
   linarith
 
+
+/-- Extract exactly the terminal boxes of the archived search tree.
+Rejected leaves contribute no boxes. Origin moves retain only the
+transformed witness, as in the original upper_cover algorithm. -/
+def frontier {n : ℕ} {R : Type} : Tree n R → Box n → List (Box n)
+  | .reject _, _ => []
+  | .terminal, b => [b]
+  | .split i c l r, b =>
+      frontier l (leftBox b i c) ++ frontier r (rightBox b i c)
+  | .shaveLo i c _ rest, b => frontier rest (rightBox b i c)
+  | .shaveHi i c _ rest, b => frontier rest (leftBox b i c)
+  | .origin i rest, b => frontier rest (zeroBox b i)
+  | .tighten i c _ rest, b => frontier rest (rightBox b i c)
+
+/-- A checked cover yields an actual feasible witness in its extracted
+frontier. This proves coverage, not merely the number of terminal
+boxes reported by the search. -/
+theorem frontier_sound {n : ℕ} {R : Type}
+    (P : (Fin n → ℝ) → Prop)
+    (reject : Box n → R → Bool) (originOK : Box n → Fin n → Bool)
+    (terminalOK : Box n → Bool)
+    (tightenOK : Box n → Fin n → ℤ → R → Bool)
+    (hreject : ∀ b r, reject b r = true → ¬ HasPoint P b)
+    (horigin : ∀ b i, originOK b i = true → HasPoint P b → HasPoint P (zeroBox b i))
+    (htighten : ∀ b i c r, tightenOK b i c r = true →
+      HasPoint P b → HasPoint P (rightBox b i c))
+    (tr : Tree n R) (b : Box n)
+    (hc : verify reject originOK terminalOK tightenOK tr b = true)
+    (hp : HasPoint P b) :
+    ∃ d ∈ frontier tr b, HasPoint P d ∧ terminalOK d = true := by
+  induction tr generalizing b with
+  | reject r =>
+    exact False.elim (hreject b r hc hp)
+  | terminal =>
+    exact ⟨b,by simp [frontier],hp,hc⟩
+  | split i c l r ihl ihr =>
+    simp only [verify] at hc
+    have h := both_true _ _ hc
+    obtain ⟨x,hx,hp⟩ := hp
+    rcases le_total (x i) (c:ℝ) with hl | hu
+    · obtain ⟨d,hd,hP,hT⟩ := ihl _ h.1 ⟨x,leftBox_cover b x i c hx hl,hp⟩
+      exact ⟨d,by simp only [frontier,List.mem_append]; exact Or.inl hd,hP,hT⟩
+    · obtain ⟨d,hd,hP,hT⟩ := ihr _ h.2 ⟨x,rightBox_cover b x i c hx hu,hp⟩
+      exact ⟨d,by simp only [frontier,List.mem_append]; exact Or.inr hd,hP,hT⟩
+  | shaveLo i c rule rest ih =>
+    simp only [verify] at hc
+    have h := both_true _ _ hc
+    obtain ⟨x,hx,hp⟩ := hp
+    have hz := shave_lower P b i c
+      (fun y hy hpy => hreject _ rule h.1 ⟨y,hy,hpy⟩) x hx hp
+    exact ih _ h.2 ⟨x,hz,hp⟩
+  | shaveHi i c rule rest ih =>
+    simp only [verify] at hc
+    have h := both_true _ _ hc
+    obtain ⟨x,hx,hp⟩ := hp
+    have hz := shave_upper P b i c
+      (fun y hy hpy => hreject _ rule h.1 ⟨y,hy,hpy⟩) x hx hp
+    exact ih _ h.2 ⟨x,hz,hp⟩
+  | origin i rest ih =>
+    simp only [verify] at hc
+    have h := both_true _ _ hc
+    exact ih _ h.2 (horigin b i h.1 hp)
+  | tighten i c rule rest ih =>
+    simp only [verify] at hc
+    have h := both_true _ _ hc
+    exact ih _ h.2 (htighten b i c rule h.1 hp)
+
+#print axioms frontier_sound
+
 #print axioms verify_sound
 #print axioms excluded
 #print axioms tighten_triangle
