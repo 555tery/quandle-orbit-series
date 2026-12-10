@@ -247,6 +247,70 @@ theorem necessary {n : ℕ} (N : ℕ) (p : Params n)
     exact PruningGeometry.angles N p h d hh hd hH hD ha hT x t hg
 
 
+
+/-- A profile's geometric statement depends only on its gap word,
+not on the sparse tables chosen to replay an individual search. -/
+def WordFeasible {n : ℕ} (N : ℕ) (c : List ℕ) (x : Fin n → ℝ) : Prop :=
+  ∃ t : Fin n → ℝ,
+    Angular N c.sum (fun i j : Fin n => cyclicCount c i.val j.val) x t
+
+theorem word_feasible_iff {n : ℕ} (N : ℕ) (c : List ℕ) (p : Params n)
+    (h : profileOK c p) (x : Fin n → ℝ) :
+    WordFeasible N c x ↔ Feasible N p x := by
+  obtain ⟨_,hm,_,_,_,_,hC⟩ := h
+  have he : p.C = fun i j : Fin n => cyclicCount c i.val j.val := by
+    funext i j
+    exact hC i j
+  unfold WordFeasible Feasible
+  rw [hm,he]
+
+/-- The initial grid box in the archived search is precisely [0,N]^n. -/
+def initialBox (n N : ℕ) : CirclePacking21.Global.Box n :=
+  ⟨fun _ => 0,fun _ => (N:ℤ)⟩
+
+noncomputable def gridPoint {n : ℕ} (N : ℕ) (r : Fin n → ℝ) :
+    Fin n → ℝ := fun i => r i / (q/N)
+
+theorem grid_step_pos (N : ℕ) (hN : 0 < N) : 0 < q/N := by
+  apply div_pos
+  · norm_num [CirclePacking21.Table.q]
+  · exact_mod_cast hN
+
+/-- Every original core radius in [0,q] lies in the initial search box. -/
+theorem gridPoint_in {n : ℕ} (N : ℕ) (hN : 0 < N)
+    (r : Fin n → ℝ) (hr : ∀ i, 0 ≤ r i ∧ r i ≤ q) :
+    CirclePacking21.Global.InBox (initialBox n N) (gridPoint N r) := by
+  have hs := grid_step_pos N hN
+  intro i
+  change (0:ℝ) ≤ r i/(q/N) ∧ r i/(q/N) ≤ (N:ℝ)
+  refine ⟨div_nonneg (hr i).1 hs.le,(div_le_iff₀ hs).2 ?_⟩
+  have hn : (N:ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hN)
+  have he : (N:ℝ)*(q/N) = q := by field_simp
+  rw [he]
+  exact (hr i).2
+
+theorem gridPoint_radius {n : ℕ} (N : ℕ) (hN : 0 < N)
+    (r : Fin n → ℝ) (i : Fin n) :
+    CoarseTable.rad N (gridPoint N r i) = r i := by
+  unfold CoarseTable.rad gridPoint
+  exact mul_div_cancel₀ _ (ne_of_gt (grid_step_pos N hN))
+
+/-- An excluded certificate applies to the original gap word itself,
+including arbitrary physical radii in its allowed core interval. -/
+theorem word_excluded {n : ℕ} (N : ℕ) (c : List ℕ) (p : Params n)
+    (h : profileOK c p)
+    (hex : ¬ CirclePacking21.Replay.HasPoint (Feasible N p) (initialBox n N)) :
+    ∀ r : Fin n → ℝ, 0 < N → (∀ i, 0 ≤ r i ∧ r i ≤ q) →
+      ¬ WordFeasible N c (gridPoint N r) := by
+  intro r hN hr hw
+  exact hex ⟨gridPoint N r,gridPoint_in N hN r hr,
+    (word_feasible_iff N c p h _).mp hw⟩
+
+#print axioms word_feasible_iff
+#print axioms gridPoint_in
+#print axioms gridPoint_radius
+#print axioms word_excluded
+
 /-! The original upper_cover reduces an eight-core terminal box by
 deleting the origin, applying a cyclic shift/reflection, and scaling
 the 1024-grid indices by 2^25. The target list must be the actual
