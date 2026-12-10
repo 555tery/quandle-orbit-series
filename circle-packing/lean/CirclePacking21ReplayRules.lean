@@ -20,6 +20,25 @@ structure Params (n : ℕ) where
   radGrid : ℕ → ℤ
   moment : ℕ → ℤ
 
+/-- Exact translation of the original Python expression
+sum(c[(i+t)%k] for t in range((j-i)%k)).
+Natural indices use (j+k-i)%k to implement the same nonnegative
+remainder when the arc crosses the cyclic cut. -/
+def cyclicCount (c : List ℕ) (i j : ℕ) : ℕ :=
+  ((List.range ((j+c.length-i)%c.length)).map
+    (fun t => c.getD ((i+t)%c.length) 0)).sum
+
+/-- Check the input composition and all directed counts against the
+original search formula, independently of the supplied matrix. -/
+def profileOK {n : ℕ} (c : List ℕ) (p : Params n) : Prop :=
+  c.length = n ∧ c.sum = p.m ∧ n+p.m = 21 ∧
+  8 ≤ p.m ∧ p.m ≤ 13 ∧
+  ∀ i j : Fin n, p.C i j = cyclicCount c i.val j.val
+
+instance {n : ℕ} (c : List ℕ) (p : Params n) : Decidable (profileOK c p) := by
+  unfold profileOK
+  infer_instance
+
 def pairLower {n : ℕ} (p : Params n) (b : Box n) (i j : Fin n) : ℤ :=
   min (min (p.D (b.lo i) (b.lo j)) (p.D (b.lo i) (b.hi j)))
       (min (p.D (b.hi i) (b.lo j)) (p.D (b.hi i) (b.hi j)))
