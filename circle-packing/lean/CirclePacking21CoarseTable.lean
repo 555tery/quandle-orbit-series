@@ -37,6 +37,44 @@ def wallOK (N : ℕ) (e : ℤ × ℤ) : Prop :=
 def pairOK (N : ℕ) (e : (ℤ × ℤ) × ℤ) : Prop :=
   validAngle (radius N (max 0 e.1.1)) (radius N (max 0 e.1.2)) (angle e.2)
 
+
+instance (N : ℕ) (e : ℤ × ℤ) : Decidable (wallOK N e) := by
+  unfold wallOK
+  infer_instance
+
+instance (N : ℕ) (e : (ℤ × ℤ) × ℤ) : Decidable (pairOK N e) := by
+  unfold pairOK
+  infer_instance
+
+/-- Check rational angle rows using kernel reduction of bounded batches.
+The proof depends on the actual row values, not on external counters. -/
+def wallRowsOK (N : ℕ) (h : HTable) : Bool :=
+  h.all (fun e => decide (wallOK N e))
+
+def pairRowsOK (N : ℕ) (d : DTable) : Bool :=
+  d.all (fun e => decide (pairOK N e))
+
+theorem wallRows_sound (N : ℕ) (h : HTable) (hc : wallRowsOK N h = true) :
+    ∀ e ∈ h, wallOK N e := by
+  intro e he
+  exact of_decide_eq_true (List.all_eq_true.mp hc e he)
+
+theorem pairRows_sound (N : ℕ) (d : DTable) (hc : pairRowsOK N d = true) :
+    ∀ e ∈ d, pairOK N e := by
+  intro e he
+  exact of_decide_eq_true (List.all_eq_true.mp hc e he)
+
+theorem rows_append {α : Type} (P : α → Prop) (a b : List α)
+    (ha : ∀ e ∈ a, P e) (hb : ∀ e ∈ b, P e) :
+    ∀ e ∈ a ++ b, P e := by
+  intro e he
+  rcases List.mem_append.mp he with he | he
+  · exact ha e he
+  · exact hb e he
+
+#print axioms wallRows_sound
+#print axioms pairRows_sound
+
 def H (h : HTable) (i : ℤ) : ℤ := lookup h (max 0 i)
 def D (d : DTable) (i j : ℤ) : ℤ := lookup d (max 0 i,max 0 j)
 
