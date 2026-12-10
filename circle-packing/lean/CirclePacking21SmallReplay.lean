@@ -165,7 +165,7 @@ theorem lower14_of_boxes
     intro i
     by_cases hi : i ∈ s
     · have hh := (hmem i).mp hi
-      simp [root14,hi,x,hh]
+      norm_num [root14,hi,x,hh]
     · have hh := hcore i hi
       have hc : LayerProjection.threshold ((3312:ℝ)/1000) ≤ 2105/1000 := by
         norm_num [LayerProjection.threshold]
@@ -185,6 +185,7 @@ theorem lower14_of_boxes
     have he (k : Fin 14) : x k / (1000:ℝ) = r k := by
       dsimp [x]
       ring
+    change 4 ≤ sqDist (x i / (1000:ℝ)) (x j / (1000:ℝ)) (Real.cos (rarc t i j))
     rw [he,he,CirclePacking21.NecessaryGeometry.cos_arc]
     exact hsep i j hij
 
