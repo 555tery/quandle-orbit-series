@@ -282,7 +282,7 @@ theorem gridPoint_in {n : ℕ} (N : ℕ) (hN : 0 < N)
     CirclePacking21.Global.InBox (initialBox n N) (gridPoint N r) := by
   have hs := grid_step_pos N hN
   intro i
-  change (0:ℝ) ≤ r i/(q/N) ∧ r i/(q/N) ≤ (N:ℝ)
+  simp only [initialBox,gridPoint,Int.cast_zero,Int.cast_natCast]
   refine ⟨div_nonneg (hr i).1 hs.le,(div_le_iff₀ hs).2 ?_⟩
   have hn : (N:ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hN)
   have he : (N:ℝ)*(q/N) = q := by field_simp
@@ -293,7 +293,8 @@ theorem gridPoint_radius {n : ℕ} (N : ℕ) (hN : 0 < N)
     (r : Fin n → ℝ) (i : Fin n) :
     CoarseTable.rad N (gridPoint N r i) = r i := by
   unfold CoarseTable.rad gridPoint
-  exact mul_div_cancel₀ _ (ne_of_gt (grid_step_pos N hN))
+  have hs := ne_of_gt (grid_step_pos N hN)
+  field_simp
 
 /-- An excluded certificate applies to the original gap word itself,
 including arbitrary physical radii in its allowed core interval. -/
