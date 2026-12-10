@@ -188,7 +188,7 @@ end CirclePacking21.PruningPilot
         proof = f"""open LeapsInBounds LeapsInBounds.CircleInCircle
 theorem lower_one_any (k : ℕ) (hk : 0 < k) : LowerBound k 1 := by
   intro R c hc
-  exact (center_norm_sq (hc.2.1 ⟨0,hk⟩)).1
+  exact (LeapsInBounds.Proofs.CircleInCircleBasic.center_norm_sq (hc.2.1 ⟨0,hk⟩)).1
 
 theorem necessary_geometry : Necessary params (CirclePacking21.NecessaryGeometry.Feasible {N} params) := by
   apply CirclePacking21.NecessaryGeometry.necessary {N} params hs ds hs_valid ds_valid rfl rfl
