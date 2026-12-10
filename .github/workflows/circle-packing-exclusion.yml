@@ -1,0 +1,67 @@
+name: N21 excluded classes pilot
+on:
+  push:
+    branches: [circle-packing-lean-n21]
+    paths:
+      - '.github/workflows/circle-packing-exclusion.yml'
+      - 'circle-packing/lean/exclusion-plan.json'
+permissions:
+  contents: read
+env:
+  ARCHIVE_URL: https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip
+  ARCHIVE_SHA: 30a545595e13c09f9565f4e122ae95cafa2c0888af27759901f5adfaa6aee290
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path('circle-packing/lean/exclusion-plan.json')
+          rows=json.loads(p.read_text()) if p.exists() else [dict(walls=m,start=0,limit=4) for m in range(8,14)]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('matrix='+json.dumps({'include':rows},separators=(',',':')),file=f)
+          PY
+  check:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy
+      - name: Export archived exclusion witnesses
+        run: |
+          curl -fL --retry 2 -o "$RUNNER_TEMP/n21.zip" "$ARCHIVE_URL"
+          echo "$ARCHIVE_SHA  $RUNNER_TEMP/n21.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/n21.zip" -d "$RUNNER_TEMP"
+          python generate_exclusion_batch.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/modules" --walls ${{ matrix.walls }} --start ${{ matrix.start }} --limit ${{ matrix.limit }}
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21NecessaryGeometry CirclePacking21PrefixBridge
+      - name: Kernel verification of actual exclusion theorems
+        run: lake env python check_cover_modules.py "$RUNNER_TEMP/modules" --jobs 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exclusion-m${{ matrix.walls }}-i${{ matrix.start }}
+          path: ${{ runner.temp }}/modules
+          retention-days: 90
