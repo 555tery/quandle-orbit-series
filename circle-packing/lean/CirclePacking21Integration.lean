@@ -953,6 +953,7 @@ theorem witness_of_rank_map (b : ℝ) (c : List ℕ)
     rw [gridPoint_radius N hN]
     exact (hr (perm i)).2
   · intro i j hij
+    change e i ≤ e j at hij
     have hh := (hv (e i) (e j)).1
     simp [PruningGeometry.rarc,not_lt_of_ge hij] at hh
     linarith
@@ -982,7 +983,12 @@ theorem layer_rank_surjective (co : Fin 8 → Fin 21) (wa : Fin 13 → Fin 21)
       cases j with
       | inl j => exact False.elim (hdis j i h.symm)
       | inr j => exact congrArg Sum.inr (hw.injective h)
-  exact Finite.surjective_of_injective_of_card_le hi (by simp)
+  let E : Fin 8 ⊕ Fin 13 ≃ Fin 21 := finSumFinEquiv
+  have hsur : Function.Surjective (fun i : Fin 21 => Sum.elim co wa (E.symm i)) :=
+    Finite.surjective_of_injective (hi.comp E.symm.injective)
+  intro y
+  obtain ⟨i,hi'⟩ := hsur y
+  exact ⟨E.symm i,hi'⟩
 
 #print axioms witness_of_rank_map
 #print axioms layer_rank_surjective
@@ -998,6 +1004,7 @@ theorem rankRotation_checked :
     ∀ (start : Fin 21) (rev : Bool),
       Function.Injective (rankRotation start rev) ∧
       TerminalTransfer.wordWinding (rankRotation start rev) 0 rev := by
+  unfold Function.Injective TerminalTransfer.wordWinding
   decide +kernel
 
 theorem rankRotation_comp :
@@ -1157,8 +1164,8 @@ theorem packing_actual_surviving_word (b : ℝ) (c : Fin 21 → Plane)
     by_contra h
     exact hex m k hm1 hm2 hk1 hk2 hmk d hd (Or.inr h) u hu hf
   have hk8 : k = 8 := by omega
-  subst m
-  subst k
+  cases hm
+  cases hk8
   have hcd : w ∈ Composition.orbitWords d := orbit_symmetric (by omega) horbit
   have hcert' := hcert d hmem
   refine ⟨d,hmem,hcert'.1,gridPoint 1024 u,gridPoint_in 1024 (by decide) u hu,?_⟩
