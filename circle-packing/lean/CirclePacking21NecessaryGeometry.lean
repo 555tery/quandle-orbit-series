@@ -355,7 +355,7 @@ theorem link_sound (p : Params 8) (roots : List (Box 7))
   have h0 := hx l.zero
   rw [hl,hu] at h0
   refine ⟨by exact le_antisymm (by simpa using h0.2) (by simpa using h0.1),
-    CirclePacking21.Global.inside_sound _ _ _ hbox (projected_in b x l.core),?_⟩
+    CirclePacking21.Global.inside_sound _ _ _ hbox (projected_in b x l.core hx),?_⟩
   exact projected_radius x l.core
 
 /-- Check a supplied archive link for every terminal box, in the exact
