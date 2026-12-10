@@ -3,6 +3,7 @@ import CirclePacking21CartesianLocalization
 import CirclePacking21LocalOptimality
 import CirclePacking21RadialAngular
 import CirclePacking21LayerProjection
+import CirclePacking21PolarOrder
 
 /-! Integration of the local certificate. The only global hypothesis in
 the final conditional theorem is an ordered, localized packing witness.
@@ -661,6 +662,104 @@ theorem fine_to_framework (roots : List (Box 7))
   exact target_framework y hx b hb hB t ht ha hs
 
 #print axioms fine_to_framework
+
+
+/-- Project the walls at the actual radius first, then lift those
+same walls to B. Both packings have exactly the same sorted angles.
+The core radii are identical in both representations. -/
+theorem paired_layers (b : ℝ) (c : Fin 21 → Plane)
+    (hb : 2 < b) (hB : b ≤ (Table.B:ℝ)) (hp : IsPacking (1+b) c) :
+    ∃ a u t : Fin 21 → ℝ,
+      Monotone t ∧ (∀ i, -Real.pi < t i ∧ t i ≤ Real.pi) ∧
+      (∀ i, 0 ≤ a i ∧ a i ≤ b) ∧
+      (∀ i, if u i = (Table.B:ℝ) then a i = b
+        else a i = u i ∧ 0 ≤ u i ∧ u i ≤ (Table.q:ℝ)) ∧
+      (∀ i j, i ≠ j → 4 ≤ sqDist (a i) (a j) (Real.cos (t j-t i))) ∧
+      (∀ i j, i ≠ j → 4 ≤ sqDist (u i) (u j) (Real.cos (t j-t i))) := by
+  obtain ⟨_,r,t,_,hr,hm,ht,hs⟩ := PolarOrder.sorted_polar b c (by linarith) hp
+  obtain ⟨u,hu,hq,hsep⟩ := LayerProjection.lifted_polar b r t hb hB hr hs
+  let a := fun i => LayerProjection.project b (r i)
+  refine ⟨a,u,t,hm,ht,fun i => LayerProjection.project_bounds b _ (hr i),?_,?_,hsep⟩
+  · intro i
+    have h := hq i
+    by_cases hi : LayerProjection.threshold b ≤ r i
+    · have hui : u i = (Table.B:ℝ) := by simpa [hi] using h
+      simp [hui,a,LayerProjection.project,hi]
+    · have hh : u i = r i ∧ u i < (Table.q:ℝ) := by simpa [hi] using h
+      have hqB : (Table.q:ℝ) < (Table.B:ℝ) := by norm_num [Table.q,Table.B]
+      have hne : u i ≠ (Table.B:ℝ) := ne_of_lt (hh.2.trans hqB)
+      simp [hne,a,LayerProjection.project,hi,hh.1,(hu i).1,hh.2.le]
+  · intro i j hij
+    exact LayerProjection.project_pair b _ _ _ hb (hr i) (hr j) (hs i j hij)
+
+/-- The initial uncanonicalized cyclic word carries the full witness
+at b, alongside the ordinary physical necessary predicate at B. Core
+and wall ranks refer to the same sorted list of twenty-one centers. -/
+theorem packing_actual_layers (b : ℝ) (c : Fin 21 → Plane)
+    (hb : 2 < b) (hB : b ≤ (Table.B:ℝ)) (hp : IsPacking (1+b) c)
+    (h14 : LowerBound 14 (1+(3312:ℝ)/1000)) :
+    ∃ m k : ℕ, 8 ≤ m ∧ m ≤ 13 ∧ 8 ≤ k ∧ k ≤ 13 ∧ m+k = 21 ∧
+      ∃ w ∈ Composition.words k m, ∃ r : Fin k → ℝ,
+        (∀ i, 0 ≤ r i ∧ r i ≤ (Table.q:ℝ)) ∧ PhysicalWordFeasible w r ∧
+        ∃ a t : Fin 21 → ℝ, ∃ core : Fin k → Fin 21, ∃ wall : Fin m → Fin 21,
+          StrictMono core ∧ StrictMono wall ∧
+          (∀ i j, core i ≠ wall j) ∧
+          (∃ hk : 0 < k, w = List.ofFn (LayerCounts.gaps hk 21 (fun i => (core i).val))) ∧
+          (∀ i, a (core i) = r i ∧ 0 ≤ r i ∧ r i ≤ b) ∧
+          (∀ j, a (wall j) = b) ∧ Monotone t ∧
+          (∀ i, -Real.pi < t i ∧ t i ≤ Real.pi) ∧
+          (∀ i j, i ≠ j → 4 ≤ sqDist (a i) (a j) (Real.cos (t j-t i))) := by
+  obtain ⟨a,u,t,hm,ht,ha,hrel,hactual,hlift⟩ := paired_layers b c hb hB hp
+  let p := PolarOrder.unroll (by decide : 0 < 21) u t hm ht hlift
+  have hfirst (i : Fin 21) : p.radius i.val = u i :=
+    PolarOrder.extRadius_first (by decide) u i.val i.isLt
+  have hcore (i : Fin 21) (hi : u i ≠ (Table.B:ℝ)) :
+      a i = u i ∧ 0 ≤ u i ∧ u i ≤ (Table.q:ℝ) := by
+    simpa [hi] using hrel i
+  obtain ⟨s,hs,wall,hwl,hws,hw,core,hcl,hcs,hcn,hall⟩ :=
+    LayerCounts.select_layers p
+  have hwall := LayerCounts.wall_card p s (fun i hi => (hs i).mp hi)
+  have hcores : (sᶜ : Finset (Fin 21)).card ≤ 13 := by
+    apply LayerCounts.core_card u t _ _ hlift h14
+    intro i hi
+    apply (hcore i _).2
+    intro hh
+    exact (Finset.mem_compl.mp hi) ((hs i).mpr ((hfirst i).trans hh))
+  obtain ⟨hm1,hm2,hk1,hk2,hmk⟩ := LayerCounts.profiles s hwall hcores
+  let m := s.card
+  let k := (sᶜ : Finset (Fin 21)).card
+  have hk : 0 < k := by dsimp [k]; omega
+  let r : Fin k → ℝ := fun i => p.radius (core i)
+  let co : Fin k → Fin 21 := fun i => ⟨core i,hcl i⟩
+  let wa : Fin m → Fin 21 := fun i => ⟨wall i,hwl i⟩
+  have hrc (i : Fin k) : a (co i) = r i ∧ 0 ≤ r i ∧ r i ≤ (Table.q:ℝ) := by
+    have he : r i = u (co i) := hfirst (co i)
+    rw [he]
+    exact hcore _ (fun hh => hcn i (he.trans hh))
+  have haw (i : Fin m) : a (wa i) = b := by
+    have he : u (wa i) = (Table.B:ℝ) := (hfirst (wa i)).symm.trans (hw i)
+    simpa [he] using hrel (wa i)
+  have hr : ∀ i, 0 ≤ r i ∧ r i ≤ (Table.q:ℝ) := fun i => (hrc i).2
+  have hfull : ∀ i, (GeneralChains.arcWalls p (core i) (core i+21)).card = m :=
+    fun i => LayerCounts.full_arc_count p s hs (core i) (hcl i) (hcn i)
+  have hword := LayerCounts.gap_word hk 21 core hcl hcs
+  have hkm : k+m = 21 := by dsimp [k,m]; omega
+  rw [show 21-k = m by omega] at hword
+  have hf := LayerCounts.physical_word_of_order hk (by dsimp [m]; omega) hkm
+    p core wall hcl hcs hwl hws hw hr hall hfull
+  refine ⟨m,k,hm1,hm2,hk1,hk2,by omega,_,hword,r,hr,hf,a,t,co,wa,?_,?_,?_,⟨hk,rfl⟩,?_,haw,hm,ht,hactual⟩
+  · intro i j hij
+    exact hcs hij
+  · intro i j hij
+    exact hws hij
+  · intro i j he
+    have hv : core i = wall j := congrArg (fun z : Fin 21 => z.val) he
+    exact hcn i (by rw [hv,hw])
+  · intro i
+    exact ⟨(hrc i).1,(hr i).1,by rw [← (hrc i).1]; exact (ha (co i)).2⟩
+
+#print axioms paired_layers
+#print axioms packing_actual_layers
 
 end ActualReplay
 
