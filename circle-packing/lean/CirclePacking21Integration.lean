@@ -688,7 +688,8 @@ theorem paired_layers (b : ℝ) (c : Fin 21 → Plane)
     · have hh : u i = r i ∧ u i < (Table.q:ℝ) := by simpa [hi] using h
       have hqB : (Table.q:ℝ) < (Table.B:ℝ) := by norm_num [Table.q,Table.B]
       have hne : u i ≠ (Table.B:ℝ) := ne_of_lt (hh.2.trans hqB)
-      simp [hne,a,LayerProjection.project,hi,hh.1,(hu i).1,hh.2.le]
+      rw [if_neg hne]
+      exact ⟨by simp [a,LayerProjection.project,hi,hh.1],(hu i).1,hh.2.le⟩
   · intro i j hij
     exact LayerProjection.project_pair b _ _ _ hb (hr i) (hr j) (hs i j hij)
 
@@ -722,9 +723,10 @@ theorem packing_actual_layers (b : ℝ) (c : Fin 21 → Plane)
   have hcores : (sᶜ : Finset (Fin 21)).card ≤ 13 := by
     apply LayerCounts.core_card u t _ _ hlift h14
     intro i hi
-    apply (hcore i _).2
-    intro hh
-    exact (Finset.mem_compl.mp hi) ((hs i).mpr ((hfirst i).trans hh))
+    have hne : u i ≠ (Table.B:ℝ) := by
+      intro hh
+      exact (Finset.mem_compl.mp hi) ((hs i).mpr ((hfirst i).trans hh))
+    exact (hcore i hne).2
   obtain ⟨hm1,hm2,hk1,hk2,hmk⟩ := LayerCounts.profiles s hwall hcores
   let m := s.card
   let k := (sᶜ : Finset (Fin 21)).card
