@@ -257,6 +257,9 @@ theorem original_word_exclusion (r : Fin {n} → ℝ)
     exact geometric_exclusion
   · decide
   · exact hr
+theorem physical_word_exclusion : CirclePacking21.NecessaryGeometry.PhysicalExclusion {n} gapWord :=
+  CirclePacking21.NecessaryGeometry.physical_excluded {N} (by decide) gapWord original_word_exclusion
+#print axioms physical_word_exclusion
 #print axioms original_word_exclusion
 #print axioms necessary_geometry
 #print axioms geometric_exclusion
