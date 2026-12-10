@@ -6,7 +6,7 @@ from pathlib import Path
 from collections import Counter
 import numpy as np
 
-def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_smoke=False):
+def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_smoke=False,cover_chunk=None):
     data=json.loads(trace.read_text())
     z=np.load(root/data.get('table','bounds.npz'))
     H=list(map(int,z['H']));D=[list(map(int,row)) for row in z['D']]
@@ -150,13 +150,15 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
         return expr,size,deps
     stream_chunks=[]
     is_cover=data.get('cover',False)
+    assert cover_chunk is None or (cover_smoke and cover_chunk>=0)
     assert not cover_smoke or (is_cover and stream_nodes)
     if stream_nodes:
         assert not chunk_nodes, 'choose one replay format'
         stack=[([0]*n,[N]*n)]
         def snapshot():return [(lo[:],hi[:]) for lo,hi in stack]
         initial=snapshot(); events=[]; accepted=[]
-        smoke_start=(next(i for i,e in enumerate(data['trace']) if e[0]=='terminal')//stream_nodes)*stream_nodes if cover_smoke else 0
+        smoke_start=((cover_chunk if cover_chunk is not None else next(i for i,e in enumerate(data['trace']) if e[0]=='terminal')//stream_nodes)*stream_nodes if cover_smoke else 0)
+        assert smoke_start<len(data['trace'])
         for event_idx,(kind,*args) in enumerate(data['trace']):
             active=event_idx>=smoke_start
             assert stack, 'extra event after empty stack'
@@ -194,12 +196,12 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
             if len(events)>=stream_nodes:
                 end=snapshot()
                 if active:stream_chunks.append((initial,events,end,accepted))
-                if cover_smoke and accepted:break
+                if cover_smoke and active:break
                 initial=end;events=[];accepted=[];cache.clear()
         else:
             if events:stream_chunks.append((initial,events,snapshot(),accepted))
         if cover_smoke:
-            assert stream_chunks and stream_chunks[-1][3], 'no terminal-bearing chunk found'
+            assert stream_chunks and (cover_chunk is not None or stream_chunks[-1][3]), 'no requested chunk found'
             stream_chunks=stream_chunks[-1:]
             terminal_boxes=[[l,u] for l,u in stream_chunks[0][3]]
         else:
@@ -451,7 +453,7 @@ theorem covered (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P)
 #print axioms covered
 """+source[end:]
         source=source.replace('#print axioms excluded','')
-    if geometric and not cover_smoke:
+    if geometric:
         proof = f"""open LeapsInBounds LeapsInBounds.CircleInCircle
 theorem root_eq : root = CirclePacking21.NecessaryGeometry.initialBox {n} {N} := by
   unfold root CirclePacking21.NecessaryGeometry.initialBox
@@ -503,7 +505,19 @@ theorem physical_word_exclusion : CirclePacking21.NecessaryGeometry.PhysicalExcl
 #print axioms necessary_geometry
 #print axioms geometric_exclusion
 """
-        if data.get('cover',False):
+        if cover_smoke:
+            proof=proof[:proof.index('theorem geometric_exclusion :')]+f"""theorem checked_word_segment
+    (hp : ∃ b ∈ streamStack0, CirclePacking21.Replay.HasPoint
+      (CirclePacking21.NecessaryGeometry.WordFeasible {N} gapWord) b) :
+    (∃ b ∈ streamStack1, CirclePacking21.Replay.HasPoint
+      (CirclePacking21.NecessaryGeometry.WordFeasible {N} gapWord) b) ∨
+    (∃ b ∈ streamTerminals0, ∃ x, InBox b x ∧
+      CirclePacking21.NecessaryGeometry.WordFeasible {N} gapWord x ∧ (∃ i : Fin {n}, x i = 0)) :=
+  checked_segment _ (CirclePacking21.NecessaryGeometry.word_necessary {N} gapWord params
+    profile_checked necessary_geometry) hp
+#print axioms checked_word_segment
+"""
+        elif data.get('cover',False):
             proof=proof[:proof.index('theorem geometric_exclusion :')]+f"""theorem geometric_cover
     (hp : CirclePacking21.Replay.HasPoint (CirclePacking21.NecessaryGeometry.Feasible {N} params) root) :
     ∃ d ∈ terminalBoxes, ∃ x, InBox d x ∧ CirclePacking21.NecessaryGeometry.Feasible {N} params x ∧
@@ -607,4 +621,5 @@ if __name__=='__main__':
     p.add_argument('--chunk-nodes',type=int,default=0)
     p.add_argument('--stream-nodes',type=int,default=0)
     p.add_argument('--cover-smoke',action='store_true')
-    a=p.parse_args();generate(a.root,a.trace,a.out,chunk_nodes=a.chunk_nodes,stream_nodes=a.stream_nodes,cover_smoke=a.cover_smoke)
+    p.add_argument('--cover-chunk',type=int,help='select any one original stream chunk for independent checking')
+    a=p.parse_args();generate(a.root,a.trace,a.out,chunk_nodes=a.chunk_nodes,stream_nodes=a.stream_nodes,cover_smoke=a.cover_smoke,cover_chunk=a.cover_chunk)
