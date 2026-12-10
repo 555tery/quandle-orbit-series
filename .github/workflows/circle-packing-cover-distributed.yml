@@ -13,16 +13,16 @@ on:
   push:
     branches: [circle-packing-lean-n21]
     paths:
-      - '.github/workflows/circle-packing-cover-distributed.yml'
-      - 'circle-packing/lean/assemble_cover_shards.py'
-      - 'circle-packing/lean/cover_environment_key.py'
+      # Advance the checked prefix by changing the plan, not by editing
+      # orchestration scripts while an earlier certification is running.
+      - 'circle-packing/lean/cover-plan.json'
 permissions:
   contents: read
 env:
   ARCHIVE_URL: https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip
   ARCHIVE_SHA: 30a545595e13c09f9565f4e122ae95cafa2c0888af27759901f5adfaa6aee290
   FULL: ${{ inputs.full && '1' || '0' }}
-  PREFIX_SEGMENTS: ${{ inputs.prefix_segments || '512' }}
+  PREFIX_SEGMENTS: ${{ inputs.prefix_segments || '0' }}
 jobs:
   export:
     runs-on: ubuntu-latest
@@ -51,7 +51,9 @@ jobs:
           d=json.loads((Path(os.environ['RUNNER_TEMP'])/'cover.json').read_text())
           n=(len(d['trace'])+63)//64
           size=64
-          limit=n if os.environ['FULL']=='1' else min(n,int(os.environ['PREFIX_SEGMENTS']))
+          planned=json.loads(Path('circle-packing/lean/cover-plan.json').read_text())['prefix_segments']
+          requested=int(os.environ['PREFIX_SEGMENTS']) or planned
+          limit=n if os.environ['FULL']=='1' else min(n,requested)
           assert limit>0
           shards=[dict(start=i,count=min(size,limit-i)) for i in range(0,limit,size)]
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
@@ -95,6 +97,16 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - run: lake update
       - run: lake exe cache get
+      - name: Fingerprint shared Lean library
+        id: library
+        run: echo "key=$(python cover_environment_key.py)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            circle-packing/lean/.lake/build
+            circle-packing/lean/.lake/packages/LeapsInBounds/formal/.lake/build
+          key: n21-library-v1-${{ runner.os }}-${{ steps.library.outputs.key }}
+      # Lake still validates targets and builds missing dependencies.
       - run: lake build CirclePacking21NecessaryGeometry
       - name: Fingerprint proof environment
         id: fingerprint
@@ -167,6 +179,16 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - run: lake update
       - run: lake exe cache get
+      - name: Fingerprint shared Lean library
+        id: library
+        run: echo "key=$(python cover_environment_key.py)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            circle-packing/lean/.lake/build
+            circle-packing/lean/.lake/packages/LeapsInBounds/formal/.lake/build
+          key: n21-library-v1-${{ runner.os }}-${{ steps.library.outputs.key }}
+      # Lake still validates targets and builds missing dependencies.
       - run: lake build CirclePacking21NecessaryGeometry
       - name: Verify cross-shard joins
         run: |
