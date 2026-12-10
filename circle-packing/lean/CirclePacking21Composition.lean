@@ -188,6 +188,72 @@ theorem mem_canonicalWords {k m : ℕ} {w : List ℕ} :
   simp only [canonicalWords,List.mem_filter,mem_words]
   tauto
 
+
+/-- Partition the original enumeration by the first two gaps.
+Each shard uses the same exhaustive weak-composition recursion, not
+a new geometric pruning condition. -/
+def canonicalShard (k m a b : ℕ) : List (List ℕ) :=
+  if a+b ≤ m then
+    ((words k (m-a-b)).map (fun u => a::b::u)).filter canonicalWord
+  else []
+
+theorem mem_canonicalShard {k m a b : ℕ} {u : List ℕ} :
+    a::b::u ∈ canonicalShard k m a b ↔
+      u.length = k ∧ a+b+u.sum = m ∧ canonicalWord (a::b::u) = true := by
+  by_cases h : a+b ≤ m
+  · simp only [canonicalShard,if_pos h,List.mem_filter,List.mem_map,
+      List.cons.injEq,mem_words]
+    constructor
+    · rintro ⟨⟨v,⟨hv,hs⟩,_,_,rfl⟩,hc⟩
+      exact ⟨hv,by omega,hc⟩
+    · rintro ⟨hu,hs,hc⟩
+      exact ⟨⟨u,⟨hu,by omega⟩,rfl⟩,hc⟩
+  · simp [canonicalShard,h]
+    omega
+
+/-- Every canonical word with at least two entries belongs to one of
+these shards, so independent kernel checks of the shards suffice. -/
+theorem shard_complete {k m : ℕ} {w : List ℕ}
+    (hw : w ∈ canonicalWords (k+2) m) :
+    ∃ a b : Fin (m+1), w ∈ canonicalShard k m a.val b.val := by
+  obtain ⟨hl,hs,hc⟩ := mem_canonicalWords.mp hw
+  cases w with
+  | nil => simp at hl
+  | cons a v =>
+    cases v with
+    | nil => simp at hl
+    | cons b u =>
+      simp only [List.length_cons,List.sum_cons] at hl hs
+      refine ⟨⟨a,by omega⟩,⟨b,by omega⟩,?_⟩
+      exact mem_canonicalShard.mpr ⟨by omega,by omega,hc⟩
+
+/-- A separately generated manifest is accepted only if its actual
+list is equal to the original canonical shard. The manifest is not
+trusted as a completeness oracle. -/
+def manifestOK (k m a b : ℕ) (archive : List (List ℕ)) : Bool :=
+  decide (archive = canonicalShard k m a b)
+
+theorem manifest_complete {k m a b : ℕ} (archive : List (List ℕ))
+    (h : manifestOK k m a b archive = true) {w : List ℕ}
+    (hw : w ∈ canonicalShard k m a b) : w ∈ archive := by
+  have he : archive = canonicalShard k m a b := of_decide_eq_true h
+  rw [he]
+  exact hw
+
+/-- Assemble shard proofs without trusting a count of processed
+classes. Q will be the geometric exclusion or localization statement. -/
+theorem all_shards {k m : ℕ} (Q : List ℕ → Prop)
+    (archive : Fin (m+1) → Fin (m+1) → List (List ℕ))
+    (hmanifest : ∀ a b, manifestOK k m a.val b.val (archive a b) = true)
+    (hcert : ∀ a b w, w ∈ archive a b → Q w)
+    (w : List ℕ) (hw : w ∈ canonicalWords (k+2) m) : Q w := by
+  obtain ⟨a,b,hab⟩ := shard_complete hw
+  exact hcert a b w (manifest_complete _ (hmanifest a b) hab)
+
+#print axioms shard_complete
+#print axioms manifest_complete
+#print axioms all_shards
+
 #print axioms lexLE_trans
 #print axioms canonicalWord_sound
 #print axioms mem_canonicalWords
