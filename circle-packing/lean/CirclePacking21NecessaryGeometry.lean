@@ -311,16 +311,12 @@ theorem relabel_arc (t : Fin 8 → ℝ) (e : Fin 7 → Fin 8)
     by_cases hij : j < i <;>
     by_cases hab : e i < e j <;>
     by_cases hba : e j < e i <;>
-    simp only [Bool.false_eq_true, Bool.true_eq_true, if_true, if_false,
-      hij,hab,hba] at hw ⊢ <;>
-    unfold Polar.arc relabelAngles rarc <;>
-    simp only [Bool.false_eq_true, Bool.true_eq_true, if_true, if_false,
-      hij,hab,hba] <;>
+    simp [hij,hab,hba] at hw <;>
+    simp [Polar.arc,relabelAngles,rarc,hij,hab,hba] <;>
     have hr := congrArg (fun z : ℤ => (z:ℝ)) hw <;>
     push_cast at hr <;>
     have hp := congrArg (fun z : ℝ => z*(2*Real.pi)) hr <;>
-    linarith [mul_sub (phase e false j:ℝ) (phase e false i:ℝ) (2*Real.pi),
-      mul_sub (phase e true j:ℝ) (phase e true i:ℝ) (2*Real.pi)] 
+    nlinarith only [hp]
 
 
 structure Link (roots : List (Box 7)) where
@@ -387,6 +383,63 @@ theorem links_sound (p : Params 8) (roots : List (Box 7))
       rcases hb with rfl|hb
       · exact ⟨l,of_decide_eq_true hh.1⟩
       · exact ih ls hh.2 hb
+
+
+/-- Reflection swaps the endpoint constraints. The middle angular
+increments can retain their indices, since only their sum and
+individual separation inequalities enter WallChain. -/
+def reverseChain {r s g : ℝ} {k : ℕ} (ch : Polar.WallChain r s g k) :
+    Polar.WallChain s r g k :=
+  ⟨ch.last,ch.first,ch.middle,ch.last_nonneg,ch.first_nonneg,
+    ch.middle_nonneg,ch.last_sep,ch.first_sep,ch.middle_sep,
+    by linarith [ch.sum_le]⟩
+
+/-- Delete the fixed origin and relabel the retained core angles exactly
+as in the archived canonicalization. The resulting fine-grid point
+satisfies the seven-core geometric interface of the radial certificate. -/
+theorem projected_feasible (p : Params 8) (roots : List (Box 7))
+    (b : Box 8) (l : Link roots) (x : Fin 8 → ℝ)
+    (h : linkOK p roots b l) (hp : Feasible 1024 p x) :
+    Polar.Feasible (projectedPoint x l.core) := by
+  obtain ⟨_,_,_,hinj,hcounts,hwind,_⟩ := h
+  obtain ⟨t,hg⟩ := hp
+  refine ⟨?_,relabelAngles t l.core l.reversed,?_⟩
+  · intro i
+    constructor
+    · exact mul_nonneg (by norm_num [scaleFactor]) (hg.nonneg (l.core i))
+    · rw [projected_radius]
+      exact hg.cap (l.core i)
+  · intro i j hij
+    have hne : l.core i ≠ l.core j := fun he => hij (hinj i j he)
+    have hc := hcounts i j
+    have hpos : 0 < Table.arcCount i j := by
+      fin_cases i <;> fin_cases j <;> first | contradiction | decide
+    have ha := relabel_arc t l.core l.reversed hwind i j
+    rw [ha,projected_radius,projected_radius]
+    by_cases hrev : l.reversed = true
+    · simp [hrev] at hc ⊢
+      have hn : p.C (l.core j) (l.core i) ≠ 0 := by omega
+      have hs : Polar.nSteps i j = p.C (l.core j) (l.core i)-1 := by
+        unfold Polar.nSteps
+        omega
+      refine ⟨(hg.gap _ _ (Ne.symm hne)).1,?_,?_⟩
+      · rw [sqDist_symm]
+        exact hg.pair _ _ (Ne.symm hne)
+      · rw [hs]
+        obtain ⟨ch⟩ := hg.chain _ _ (Ne.symm hne) hn
+        exact ⟨reverseChain ch⟩
+    · have hfalse : l.reversed = false := by cases h' : l.reversed <;> simp_all
+      simp [hfalse] at hc ⊢
+      have hn : p.C (l.core i) (l.core j) ≠ 0 := by omega
+      have hs : Polar.nSteps i j = p.C (l.core i) (l.core j)-1 := by
+        unfold Polar.nSteps
+        omega
+      refine ⟨(hg.gap _ _ hne).1,hg.pair _ _ hne,?_⟩
+      rw [hs]
+      exact hg.chain _ _ hne hn
+
+#print axioms relabel_arc
+#print axioms projected_feasible
 
 #print axioms projected_radius
 #print axioms link_sound
