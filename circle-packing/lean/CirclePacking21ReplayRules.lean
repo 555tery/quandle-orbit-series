@@ -319,6 +319,40 @@ theorem exclusion {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop)
   Replay.excluded P (check p) (originOK p) (tightenOK p)
     (check_sound p P N) (origin_sound p P N) (tighten_sound p P N) tr b hc
 
+
+/-- Terminal boxes in the last-profile cover must explicitly contain
+a fixed origin coordinate. This is not an exclusion rule. -/
+def originTerminal {n : ℕ} (b : Box n) : Bool :=
+  decide (∃ i : Fin n, b.lo i = 0 ∧ b.hi i = 0)
+
+theorem originTerminal_sound {n : ℕ} (b : Box n) (x : Fin n → ℝ)
+    (ht : originTerminal b = true) (hx : InBox b x) :
+    ∃ i : Fin n, x i = 0 := by
+  have h : ∃ i : Fin n, b.lo i = 0 ∧ b.hi i = 0 := of_decide_eq_true ht
+  obtain ⟨i,hl,hu⟩ := h
+  obtain ⟨hlo,hhi⟩ := hx i
+  rw [hl] at hlo
+  rw [hu] at hhi
+  exact ⟨i,by push_cast at hlo hhi; linarith⟩
+
+/-- The last-profile replay produces a feasible point in one of its
+explicit terminal boxes, with an origin coordinate certified in Lean. -/
+theorem origin_cover {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop)
+    (N : Necessary p P) (tr : Replay.Tree n (Rule n)) (b : Box n)
+    (hc : Replay.verify (check p) (originOK p) originTerminal
+      (tightenOK p) tr b = true)
+    (hp : HasPoint P b) :
+    ∃ d ∈ Replay.frontier tr b, ∃ x, InBox d x ∧ P x ∧
+      (∃ i : Fin n, x i = 0) := by
+  obtain ⟨d,hd,hP,hT⟩ := Replay.frontier_sound P (check p)
+    (originOK p) originTerminal (tightenOK p) (check_sound p P N)
+    (origin_sound p P N) (tighten_sound p P N) tr b hc hp
+  obtain ⟨x,hx,hxP⟩ := hP
+  exact ⟨d,hd,x,hx,hxP,originTerminal_sound d x hT hx⟩
+
+#print axioms originTerminal_sound
+#print axioms origin_cover
+
 #print axioms check_sound
 #print axioms exclusion
 
