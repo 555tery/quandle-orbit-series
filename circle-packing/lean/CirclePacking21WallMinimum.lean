@@ -83,7 +83,7 @@ theorem table_le {n : ℕ} (N : ℕ) (h : CirclePacking21.Table.HTable)
 
 theorem table_le_of_valid {n : ℕ} (N : ℕ) (H' : ℤ → ℤ)
     (hh : ∀ i, CirclePacking21.Table.validAngle (CirclePacking21.CoarseTable.radius N (max 0 i))
-      B (CirclePacking21.CoarseTable.angle (H' i)))
+      CirclePacking21.Table.B (CirclePacking21.CoarseTable.angle (H' i)))
     (b : Box n) (x : Fin n → ℝ) (hx : InBox b x)
     (h0 : ∀ i, 0 ≤ x i) (i : Fin n)
     (hu : (CirclePacking21.CoarseTable.rad N (x i))^2 ≤ B^2-4) :
