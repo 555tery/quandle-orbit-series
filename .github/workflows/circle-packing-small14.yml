@@ -1,0 +1,68 @@
+name: N14 smaller-packing certificates
+on:
+  push:
+    branches: [circle-packing-lean-n21]
+    paths:
+      - '.github/workflows/circle-packing-small14.yml'
+      - 'circle-packing/lean/generate_small14.py'
+      - 'circle-packing/lean/CirclePacking21SmallReplay.lean'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Check all 385 canonical classes
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Export all canonical certificates and exact precheck
+        run: python circle-packing/lean/generate_small14.py "$RUNNER_TEMP/all"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: small14-export
+          path: ${{ runner.temp }}/all
+          retention-days: 90
+  check:
+    needs: export
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: small14-export
+          path: ${{ runner.temp }}/all
+      - name: Select bounded pilot or complete exported certificate
+        run: |
+          if [ "${{ inputs.full }}" = true ]; then
+            cp -r "$RUNNER_TEMP/all" "$RUNNER_TEMP/modules"
+          else
+            python generate_small14.py "$RUNNER_TEMP/modules" --limit 8
+          fi
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21SmallReplay
+      - name: Check exported proofs with the Lean kernel
+        run: lake env python check_cover_modules.py "$RUNNER_TEMP/modules" --jobs 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: small14-checked
+          path: ${{ runner.temp }}/modules
+          retention-days: 90
