@@ -156,11 +156,13 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
         stack=[([0]*n,[N]*n)]
         def snapshot():return [(lo[:],hi[:]) for lo,hi in stack]
         initial=snapshot(); events=[]; accepted=[]
-        for kind,*args in data['trace']:
+        smoke_start=(next(i for i,e in enumerate(data['trace']) if e[0]=='terminal')//stream_nodes)*stream_nodes if cover_smoke else 0
+        for event_idx,(kind,*args) in enumerate(data['trace']):
+            active=event_idx>=smoke_start
             assert stack, 'extra event after empty stack'
             l,u=stack.pop()
             if kind=='reject':
-                event='(.reject '+fmt_rule(l,u,args[0])+')'
+                event='(.reject '+fmt_rule(l,u,args[0])+')' if active else ''
             elif kind=='terminal':
                 assert is_cover and any(a==b==0 for a,b in zip(l,u))
                 terminal_boxes.append([l[:],u[:]])
@@ -182,17 +184,18 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
             elif kind in ('shaveLo','shaveHi'):
                 i,cut,rule=args
                 if kind=='shaveLo':
-                    v=u[:];v[i]=cut;rr=fmt_rule(l,v,rule);l[i]=cut
+                    v=u[:];v[i]=cut;rr=fmt_rule(l,v,rule) if active else '';l[i]=cut
                 else:
-                    v=l[:];v[i]=cut;rr=fmt_rule(v,u,rule);u[i]=cut
+                    v=l[:];v[i]=cut;rr=fmt_rule(v,u,rule) if active else '';u[i]=cut
                 stack.append((l,u))
                 event=f'(.{kind} {i} {cut} {rr})'
             else:raise ValueError(('invalid stream event',kind))
             events.append(event)
             if len(events)>=stream_nodes:
-                end=snapshot();stream_chunks.append((initial,events,end,accepted))
+                end=snapshot()
+                if active:stream_chunks.append((initial,events,end,accepted))
                 if cover_smoke and accepted:break
-                initial=end;events=[];accepted=[]
+                initial=end;events=[];accepted=[];cache.clear()
         else:
             if events:stream_chunks.append((initial,events,snapshot(),accepted))
         if cover_smoke:
@@ -212,15 +215,38 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
     arr=lambda a:'#['+','.join(map(str,a))+']'
     hs='['+','.join(f'({i},{H[i]})' for i in sorted(usedH))+']'
     ds='['+','.join(f'(({i},{j}),{D[i][j]})' for i,j in sorted(usedD))+']'
-    def check_rows(name, predicate, count):
-        cases=' | '.join(['rfl']*count)
-        return (f'theorem {name}_valid : ∀ e ∈ {name}, CirclePacking21.CoarseTable.{predicate} {N} e := by\n'
-                f'  intro e he\n  simp only [{name},List.mem_cons,List.not_mem_nil,or_false] at he\n'
-                f'  rcases he with {cases} <;>\n'
-                f'    norm_num [CirclePacking21.CoarseTable.{predicate},CirclePacking21.CoarseTable.radius,'
-                'CirclePacking21.CoarseTable.angle,CirclePacking21.Table.validAngle,'
-                'CirclePacking21.Table.q,CirclePacking21.Table.B,CirclePacking21.Cosine.poly38]\n')
-    rows_proofs=check_rows('hs','wallOK',len(usedH))+check_rows('ds','pairOK',len(usedD))
+    def checked_rows(name,typ,predicate,checker,sound,rows):
+        # Small independent kernel reductions; combine them by a balanced
+        # append proof rather than a massive tactic-generated disjunction.
+        lines=[]; size=32; names=[]
+        for i in range(0,len(rows),size):
+            tag=f'{name}Block{i//size}'
+            lines.append(f'def {tag} : {typ} := ['+','.join(rows[i:i+size])+']')
+            lines.append(f'theorem {tag}_valid : ∀ e ∈ {tag}, CirclePacking21.CoarseTable.{predicate} {N} e :=\n'
+                         f'  CirclePacking21.CoarseTable.{sound} {N} {tag} (by decide)')
+            names.append(tag)
+        if not names:
+            lines.append(f'def {name} : {typ} := []')
+            lines.append(f'theorem {name}_valid : ∀ e ∈ {name}, CirclePacking21.CoarseTable.{predicate} {N} e := by simp [{name}]')
+            return '\n'.join(lines)
+        level=0
+        while len(names)>1:
+            nxt=[]
+            for i in range(0,len(names),2):
+                if i+1==len(names):nxt.append(names[i]);continue
+                a,b=names[i:i+2];tag=f'{name}Merge{level}_{i//2}'
+                lines.append(f'def {tag} : {typ} := {a} ++ {b}')
+                lines.append(f'theorem {tag}_valid : ∀ e ∈ {tag}, CirclePacking21.CoarseTable.{predicate} {N} e :=\n'
+                             f'  CirclePacking21.CoarseTable.rows_append _ {a} {b} {a}_valid {b}_valid')
+                nxt.append(tag)
+            names=nxt;level+=1
+        lines.append(f'def {name} : {typ} := {names[0]}')
+        lines.append(f'theorem {name}_valid : ∀ e ∈ {name}, CirclePacking21.CoarseTable.{predicate} {N} e := {names[0]}_valid')
+        return '\n'.join(lines)
+    rows_proofs=checked_rows('hs','CirclePacking21.Table.HTable','wallOK','wallRowsOK','wallRows_sound',
+                            [f'({i},{H[i]})' for i in sorted(usedH)])+'\n'+checked_rows(
+                            'ds','CirclePacking21.Table.DTable','pairOK','pairRowsOK','pairRows_sound',
+                            [f'(({i},{j}),{D[i][j]})' for i,j in sorted(usedD)])
     # Retain precisely the prefix thresholds actually cited in the
     # certificate. Dropping unused thresholds cannot invalidate a rule.
     # No change to the search or its recorded tree.
@@ -233,8 +259,6 @@ open CirclePacking21.Global CirclePacking21.ReplayRules
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 namespace CirclePacking21.PruningPilot
-def hs : CirclePacking21.Table.HTable := {hs}
-def ds : CirclePacking21.Table.DTable := {ds}
 {rows_proofs}
 def counts : Fin {n} → Fin {n} → ℕ := ![{','.join(vec(row) for row in C)}]
 def radGrid : Array ℤ := {arr(prefix_values)}
