@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Attach actual-radius semantic proofs to existing checked cover modules.
+
+No numerical replay is regenerated. The wrapper consumes checked_segment
+from the original modules and proves only the new geometric implication.
+"""
+import argparse
+from pathlib import Path
+import re
+
+LEAF=r'theorem checked_segment\s'
+MERGE=r'def streamStack0 := CirclePacking21\.(\w+)\.streamStack0'
+END=r'def streamStack1 := CirclePacking21\.(\w+)\.streamStack1'
+NS=r'namespace CirclePacking21\.(\w+)\n([\s\S]*?)\nend CirclePacking21\.\1\b'
+
+def statement(ns):
+    return f"""namespace CirclePacking21.Actual{ns}
+open CirclePacking21.{ns}
+open CirclePacking21.Global
+open CirclePacking21.Integration.ActualReplay
+theorem checked_actual_segment (b : ℝ) (hb : 2 ≤ b)
+    (e : (Fin 8 ⊕ Fin 13) ≃ Fin (8+13))
+    (hp : ∃ d ∈ streamStack0, CirclePacking21.Replay.HasPoint
+      (Feasible 1024 gapWord b e) d) :
+    (∃ d ∈ streamStack1, CirclePacking21.Replay.HasPoint
+      (Feasible 1024 gapWord b e) d) ∨
+    (∃ d ∈ streamTerminals0, ∃ x, InBox d x ∧ Feasible 1024 gapWord b e x ∧
+      (∃ i : Fin 8, x i = 0)) := by
+"""
+
+def body(ns,src):
+    h=statement(ns)
+    if re.search(LEAF,src):
+        assert 'theorem necessary_geometry' in src
+        h+='''  apply checked_segment _ _ hp
+  apply CirclePacking21.Integration.ActualReplay.necessary gapWord params b e
+    (CirclePacking21.NecessaryGeometry.word_necessary 1024 gapWord params
+      profile_checked necessary_geometry) hb (by decide)
+  norm_num [params,CirclePacking21.Table.q]
+'''
+        children=[]
+    else:
+        a=re.search(MERGE,src);z=re.search(END,src)
+        assert a and z,ns
+        a,z=a.group(1),z.group(1)
+        children=[a,z]
+        h+=f"""  rcases CirclePacking21.Actual{a}.checked_actual_segment b hb e hp with hn | ht
+  · rcases CirclePacking21.Actual{z}.checked_actual_segment b hb e hn with hn' | ht'
+    · exact Or.inl hn'
+    · obtain ⟨d,hd,x,hx,hp',hz⟩ := ht'
+      exact Or.inr ⟨d,List.mem_append_right _ hd,x,hx,hp',hz⟩
+  · obtain ⟨d,hd,x,hx,hp',hz⟩ := ht
+    exact Or.inr ⟨d,List.mem_append_left _ hd,x,hx,hp',hz⟩
+"""
+    return h+'#print axioms checked_actual_segment\nend CirclePacking21.Actual'+ns+'\n',children
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('original',type=Path)
+    p.add_argument('out',type=Path)
+    a=p.parse_args()
+    a.out.mkdir(parents=True,exist_ok=False)
+    files=sorted(a.original.glob('*.lean'))
+    owners={};blocks={}
+    for file in files:
+        items=[]
+        for ns,src in re.findall(NS,file.read_text()):
+            if 'theorem checked_word_segment' not in src:continue
+            assert ns not in owners
+            owners[ns]=file.stem
+            items.append((ns,src))
+        if items:blocks[file.stem]=items
+    order=[]
+    # Dependencies may come from a separate previously certified shard.
+    for module,items in blocks.items():
+        imports={module,'CirclePacking21Integration'}
+        pieces=[]
+        for ns,src in items:
+            proof,children=body(ns,src)
+            for child in children:
+                owner=owners[child]
+                if owner!=module:imports.add('Actual'+owner)
+            pieces.append(proof)
+        name='Actual'+module
+        (a.out/(name+'.lean')).write_text(
+            '\n'.join('import '+x for x in sorted(imports))+
+            '\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\n'+
+            '\n'.join(pieces))
+        order.append(name)
+    assert order
+    (a.out/'build-order.txt').write_text('\n'.join(order)+'\n')
+    print('Generated semantic wrappers:',len(order),'for',len(owners),'proof namespaces')
+
+if __name__=='__main__':main()
