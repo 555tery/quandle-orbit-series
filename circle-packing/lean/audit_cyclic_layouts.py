@@ -111,7 +111,8 @@ def emit_certified_shard(root,out,m,a,b):
             for j,row in enumerate(z['compositions']):
                 w=tuple(map(int,row))
                 if len(w)==n and sum(w)==m and w[:2]==(a,b) and canonical(w):
-                    rows.setdefault(w,[]).append((f.name,j))
+                    result=list(map(int,z['results'][j]))
+                    rows.setdefault(w,[]).append((f.name,j,result))
     expected=[w for w in words(n,m) if w[:2]==(a,b) and canonical(w)]
     assert sorted(rows)==expected, 'archive is missing one or more classes'
     mods=[]
@@ -119,12 +120,29 @@ def emit_certified_shard(root,out,m,a,b):
     for i,w in enumerate(expected):
         name=f'CaseM{m}A{a}B{b}I{i}'
         trace=out/(name+'.json')
-        # The verifier, not the Python result counters or chosen replay
-        # mode, is responsible for proving the resulting certificate.
-        batch,row=rows[w][0]
-        subprocess.run([sys.executable,str(exporter),str(root),str(trace),
-            '--batch',batch,'--row',str(row),'--mode','2',
-            '--max-nodes','100000'],check=True)
+        # Prefer archived rows that closed, then use the archived search
+        # mode where identifiable. Never interpret a counter as a proof.
+        # A failed replay is an explicit failure, not an exclusion.
+        candidates=sorted(rows[w],key=lambda x:
+            (x[2][2]!=0 or x[2][3]!=0,x[2][0],x[0]))
+        batch,row,result=candidates[0]
+        preferred=0 if batch.startswith(('search_','v3_')) else 1
+        if batch.startswith('prop_'):
+            parts=batch.removesuffix('.npz').split('_')
+            if len(parts)>4 and parts[4] in ('0','1','2'):
+                preferred=int(parts[4])
+        print('replay class',w,'candidate',batch,row,result,'preferred mode',preferred,flush=True)
+        modes=list(dict.fromkeys([preferred,0,1,2]))
+        success=False
+        for mode in modes:
+            trace.unlink(missing_ok=True)
+            run=subprocess.run([sys.executable,str(exporter),str(root),str(trace),
+                '--batch',batch,'--row',str(row),'--mode',str(mode),
+                '--max-nodes','100000','--max-prefix','9'])
+            if run.returncode==0 and trace.is_file():
+                success=True
+                break
+        assert success, ('no replay certificate',w,candidates)
         data=json.loads(trace.read_text())
         assert tuple(data['c'])==w and data['grid']==256 and not data.get('cover',False)
         generate(root,trace,out/(name+'.lean'),namespace=name)
