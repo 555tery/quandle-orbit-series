@@ -177,6 +177,95 @@ theorem canonicalWord_sound (w v : List ℕ)
     lexLE w v = true := by
   exact (List.all_eq_true.mp hw) v hv
 
+
+/-- The exact Python orbit is the union of two rotation orbits. -/
+theorem mem_orbitWords {w v : List ℕ} (hw : 0 < w.length) :
+    v ∈ orbitWords w ↔ List.IsRotated w v ∨ List.IsRotated w.reverse v := by
+  constructor
+  · intro h
+    simp only [orbitWords,List.mem_flatMap,List.mem_cons,List.not_mem_nil,
+      or_false,List.mem_map,List.mem_range] at h
+    obtain ⟨u,hu,i,hi,he⟩ := h
+    have hr : u.rotate i = v := (List.rotate_eq_drop_append_take hi.le).trans he
+    rcases hu with rfl | rfl
+    · exact Or.inl ⟨i,hr⟩
+    · exact Or.inr ⟨i,hr⟩
+  · intro h
+    have aux (u : List ℕ) (hu : u = w ∨ u = w.reverse)
+        (hr : List.IsRotated u v) : v ∈ orbitWords w := by
+      obtain ⟨i,hi⟩ := hr
+      have hp : 0 < u.length := by rcases hu with rfl | rfl <;> simpa using hw
+      simp only [orbitWords,List.mem_flatMap,List.mem_cons,List.not_mem_nil,
+        or_false,List.mem_map,List.mem_range]
+      refine ⟨u,hu,i%u.length,Nat.mod_lt _ hp,?_⟩
+      unfold rotateWord
+      rw [← List.rotate_eq_drop_append_take (Nat.mod_lt i hp).le,List.rotate_mod,hi]
+    rcases h with h | h
+    · exact aux w (Or.inl rfl) h
+    · exact aux w.reverse (Or.inr rfl) h
+
+theorem orbit_perm {w v : List ℕ} (hw : 0 < w.length)
+    (hv : v ∈ orbitWords w) : v.Perm w := by
+  rcases (mem_orbitWords hw).mp hv with h | h
+  · exact h.perm.symm
+  · exact h.perm.symm.trans (List.reverse_perm w)
+
+theorem orbit_closed {w v u : List ℕ} (hw : 0 < w.length)
+    (hv : v ∈ orbitWords w) (hu : u ∈ orbitWords v) : u ∈ orbitWords w := by
+  have hvp : 0 < v.length := by rw [(orbit_perm hw hv).length_eq]; exact hw
+  apply (mem_orbitWords hw).mpr
+  rcases (mem_orbitWords hw).mp hv with h | h <;>
+    rcases (mem_orbitWords hvp).mp hu with g | g
+  · exact Or.inl (h.trans g)
+  · exact Or.inr (h.reverse.trans g)
+  · exact Or.inr (h.trans g)
+  · exact Or.inl ((by simpa using h.reverse : List.IsRotated w v.reverse).trans g)
+
+/-- A nonempty finite family of words has a lexicographic minimum. -/
+theorem lex_minimum (xs : List (List ℕ)) (hn : xs ≠ []) :
+    ∃ v ∈ xs, ∀ u ∈ xs, lexLE v u = true := by
+  induction xs with
+  | nil => contradiction
+  | cons a xs ih =>
+    by_cases h : xs = []
+    · subst xs
+      refine ⟨a,by simp,?_⟩
+      intro u hu
+      have he : u = a := by simpa using hu
+      subst u
+      exact lexLE_refl a
+    · obtain ⟨v,hv,hm⟩ := ih h
+      rcases lexLE_total a v with ha | ha
+      · refine ⟨a,by simp,?_⟩
+        intro u hu
+        simp only [List.mem_cons] at hu
+        rcases hu with he | hu
+        · subst u
+          exact lexLE_refl a
+        · exact lexLE_trans a v u ha (hm u hu)
+      · refine ⟨v,by simp [hv],?_⟩
+        intro u hu
+        simp only [List.mem_cons] at hu
+        rcases hu with he | hu
+        · subst u
+          exact ha
+        · exact hm u hu
+
+/-- Every physical gap word admits exactly the kind of canonical
+representative used by the archived Python lexicographic filter. -/
+theorem lex_canonical_exists {w : List ℕ} (hw : 0 < w.length) :
+    ∃ v ∈ orbitWords w, canonicalWord v = true ∧ v.Perm w := by
+  have hmem : w ∈ orbitWords w :=
+    (mem_orbitWords hw).mpr (Or.inl (List.IsRotated.refl w))
+  have hn : orbitWords w ≠ [] := by intro he; rw [he] at hmem; simp at hmem
+  obtain ⟨v,hv,hm⟩ := lex_minimum (orbitWords w) hn
+  refine ⟨v,hv,List.all_eq_true.mpr ?_,orbit_perm hw hv⟩
+  intro u hu
+  exact hm u (orbit_closed hw hv hu)
+
+#print axioms lex_canonical_exists
+#print axioms orbit_closed
+
 /-- The finite filter is exactly the original Python enumeration:
 no additional pruning predicate is introduced. -/
 def canonicalWords (k m : ℕ) : List (List ℕ) :=
