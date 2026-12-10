@@ -640,6 +640,28 @@ theorem word_terminal_coverage (c : List ℕ) (hword : wordRankOK c)
 #print axioms wordFullLink_sound
 #print axioms word_terminal_coverage
 
+
+/-- Fine localization is pointwise: it restricts the same seven radii
+without modifying them. Therefore the actual-radius witness survives
+all fine subdivisions and exclusions unchanged. -/
+theorem fine_to_framework (roots : List (Box 7))
+    (hcover : ∀ d ∈ roots, CirclePacking21.Chunk.Covers Polar.Feasible
+      TablePilot.target d)
+    (b : ℝ) (hb : 170092699/40000000 ≤ b) (hB : b ≤ (Table.B:ℝ))
+    (h : ∃ y : Fin 7 → ℝ, FineWitness b y ∧ Polar.Feasible y ∧
+      ∃ d ∈ roots, InBox d y) :
+    ∃ z : Framework, LocalFeasible z ∧ z.b = b ∧
+      ∃ r t ra : Fin 20 → ℝ, Ordered r t ∧
+        (∀ i, (actualLo i : ℝ) ≤ ra i ∧ ra i ≤ (actualHi i : ℝ)) ∧
+        (∀ i : Fin 19, z.center i =
+          (ra (pos i)*Real.cos (t (pos i)),ra (pos i)*Real.sin (t (pos i)))) := by
+  obtain ⟨y,⟨t,ht,ha,hs⟩,hp,hr⟩ := h
+  have hx : InBox TablePilot.target y :=
+    CirclePacking21.Chunk.all_roots Polar.Feasible TablePilot.target roots hcover y hp hr
+  exact target_framework y hx b hb hB t ht ha hs
+
+#print axioms fine_to_framework
+
 end ActualReplay
 
 /-- The precise radius-preserving output required of the global replay.
