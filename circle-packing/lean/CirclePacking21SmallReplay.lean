@@ -269,4 +269,65 @@ theorem canonical14_count : canonical14.length = 385 := by decide +kernel
 #print axioms maskCode14_lt
 #print axioms canonical14_count
 
+
+/-- Relabeling every center by the same rotation or reflection
+preserves the radial feasibility predicate. -/
+theorem rotation14_checked : ∀ (a : Fin 14) (rev : Bool),
+    Function.Injective (rotate14 a · rev) ∧
+    TerminalTransfer.wordWinding (rotate14 a · rev) 0 rev := by
+  unfold Function.Injective TerminalTransfer.wordWinding
+  decide +kernel
+
+theorem feasible14_rotate (s : Finset (Fin 14)) (a : Fin 14) (rev : Bool)
+    (h : HasPoint (Feasible 1000) (root14 s)) :
+    HasPoint (Feasible 1000) (root14 (rotateMask14 s a rev)) := by
+  obtain ⟨x,hx,t,ha,hs⟩ := h
+  let e : Fin 14 → Fin 14 := fun i => rotate14 a i rev
+  have he := (rotation14_checked a rev).1
+  have hw := (rotation14_checked a rev).2
+  refine ⟨fun i => x (e i),?_,TerminalTransfer.wordAngles t e 0 rev,?_,?_⟩
+  · intro i
+    simpa [root14,rotateMask14,e] using hx (e i)
+  · intro i j hij
+    rw [TerminalTransfer.wordAngles_arc t e 0 rev hw]
+    cases rev
+    · exact ha _ _ (fun h => hij (he h))
+    · exact ha _ _ (fun h => hij (he h.symm))
+  · intro i j hij
+    rw [TerminalTransfer.wordAngles_arc t e 0 rev hw]
+    cases rev
+    · exact hs _ _ (fun h => hij (he h))
+    · simp only [if_true]
+      rw [sqDist_symm]
+      exact hs _ _ (fun h => hij (he h.symm))
+
+/-- The mask enumeration covers the entire finite set of layer
+assignments. These conditions can be checked in independent numeric
+shards; no statement about real packings is evaluated by decide. -/
+def maskCoverage14 (m : ℕ) : Prop :=
+  7 ≤ (walls14 m).card → (walls14 m).card ≤ 10 →
+  ∃ (a : Fin 14) (rev : Bool),
+    let k := maskCode14 (rotateMask14 (walls14 m) a rev)
+    k ∈ canonical14 ∧ walls14 k = rotateMask14 (walls14 m) a rev
+
+instance (m : ℕ) : Decidable (maskCoverage14 m) := by
+  unfold maskCoverage14
+  infer_instance
+
+theorem lower14_of_canonical
+    (hall : ∀ s : Finset (Fin 14), ∃ m < 16384, walls14 m = s)
+    (hcover : ∀ m < 16384, maskCoverage14 m)
+    (hex : ∀ m ∈ canonical14, ¬ HasPoint (Feasible 1000) (root14 (walls14 m))) :
+    LowerBound 14 (1+(3312:ℝ)/1000) := by
+  apply lower14_of_boxes
+  intro s hmin hmax hp
+  obtain ⟨m,hm,rfl⟩ := hall s
+  obtain ⟨a,rev,hcan,he⟩ := hcover m hm hmin hmax
+  apply hex _ hcan
+  rw [he]
+  exact feasible14_rotate _ a rev hp
+
+#print axioms feasible14_rotate
+#print axioms lower14_of_canonical
+
 end CirclePacking21.SmallReplay
