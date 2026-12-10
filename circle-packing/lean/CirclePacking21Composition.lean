@@ -278,6 +278,32 @@ theorem mem_canonicalWords {k m : ℕ} {w : List ℕ} :
   tauto
 
 
+
+/-- Coverage of the original finite composition list modulo the
+exact lexicographic canonicalization, including the same length and
+wall count. This is independent of any search algorithm. -/
+theorem canonicalWords_complete {k m : ℕ} (hk : 0 < k)
+    {w : List ℕ} (hw : w ∈ words k m) :
+    ∃ v ∈ canonicalWords k m, v ∈ orbitWords w := by
+  obtain ⟨hl,hs⟩ := mem_words.mp hw
+  obtain ⟨v,hv,hc,hp⟩ := lex_canonical_exists (by rw [hl]; exact hk)
+  refine ⟨v,mem_canonicalWords.mpr ⟨hp.length_eq.trans hl,?_,hc⟩,hv⟩
+  exact hp.sum_eq.trans hs
+
+/-- A dihedrally invariant mathematical predicate need be verified only
+on canonical words. This theorem supplies the coverage bridge; the
+invariance of the physical predicate is a separate geometric lemma. -/
+theorem canonical_reduction {k m : ℕ} (hk : 0 < k)
+    (Q : List ℕ → Prop)
+    (htransport : ∀ w v, v ∈ orbitWords w → Q v → Q w)
+    (hcheck : ∀ v ∈ canonicalWords k m, Q v)
+    (w : List ℕ) (hw : w ∈ words k m) : Q w := by
+  obtain ⟨v,hv,horbit⟩ := canonicalWords_complete hk hw
+  exact htransport w v horbit (hcheck v hv)
+
+#print axioms canonicalWords_complete
+#print axioms canonical_reduction
+
 /-- Partition the original enumeration by the first two gaps.
 Each shard uses the same exhaustive weak-composition recursion, not
 a new geometric pruning condition. -/
