@@ -264,6 +264,21 @@ theorem word_feasible_iff {n : ℕ} (N : ℕ) (c : List ℕ) (p : Params n)
   unfold WordFeasible Feasible
   rw [hm,he]
 
+
+/-- A chunk can use its own small certified angle table. Every such
+parameter record denotes exactly the same feasible word, so adjacent
+chunks can compose without sharing or copying a large table. -/
+theorem word_necessary {n : ℕ} (N : ℕ) (c : List ℕ) (p : Params n)
+    (hc : profileOK c p) (h : Necessary p (Feasible N p)) :
+    Necessary p (WordFeasible N c) := by
+  have he : WordFeasible N c = Feasible N p := by
+    funext x
+    exact propext (word_feasible_iff N c p hc x)
+  rw [he]
+  exact h
+
+#print axioms word_necessary
+
 /-- The initial grid box in the archived search is precisely [0,N]^n. -/
 def initialBox (n N : ℕ) : CirclePacking21.Global.Box n :=
   ⟨fun _ => 0,fun _ => (N:ℤ)⟩
