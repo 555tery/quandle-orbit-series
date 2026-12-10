@@ -112,6 +112,17 @@ def main():
         return {'module':name,'seconds':round(time.monotonic()-start,3),'audits':audits,'reused':False,'key':key}
     pending=set(names);finished=set();running={};results=[]
     started=time.monotonic()
+    def write_progress(complete):
+        # Persist a ledger after each successful module, even if a later
+        # module fails. It is not a proof of the whole shard.
+        p=root/'progress.json'
+        tmp=p.with_suffix('.tmp')
+        tmp.write_text(json.dumps({'environment_key':a.environment_key,
+            'complete':complete,'modules':results,'expected_modules':len(names),
+            'reused':sum(r['reused'] for r in results),
+            'elapsed':round(time.monotonic()-started,3)},indent=2)+'\n')
+        tmp.replace(p)
+    write_progress(False)
     with ThreadPoolExecutor(max_workers=a.jobs) as pool:
         while pending or running:
             ready=[name for name in names if name in pending and deps[name]<=finished]
@@ -126,8 +137,10 @@ def main():
                 name=running.pop(f)
                 results.append(f.result())
                 finished.add(name)
+                write_progress(False)
                 print('Checked',name,len(finished),'/',len(names),flush=True)
     assert finished==expected
+    write_progress(True)
     (root/'verification.json').write_text(json.dumps({'modules':results,
         'jobs':a.jobs,'environment_key':a.environment_key,'reused':sum(r['reused'] for r in results),
         'elapsed':round(time.monotonic()-started,3)},indent=2)+'\n')
