@@ -826,6 +826,60 @@ theorem witness_relabel {n m N : ℕ} {b : ℝ}
 
 #print axioms witness_relabel
 
+
+/-- Prefix sums advance by precisely one gap, with the same indexing
+convention as the archived layout. -/
+theorem before_step (c : List ℕ) (i : ℕ) :
+    ReplayRules.before c (i+1) = ReplayRules.before c i + c.getD i 0 := by
+  induction c generalizing i with
+  | nil => simp [ReplayRules.before]
+  | cons a c ih =>
+    cases i with
+    | zero => simp [ReplayRules.before]
+    | succ i =>
+      change a + ReplayRules.before c (i+1) =
+        (a + ReplayRules.before c i) + c.getD i 0
+      rw [ih i]
+      omega
+
+/-- The core positions reconstructed from a gap word are the actual
+core positions relative to the first core. This is a symbolic identity,
+not a checked enumeration of layer partitions. -/
+theorem core_rank_from_gaps {k L : ℕ} (hk : 0 < k)
+    (co : Fin k → Fin L) (hm : StrictMono co)
+    (i : Fin k) :
+    ReplayRules.coreAt (List.ofFn (LayerCounts.gaps hk L (fun j => (co j).val))) i.val =
+      (co i).val-(co ⟨0,hk⟩).val := by
+  let w := List.ofFn (LayerCounts.gaps hk L (fun j => (co j).val))
+  have h : ∀ j : ℕ, ∀ hj : j < k,
+      ReplayRules.coreAt w j = (co ⟨j,hj⟩).val-(co ⟨0,hk⟩).val := by
+    intro j
+    induction j with
+    | zero =>
+      intro hj
+      simp [ReplayRules.coreAt,ReplayRules.before]
+    | succ j ih =>
+      intro hj
+      have hj' : j < k := by omega
+      have hp := ih hj'
+      have hget : w.getD j 0 =
+          LayerCounts.gaps hk L (fun z => (co z).val) ⟨j,hj'⟩ := by
+        simp [w,List.getD,hj']
+      have hgap : w.getD j 0 =
+          (co ⟨j+1,hj⟩).val-(co ⟨j,hj'⟩).val-1 := by
+        rw [hget]
+        simp [LayerCounts.gaps,LayerCounts.nextCore,hj,hj']
+      have hlt : (co ⟨j,hj'⟩).val < (co ⟨j+1,hj⟩).val :=
+        hm (by change j < j+1; omega)
+      have h0 : (co ⟨0,hk⟩).val ≤ (co ⟨j,hj'⟩).val :=
+        hm.monotone (by change 0 ≤ j; omega)
+      unfold ReplayRules.coreAt at hp ⊢
+      rw [before_step,hgap]
+      omega
+  exact h i.val i.isLt
+
+#print axioms core_rank_from_gaps
+
 end ActualReplay
 
 /-- The precise radius-preserving output required of the global replay.
