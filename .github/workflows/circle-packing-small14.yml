@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/circle-packing-small14.yml'
       - 'circle-packing/lean/generate_small14.py'
+      - 'circle-packing/lean/generate_small14_masks.py'
       - 'circle-packing/lean/CirclePacking21SmallReplay.lean'
   workflow_dispatch:
     inputs:
@@ -23,14 +24,25 @@ jobs:
         with:
           python-version: '3.11'
       - name: Export all canonical certificates and exact precheck
-        run: python circle-packing/lean/generate_small14.py "$RUNNER_TEMP/all"
+        run: |
+          python circle-packing/lean/generate_small14.py "$RUNNER_TEMP/all"
+          python circle-packing/lean/generate_small14_masks.py "$RUNNER_TEMP/masks"
       - uses: actions/upload-artifact@v4
         with:
           name: small14-export
           path: ${{ runner.temp }}/all
           retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: small14-mask-export
+          path: ${{ runner.temp }}/masks
+          retention-days: 90
   check:
     needs: export
+    strategy:
+      fail-fast: false
+      matrix:
+        type: [radial, masks]
     runs-on: ubuntu-latest
     timeout-minutes: 360
     defaults:
@@ -45,9 +57,19 @@ jobs:
         with:
           name: small14-export
           path: ${{ runner.temp }}/all
+      - uses: actions/download-artifact@v4
+        with:
+          name: small14-mask-export
+          path: ${{ runner.temp }}/masks
       - name: Select bounded pilot or complete exported certificate
         run: |
-          if [ "${{ inputs.full }}" = true ]; then
+          if [ "${{ matrix.type }}" = masks ]; then
+            if [ "${{ inputs.full }}" = true ]; then
+              cp -r "$RUNNER_TEMP/masks" "$RUNNER_TEMP/modules"
+            else
+              python generate_small14_masks.py "$RUNNER_TEMP/modules" --limit 1024
+            fi
+          elif [ "${{ inputs.full }}" = true ]; then
             cp -r "$RUNNER_TEMP/all" "$RUNNER_TEMP/modules"
           else
             python generate_small14.py "$RUNNER_TEMP/modules" --limit 8
@@ -63,6 +85,6 @@ jobs:
         run: lake env python check_cover_modules.py "$RUNNER_TEMP/modules" --jobs 1
       - uses: actions/upload-artifact@v4
         with:
-          name: small14-checked
+          name: small14-checked-${{ matrix.type }}
           path: ${{ runner.temp }}/modules
           retention-days: 90
