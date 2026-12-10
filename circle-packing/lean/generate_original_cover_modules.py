@@ -9,7 +9,7 @@ import argparse
 import json
 from pathlib import Path
 import numpy as np
-from generate_pruning_pilot import generate
+from generate_pruning_pilot import generate,angle_source,load_table
 
 def update(stack,event):
     kind,*args=event
@@ -208,7 +208,8 @@ def main():
     n=len(data['c']);N=data['grid'];assert n==8 and N==1024
     out=args.out;out.mkdir(parents=True,exist_ok=False)
     roots=write_roots(args.root,out);link=make_linker(data['c'],roots)
-    stack=[([0]*n,[N]*n)];terms=[];names=[];order=[]
+    stack=[([0]*n,[N]*n)];terms=[];names=[];order=[];rowsets={}
+    table=load_table((args.root/data.get('table','bounds.npz')).resolve())
     events=data['trace'];total=(len(events)+args.events-1)//args.events
     first=next(i for i,e in enumerate(events) if e[0]=='terminal')//args.events if args.start=='terminal' else int(args.start)
     assert 0<=first<total
@@ -228,7 +229,7 @@ def main():
         payload=dict(meta,trace=segment,terminals=accepted,initial_stack=initial)
         tmp.write_text(json.dumps(payload,separators=(',',':')))
         name=f'CoverPart{j:06d}'
-        generate(args.root,tmp,out/(name+'.lean'),namespace=name,
+        rowsets[name]=generate(args.root,tmp,out/(name+'.lean'),namespace=name,
                  stream_nodes=args.events,cover_smoke=True,cover_chunk=0)
         assert 'theorem checked_word_segment' in (out/(name+'.lean')).read_text(), 'missing geometric proof'
         add_fine_segment(out,name,accepted,link)
@@ -242,10 +243,13 @@ def main():
     # Importing Mathlib afresh for each 64-event segment is unnecessary.
     # Keep separate decide proofs, but compile adjacent segments together.
     # Each group's root still exposes precisely its first and last stack.
-    groups=[];order=['CoverRoots']
+    groups=[];order=['CoverRoots'];row_sum=0;row_unique=0
     for offset in range(0,len(names),args.group):
         parts=names[offset:offset+args.group]
+        local_count=sum(len(rowsets[p][0])+len(rowsets[p][1]) for p in parts)
+        row_sum+=local_count
         if len(parts)==1:
+            row_unique+=local_count
             groups.append(parts[0]);order.append(parts[0]);continue
         files=parts[:];active=parts[:];lev=0;g=first+offset
         while len(active)>1:
@@ -258,10 +262,24 @@ def main():
                 files.append(name);nxt.append(name)
             active=nxt;lev+=1
         top=active[0]
-        bodies=[]
+        hu=set().union(*(rowsets[p][0] for p in parts))
+        du=set().union(*(rowsets[p][1] for p in parts))
+        row_unique+=len(hu)+len(du)
+        ns=f'CirclePacking21.CoverAngles{g:06d}'
+        shared=angle_source(N,table['H'],table['D'],hu,du)
+        bodies=['set_option maxHeartbeats 0\nset_option maxRecDepth 100000\nnamespace '+ns+'\n'+shared+'\nend '+ns]
         for name in files:
             f=out/(name+'.lean')
-            bodies.append('\n'.join(line for line in f.read_text().splitlines() if not line.startswith('import ')))
+            src=f.read_text()
+            if name in parts:
+                # Reuse the same checked table definitions in every
+                # segment; all witness queries are in their union.
+                marker='namespace CirclePacking21.'+name+'\n'
+                begin=src.index(marker)+len(marker)
+                end=src.index('def counts :',begin)
+                src=src[:begin]+'open '+ns+'\n'+src[end:]
+            bodies.append('\n'.join(line for line in src.splitlines() if not line.startswith('import ')))
+        print('group',g,'row checks',local_count,'->',len(hu)+len(du),flush=True)
         (out/(top+'.lean')).write_text('import CoverRoots\nimport CirclePacking21NecessaryGeometry\nimport CirclePacking21ReplayRules\nimport CirclePacking21CoarseTable\n'+'\n\n'.join(bodies)+'\n')
         for name in files:
             if name!=top:(out/(name+'.lean')).unlink()
@@ -281,7 +299,7 @@ def main():
     if complete:order.append(write_complete(out,top,n,N))
     (out/'build-order.txt').write_text('\n'.join(order)+'\n')
     (out/'summary.json').write_text(json.dumps(dict(complete=complete,segments_generated=min(total-first,args.limit or total),segments_total=total,first_segment=first,
-        terminals=len(terms),group_size=args.group,top=top),indent=2)+'\n')
+        terminals=len(terms),group_size=args.group,top=top,row_checks_before_sharing=row_sum,row_checks_after_sharing=row_unique),indent=2)+'\n')
     print('generated',len(order),'modules, complete trace:',complete,'terminal boxes:',len(terms),flush=True)
 if __name__=='__main__':
     main()
