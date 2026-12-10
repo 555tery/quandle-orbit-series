@@ -987,6 +987,102 @@ theorem layer_rank_surjective (co : Fin 8 → Fin 21) (wa : Fin 13 → Fin 21)
 #print axioms witness_of_rank_map
 #print axioms layer_rank_surjective
 
+
+/-- Rank rotation/reflection on the fixed 21-position circle. -/
+def rankRotation (start : Fin 21) (rev : Bool) (i : Fin 21) : Fin 21 :=
+  ⟨(if rev then start.val+21-i.val else start.val+i.val)%21, Nat.mod_lt _ (by decide)⟩
+
+/-- These are identities on labels only. No gap entries, radii or
+geometric cases are enumerated by this check. -/
+theorem rankRotation_checked :
+    ∀ (start : Fin 21) (rev : Bool),
+      Function.Injective (rankRotation start rev) ∧
+      TerminalTransfer.wordWinding (rankRotation start rev) 0 rev := by
+  decide +kernel
+
+theorem rankRotation_comp :
+    ∀ (a s i : Fin 21) (rev : Bool),
+      rankRotation a false (rankRotation s rev i) =
+        rankRotation (rankRotation a false s) rev i := by
+  decide +kernel
+
+/-- The canonical word's core ranks are the actual core ranks after
+rotating the cyclic cut to the first inner disk. -/
+theorem rank_from_physical_word (co : Fin 8 → Fin 21) (hm : StrictMono co)
+    (c : List ℕ)
+    (hc : c = List.ofFn (LayerCounts.gaps (by decide : 0 < 8) 21
+      (fun i => (co i).val))) (i : Fin 8) :
+    rankRotation (co 0) false (wordRank c (Sum.inl i)) = co i := by
+  have hh := core_rank_from_gaps (by decide : 0 < 8) co hm i
+  have hp : coreAt c i.val = (co i).val-(co 0).val := by simpa [hc] using hh
+  have hle : (co 0).val ≤ (co i).val := hm.monotone (Fin.zero_le i)
+  have hl : (co i).val-(co 0).val < 21 := by have hi := (co i).isLt; omega
+  apply Fin.ext
+  simp [rankRotation,wordRank,hp,Nat.mod_eq_of_lt hl,Nat.add_sub_of_le hle,
+    Nat.mod_eq_of_lt (co i).isLt]
+
+/-- Per-word finite certificate of the core correspondence for a
+rotation/reflection. It is checked only for a surviving canonical word
+and its at most sixteen orbit representatives, not all packings. -/
+def orbitRankOK (c d : List ℕ) (s : Fin 8) (rev : Bool) : Prop :=
+  let perm := TerminalTransfer.dihedralCore s rev
+  let start := wordRank c (Sum.inl (perm 0))
+  ∀ i : Fin 8, rankRotation start rev (wordRank d (Sum.inl i)) =
+    wordRank c (Sum.inl (perm i))
+
+instance (c d : List ℕ) (s : Fin 8) (rev : Bool) :
+    Decidable (orbitRankOK c d s rev) := by
+  unfold orbitRankOK
+  infer_instance
+
+def survivorRanksOK (d : List ℕ) : Prop :=
+  wordRankOK d ∧
+  ∀ c ∈ Composition.orbitWords d, ∀ (s : Fin 8) (rev : Bool),
+    d = (if rev then c.reverse else c).rotate s.val → orbitRankOK c d s rev
+
+instance (d : List ℕ) : Decidable (survivorRanksOK d) := by
+  unfold survivorRanksOK
+  infer_instance
+
+/-- Bridge from the physical gap word to an actual witness with the
+canonical ranks used by the archived stream. The certificate only
+supplies finite rank identities; all real geometry is proved above. -/
+theorem witness_of_orbit (b : ℝ) (c d : List ℕ)
+    (hd : wordRankOK d) (N : ℕ) (hN : 0 < N)
+    (r : Fin 8 → ℝ) (a t : Fin 21 → ℝ)
+    (co : Fin 8 → Fin 21) (wa : Fin 13 → Fin 21)
+    (hc : StrictMono co) (hw : StrictMono wa) (hdis : ∀ i j, co i ≠ wa j)
+    (hcword : c = List.ofFn (LayerCounts.gaps (by decide : 0 < 8) 21
+      (fun i => (co i).val)))
+    (hr : ∀ i, a (co i) = r i ∧ 0 ≤ r i ∧ r i ≤ b)
+    (hwa : ∀ j, a (wa j) = b)
+    (hm : Monotone t) (ht : ∀ i, -Real.pi < t i ∧ t i ≤ Real.pi)
+    (hs : ∀ i j, i ≠ j → 4 ≤ sqDist (a i) (a j) (Real.cos (t j-t i)))
+    (s : Fin 8) (rev : Bool) (h : orbitRankOK c d s rev) :
+    Witness N b (wordEquiv d hd)
+      (gridPoint N (fun i => r (TerminalTransfer.dihedralCore s rev i))) := by
+  let perm := TerminalTransfer.dihedralCore s rev
+  let start := wordRank c (Sum.inl (perm 0))
+  let g := rankRotation (rankRotation (co 0) false start) rev
+  have hp : Function.Surjective perm := by
+    have hi := (TerminalTransfer.dihedralIndex_checked 8 (by decide) 0 s rev rfl).1
+    exact Finite.surjective_of_injective hi
+  apply witness_of_rank_map b d hd N hN r a t co wa
+    (layer_rank_surjective co wa hc hw hdis) hr hwa hm ht hs
+    g (rankRotation_checked _ _).1 rev (rankRotation_checked _ _).2 perm hp
+  intro i
+  change rankRotation (rankRotation (co 0) false start) rev
+    (wordRank d (Sum.inl i)) = co (perm i)
+  rw [← rankRotation_comp (co 0) start _ rev]
+  have hh : rankRotation start rev (wordRank d (Sum.inl i)) =
+      wordRank c (Sum.inl (perm i)) := h i
+  rw [hh]
+  exact rank_from_physical_word co hc c hcword (perm i)
+
+#print axioms rankRotation_checked
+#print axioms rank_from_physical_word
+#print axioms witness_of_orbit
+
 end ActualReplay
 
 /-- The precise radius-preserving output required of the global replay.
