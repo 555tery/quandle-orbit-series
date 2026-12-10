@@ -68,7 +68,7 @@ theorem dsTree_valid : ∀ e ∈ dsTree.entries, CirclePacking21.CoarseTable.pai
   exact ds_valid
 """
 
-def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_smoke=False,cover_chunk=None):
+def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_smoke=False,cover_chunk=None,allow_large_prefix=False):
     data=json.loads(trace.read_text())
     z=load_table((root/data.get('table','bounds.npz')).resolve())
     H=z['H'];D=z['D']
@@ -303,7 +303,13 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
     # certificate. Dropping unused thresholds cannot invalidate a rule.
     # No change to the search or its recorded tree.
     prefix_values=[0]+[v if i+1 in usedPrefix else 0 for i,v in enumerate(data['rad_grid'])]
-    geometric = N in (256,1024) and A==47477845 and T==628318531 and max(usedPrefix,default=0)<=9
+    large = max(usedPrefix,default=0)>9
+    geometric = N in (256,1024) and A==47477845 and T==628318531 and max(usedPrefix,default=0)<=(13 if allow_large_prefix else 9)
+    if large and geometric:
+        assert not is_cover, 'large prefix is for exclusion only'
+    largedecl=' (hlarge : CirclePacking21.PrefixBounds.LargePrefixBounds)' if large else ''
+    largearg=' hlarge' if large else ''
+    prefix_cert='CirclePacking21.PrefixBounds.certified_thirteen hlarge' if large else 'CirclePacking21.PrefixBounds.certified'
     source=f"""import CirclePacking21ReplayRules
 import CirclePacking21NecessaryGeometry
 import CirclePacking21CoarseTable
@@ -504,6 +510,8 @@ theorem covered (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P)
 """+source[end:]
         source=source.replace('#print axioms excluded','')
     if geometric:
+        if large:
+            source="import CirclePacking21PrefixBridge\n"+source
         proof = f"""open LeapsInBounds LeapsInBounds.CircleInCircle
 theorem root_eq : root = CirclePacking21.NecessaryGeometry.initialBox {n} {N} := by
   unfold root CirclePacking21.NecessaryGeometry.initialBox
@@ -513,7 +521,7 @@ theorem lower_one_any (k : ℕ) (hk : 0 < k) : LowerBound k 1 := by
   intro R c hc
   exact (LeapsInBounds.Proofs.CircleInCircleBasic.center_norm_sq (hc.2.1 ⟨0,hk⟩)).1
 
-theorem necessary_geometry : Necessary params (CirclePacking21.NecessaryGeometry.Feasible {N} params) := by
+theorem necessary_geometry{largedecl} : Necessary params (CirclePacking21.NecessaryGeometry.Feasible {N} params) := by
   apply CirclePacking21.NecessaryGeometry.necessary_of_valid {N} params
     (CirclePacking21.CoarseTable.fastH_valid {N} hsTree hsTree_valid)
     (CirclePacking21.CoarseTable.fastD_valid {N} dsTree dsTree_valid)
@@ -530,7 +538,7 @@ theorem necessary_geometry : Necessary params (CirclePacking21.NecessaryGeometry
         for k in range(1,n+1):
             if k in usedPrefix:
                 proof+=f"""    · refine ⟨(CirclePacking21.PrefixBounds.lowRad {k}:ℝ), ?_, ?_⟩
-      · exact CirclePacking21.PrefixBounds.certified {k} (by decide) (by decide)
+      · exact {prefix_cert} {k} (by decide) (by decide)
       · norm_num [params,radGrid,CirclePacking21.PrefixBounds.lowRad,CirclePacking21.Table.q]
 """
             else:
@@ -538,20 +546,20 @@ theorem necessary_geometry : Necessary params (CirclePacking21.NecessaryGeometry
       · simpa using lower_one_any {k} (by decide)
       · norm_num [params,radGrid,CirclePacking21.Table.q]
 """
-        proof+=f"""theorem geometric_exclusion :
+        proof+=f"""theorem geometric_exclusion{largedecl} :
     ¬ CirclePacking21.Replay.HasPoint (CirclePacking21.NecessaryGeometry.Feasible {N} params) root :=
-  excluded _ necessary_geometry
-theorem original_word_exclusion (r : Fin {n} → ℝ)
+  excluded _ (necessary_geometry{largearg})
+theorem original_word_exclusion{largedecl} (r : Fin {n} → ℝ)
     (hr : ∀ i, 0 ≤ r i ∧ r i ≤ (CirclePacking21.Table.q:ℝ)) :
     ¬ CirclePacking21.NecessaryGeometry.WordFeasible {N} gapWord
       (CirclePacking21.NecessaryGeometry.gridPoint {N} r) := by
   apply CirclePacking21.NecessaryGeometry.word_excluded {N} gapWord params profile_checked
   · rw [← root_eq]
-    exact geometric_exclusion
+    exact geometric_exclusion{largearg}
   · decide
   · exact hr
-theorem physical_word_exclusion : CirclePacking21.NecessaryGeometry.PhysicalExclusion {n} gapWord :=
-  CirclePacking21.NecessaryGeometry.physical_excluded {N} (by decide) gapWord original_word_exclusion
+theorem physical_word_exclusion{largedecl} : CirclePacking21.NecessaryGeometry.PhysicalExclusion {n} gapWord :=
+  CirclePacking21.NecessaryGeometry.physical_excluded {N} (by decide) gapWord (original_word_exclusion{largearg})
 #print axioms physical_word_exclusion
 #print axioms original_word_exclusion
 #print axioms necessary_geometry
@@ -675,5 +683,6 @@ if __name__=='__main__':
     p.add_argument('--chunk-nodes',type=int,default=0)
     p.add_argument('--stream-nodes',type=int,default=0)
     p.add_argument('--cover-smoke',action='store_true')
+    p.add_argument('--allow-large-prefix',action='store_true')
     p.add_argument('--cover-chunk',type=int,help='select any one original stream chunk for independent checking')
-    a=p.parse_args();generate(a.root,a.trace,a.out,chunk_nodes=a.chunk_nodes,stream_nodes=a.stream_nodes,cover_smoke=a.cover_smoke,cover_chunk=a.cover_chunk)
+    a=p.parse_args();generate(a.root,a.trace,a.out,chunk_nodes=a.chunk_nodes,stream_nodes=a.stream_nodes,cover_smoke=a.cover_smoke,cover_chunk=a.cover_chunk,allow_large_prefix=a.allow_large_prefix)
