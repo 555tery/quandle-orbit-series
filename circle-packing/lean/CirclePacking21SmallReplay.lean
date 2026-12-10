@@ -7,6 +7,7 @@ all angular lower bounds use scale 10^8. The search is external;
 the Lean kernel checks only exported paths and subdivisions. -/
 namespace CirclePacking21.SmallReplay
 
+open LeapsInBounds LeapsInBounds.CircleInCircle
 open CirclePacking21.Global CirclePacking21.Geometry
 open CirclePacking21.PruningGeometry CirclePacking21.Replay
 set_option maxHeartbeats 0
@@ -148,7 +149,6 @@ theorem lower14_of_boxes
     (h : ∀ s : Finset (Fin 14), 7 ≤ s.card → s.card ≤ 10 →
       ¬ HasPoint (Feasible 1000) (root14 s)) :
     LeapsInBounds.CircleInCircle.LowerBound 14 (1+(3312:ℝ)/1000) := by
-  open LeapsInBounds LeapsInBounds.CircleInCircle in
   intro R c hp
   by_contra! hR
   have hp' : IsPacking (1+(3312:ℝ)/1000) c := by
@@ -189,5 +189,38 @@ theorem lower14_of_boxes
     exact hsep i j hij
 
 #print axioms lower14_of_boxes
+
+
+/-- First genuine 14-disk profile: ten consecutive walls, four
+consecutive cores. The exported trace has five splits and six cycle
+leaves; the proof checks each path using the exact corner predicate. -/
+def pilotWalls14 : Finset (Fin 14) := {0,1,2,3,4,5,6,7,8,9}
+
+def pilotEvents14 : List (Event 14 (Rule 14)) :=
+  [.split 10 1052,
+   .split 11 1052,
+   .reject (.cycle 9 [(10,0),(11,251013509),(2,0),(3,61343792),(4,61343792),(5,61343792),(6,61343792),(7,61343792),(8,61343792),(9,61343792)]),
+   .split 12 1052,
+   .reject (.cycle 9 [(10,0),(12,251013509),(2,0),(3,61343792),(4,61343792),(5,61343792),(6,61343792),(7,61343792),(8,61343792),(9,61343792)]),
+   .reject (.cycle 12 [(0,0),(1,61343792),(2,61343792),(3,61343792),(4,61343792),(5,61343792),(6,61343792),(7,61343792),(8,61343792),(9,61343792),(11,0),(12,99006300)]),
+   .split 11 1052,
+   .split 12 1052,
+   .reject (.cycle 9 [(11,0),(12,251013509),(2,0),(3,61343792),(4,61343792),(5,61343792),(6,61343792),(7,61343792),(8,61343792),(9,61343792)]),
+   .reject (.cycle 12 [(0,0),(1,61343792),(2,61343792),(3,61343792),(4,61343792),(5,61343792),(6,61343792),(7,61343792),(8,61343792),(9,61343792),(10,0),(12,99006300)]),
+   .reject (.cycle 11 [(0,0),(1,61343792),(2,61343792),(3,61343792),(4,61343792),(5,61343792),(6,61343792),(7,61343792),(8,61343792),(9,61343792),(10,0),(11,99006300)])]
+
+theorem pilotChecked14 :
+    runEvents (reject 1000) (fun _ _ => false) (fun _ => false)
+      (fun _ _ _ _ => false) pilotEvents14 [root14 pilotWalls14] = some [] := by
+  decide +kernel
+
+theorem pilotExcluded14 : ¬ HasPoint (Feasible 1000) (root14 pilotWalls14) := by
+  intro hp
+  have hh := stream_exclusion 1000 pilotEvents14 [root14 pilotWalls14] []
+    pilotChecked14 ⟨root14 pilotWalls14,by simp,hp⟩
+  simp at hh
+
+#print axioms pilotChecked14
+#print axioms pilotExcluded14
 
 end CirclePacking21.SmallReplay
