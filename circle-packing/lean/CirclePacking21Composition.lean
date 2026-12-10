@@ -105,6 +105,93 @@ theorem canonical_exists {n : ℕ} [NeZero n] (base : ℕ) (w : ZMod n → ℕ) 
     rw [shift_flip,flip_flip,← hs]
     exact ⟨(hm (s-t)).2,(hm (s-t)).1⟩
 
+
+/-- The exact lexicographic comparison used by the archived Python
+canonical(w), on lists of nonnegative gap counts. -/
+def lexLE : List ℕ → List ℕ → Bool
+  | [], _ => true
+  | _ :: _, [] => false
+  | a :: u, b :: v => if a < b then true else if b < a then false else lexLE u v
+
+theorem lexLE_refl (u : List ℕ) : lexLE u u = true := by
+  induction u with
+  | nil => rfl
+  | cons a u ih => simp [lexLE,ih]
+
+theorem lexLE_total (u v : List ℕ) :
+    lexLE u v = true ∨ lexLE v u = true := by
+  induction u generalizing v with
+  | nil => exact Or.inl rfl
+  | cons a u ih =>
+    cases v with
+    | nil => exact Or.inr rfl
+    | cons b v =>
+      rcases lt_trichotomy a b with h|h|h
+      · left
+        simp [lexLE,h]
+      · subst b
+        simpa [lexLE] using ih v
+      · right
+        simp [lexLE,h]
+
+theorem lexLE_trans (u v w : List ℕ)
+    (hu : lexLE u v = true) (hv : lexLE v w = true) :
+    lexLE u w = true := by
+  induction u generalizing v w with
+  | nil => rfl
+  | cons a u ih =>
+    cases v with
+    | nil => simp [lexLE] at hu
+    | cons b v =>
+      cases w with
+      | nil => simp [lexLE] at hv
+      | cons c w =>
+        have hab : a ≤ b := by
+          by_contra! h
+          simp [lexLE,h,not_lt.mpr h.le] at hu
+        have hbc : b ≤ c := by
+          by_contra! h
+          simp [lexLE,h,not_lt.mpr h.le] at hv
+        by_cases hac : a < c
+        · simp [lexLE,hac]
+        · have he : a = c := by omega
+          have he' : b = a := by omega
+          subst c
+          subst b
+          simp only [lexLE,lt_irrefl,if_false] at hu hv ⊢
+          exact ih v w hu hv
+
+/-- Python's v[i:]+v[:i], for every index in the word. -/
+def rotateWord (v : List ℕ) (i : ℕ) : List ℕ :=
+  v.drop i ++ v.take i
+
+def orbitWords (w : List ℕ) : List (List ℕ) :=
+  ([w,w.reverse]).flatMap fun v =>
+    (List.range v.length).map (rotateWord v)
+
+def canonicalWord (w : List ℕ) : Bool :=
+  (orbitWords w).all (lexLE w)
+
+theorem canonicalWord_sound (w v : List ℕ)
+    (hw : canonicalWord w = true) (hv : v ∈ orbitWords w) :
+    lexLE w v = true := by
+  exact (List.all_eq_true.mp hw) v hv
+
+/-- The finite filter is exactly the original Python enumeration:
+no additional pruning predicate is introduced. -/
+def canonicalWords (k m : ℕ) : List (List ℕ) :=
+  (words k m).filter canonicalWord
+
+theorem mem_canonicalWords {k m : ℕ} {w : List ℕ} :
+    w ∈ canonicalWords k m ↔
+      w.length = k ∧ w.sum = m ∧ canonicalWord w = true := by
+  simp only [canonicalWords,List.mem_filter,mem_words]
+  tauto
+
+#print axioms lexLE_trans
+#print axioms canonicalWord_sound
+#print axioms mem_canonicalWords
+
 #print axioms mem_words
 #print axioms canonical_exists
 
