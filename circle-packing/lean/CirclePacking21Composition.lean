@@ -253,6 +253,30 @@ theorem all_shards {k m : ℕ} (Q : List ℕ → Prop)
   obtain ⟨a,b,hab⟩ := shard_complete hw
   exact hcert a b w (manifest_complete _ (hmanifest a b) hab)
 
+
+/-- A shard is certified by a list of words carrying actual proofs
+of Q. Merely listing an archived word cannot populate this list. -/
+def certifiedWords (Q : List ℕ → Prop) (cs : List {w // Q w}) :
+    List (List ℕ) := cs.map Subtype.val
+
+theorem certifiedWords_sound {Q : List ℕ → Prop} (cs : List {w // Q w})
+    {w : List ℕ} (hw : w ∈ certifiedWords Q cs) : Q w := by
+  unfold certifiedWords at hw
+  obtain ⟨c,_,hc⟩ := List.mem_map.mp hw
+  rw [← hc]
+  exact c.property
+
+/-- This is the complete proof-composition interface for a batch:
+the checked equality verifies coverage of the list of proved cases,
+not a separately supplied list that might omit certificates. -/
+theorem certified_shard {k m a b : ℕ} {Q : List ℕ → Prop}
+    (cs : List {w // Q w})
+    (hc : manifestOK k m a b (certifiedWords Q cs) = true)
+    (w : List ℕ) (hw : w ∈ canonicalShard k m a b) : Q w :=
+  certifiedWords_sound cs (manifest_complete _ hc hw)
+
+#print axioms certified_shard
+
 #print axioms shard_complete
 #print axioms manifest_complete
 #print axioms all_shards
