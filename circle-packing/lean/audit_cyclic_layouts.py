@@ -146,7 +146,7 @@ def emit_certified_shard(root,out,m,a,b):
         assert success, ('no replay certificate',w,candidates)
         data=json.loads(trace.read_text())
         assert tuple(data['c'])==w and data['grid']==256 and not data.get('cover',False)
-        generate(root,trace,out/(name+'.lean'),namespace=name,chunk_nodes=256)
+        generate(root,trace,out/(name+'.lean'),namespace=name,stream_nodes=256)
         mods.append(name)
     tag=f'CertifiedM{m}A{a}B{b}'
     lines=[f'import {name}' for name in mods]
