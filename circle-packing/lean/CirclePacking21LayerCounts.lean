@@ -299,6 +299,53 @@ theorem gap_count_exact {k L : ℕ} (hk : 0 < k)
   intro a ha hb
   exact gap_positions_wall hk p core hc hm hw i a ha hb
 
+
+/-- Select all core and wall indices from a physical ordered packing.
+The sorted embeddings are determined by the actual layer partition,
+not by a guessed numerical class. -/
+theorem select_layers {L : ℕ} (p : GeneralChains.Order L) :
+    ∃ s : Finset (Fin L),
+      (∀ i : Fin L, i ∈ s ↔ p.radius i.val = B) ∧
+      ∃ wall : Fin s.card → ℕ,
+        (∀ i, wall i < L) ∧ StrictMono wall ∧
+        (∀ i, p.radius (wall i) = B) ∧
+      ∃ core : Fin (sᶜ : Finset (Fin L)).card → ℕ,
+        (∀ i, core i < L) ∧ StrictMono core ∧
+        (∀ i, p.radius (core i) ≠ B) ∧
+        (∀ a : ℕ, a < L → (∀ j, core j ≠ a) → p.radius a = B) := by
+  classical
+  let s := (Finset.univ : Finset (Fin L)).filter (fun i => p.radius i.val = B)
+  have hs (i : Fin L) : i ∈ s ↔ p.radius i.val = B := by simp [s]
+  let ew := s.orderEmbOfFin (rfl : s.card = s.card)
+  let ec := (sᶜ : Finset (Fin L)).orderEmbOfFin
+    (rfl : (sᶜ : Finset (Fin L)).card = (sᶜ : Finset (Fin L)).card)
+  refine ⟨s,hs,fun i => (ew i).val,?_,?_,?_,fun i => (ec i).val,?_,?_,?_,?_⟩
+  · intro i
+    exact (ew i).isLt
+  · intro i j hij
+    exact ew.strictMono hij
+  · intro i
+    exact (hs _).mp (Finset.orderEmbOfFin_mem s rfl i)
+  · intro i
+    exact (ec i).isLt
+  · intro i j hij
+    exact ec.strictMono hij
+  · intro i h
+    have hm := Finset.orderEmbOfFin_mem (sᶜ : Finset (Fin L)) rfl i
+    exact (Finset.mem_compl.mp hm) ((hs _).mpr h)
+  · intro a ha hnot
+    by_contra hn
+    have hm : (⟨a,ha⟩ : Fin L) ∈ (sᶜ : Finset (Fin L)) :=
+      Finset.mem_compl.mpr (fun h => hn ((hs _).mp h))
+    have he : ∃ j, ec j = (⟨a,ha⟩ : Fin L) := by
+      have hr : Set.range ec = (↑(sᶜ : Finset (Fin L)) : Set (Fin L)) :=
+        Finset.range_orderEmbOfFin _ _
+      exact hr.symm ▸ hm
+    obtain ⟨j,hj⟩ := he
+    exact hnot j (congrArg Fin.val hj)
+
+#print axioms select_layers
+
 #print axioms gap_count_exact
 
 #print axioms gap_chain
