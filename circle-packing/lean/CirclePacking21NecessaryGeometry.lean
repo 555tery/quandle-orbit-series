@@ -610,6 +610,81 @@ theorem physical_exclusion_relabel {n : ℕ} (c d : List ℕ)
   exact ⟨wordAngles t e a rev,
     angular_relabel _ _ e a rev hinj hw hc _ t ht⟩
 
+
+/-- Original rotation of the word, or rotation after reversal.
+The reflection of core indices differs from the reflection of gap
+indices by one, since a gap follows its initial core. -/
+def dihedralCore {n : ℕ} (s : Fin n) (rev : Bool) (i : Fin n) : Fin n :=
+  ⟨(if rev then 2*n-s.val-i.val else s.val+i.val)%n,
+    Nat.mod_lt _ (Nat.zero_lt_of_lt s.isLt)⟩
+
+def dihedralGap {n : ℕ} (s : Fin n) (rev : Bool) (j : ℕ) : ℕ :=
+  (if rev then 2*n-1-s.val-j else s.val+j)%n
+
+def arcIndices (n i j : ℕ) : List ℕ :=
+  (List.range ((j+n-i)%n)).map (fun t => (i+t)%n)
+
+/-- This is only a finite identity on indices (at most 13 indices),
+not an enumeration of geometric configurations or a search.
+It is independent of all values of the gap word. -/
+def dihedralIndexOK (n : ℕ) : Prop :=
+  ∀ (a s : Fin n) (rev : Bool), a.val = 0 →
+    Function.Injective (dihedralCore s rev) ∧
+    wordWinding (dihedralCore s rev) a rev ∧
+    ∀ i j : Fin n,
+      (arcIndices n i.val j.val).map (dihedralGap s rev) =
+        if rev then (arcIndices n (dihedralCore s rev j).val
+          (dihedralCore s rev i).val).reverse
+        else arcIndices n (dihedralCore s rev i).val (dihedralCore s rev j).val
+
+instance (n : ℕ) : Decidable (dihedralIndexOK n) := by
+  unfold dihedralIndexOK Function.Injective wordWinding
+  infer_instance
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem dihedralIndex_checked (n : ℕ) (hn : 8 ≤ n ∧ n ≤ 13) :
+    dihedralIndexOK n := by
+  interval_cases n <;> decide
+
+/-- The checked index identity lifts to actual symbolic gap counts
+for arbitrary word entries. There is no arithmetic enumeration of
+compositions in this proof. -/
+theorem cyclicCount_relabel {n : ℕ} (s : Fin n) (rev : Bool)
+    (c d : List ℕ) (hc : c.length = n) (hd : d.length = n)
+    (hentries : ∀ k < n, d.getD k 0 = c.getD (dihedralGap s rev k) 0)
+    (hindex : ∀ i j : Fin n,
+      (arcIndices n i.val j.val).map (dihedralGap s rev) =
+        if rev then (arcIndices n (dihedralCore s rev j).val
+          (dihedralCore s rev i).val).reverse
+        else arcIndices n (dihedralCore s rev i).val (dihedralCore s rev j).val)
+    (i j : Fin n) :
+    cyclicCount d i.val j.val =
+      if rev then cyclicCount c (dihedralCore s rev j).val (dihedralCore s rev i).val
+      else cyclicCount c (dihedralCore s rev i).val (dihedralCore s rev j).val := by
+  have hmem (k : ℕ) (hk : k ∈ arcIndices n i.val j.val) : k < n := by
+    unfold arcIndices at hk
+    obtain ⟨t,_,rfl⟩ := List.mem_map.mp hk
+    exact Nat.mod_lt _ (Nat.zero_lt_of_lt s.isLt)
+  have he : (arcIndices n i.val j.val).map (fun k => d.getD k 0) =
+      (arcIndices n i.val j.val).map (fun k => c.getD (dihedralGap s rev k) 0) := by
+    apply List.map_congr_left
+    intro k hk
+    exact hentries k (hmem k hk)
+  have hi := congrArg (fun l : List ℕ => (l.map (fun k => c.getD k 0)).sum)
+    (hindex i j)
+  simp only [List.map_map,Function.comp_def] at hi
+  unfold cyclicCount
+  simp only [hc,hd]
+  change ((arcIndices n i.val j.val).map (fun k => d.getD k 0)).sum = _
+  rw [he]
+  cases rev
+  · simpa [arcIndices,List.map_map,Function.comp_def] using hi
+  · simpa [arcIndices,List.map_map,Function.comp_def,List.map_reverse,List.sum_reverse] using hi
+
+#print axioms dihedralIndex_checked
+#print axioms cyclicCount_relabel
+
 #print axioms wordAngles_arc
 #print axioms angular_relabel
 #print axioms physical_exclusion_relabel
