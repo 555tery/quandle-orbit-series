@@ -4,12 +4,21 @@ This checks arithmetic only; Necessary p P is a separate geometric obligation.""
 import json,sys
 from pathlib import Path
 from collections import Counter
+from functools import lru_cache
 import numpy as np
+
+@lru_cache(maxsize=2)
+def load_table(path):
+    # Read the pinned compressed table once for all certificate modules.
+    # Keep NumPy storage; convert only queried entries to Python integers
+    # before arithmetic (no machine-integer overflow in path witnesses).
+    with np.load(path,allow_pickle=False) as z:
+        return {key:z[key] for key in ('H','D','alpha','pair_min')}
 
 def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_smoke=False,cover_chunk=None):
     data=json.loads(trace.read_text())
-    z=np.load(root/data.get('table','bounds.npz'))
-    H=list(map(int,z['H']));D=[list(map(int,row)) for row in z['D']]
+    z=load_table((root/data.get('table','bounds.npz')).resolve())
+    H=z['H'];D=z['D']
     c=data['c'];n=len(c);N=data['grid']
     A=data['alpha'];T=data['tau'];P=data['pair_min']
     assert len(H)==N+1 and int(z['alpha'])==A and int(z['pair_min'])==P
@@ -19,10 +28,10 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
     stats=Counter(); usedH=set(); usedD=set(); usedPrefix=set(); cache={}
     def h(i):
         assert 0<=i<=N
-        usedH.add(i);return H[i]
+        usedH.add(i);return int(H[i])
     def d(i,j):
         assert 0<=i<=N and 0<=j<=N
-        usedD.add((i,j));return D[i][j]
+        usedD.add((i,j));return int(D[i,j])
     def pair(l,u,i,j):
         return min(d(l[i],l[j]),d(l[i],u[j]),d(u[i],l[j]),d(u[i],u[j]))
     def weights(l,u):
