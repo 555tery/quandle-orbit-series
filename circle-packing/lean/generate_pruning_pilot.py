@@ -257,6 +257,69 @@ theorem necessary_geometry : Necessary params (CirclePacking21.NecessaryGeometry
 #print axioms geometric_cover
 """
         source=source.replace("end CirclePacking21.PruningPilot",proof+"end CirclePacking21.PruningPilot")
+    if data.get('cover',False) and terminal_boxes:
+        assert n==8 and sum(c)==13 and N==1024, 'transfer requires archived 13+8 fine grid'
+        raw=np.load(root/'upper_cover'/'unique_core_boxes.npy',allow_pickle=False)
+        assert raw.shape==(976,2,7)
+        roots=raw.tolist()
+        factor=2**25
+        # Keep the archived root order: the fine-localization certificate
+        # uses these same indices and scaled boxes.
+        pattern=[1,2,2,2,2,2,2]
+        expected=[[sum(pattern[(i+t)%7] for t in range((j-i)%7))
+                   for j in range(7)] for i in range(7)]
+        candidates={}
+        for zero in range(8):
+            keep=[i for i in range(8) if i!=zero]
+            maps=[]
+            for reverse in (False,True):
+                order=keep[::-1] if reverse else keep
+                for s in range(7):
+                    e=order[s:]+order[:s]
+                    if all((C[e[j]][e[i]] if reverse else C[e[i]][e[j]])==expected[i][j]
+                           for i in range(7) for j in range(7)):
+                        maps.append((e,reverse))
+            candidates[zero]=maps
+        # Inclusion is checked again in Lean. A mismatch must abort,
+        # never silently discard an uncovered terminal box.
+        index={}
+        for j,(lo,hi) in enumerate(roots):
+            index.setdefault(tuple(lo+hi),j)
+        links=[]
+        for lo,hi in terminal_boxes:
+            found=None
+            for z in range(8):
+                if lo[z]!=0 or hi[z]!=0: continue
+                for e,rev in candidates[z]:
+                    a=[lo[i] for i in e]; b=[hi[i] for i in e]
+                    j=index.get(tuple(a+b))
+                    if j is None:
+                        j=next((t for t,(u,v) in enumerate(roots)
+                                if all(u[i]<=a[i]<=b[i]<=v[i] for i in range(7))),None)
+                    if j is not None:
+                        found=(z,e,rev,j); break
+                if found is not None: break
+            assert found is not None, ('terminal not covered by archived roots',lo,hi)
+            links.append(found)
+        root_text='['+','.join(box([factor*i for i in lo],[factor*i for i in hi]) for lo,hi in roots)+']'
+        link_text='['+','.join('⟨'+str(z)+','+vec(e)+','+str(rev).lower()+',⟨'+str(j)+',by decide⟩⟩'
+                               for z,e,rev,j in links)+']'
+        transfer=f"""open CirclePacking21.NecessaryGeometry.TerminalTransfer
+def fineRoots : List (Box 7) := {root_text}
+def terminalLinks : List (Link fineRoots) := {link_text}
+theorem transfer_checked : linksOK params fineRoots terminalBoxes terminalLinks = true := by decide
+theorem terminal_transfer (d : Box 8) (hd : d ∈ terminalBoxes)
+    (x : Fin 8 → ℝ) (hx : InBox d x) :
+    ∃ l : Link fineRoots, linkOK params fineRoots d l ∧ x l.zero = 0 ∧
+      InBox (fineRoots.get l.target) (projectedPoint x l.core) ∧
+      (∀ i : Fin 7, CirclePacking21.Polar.rad (projectedPoint x l.core i) =
+        CirclePacking21.CoarseTable.rad 1024 (x (l.core i))) := by
+  obtain ⟨l,hl⟩ := links_sound params fineRoots terminalBoxes terminalLinks transfer_checked d hd
+  exact ⟨l,hl,link_sound params fineRoots d l x hl hx⟩
+#print axioms transfer_checked
+#print axioms terminal_transfer
+"""
+        source=source.replace("end CirclePacking21.PruningPilot",transfer+"end CirclePacking21.PruningPilot")
     out.write_text(source)
     print('path certificate:',dict(stats),'H',len(usedH),'D',len(usedD),'bytes',len(source.encode()))
 if __name__=='__main__':generate(*map(Path,sys.argv[1:]))
