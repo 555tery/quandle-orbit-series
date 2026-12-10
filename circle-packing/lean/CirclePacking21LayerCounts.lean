@@ -397,6 +397,89 @@ theorem full_arc_count {L : ℕ} (p : GeneralChains.Order L)
         exact ⟨by omega,by omega,hir⟩
   rw [he,Finset.card_map]
 
+
+/-- The count along a sequence of consecutive arcs is the sum of its
+gap counts, provided every intervening endpoint is a non-wall center.
+This induction is independent of the length of the composition. -/
+theorem arc_count_range {L : ℕ} (p : GeneralChains.Order L)
+    (f : ℕ → ℕ) (a d : ℕ)
+    (hm : ∀ j, j < d → f (a+j) ≤ f (a+j+1))
+    (hn : ∀ j, j < d → p.radius (f (a+j)) ≠ B) :
+    (GeneralChains.arcWalls p (f a) (f (a+d))).card =
+      ((List.range d).map (fun j =>
+        (GeneralChains.arcWalls p (f (a+j)) (f (a+j+1))).card)).sum := by
+  induction d with
+  | zero =>
+    have he : GeneralChains.arcWalls p (f a) (f a) = ∅ := by
+      ext z
+      simp only [GeneralChains.mem_arcWalls,Finset.notMem_empty]
+      omega
+    simp [he]
+  | succ d ih =>
+    have hm' : ∀ j, j < d → f (a+j) ≤ f (a+j+1) :=
+      fun j hj => hm j (by omega)
+    have hn' : ∀ j, j < d → p.radius (f (a+j)) ≠ B :=
+      fun j hj => hn j (by omega)
+    have hmono : ∀ j, j ≤ d → f a ≤ f (a+j) := by
+      intro j hj
+      induction j with
+      | zero => simp
+      | succ j ihj =>
+        exact (ihj (by omega)).trans (by
+          simpa [Nat.add_assoc] using hm' j (by omega))
+    have hle := hmono d le_rfl
+    rw [show a+(d+1) = a+d+1 by omega,
+      GeneralChains.arcWalls_card_split p (f a) (f (a+d)) (f (a+d+1))
+        hle (hm d (by omega)) (hn d (by omega)),
+      ih hm' hn',List.range_succ,List.map_append,List.sum_append]
+    simp
+
+/-- Extend the core index periodically to the second revolution. -/
+def cyclicCore {k : ℕ} (L : ℕ) (core : Fin k → ℕ) (i : ℕ) : ℕ :=
+  if h : i < k then core ⟨i,h⟩
+  else if h : i < 2*k then core ⟨i-k,by omega⟩+L
+  else 0
+
+theorem cyclicCore_first {k : ℕ} (L : ℕ) (core : Fin k → ℕ)
+    (i : ℕ) (hi : i < k) :
+    cyclicCore L core i = core ⟨i,hi⟩ := by simp [cyclicCore,hi]
+
+theorem cyclicCore_second {k : ℕ} (L : ℕ) (core : Fin k → ℕ)
+    (i : ℕ) (hi : i < k) :
+    cyclicCore L core (i+k) = core ⟨i,hi⟩+L := by
+  have h1 : ¬ i+k < k := by omega
+  have h2 : i+k < 2*k := by omega
+  simp [cyclicCore,h1,h2]
+
+/-- The second-turn arcs have the same wall counts as the corresponding
+first-turn arcs. This is an exact bijection by translation of indices. -/
+theorem arc_count_period {L : ℕ} (p : GeneralChains.Order L)
+    (a b : ℕ) (hb : b ≤ L) :
+    (GeneralChains.arcWalls p (a+L) (b+L)).card =
+      (GeneralChains.arcWalls p a b).card := by
+  classical
+  let e : ℕ ↪ ℕ := ⟨fun z => z+L,by intro i j h; dsimp at h; omega⟩
+  have he : GeneralChains.arcWalls p (a+L) (b+L) =
+      (GeneralChains.arcWalls p a b).map e := by
+    ext z
+    simp only [GeneralChains.mem_arcWalls,Finset.mem_map]
+    constructor
+    · rintro ⟨ha,hz,hr⟩
+      have hl : z-L < L := by omega
+      have hp := p.radius_period (z-L) hl
+      rw [show z-L+L = z by omega] at hp
+      refine ⟨z-L,⟨by omega,by omega,hp.symm.trans hr⟩,?_⟩
+      change z-L+L = z
+      omega
+    · rintro ⟨u,⟨ha,hu,hr⟩,rfl⟩
+      change a+L < u+L ∧ u+L < b+L ∧ p.radius (u+L) = B
+      exact ⟨by omega,by omega,(p.radius_period u (by omega)).trans hr⟩
+  rw [he,Finset.card_map]
+
+#print axioms arc_count_range
+#print axioms cyclicCore_second
+#print axioms arc_count_period
+
 #print axioms full_arc_count
 
 #print axioms select_layers
