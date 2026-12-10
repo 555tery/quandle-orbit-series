@@ -263,6 +263,74 @@ theorem arc_chain {L : ℕ} (p : Order L) (a b : ℕ)
   · exact hspan
   · exact hcap
 
+
+/-- An arc can be split at an interior core center without losing or
+duplicating any wall position. This is the additive gap-count law. -/
+theorem arcWalls_split {L : ℕ} (p : Order L) (a b c : ℕ)
+    (hab : a ≤ b) (hbc : b ≤ c) (hb : p.radius b ≠ B) :
+    arcWalls p a c = arcWalls p a b ∪ arcWalls p b c := by
+  classical
+  ext z
+  simp only [Finset.mem_union,mem_arcWalls]
+  constructor
+  · rintro ⟨haz,hzc,hr⟩
+    have hne : z ≠ b := by
+      intro he
+      subst z
+      exact hb hr
+    by_cases hz : z < b
+    · exact Or.inl ⟨haz,hz,hr⟩
+    · exact Or.inr ⟨by omega,hzc,hr⟩
+  · rintro (⟨haz,hzb,hr⟩ | ⟨hbz,hzc,hr⟩)
+    · exact ⟨haz,by omega,hr⟩
+    · exact ⟨by omega,hzc,hr⟩
+
+theorem arcWalls_disjoint {L : ℕ} (p : Order L) (a b c : ℕ) :
+    Disjoint (arcWalls p a b) (arcWalls p b c) := by
+  classical
+  apply Finset.disjoint_left.mpr
+  intro z hz hz'
+  have h₁ := ((mem_arcWalls p a b z).mp hz).2.1
+  have h₂ := ((mem_arcWalls p b c z).mp hz').1
+  omega
+
+theorem arcWalls_card_split {L : ℕ} (p : Order L) (a b c : ℕ)
+    (hab : a ≤ b) (hbc : b ≤ c) (hb : p.radius b ≠ B) :
+    (arcWalls p a c).card =
+      (arcWalls p a b).card+(arcWalls p b c).card := by
+  classical
+  rw [arcWalls_split p a b c hab hbc hb]
+  exact Finset.card_union_of_disjoint (arcWalls_disjoint p a b c)
+
+/-- If every intermediate position is a wall, the count is exactly
+the integer gap length minus one. No real-valued comparison is used
+by the enumeration of positions. -/
+theorem arcWalls_card_gap {L : ℕ} (p : Order L) (a b : ℕ)
+    (hw : ∀ z : ℕ, a < z → z < b → p.radius z = B) :
+    (arcWalls p a b).card = b-a-1 := by
+  classical
+  let e : ℕ ↪ ℕ := ⟨fun j => a+j+1, by
+    intro i j h
+    change a+i+1 = a+j+1 at h
+    omega⟩
+  have he : arcWalls p a b = (Finset.range (b-a-1)).map e := by
+    ext z
+    simp only [mem_arcWalls,Finset.mem_map,Finset.mem_range]
+    constructor
+    · rintro ⟨haz,hzb,hr⟩
+      refine ⟨z-a-1,by omega,?_⟩
+      change a+(z-a-1)+1 = z
+      omega
+    · rintro ⟨j,hj,rfl⟩
+      change a < a+j+1 ∧ a+j+1 < b ∧ p.radius (a+j+1) = B
+      have h₁ : a < a+j+1 := by omega
+      have h₂ : a+j+1 < b := by omega
+      exact ⟨h₁,h₂,hw _ h₁ h₂⟩
+  rw [he,Finset.card_map,Finset.card_range]
+
+#print axioms arcWalls_card_split
+#print axioms arcWalls_card_gap
+
 #print axioms finite_chain
 #print axioms arc_chain
 
