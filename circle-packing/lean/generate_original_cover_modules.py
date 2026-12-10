@@ -156,6 +156,7 @@ def main():
     p.add_argument('--events',type=int,default=64)
     p.add_argument('--limit',type=int,default=0,help='number of segments; zero means complete trace')
     p.add_argument('--group',type=int,default=8,help='adjacent proof segments per compiled Lean module')
+    p.add_argument('--start',default='0',help='first segment index, or terminal for the first terminal-bearing segment')
     args=p.parse_args()
     assert args.events>0 and args.limit>=0 and args.group>0
     data=json.loads(args.trace.read_text());assert data['cover'] and data.get('original_cover')
@@ -164,10 +165,14 @@ def main():
     roots=write_roots(args.root,out);link=make_linker(data['c'],roots)
     stack=[([0]*n,[N]*n)];terms=[];names=[];order=[]
     events=data['trace'];total=(len(events)+args.events-1)//args.events
+    first=next(i for i,e in enumerate(events) if e[0]=='terminal')//args.events if args.start=='terminal' else int(args.start)
+    assert 0<=first<total
+    for ev in events[:first*args.events]:update(stack,ev)
+    # A nonzero start is a conditional segment benchmark, not root coverage.
     meta={k:v for k,v in data.items() if k not in ('trace','terminals')}
     tmp=out/'segment.json'
-    for j,start in enumerate(range(0,len(events),args.events)):
-        if args.limit and j>=args.limit:break
+    for j,start in enumerate(range(first*args.events,len(events),args.events),start=first):
+        if args.limit and j-first>=args.limit:break
         segment=events[start:start+args.events]
         initial=[[lo[:],hi[:]] for lo,hi in stack]
         accepted=[]
@@ -185,7 +190,7 @@ def main():
         names.append(name);order.append(name)
         print('generated part',j+1,'of',total,'events',len(segment),'terminals',len(accepted),flush=True)
     tmp.unlink()
-    complete=len(names)==total
+    complete=first==0 and len(names)==total
     if complete:
         assert not stack
         assert [[l,u] for l,u in terms]==data['terminals']
@@ -273,7 +278,7 @@ end CirclePacking21.CompleteCover
 """
         (out/(name+'.lean')).write_text(src);order.append(name)
     (out/'build-order.txt').write_text('\n'.join(order)+'\n')
-    (out/'summary.json').write_text(json.dumps(dict(complete=complete,segments_generated=min(total,args.limit or total),segments_total=total,
+    (out/'summary.json').write_text(json.dumps(dict(complete=complete,segments_generated=min(total-first,args.limit or total),segments_total=total,first_segment=first,
         terminals=len(terms),group_size=args.group,top=top),indent=2)+'\n')
     print('generated',len(order),'modules, complete trace:',complete,'terminal boxes:',len(terms),flush=True)
 if __name__=='__main__':
