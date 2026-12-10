@@ -138,7 +138,7 @@ theorem pos_injective : Function.Injective pos := by
   have hh : lift i = lift j := by
     rw [← pos_order i, ← pos_order j,h]
   apply Fin.ext
-  exact congrArg Fin.val hh
+  exact congrArg (fun k : Fin 21 => k.val) hh
 
 theorem pos_wall (i : Fin 19) (hi : 7 ≤ i.val) :
     RadialAngular.coreAt (pos i) = none := by
@@ -175,7 +175,8 @@ theorem framework_feasible (x : Fin 7 → ℝ) (b : ℝ) (t : Fin 20 → ℝ)
   · have hw := pos_wall (7 : Fin 19) (by decide)
     change (RadialAngular.actual x b (pos 7)*Real.cos (t (pos 7)),
       RadialAngular.actual x b (pos 7)*Real.sin (t (pos 7))) = (b,0)
-    simp [RadialAngular.actual,hw,show pos 7 = 0 by decide,ht]
+    rw [show pos 7 = 0 by decide]
+    simp [RadialAngular.actual,show RadialAngular.coreAt (0 : Fin 20) = none by decide,ht]
 
 /-- The radial target has only small core radii. Hence lifting the
 actual walls from b to B is legitimate, even for a replacement packing
