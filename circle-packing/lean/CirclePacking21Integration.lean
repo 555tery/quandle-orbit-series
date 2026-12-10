@@ -403,6 +403,149 @@ theorem chunk {n m N : ℕ} (c : List ℕ) (p : Params n) (b : ℝ)
 #print axioms necessary
 #print axioms chunk
 
+
+/-- Finite combinatorial link after removing the origin: the remaining
+twenty labels appear in the prescribed order, up to rotation/reflection.
+The winding identity certifies this without comparing any real angles. -/
+def fullPhase (f : Fin 20 → Fin 21) (rev : Bool) (i : Fin 20) : ℤ :=
+  if rev then (if f 0 < f i then 1 else 0)
+  else (if f i < f 0 then 1 else 0)
+
+def fullWinding (f : Fin 20 → Fin 21) (rev : Bool) : Prop :=
+  ∀ i j : Fin 20,
+    fullPhase f rev j-fullPhase f rev i+(if j < i then (1:ℤ) else 0) =
+      (if rev then (if f i < f j then 1 else 0)
+       else (if f j < f i then 1 else 0))
+
+instance (f : Fin 20 → Fin 21) (rev : Bool) : Decidable (fullWinding f rev) := by
+  unfold fullWinding
+  infer_instance
+
+noncomputable def fullAngles (t : Fin 21 → ℝ) (f : Fin 20 → Fin 21)
+    (rev : Bool) (i : Fin 20) : ℝ :=
+  (if rev then -t (f i) else t (f i))+
+    (fullPhase f rev i:ℝ)*(2*Real.pi)-
+    (if rev then -t (f 0) else t (f 0))
+
+theorem fullAngles_zero (t : Fin 21 → ℝ) (f : Fin 20 → Fin 21)
+    (rev : Bool) : fullAngles t f rev 0 = 0 := by
+  cases rev <;> simp [fullAngles,fullPhase]
+
+theorem fullAngles_arc (t : Fin 21 → ℝ) (f : Fin 20 → Fin 21)
+    (rev : Bool) (h : fullWinding f rev) (i j : Fin 20) :
+    arc (fullAngles t f rev) i j =
+      if rev then rarc t (f j) (f i) else rarc t (f i) (f j) := by
+  have hw := h i j
+  cases rev <;>
+    by_cases hij : j < i <;>
+    by_cases hab : f i < f j <;>
+    by_cases hba : f j < f i <;>
+    simp [hij,hab,hba] at hw <;>
+    simp [fullAngles,arc,rarc,hij,hab,hba] <;>
+    have hr := congrArg (fun z : ℤ => (z:ℝ)) hw <;>
+    push_cast at hr <;>
+    have hp := congrArg (fun z : ℝ => z*(2*Real.pi)) hr <;>
+    nlinarith only [hp]
+
+/-- Canonical fine-grid witness, retaining separation at b, not B. -/
+def FineWitness (b : ℝ) (y : Fin 7 → ℝ) : Prop :=
+  ∃ t : Fin 20 → ℝ, t 0 = 0 ∧
+    (∀ i j, i ≠ j → 0 ≤ arc t i j) ∧
+    (∀ i j, i ≠ j → 4 ≤ sqDist (RadialAngular.actual y b i)
+      (RadialAngular.actual y b j) (Real.cos (t j-t i)))
+
+/-- The full index map is generated from the gap word and the archive
+link. Every core must agree with that link, and every other retained
+label must be a wall. No geometric conclusion is a premise. -/
+def fullLinkOK (e : (Fin 8 ⊕ Fin 13) ≃ Fin (8+13))
+    (core : Fin 7 → Fin 8) (rev : Bool)
+    (f : Fin 20 → Fin 21) : Prop :=
+  Function.Injective f ∧ fullWinding f rev ∧
+    ∀ i, match RadialAngular.coreAt i with
+      | some j => e.symm (f i) = Sum.inl (core j)
+      | none => ∃ w : Fin 13, e.symm (f i) = Sum.inr w
+
+instance (e : (Fin 8 ⊕ Fin 13) ≃ Fin (8+13))
+    (core : Fin 7 → Fin 8) (rev : Bool) (f : Fin 20 → Fin 21) :
+    Decidable (fullLinkOK e core rev f) := by
+  unfold fullLinkOK Function.Injective
+  infer_instance
+
+theorem fullLink_radius (b : ℝ) (x : Fin 8 → ℝ)
+    (e : (Fin 8 ⊕ Fin 13) ≃ Fin (8+13))
+    (core : Fin 7 → Fin 8) (rev : Bool) (f : Fin 20 → Fin 21)
+    (h : fullLinkOK e core rev f) (i : Fin 20) :
+    RadialAngular.actual (TerminalTransfer.projectedPoint x core) b i =
+      radius 1024 b x (e.symm (f i)) := by
+  have hi := h.2.2 i
+  cases he : RadialAngular.coreAt i with
+  | none =>
+    rw [he] at hi
+    obtain ⟨w,hw⟩ := hi
+    simp [RadialAngular.actual,he,hw,radius]
+  | some j =>
+    rw [he] at hi
+    simp [RadialAngular.actual,he,hi,radius,TerminalTransfer.projected_radius]
+
+/-- All twenty actual-radius pair inequalities survive deletion,
+rotation and reflection. The source angular order is explicit;
+the target winding identity is checked on finite integer indices. -/
+theorem fullLink_witness (b : ℝ) (x : Fin 8 → ℝ)
+    (e : (Fin 8 ⊕ Fin 13) ≃ Fin (8+13))
+    (core : Fin 7 → Fin 8) (rev : Bool) (f : Fin 20 → Fin 21)
+    (h : fullLinkOK e core rev f) (hw : Witness 1024 b e x) :
+    FineWitness b (TerminalTransfer.projectedPoint x core) := by
+  obtain ⟨_,t,hm,ht,hs⟩ := hw
+  let u : Fin 21 → ℝ := fun i => t (e.symm i)
+  have ha (i j : Fin 21) : 0 ≤ rarc u i j := by
+    by_cases hij : j < i
+    · simp only [rarc,hij,if_true]
+      have hh := ht (e.symm j) (e.symm i)
+      dsimp [u]
+      linarith
+    · simp only [rarc,hij,if_false,add_zero]
+      apply sub_nonneg.mpr
+      apply hm
+      simpa using (le_of_not_gt hij)
+  have hcos (i j : Fin 20) :
+      Real.cos (fullAngles u f rev j-fullAngles u f rev i) =
+        Real.cos (u (f j)-u (f i)) := by
+    rw [← cos_arc (fullAngles u f rev) i j]
+    change Real.cos (arc (fullAngles u f rev) i j) = _
+    rw [fullAngles_arc u f rev h.2.1 i j]
+    cases rev
+    · exact cos_arc u (f i) (f j)
+    · simp only [if_true]
+      rw [cos_arc,show u (f i)-u (f j) = -(u (f j)-u (f i)) by ring,Real.cos_neg]
+  refine ⟨fullAngles u f rev,fullAngles_zero u f rev,?_,?_⟩
+  · intro i j _
+    rw [fullAngles_arc u f rev h.2.1 i j]
+    cases rev
+    · exact ha (f i) (f j)
+    · exact ha (f j) (f i)
+  · intro i j hij
+    rw [fullLink_radius b x e core rev f h i,
+      fullLink_radius b x e core rev f h j,hcos]
+    exact hs _ _ (fun he => hij (h.1 (e.symm.injective he)))
+
+/-- The verified terminal link now provides both the fine radial root
+and a witness at the original container radius. -/
+theorem actual_terminal_transfer (p : Params 8) (roots : List (Box 7))
+    (d : Box 8) (l : TerminalTransfer.Link roots) (x : Fin 8 → ℝ)
+    (b : ℝ) (e : (Fin 8 ⊕ Fin 13) ≃ Fin (8+13))
+    (f : Fin 20 → Fin 21)
+    (hl : TerminalTransfer.linkOK p roots d l)
+    (hf : fullLinkOK e l.core l.reversed f)
+    (hx : InBox d x) (hw : Witness 1024 b e x) :
+    ∃ y : Fin 7 → ℝ, InBox (roots.get l.target) y ∧ FineWitness b y :=
+  ⟨TerminalTransfer.projectedPoint x l.core,
+    (TerminalTransfer.link_sound p roots d l x hl hx).2.1,
+    fullLink_witness b x e l.core l.reversed f hf hw⟩
+
+#print axioms fullAngles_arc
+#print axioms fullLink_witness
+#print axioms actual_terminal_transfer
+
 end ActualReplay
 
 /-- The precise radius-preserving output required of the global replay.
