@@ -13,6 +13,8 @@ def generate(root,trace,out):
     c=data['c'];n=len(c);N=data['grid']
     A=data['alpha'];T=data['tau'];P=data['pair_min']
     assert len(H)==N+1 and int(z['alpha'])==A and int(z['pair_min'])==P
+    assert n+sum(c)==21 and 8<=sum(c)<=13
+    assert all(c<=v[i:]+v[:i] for v in (c,c[::-1]) for i in range(n)), 'noncanonical archived composition'
     C=[[sum(c[(i+s)%n] for s in range((j-i)%n)) for j in range(n)] for i in range(n)]
     stats=Counter(); usedH=set(); usedD=set(); usedPrefix=set(); cache={}
     def h(i):
