@@ -224,4 +224,49 @@ theorem pilotExcluded14 : ¬ HasPoint (Feasible 1000) (root14 pilotWalls14) := b
 #print axioms pilotChecked14
 #print axioms pilotExcluded14
 
+
+/-- Binary layer masks modulo the dihedral action. The enumeration
+below is over the finite combinatorial indices, not over packings. -/
+def mask14 (v : Fin 14 → Bool) : Finset (Fin 14) :=
+  Finset.univ.filter fun i => v i
+
+def bits14 (m : ℕ) (i : Fin 14) : Bool := m.testBit i.val
+
+def maskCode14 (s : Finset (Fin 14)) : ℕ :=
+  ∑ i ∈ s, 2^i.val
+
+theorem maskCode14_lt (s : Finset (Fin 14)) : maskCode14 s < 16384 := by
+  classical
+  have h := Finset.sum_le_sum_of_subset_of_nonneg
+    (Finset.subset_univ s) (fun (i : Fin 14) _ _ => Nat.zero_le (2^i.val))
+  have he : (∑ i : Fin 14, (2:ℕ)^i.val) = 16383 := by decide +kernel
+  unfold maskCode14
+  omega
+
+/-- Convert a bit mask to the same set used by the radial root box. -/
+def walls14 (m : ℕ) : Finset (Fin 14) := mask14 (bits14 m)
+
+def rotate14 (a i : Fin 14) (rev : Bool) : Fin 14 :=
+  ⟨(if rev then a.val+14-i.val else a.val+i.val)%14, Nat.mod_lt _ (by decide)⟩
+
+def rotateMask14 (s : Finset (Fin 14)) (a : Fin 14) (rev : Bool) :
+    Finset (Fin 14) :=
+  Finset.univ.filter fun i => rotate14 a i rev ∈ s
+
+def canon14 (m : ℕ) : Bool :=
+  let s := walls14 m
+  (List.ofFn fun a : Fin 14 => a).all fun a =>
+    decide (m ≤ maskCode14 (rotateMask14 s a false)) &&
+      decide (m ≤ maskCode14 (rotateMask14 s a true))
+
+def canonical14 : List ℕ :=
+  (List.range 16384).filter fun m =>
+    decide (7 ≤ (walls14 m).card ∧ (walls14 m).card ≤ 10) && canon14 m
+
+/-- Exact cardinality of the independent binary-mask enumeration. -/
+theorem canonical14_count : canonical14.length = 385 := by decide +kernel
+
+#print axioms maskCode14_lt
+#print axioms canonical14_count
+
 end CirclePacking21.SmallReplay
