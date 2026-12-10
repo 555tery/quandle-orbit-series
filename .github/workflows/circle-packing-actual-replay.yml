@@ -14,6 +14,16 @@ jobs:
   actual:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sample: prefix
+            run: 48555498661
+            artifact: checked-shard-0
+          - sample: terminal
+            run: 48546470208
+            artifact: original-cover-modules
     defaults:
       run:
         working-directory: circle-packing/lean
@@ -25,10 +35,10 @@ jobs:
       - name: Retrieve already certified arithmetic modules
         uses: actions/download-artifact@v4
         with:
-          name: checked-shard-0
+          name: ${{ matrix.artifact }}
           path: ${{ runner.temp }}/original
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: 48555498661
+          run-id: ${{ matrix.run }}
       - name: Generate semantic wrappers
         run: python generate_actual_cover_wrappers.py "$RUNNER_TEMP/original" "$RUNNER_TEMP/actual"
       - name: Install elan
@@ -38,11 +48,14 @@ jobs:
       - run: lake update
       - run: lake exe cache get
       - run: lake build CirclePacking21Integration
+      - name: Recover original terminal-bearing test modules if needed
+        if: matrix.sample == 'terminal'
+        run: lake env python check_cover_modules.py "$RUNNER_TEMP/original" --jobs 1
       - name: Check only the new semantic theorems
         run: |
           lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP/original:$LEAN_PATH"; python check_cover_modules.py "$RUNNER_TEMP/actual" --jobs 1'
       - uses: actions/upload-artifact@v4
         with:
-          name: actual-radius-wrappers
+          name: actual-radius-wrappers-${{ matrix.sample }}
           path: ${{ runner.temp }}/actual
           retention-days: 90
