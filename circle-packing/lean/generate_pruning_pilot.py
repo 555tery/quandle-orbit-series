@@ -6,7 +6,7 @@ from pathlib import Path
 from collections import Counter
 import numpy as np
 
-def generate(root,trace,out):
+def generate(root,trace,out,namespace=None):
     data=json.loads(trace.read_text())
     z=np.load(root/data.get('table','bounds.npz'))
     H=list(map(int,z['H']));D=[list(map(int,row)) for row in z['D']]
@@ -353,6 +353,9 @@ theorem terminal_transfer (d : Box 8) (hd : d ∈ terminalBoxes)
 #print axioms fine_root_cover
 """
         source=source.replace("end CirclePacking21.PruningPilot",transfer+"end CirclePacking21.PruningPilot")
+    if namespace is not None:
+        assert namespace.isidentifier()
+        source=source.replace('CirclePacking21.PruningPilot', 'CirclePacking21.'+namespace)
     out.write_text(source)
     print('path certificate:',dict(stats),'H',len(usedH),'D',len(usedD),'bytes',len(source.encode()))
 if __name__=='__main__':generate(*map(Path,sys.argv[1:]))
