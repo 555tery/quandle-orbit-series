@@ -26,6 +26,7 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
     assert all(c<=v[i:]+v[:i] for v in (c,c[::-1]) for i in range(n)), 'noncanonical archived composition'
     C=[[sum(c[(i+s)%n] for s in range((j-i)%n)) for j in range(n)] for i in range(n)]
     stats=Counter(); usedH=set(); usedD=set(); usedPrefix=set(); cache={}
+    searchH=set(); searchD=set()
     def h(i):
         assert 0<=i<=N
         usedH.add(i);return int(H[i])
@@ -34,13 +35,21 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
         usedD.add((i,j));return int(D[i,j])
     def pair(l,u,i,j):
         return min(d(l[i],l[j]),d(l[i],u[j]),d(u[i],l[j]),d(u[i],u[j]))
+    def search_pair(l,u,i,j):
+        keys=((l[i],l[j]),(l[i],u[j]),(u[i],l[j]),(u[i],u[j]))
+        searchD.update(keys)
+        return min(int(D[a,b]) for a,b in keys)
     def weights(l,u):
+        # The search matrix is used only to select a path. Its unused
+        # entries need not be serialized or certified by Lean.
         W=[[0]*n for _ in range(n)]
         for i in range(n):
             for j in range(n):
                 if i==j:continue
-                w=pair(l,u,i,j)
-                if C[i][j]:w=max(w,h(l[i])+h(l[j])+(C[i][j]-1)*A)
+                w=search_pair(l,u,i,j)
+                if C[i][j]:
+                    searchH.update((l[i],l[j]))
+                    w=max(w,int(H[l[i]])+int(H[l[j]])+(C[i][j]-1)*A)
                 W[i][j]=w-(T if j<i else 0)
         return W
     def close(l,u):
@@ -63,9 +72,18 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
         result=(W,V,paths,cyc)
         cache[key]=result
         return result
-    def witness(W,i,path,j,v):
+    def witness(W,i,path,j,v,l,u):
         x=i;s=0
-        for y in path:s+=W[x][y];x=y
+        for y in path:
+            if x!=y:
+                # Retain every corner queried by the actual Lean edge
+                # checker, but no other edge of the closure matrix.
+                w=pair(l,u,x,y)
+                hx,hy=h(l[x]),h(l[y])
+                if C[x][y]:w=max(w,hx+hy+(C[x][y]-1)*A)
+                assert w-(T if y<x else 0)==W[x][y]
+            else:assert W[x][y]==0
+            s+=W[x][y];x=y
         assert x==j and s==v
         stats['paths']+=1;stats['path_edges']+=len(path)
         stats['max_path']=max(stats['max_path'],len(path))
@@ -95,7 +113,7 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
                 a=0;path=list(range(1,n))+[0];v=sum(W[i][(i+1)%n] for i in range(n))
             else:
                 a,path=cyc;v=V[a][a]
-            assert v>0;witness(W,a,path,a,v)
+            assert v>0;witness(W,a,path,a,v,l,u)
             return f'(.cycle {a} {pathstr(path)})'
         i,reason,pl,pu=args
         assert all(a<=b<=c<=d for a,b,c,d in zip(pl,l,u,pu))
@@ -106,7 +124,7 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
             co=T-V[i][j]-(T if j<i else 0)
             assert min(up,co)<pair(l,u,i,j)
             f=up<=co;a,b=(j,i) if f else (i,j);path=paths[a][b]
-            witness(W,a,path,b,V[a][b])
+            witness(W,a,path,b,V[a][b],pl,pu)
             return f'(.halfPair {box(pl,pu)} {i} {j} {str(f).lower()} {pathstr(path)})'
         if kind=='halfwall':
             if reason[0]=='full':
@@ -114,7 +132,7 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
                 return f'(.wall {i})'
             _,a,b,x,y=reason;assert x==i and {a,b}=={x,y} and C[a][b]>0
             assert -V[b][a]+(T if b<a else 0)<h(l[x])+h(pl[y])+(C[a][b]-1)*A
-            path=paths[b][a];witness(W,b,path,a,V[b][a])
+            path=paths[b][a];witness(W,b,path,a,V[b][a],pl,pu)
             return f'(.halfWall {box(pl,pu)} {a} {b} {str(x==a).lower()} {pathstr(path)})'
         raise ValueError(r)
     it=iter(data['trace']); terminal_boxes=[]; chunks=[]
@@ -642,7 +660,8 @@ theorem terminal_transfer (d : Box 8) (hd : d ∈ terminalBoxes)
         assert namespace.isidentifier()
         source=source.replace('CirclePacking21.PruningPilot', 'CirclePacking21.'+namespace)
     out.write_text(source)
-    print('path certificate:',dict(stats),'H',len(usedH),'D',len(usedD),'bytes',len(source.encode()))
+    print('path certificate:',dict(stats),'H',len(usedH),'D',len(usedD),'bytes',len(source.encode()),
+          'uncompressed H',len(searchH|usedH),'uncompressed D',len(searchD|usedD))
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser()
