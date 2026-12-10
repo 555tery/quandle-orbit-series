@@ -645,6 +645,7 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem dihedralIndex_checked (n : ℕ) (hn : 8 ≤ n ∧ n ≤ 13) :
     dihedralIndexOK n := by
+  obtain ⟨hlo,hhi⟩ := hn
   interval_cases n <;> decide
 
 /-- The checked index identity lifts to actual symbolic gap counts
@@ -676,7 +677,7 @@ theorem cyclicCount_relabel {n : ℕ} (s : Fin n) (rev : Bool)
   simp only [List.map_map,Function.comp_def] at hi
   unfold cyclicCount
   simp only [hc,hd]
-  change ((arcIndices n i.val j.val).map (fun k => d.getD k 0)).sum = _
+  simp only [arcIndices,List.map_map,Function.comp_def] at he
   rw [he]
   cases rev
   · simpa [arcIndices,List.map_map,Function.comp_def] using hi
