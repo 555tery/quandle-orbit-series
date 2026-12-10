@@ -535,6 +535,107 @@ theorem cyclic_arc_count {k L : ℕ} (p : GeneralChains.Order L)
   · intro j hj
     exact cyclicCore_nonwall p core hc hn (a+j) (by omega)
 
+
+/-- On the first revolution the cyclic extension agrees with nextCore,
+including its final endpoint. -/
+theorem cyclicCore_eq_next {k L : ℕ} (hk : 0 < k)
+    (core : Fin k → ℕ) (i : ℕ) (hi : i ≤ k) :
+    cyclicCore L core i = nextCore hk L core i := by
+  by_cases h : i < k
+  · simp [cyclicCore,nextCore,h]
+  · have he : i = k := by omega
+    subst i
+    simp [cyclicCore,nextCore,show k < 2*k by omega]
+
+/-- All gaps in the two-turn extension have the count of their
+corresponding first-turn gap. -/
+theorem cyclic_gap_count {k L : ℕ} (hk : 0 < k)
+    (p : GeneralChains.Order L) (core : Fin k → ℕ)
+    (hc : ∀ i, core i < L) (hm : StrictMono core)
+    (hw : ∀ a : ℕ, a < L → (∀ j, core j ≠ a) → p.radius a = B)
+    (a : ℕ) (ha : a+1 < 2*k) :
+    (GeneralChains.arcWalls p (cyclicCore L core a)
+      (cyclicCore L core (a+1))).card =
+      gaps hk L core ⟨a%k,Nat.mod_lt _ hk⟩ := by
+  by_cases h : a < k
+  · rw [cyclicCore_eq_next hk core a h.le,
+      cyclicCore_eq_next hk core (a+1) (by omega)]
+    have he : (⟨a%k,Nat.mod_lt _ hk⟩ : Fin k) = ⟨a,h⟩ := by
+      apply Fin.ext
+      exact Nat.mod_eq_of_lt h
+    rw [he]
+    exact gap_count_exact hk p core hc hm hw ⟨a,h⟩
+  · have h₁ : a-k < k := by omega
+    have h₂ : a+1-k < k := by omega
+    have h₃ : a-k+1 = a+1-k := by omega
+    have he₁ : cyclicCore L core a = core ⟨a-k,h₁⟩+L := by
+      simpa [show a-k+k = a by omega] using cyclicCore_second L core (a-k) h₁
+    have he₂ : cyclicCore L core (a+1) = core ⟨a+1-k,h₂⟩+L := by
+      simpa [show a+1-k+k = a+1 by omega] using cyclicCore_second L core (a+1-k) h₂
+    rw [he₁,he₂,arc_count_period p _ _ (hc _).le]
+    have he : (⟨a%k,Nat.mod_lt _ hk⟩ : Fin k) = ⟨a-k,h₁⟩ := by
+      apply Fin.ext
+      change a%k = a-k
+      calc
+        a%k = ((a-k)+k)%k := by rw [show a-k+k = a by omega]
+        _ = a-k := by simp [Nat.add_mod,Nat.mod_eq_of_lt h₁]
+    rw [he]
+    have hg := gap_count_exact hk p core hc hm hw ⟨a-k,h₁⟩
+    simpa only [nextCore,dif_pos h₁,show (a-k)+1 < k by omega,
+      show a-k+1 = a+1-k by omega,dif_pos h₂] using hg
+
+/-- Exact equality with the archived cyclicCount formula, for every
+directed arc. The supplied gap list is derived from the physical
+packing; no solver result is used. -/
+theorem cyclicCount_eq_arc {k L : ℕ} (hk : 0 < k)
+    (p : GeneralChains.Order L) (core : Fin k → ℕ)
+    (hc : ∀ i, core i < L) (hm : StrictMono core)
+    (hn : ∀ i, p.radius (core i) ≠ B)
+    (hw : ∀ a : ℕ, a < L → (∀ j, core j ≠ a) → p.radius a = B)
+    (i j : Fin k) :
+    (GeneralChains.arcWalls p (core i)
+      (core j+(if j < i then L else 0))).card =
+      ReplayRules.cyclicCount (List.ofFn (gaps hk L core)) i.val j.val := by
+  let d := (j.val+k-i.val)%k
+  have hd : d < k := Nat.mod_lt _ hk
+  have hdist : i.val+d = j.val+(if j < i then k else 0) := by
+    have hi := i.isLt
+    have hj := j.isLt
+    change i.val+(j.val+k-i.val)%k = _
+    by_cases h : j < i
+    · change j.val < i.val at h
+      simp only [if_pos (show j < i from h),Nat.mod_eq_of_lt (show j.val+k-i.val < k by omega)]
+      omega
+    · have h' : i.val ≤ j.val := by omega
+      have he : j.val+k-i.val = (j.val-i.val)+k := by omega
+      rw [he,Nat.add_mod,Nat.mod_self,Nat.add_zero,
+        Nat.mod_eq_of_lt (show j.val-i.val < k by omega)]
+      simp only [if_neg h]
+      omega
+  have hend : cyclicCore L core (i.val+d) =
+      core j+(if j < i then L else 0) := by
+    rw [hdist]
+    by_cases h : j < i
+    · simp only [if_pos h]
+      exact cyclicCore_second L core j.val j.isLt
+    · simp only [if_neg h,Nat.add_zero]
+      exact cyclicCore_first L core j.val j.isLt
+  rw [← cyclicCore_first L core i.val i.isLt,← hend,
+    cyclic_arc_count p core hc hm hn i.val d (by have hi := i.isLt; omega)]
+  unfold ReplayRules.cyclicCount
+  simp only [List.length_ofFn]
+  change (List.map _ (List.range d)).sum = (List.map _ (List.range d)).sum
+  congr 1
+  apply List.map_congr_left
+  intro a ha
+  have ha' := List.mem_range.mp ha
+  rw [cyclic_gap_count hk p core hc hm hw (i.val+a)
+    (by have hi := i.isLt; omega)]
+  simp [List.getD_eq_getElem?_getD,Nat.mod_lt _ hk]
+
+#print axioms cyclic_gap_count
+#print axioms cyclicCount_eq_arc
+
 #print axioms cyclic_arc_count
 
 #print axioms arc_count_range
