@@ -18,9 +18,15 @@ p.add_argument('--mode',type=int,choices=(0,1,2),default=1)
 p.add_argument('--max-nodes',type=int,default=100000)
 p.add_argument('--max-prefix',type=int,default=14)
 p.add_argument('--cover',action='store_true',help='retain only terminal boxes with a certified origin; never count them as exclusions')
+p.add_argument('--original-cover',action='store_true',help='instrument archived upper_cover/leaves.py rather than reconstruct its search')
 opt=p.parse_args()
+if opt.original_cover:
+ assert opt.cover and opt.mode==0 and opt.table=='upper_cover/bounds_fine.npz'
+ assert opt.batch=='upper_cover/terminal_boxes.npz' and opt.max_prefix>=8
 root=opt.root;z=np.load(root/opt.table);H=list(map(int,z['H']));D=[list(map(int,r)) for r in z['D']];A=int(z['alpha']);P=int(z['pair_min']);M=list(map(int,z['moment']));T=628318531;N=len(H)-1
 oldQ=F('4.2523174750')-4/F('4.2523174750')
+if opt.original_cover:
+ oldQ=F('4.2523174751')-4/F('4.2523174751')
 R=[math.ceil(F(x)*N/oldQ) for x in ('0','1','1.1547','1.4142','1.7013','2','2','2.3047','2.6131','2.8130','2.9238','3.0296','3.2360','3.3284')]
 batch=np.load(root/opt.batch); c=list(map(int,batch['compositions'][opt.row]));k=len(c);m=sum(c)
 C=[[sum(c[(i+t)%k] for t in range((j-i)%k)) for j in range(k)] for i in range(k)]
@@ -131,7 +137,50 @@ def search(l,u):
   E.append(['terminal']);stats['terminal']+=1;return
  mid=(l[i]+u[i])//2;E.append(['split',i,mid]);v=u[:];v[i]=mid;w=l[:];w[i]=mid
  search(l[:],v);search(w,u[:])
-search([0]*k,[cap]*k)
+if opt.original_cover:
+ # Instrument the pinned original code, not a new search algorithm.
+ # The original stack processes the right child first. The event format
+ # processes the left child first; only the serialized order changes.
+ import importlib.util,inspect,textwrap
+ spec=importlib.util.spec_from_file_location('original_n21_leaves',root/'upper_cover'/'leaves.py')
+ mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+ src=textwrap.dedent(inspect.getsource(mod.search.py_func))
+ src=src[src.index('def search('):].replace('def search(','def traced_search(',1)
+ def replace_once(old,new):
+  global src
+  assert src.count(old)==1, ('original source changed',old)
+  src=src.replace(old,new,1)
+ replace_once('if i!=j:lo[i]=max(lo[i],pair_min-1-hi[j])',
+              'if i!=j:\n     v=pair_min-1-hi[j]\n     if v>lo[i]: recorded.append(["tighten",i,int(v),j]);lo[i]=v')
+ replace_once('if np.any(lo>hi):rejected+=1;continue',
+              'if np.any(lo>hi):recorded.append(["reject",base_bad(lo.tolist(),hi.tolist())]);rejected+=1;continue')
+ replace_once('if good and hi[i]>0:lo[i]=0;hi[i]=0;break',
+              'if good and hi[i]>0:recorded.append(["origin",i]);lo[i]=0;hi[i]=0;break')
+ replace_once('if not check(c,lo,hi,H,D,alpha,tau,pair_min,moment):rejected+=1;continue',
+              'if not check(c,lo,hi,H,D,alpha,tau,pair_min,moment):\n   reason=base_bad(lo.tolist(),hi.tolist()) or ["cycle"]\n   recorded.append(["reject",reason]);rejected+=1;continue')
+ replace_once('terminal+=1;continue','recorded.append(["terminal"]);terminal+=1;continue')
+ replace_once('mid=(lo[i]+hi[i])//2','mid=(lo[i]+hi[i])//2;recorded.append(["split",int(i),int(mid)])')
+ recorded=[]
+ env=dict(vars(mod));env.update(recorded=recorded,base_bad=base_bad)
+ exec(compile(src,str(root/'upper_cover'/'leaves.py')+' (instrumented)','exec'),env)
+ boxes,visited,rejected,terminal,top,original_cap,depth=env['traced_search'](
+    np.array(c,dtype=np.int64),z['H'],z['D'],A,T,P,z['moment'],opt.max_nodes)
+ assert top==0 and len(boxes)==terminal and original_cap==cap
+ saved=batch['boxes_'+str(opt.row)]
+ key=lambda b:sorted(tuple(np.asarray(x).ravel().tolist()) for x in b)
+ assert key(boxes)==key(saved),'instrumented original terminal boxes differ from archive'
+ old=iter(recorded)
+ def reorder():
+  e=next(old);kind=e[0]
+  if kind in ('reject','terminal'):return [e]
+  if kind=='split':
+   right=reorder();left=reorder()
+   return [e]+left+right
+  return [e]+reorder()
+ E.extend(reorder());assert next(old,None) is None
+ stats.update(nodes=int(visited),terminal=int(terminal),original_rejected=int(rejected))
+else:
+ search([0]*k,[cap]*k)
 it=iter(E);counts=Counter();cache={}
 def subbox(l,u,a,b):return all(x<=y<=z<=w for x,y,z,w in zip(a,l,u,b))
 def reject(l,u,r):
@@ -169,6 +218,8 @@ def verify(l,u):
  else:raise ValueError(e)
  verify(l,u)
 verify([0]*k,[N]*k);assert next(it,None) is None
-out={'c':c,'table':opt.table,'batch':opt.batch,'row':opt.row,'mode':opt.mode,'cap':cap,'grid':N,'scale':10**8,'alpha':A,'tau':T,'pair_min':P,'moment':M,'rad_grid':R,'trace':E,'cover':opt.cover,'terminals':terminals,'counts':dict(counts),'stats':dict(stats)}
+if opt.original_cover:
+ assert key(terminals)==key(saved), 'certificate terminal frontier differs from archive'
+out={'c':c,'table':opt.table,'batch':opt.batch,'row':opt.row,'mode':opt.mode,'cap':cap,'grid':N,'scale':10**8,'alpha':A,'tau':T,'pair_min':P,'moment':M,'rad_grid':R,'trace':E,'cover':opt.cover,'terminals':terminals,'counts':dict(counts),'stats':dict(stats),'original_cover':opt.original_cover}
 p=opt.output;p.write_text(json.dumps(out,separators=(',',':'))+'\n')
-print('archived',batch['results'][opt.row].tolist(),'replay',dict(stats),'events',len(E),'counts',dict(counts),'sha256',hashlib.sha256(p.read_bytes()).hexdigest())
+print('archived',batch['results'][opt.row].tolist() if 'results' in batch else {'terminal':len(saved)},'replay',dict(stats),'events',len(E),'counts',dict(counts),'sha256',hashlib.sha256(p.read_bytes()).hexdigest())
