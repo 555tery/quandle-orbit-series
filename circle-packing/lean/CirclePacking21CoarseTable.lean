@@ -46,18 +46,138 @@ instance (N : ℕ) (e : (ℤ × ℤ) × ℤ) : Decidable (pairOK N e) := by
   unfold pairOK
   infer_instance
 
-/-- Check rational angle rows using kernel reduction of bounded batches.
+
+/-! Integer-only angular certification. The polynomial is the exact
+degree-38 Taylor polynomial evaluated by Horner's rule after clearing
+a common positive denominator. No rational normalization or gcd is
+needed during the individual row checks. -/
+
+def polyDen : ℤ := 5230226174666011117600072241000742912000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+def polyNum (a : ℤ) : ℤ :=
+  (5230226174666011117600072241000742912000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((-261511308733300555880003612050037145600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((2179260906110837965666696767083642880000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((-7264203020369459885555655890278809600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((12971791107802606938492242661212160000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((-14413101230891785487213602956902400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((10919016084008928399404244664320000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((-5999459386818092527145189376000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((2499774744507538552977162240000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((-816919851146254429077504000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((214978908196382744494080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((-46532231211338256384000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((8429752031039539200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((-1296884927852236800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((171545625377280000000000000000000000000000000000000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((-19717887974400000000000000000000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((1987690320000000000000000000000000000000000000000000000000 : ℤ) + a^2 * ((-177156000000000000000000000000000000000 : ℤ) + a^2 * ((14060000000000000000 : ℤ) + a^2 * ((-1 : ℤ))))))))))))))))))))
+
+theorem polyNum_cast (a : ℤ) :
+    (polyNum a : ℚ) = (polyDen : ℚ) *
+      CirclePacking21.Cosine.poly38 ((a : ℚ)/100000000) := by
+  unfold polyNum polyDen CirclePacking21.Cosine.poly38
+  push_cast
+  norm_num <;> ring
+
+def intAngleOK (d r s a : ℤ) : Prop :=
+  0 < d ∧ 0 ≤ r ∧ 0 ≤ s ∧ 0 ≤ a ∧
+    (a = 0 ∨ r+s < 2*d ∨
+      (0 < r ∧ 0 < s ∧ a ≤ 314159265 ∧
+        (r^2+s^2-4*d^2)*polyDen ≤ 2*r*s*polyNum a))
+
+instance (d r s a : ℤ) : Decidable (intAngleOK d r s a) := by
+  unfold intAngleOK
+  infer_instance
+
+/-- All arithmetic comparisons in the integer checker imply precisely
+the rational predicate used by the existing geometric soundness proof. -/
+theorem intAngle_sound (d r s a : ℤ) (h : intAngleOK d r s a) :
+    validAngle ((r:ℚ)/d) ((s:ℚ)/d) ((a:ℚ)/100000000) := by
+  obtain ⟨hd,hr,hs,ha,hrest⟩ := h
+  have hd' : (0:ℚ) < d := by exact_mod_cast hd
+  have hr' : (0:ℚ) ≤ r := by exact_mod_cast hr
+  have hs' : (0:ℚ) ≤ s := by exact_mod_cast hs
+  have ha' : (0:ℚ) ≤ a := by exact_mod_cast ha
+  refine ⟨div_nonneg hr' hd'.le,div_nonneg hs' hd'.le,by positivity,?_⟩
+  rcases hrest with hz | hsum | ⟨hrp,hsp,hpi,hpoly⟩
+  · left
+    simp [hz]
+  · right
+    left
+    rw [← add_div,div_lt_iff₀ hd']
+    exact_mod_cast hsum
+  · right
+    right
+    refine ⟨div_pos (by exact_mod_cast hrp) hd',
+      div_pos (by exact_mod_cast hsp) hd',?_,?_⟩
+    · have hpi' : (a:ℚ) ≤ 314159265 := by exact_mod_cast hpi
+      calc
+        (a:ℚ)/100000000 ≤ 314159265/100000000 := by gcongr
+        _ ≤ _ := by norm_num
+    · have hden : (0:ℚ) < polyDen := by norm_num [polyDen]
+      have hc : ((r:ℚ)^2+(s:ℚ)^2-4*(d:ℚ)^2)*(polyDen:ℚ) ≤
+          2*(r:ℚ)*(s:ℚ)*(polyNum a:ℚ) := by exact_mod_cast hpoly
+      rw [polyNum_cast] at hc
+      have hscl : (r:ℚ)^2+(s:ℚ)^2-4*(d:ℚ)^2 ≤
+          2*(r:ℚ)*(s:ℚ)*CirclePacking21.Cosine.poly38 ((a:ℚ)/100000000) := by
+        apply (mul_le_mul_right hden).mp
+        convert hc using 1 <;> ring
+      apply (mul_le_mul_right (pow_pos hd' 2)).mp
+      convert hscl using 1 <;> field_simp <;> ring
+
+def radiusDen (N : ℕ) : ℤ := 425231747510000000000 * (N:ℤ)
+def radiusNum (i : ℤ) : ℤ := 1408220390904083912001 * max 0 i
+def wallNum (N : ℕ) : ℤ := 1808220390904083912001 * (N:ℤ)
+
+theorem radius_int_ratio (N : ℕ) (i : ℤ) :
+    (radiusNum i : ℚ)/(radiusDen N:ℚ) = radius N (max 0 i) := by
+  unfold radiusNum radiusDen radius
+  push_cast
+  norm_num [q]
+  by_cases hn : (N:ℚ) = 0
+  · simp [hn]
+  · field_simp <;> ring
+
+theorem wall_int_ratio (N : ℕ) (hN : N ≠ 0) :
+    (wallNum N : ℚ)/(radiusDen N:ℚ) = B := by
+  have hn : (N:ℚ) ≠ 0 := by exact_mod_cast hN
+  unfold wallNum radiusDen
+  push_cast
+  norm_num [B]
+  field_simp <;> ring
+
+def wallIntOK (N : ℕ) (e : ℤ × ℤ) : Prop :=
+  intAngleOK (radiusDen N) (radiusNum e.1) (wallNum N) e.2
+
+def pairIntOK (N : ℕ) (e : (ℤ × ℤ) × ℤ) : Prop :=
+  intAngleOK (radiusDen N) (radiusNum e.1.1) (radiusNum e.1.2) e.2
+
+instance (N : ℕ) (e : ℤ × ℤ) : Decidable (wallIntOK N e) := by
+  unfold wallIntOK
+  infer_instance
+
+instance (N : ℕ) (e : (ℤ × ℤ) × ℤ) : Decidable (pairIntOK N e) := by
+  unfold pairIntOK
+  infer_instance
+
+theorem wallInt_sound (N : ℕ) (e : ℤ × ℤ) (h : wallIntOK N e) :
+    wallOK N e := by
+  have hn : N ≠ 0 := by
+    intro he
+    subst N
+    have hh := h.1
+    norm_num [radiusDen] at hh
+  have hv := intAngle_sound _ _ _ _ h
+  rw [radius_int_ratio,wall_int_ratio N hn] at hv
+  exact hv
+
+theorem pairInt_sound (N : ℕ) (e : (ℤ × ℤ) × ℤ) (h : pairIntOK N e) :
+    pairOK N e := by
+  have hv := intAngle_sound _ _ _ _ h
+  rw [radius_int_ratio,radius_int_ratio] at hv
+  exact hv
+
+#print axioms intAngle_sound
+#print axioms wallInt_sound
+#print axioms pairInt_sound
+
+/-- Check integer angle rows using kernel reduction of bounded batches.
 The proof depends on the actual row values, not on external counters. -/
 def wallRowsOK (N : ℕ) (h : HTable) : Bool :=
-  h.all (fun e => decide (wallOK N e))
+  h.all (fun e => decide (wallIntOK N e))
 
 def pairRowsOK (N : ℕ) (d : DTable) : Bool :=
-  d.all (fun e => decide (pairOK N e))
+  d.all (fun e => decide (pairIntOK N e))
 
 theorem wallRows_sound (N : ℕ) (h : HTable) (hc : wallRowsOK N h = true) :
     ∀ e ∈ h, wallOK N e := by
   intro e he
-  exact of_decide_eq_true (List.all_eq_true.mp hc e he)
+  exact wallInt_sound N e (of_decide_eq_true (List.all_eq_true.mp hc e he))
 
 theorem pairRows_sound (N : ℕ) (d : DTable) (hc : pairRowsOK N d = true) :
     ∀ e ∈ d, pairOK N e := by
