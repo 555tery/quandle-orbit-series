@@ -278,6 +278,23 @@ theorem gap_chain {k L : ℕ} (hk : 0 < k)
   · exact hspan
   · exact hcap
 
+
+/-- The abstract physical wall count agrees exactly with the original
+weak-composition coordinate, not just with an upper or lower estimate. -/
+theorem gap_count_exact {k L : ℕ} (hk : 0 < k)
+    (p : GeneralChains.Order L) (core : Fin k → ℕ)
+    (hc : ∀ i, core i < L) (hm : StrictMono core)
+    (hw : ∀ a : ℕ, a < L → (∀ j, core j ≠ a) → p.radius a = B)
+    (i : Fin k) :
+    (GeneralChains.arcWalls p (nextCore hk L core i.val)
+      (nextCore hk L core (i.val+1))).card = gaps hk L core i := by
+  unfold gaps
+  apply GeneralChains.arcWalls_card_gap
+  intro a ha hb
+  exact gap_positions_wall hk p core hc hm hw i a ha hb
+
+#print axioms gap_count_exact
+
 #print axioms gap_chain
 
 #print axioms gap_positions_wall
