@@ -344,6 +344,58 @@ theorem select_layers {L : ℕ} (p : GeneralChains.Order L) :
     obtain ⟨j,hj⟩ := he
     exact hnot j (congrArg Fin.val hj)
 
+
+/-- Every wall occurs exactly once in a full turn starting at a
+non-wall center. The explicit index map also handles the cyclic cut. -/
+theorem full_arc_count {L : ℕ} (p : GeneralChains.Order L)
+    (s : Finset (Fin L)) (hs : ∀ i : Fin L, i ∈ s ↔ p.radius i.val = B)
+    (a : ℕ) (ha : a < L) (hn : p.radius a ≠ B) :
+    (GeneralChains.arcWalls p a (a+L)).card = s.card := by
+  classical
+  let e : Fin L ↪ ℕ := ⟨fun i => if i.val ≤ a then i.val+L else i.val, by
+    intro i j h
+    apply Fin.ext
+    have hi := i.isLt
+    have hj := j.isLt
+    change (if i.val ≤ a then i.val+L else i.val) =
+      (if j.val ≤ a then j.val+L else j.val) at h
+    split at h <;> split at h <;> omega⟩
+  have he : GeneralChains.arcWalls p a (a+L) = s.map e := by
+    ext z
+    simp only [GeneralChains.mem_arcWalls,Finset.mem_map]
+    constructor
+    · rintro ⟨haz,hza,hr⟩
+      by_cases hz : z < L
+      · let i : Fin L := ⟨z,hz⟩
+        refine ⟨i,(hs i).mpr hr,?_⟩
+        change (if z ≤ a then z+L else z) = z
+        simp [not_le.mpr haz]
+      · have hz' : z-L < L := by omega
+        let i : Fin L := ⟨z-L,hz'⟩
+        have hper := p.radius_period (z-L) hz'
+        rw [show z-L+L = z by omega] at hper
+        refine ⟨i,(hs i).mpr (hper.symm.trans hr),?_⟩
+        change (if z-L ≤ a then z-L+L else z-L) = z
+        rw [if_pos (by omega)]
+        omega
+    · rintro ⟨i,hi,rfl⟩
+      have hir := (hs i).mp hi
+      have hil := i.isLt
+      change a < (if i.val ≤ a then i.val+L else i.val) ∧
+        (if i.val ≤ a then i.val+L else i.val) < a+L ∧
+        p.radius (if i.val ≤ a then i.val+L else i.val) = B
+      by_cases h : i.val ≤ a
+      · have hne : i.val ≠ a := by
+          intro heq
+          exact hn (heq ▸ hir)
+        simp only [if_pos h]
+        exact ⟨by omega,by omega,(p.radius_period _ hil).trans hir⟩
+      · simp only [if_neg h]
+        exact ⟨by omega,by omega,hir⟩
+  rw [he,Finset.card_map]
+
+#print axioms full_arc_count
+
 #print axioms select_layers
 
 #print axioms gap_count_exact
