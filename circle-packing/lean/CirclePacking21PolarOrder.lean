@@ -258,6 +258,55 @@ theorem packing_word (b : ℝ) (c : Fin 21 → Plane)
   exact LayerCounts.physical_word_of_order hk (by omega) (by omega)
     p core wall hcl hcs hwl hws hw hr hall hfull
 
+
+/-- Global proof, before the seven surviving classes: every packing
+in the cutoff range admits a feasible canonical representative.
+The smaller-packing bound is explicit, as in packing_word. -/
+theorem packing_canonical_word (b : ℝ) (c : Fin 21 → Plane)
+    (hb : 2 < b) (hB : b ≤ (Table.B:ℝ))
+    (hp : IsPacking (1+b) c)
+    (h14 : LowerBound 14 (1+(3312:ℝ)/1000)) :
+    ∃ m k : ℕ, 8 ≤ m ∧ m ≤ 13 ∧ 8 ≤ k ∧ k ≤ 13 ∧ m+k = 21 ∧
+      ∃ w ∈ Composition.canonicalWords k m, ∃ r : Fin k → ℝ,
+        (∀ i, 0 ≤ r i ∧ r i ≤ (Table.q:ℝ)) ∧
+        NecessaryGeometry.PhysicalWordFeasible w r := by
+  obtain ⟨m,k,hm1,hm2,hk1,hk2,hmk,w,hw,r,hr,hp'⟩ :=
+    packing_word b c hb hB hp h14
+  obtain ⟨v,hv,u,hu,hf⟩ :=
+    NecessaryGeometry.TerminalTransfer.canonical_feasible ⟨hk1,hk2⟩ w hw r hr hp'
+  exact ⟨m,k,hm1,hm2,hk1,hk2,hmk,v,hv,u,hu,hf⟩
+
+/-- Consume the actual archive exclusions, without performing the
+search in Lean. The only surviving profile has thirteen walls and
+eight core disks. The list of seven surviving words is input data,
+not a hypothesis that there are no other feasible classes. -/
+theorem packing_surviving_word (b : ℝ) (c : Fin 21 → Plane)
+    (hb : 2 < b) (hB : b ≤ (Table.B:ℝ))
+    (hp : IsPacking (1+b) c)
+    (h14 : LowerBound 14 (1+(3312:ℝ)/1000))
+    (survivors : List (List ℕ))
+    (hex : ∀ m k : ℕ, 8 ≤ m → m ≤ 13 → 8 ≤ k → k ≤ 13 → m+k = 21 →
+      ∀ w ∈ Composition.canonicalWords k m,
+        (m ≠ 13 ∨ w ∉ survivors) → NecessaryGeometry.PhysicalExclusion k w) :
+    ∃ w ∈ survivors, w ∈ Composition.canonicalWords 8 13 ∧
+      ∃ r : Fin 8 → ℝ, (∀ i, 0 ≤ r i ∧ r i ≤ (Table.q:ℝ)) ∧
+        NecessaryGeometry.PhysicalWordFeasible w r := by
+  obtain ⟨m,k,hm1,hm2,hk1,hk2,hmk,w,hw,r,hr,hp'⟩ :=
+    packing_canonical_word b c hb hB hp h14
+  have hm : m = 13 := by
+    by_contra h
+    exact hex m k hm1 hm2 hk1 hk2 hmk w hw (Or.inl h) r hr hp'
+  have hmem : w ∈ survivors := by
+    by_contra h
+    exact hex m k hm1 hm2 hk1 hk2 hmk w hw (Or.inr h) r hr hp'
+  have hk : k = 8 := by omega
+  subst m
+  subst k
+  exact ⟨w,hmem,hw,r,hr,hp'⟩
+
+#print axioms packing_canonical_word
+#print axioms packing_surviving_word
+
 #print axioms packing_word
 
 #print axioms packing_layers
