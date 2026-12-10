@@ -137,4 +137,134 @@ theorem lower13_of_boxes
 #print axioms lower13_of_boxes
 
 
+
+/-- Binary masks for all smaller dimensions, not just fourteen. -/
+def prefixWalls (n m : ℕ) : Finset (Fin n) :=
+  Finset.univ.filter fun i => m.testBit i.val
+
+def prefixRotate {n : ℕ} (a i : Fin n) (rev : Bool) : Fin n :=
+  ⟨(if rev then a.val+n-i.val else a.val+i.val)%n,
+    Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩
+
+theorem prefixWalls_surjective (n : ℕ) :
+    ∀ s : Finset (Fin n), ∃ m < 2^n, prefixWalls n m = s := by
+  let f : Fin (2^n) → Finset (Fin n) := fun m => prefixWalls n m.val
+  have hi : Function.Injective f := by
+    intro a b h
+    apply Fin.ext
+    apply Nat.eq_of_testBit_eq
+    intro i
+    by_cases hi : i < n
+    · let j : Fin n := ⟨i,hi⟩
+      have hh : j ∈ f a ↔ j ∈ f b := by rw [h]
+      have hmem (z : Fin (2^n)) : j ∈ f z ↔ z.val.testBit i = true := by
+        change j ∈ Finset.univ.filter (fun k : Fin n => z.val.testBit k.val = true) ↔ _
+        constructor
+        · intro hz
+          exact (Finset.mem_filter.mp hz).2
+        · intro hz
+          exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,hz⟩
+      have hbit := (hmem a).symm.trans (hh.trans (hmem b))
+      cases ha : a.val.testBit i <;> cases hb : b.val.testBit i <;> simp_all
+    · have hp : (2:ℕ)^n ≤ 2^i := Nat.pow_le_pow_right (by decide) (by omega)
+      rw [Nat.testBit_lt_two_pow (lt_of_lt_of_le a.isLt hp),
+          Nat.testBit_lt_two_pow (lt_of_lt_of_le b.isLt hp)]
+  have hs : Function.Surjective f := by
+    by_contra hn
+    have hh := Fintype.card_lt_of_injective_not_surjective f hi hn
+    simp [Fintype.card_finset] at hh
+  intro s
+  obtain ⟨m,hm⟩ := hs s
+  exact ⟨m.val,m.isLt,hm⟩
+
+abbrev PrefixMaskWitness (n : ℕ) := ℕ × Fin n × Bool
+
+def prefixMaskRowOK (n lo hi : ℕ) (manifest : List ℕ) (m : ℕ)
+    (w : PrefixMaskWitness n) : Prop :=
+  (lo ≤ (prefixWalls n m).card ∧ (prefixWalls n m).card ≤ hi) →
+    w.1 ∈ manifest ∧ ∀ i : Fin n, w.1.testBit i.val =
+      m.testBit (prefixRotate w.2.1 i w.2.2).val
+
+instance (n lo hi : ℕ) (manifest : List ℕ) (m : ℕ) (w : PrefixMaskWitness n) :
+    Decidable (prefixMaskRowOK n lo hi manifest m w) := by
+  unfold prefixMaskRowOK
+  infer_instance
+
+def prefixMaskBlockOK (n lo hi : ℕ) (manifest : List ℕ) (base : ℕ)
+    (ws : Array (PrefixMaskWitness n)) : Prop :=
+  ∀ i : Fin ws.size, prefixMaskRowOK n lo hi manifest (base+i.val) ws[i]
+
+instance (n lo hi : ℕ) (manifest : List ℕ) (base : ℕ) (ws : Array (PrefixMaskWitness n)) :
+    Decidable (prefixMaskBlockOK n lo hi manifest base ws) := by
+  unfold prefixMaskBlockOK
+  infer_instance
+
+def PrefixMaskCoverage (n lo hi : ℕ) (manifest : List ℕ) (m : ℕ) : Prop :=
+  lo ≤ (prefixWalls n m).card → (prefixWalls n m).card ≤ hi →
+  ∃ (k : ℕ) (a : Fin n) (rev : Bool), k ∈ manifest ∧
+    ∀ i : Fin n, (i ∈ prefixWalls n k ↔ prefixRotate a i rev ∈ prefixWalls n m)
+
+theorem prefixMaskBlock_sound (n lo hi : ℕ) (manifest : List ℕ) (base : ℕ)
+    (ws : Array (PrefixMaskWitness n)) (h : prefixMaskBlockOK n lo hi manifest base ws)
+    (m : ℕ) (hlo : base ≤ m) (hhi : m < base+ws.size) :
+    PrefixMaskCoverage n lo hi manifest m := by
+  intro hmin hmax
+  let i : Fin ws.size := ⟨m-base,by omega⟩
+  have hh := h i
+  have he : base+i.val = m := by dsimp [i]; omega
+  rw [he] at hh
+  obtain ⟨hk,hbits⟩ := hh ⟨hmin,hmax⟩
+  refine ⟨ws[i].1,ws[i].2.1,ws[i].2.2,hk,?_⟩
+  intro j
+  simp only [prefixWalls,Finset.mem_filter,Finset.mem_univ,true_and]
+  change ws[i].1.testBit j.val = true ↔
+    m.testBit (prefixRotate ws[i].2.1 j ws[i].2.2).val = true
+  rw [hbits j]
+
+/-- The complete finite-mask certificate implies exclusion of every
+physical layer assignment, uniformly in the integer radial grid. -/
+theorem prefix_exclusions {n lo hi : ℕ} (D B Q : ℤ) (manifest : List ℕ)
+    (hrot : ∀ (a : Fin n) (rev : Bool),
+      Function.Injective (prefixRotate a · rev) ∧
+      ∀ anchor : Fin n, anchor.val = 0 →
+        CirclePacking21.NecessaryGeometry.TerminalTransfer.wordWinding
+          (prefixRotate a · rev) anchor rev)
+    (hn : 0 < n)
+    (hcover : ∀ m < 2^n, PrefixMaskCoverage n lo hi manifest m)
+    (hex : ∀ k ∈ manifest, ¬ HasPoint (Feasible D) (smallRoot B Q (prefixWalls n k))) :
+    ∀ s : Finset (Fin n), lo ≤ s.card → s.card ≤ hi →
+      ¬ HasPoint (Feasible D) (smallRoot B Q s) := by
+  intro s hmin hmax hp
+  obtain ⟨m,hm,rfl⟩ := prefixWalls_surjective n s
+  obtain ⟨k,a,rev,hk,hmem⟩ := hcover m hm hmin hmax
+  apply hex k hk
+  obtain ⟨x,hx,t,ha,hs⟩ := hp
+  let e : Fin n → Fin n := fun i => prefixRotate a i rev
+  let z : Fin n := ⟨0,hn⟩
+  have he := (hrot a rev).1
+  have hw := (hrot a rev).2 z rfl
+  refine ⟨fun i => x (e i),?_,
+    CirclePacking21.NecessaryGeometry.TerminalTransfer.wordAngles t e z rev,?_,?_⟩
+  · intro i
+    have hh := hx (e i)
+    change ((if e i ∈ prefixWalls n m then B else 0 : ℤ):ℝ) ≤ x (e i) ∧
+      x (e i) ≤ ((if e i ∈ prefixWalls n m then B else Q : ℤ):ℝ) at hh
+    simpa only [smallRoot,hmem i,e] using hh
+  · intro i j hij
+    rw [CirclePacking21.NecessaryGeometry.TerminalTransfer.wordAngles_arc t e z rev hw]
+    cases rev
+    · exact ha _ _ (fun h => hij (he h))
+    · exact ha _ _ (fun h => hij (he h.symm))
+  · intro i j hij
+    rw [CirclePacking21.NecessaryGeometry.TerminalTransfer.wordAngles_arc t e z rev hw]
+    cases rev
+    · exact hs _ _ (fun h => hij (he h))
+    · simp only [if_true]
+      rw [sqDist_symm]
+      exact hs _ _ (fun h => hij (he h.symm))
+
+#print axioms prefixWalls_surjective
+#print axioms prefixMaskBlock_sound
+#print axioms prefix_exclusions
+
 end CirclePacking21.SmallReplay
