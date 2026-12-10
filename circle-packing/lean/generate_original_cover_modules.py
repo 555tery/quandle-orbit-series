@@ -64,8 +64,9 @@ def main():
     p.add_argument('root',type=Path);p.add_argument('trace',type=Path);p.add_argument('out',type=Path)
     p.add_argument('--events',type=int,default=64)
     p.add_argument('--limit',type=int,default=0,help='number of segments; zero means complete trace')
+    p.add_argument('--group',type=int,default=8,help='adjacent proof segments per compiled Lean module')
     args=p.parse_args()
-    assert args.events>0 and args.limit>=0
+    assert args.events>0 and args.limit>=0 and args.group>0
     data=json.loads(args.trace.read_text());assert data['cover'] and data.get('original_cover')
     n=len(data['c']);N=data['grid'];assert n==8 and N==1024
     out=args.out;out.mkdir(parents=True,exist_ok=False)
@@ -95,6 +96,34 @@ def main():
     if complete:
         assert not stack
         assert [[l,u] for l,u in terms]==data['terminals']
+    # Importing Mathlib afresh for each 64-event segment is unnecessary.
+    # Keep separate decide proofs, but compile adjacent segments together.
+    # Each group's root still exposes precisely its first and last stack.
+    groups=[];order=[]
+    for offset in range(0,len(names),args.group):
+        parts=names[offset:offset+args.group]
+        if len(parts)==1:
+            groups.append(parts[0]);order.append(parts[0]);continue
+        files=parts[:];active=parts[:];lev=0;g=offset//args.group
+        while len(active)>1:
+            nxt=[]
+            for i in range(0,len(active),2):
+                if i+1==len(active):
+                    nxt.append(active[i]);continue
+                name=f'CoverGroup{g:06d}' if len(active)==2 else f'CoverInside{g:06d}_{lev:03d}_{i//2:06d}'
+                merge(out,name,active[i],active[i+1],n,N)
+                files.append(name);nxt.append(name)
+            active=nxt;lev+=1
+        top=active[0]
+        bodies=[]
+        for name in files:
+            f=out/(name+'.lean')
+            bodies.append('\n'.join(line for line in f.read_text().splitlines() if not line.startswith('import ')))
+        (out/(top+'.lean')).write_text('import CirclePacking21NecessaryGeometry\nimport CirclePacking21ReplayRules\nimport CirclePacking21CoarseTable\n'+'\n\n'.join(bodies)+'\n')
+        for name in files:
+            if name!=top:(out/(name+'.lean')).unlink()
+        groups.append(top);order.append(top)
+    names=groups
     level=0
     while len(names)>1:
         nxt=[]
@@ -135,7 +164,7 @@ end CirclePacking21.CompleteCover
         (out/(name+'.lean')).write_text(src);order.append(name)
     (out/'build-order.txt').write_text('\n'.join(order)+'\n')
     (out/'summary.json').write_text(json.dumps(dict(complete=complete,segments_generated=min(total,args.limit or total),segments_total=total,
-        terminals=len(terms),top=top),indent=2)+'\n')
+        terminals=len(terms),group_size=args.group,top=top),indent=2)+'\n')
     print('generated',len(order),'modules, complete trace:',complete,'terminal boxes:',len(terms),flush=True)
 if __name__=='__main__':
     main()
