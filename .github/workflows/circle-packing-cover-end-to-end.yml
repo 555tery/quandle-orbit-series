@@ -6,6 +6,10 @@ on:
         description: Events per kernel proof module
         default: '64'
         required: true
+      start:
+        description: First segment index or terminal (0 required for complete coverage)
+        default: '0'
+        required: true
       group:
         description: Independent decide segments per Lean module
         default: '8'
@@ -30,6 +34,7 @@ jobs:
         working-directory: circle-packing/lean
     env:
       EVENTS: ${{ inputs.events || '64' }}
+      START: ${{ github.event_name == 'push' && 'terminal' || inputs.start || '0' }}
       GROUP: ${{ inputs.group || '8' }}
       LIMIT: ${{ github.event_name == 'push' && '16' || inputs.limit || '0' }}
     steps:
@@ -47,7 +52,7 @@ jobs:
           python export_pruning_pilot.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/cover.json" --batch upper_cover/terminal_boxes.npz --table upper_cover/bounds_fine.npz --row "$row" --mode 0 --max-nodes 3000000 --max-prefix 8 --cover --original-cover
       - name: Generate contiguous certificate modules and balanced joins
         run: |
-          python generate_original_cover_modules.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/cover.json" "$RUNNER_TEMP/modules" --events "$EVENTS" --limit "$LIMIT" --group "$GROUP"
+          python generate_original_cover_modules.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/cover.json" "$RUNNER_TEMP/modules" --events "$EVENTS" --limit "$LIMIT" --group "$GROUP" --start "$START"
           cat "$RUNNER_TEMP/modules/summary.json"
       - name: Install elan
         run: |
