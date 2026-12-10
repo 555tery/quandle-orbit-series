@@ -1,0 +1,41 @@
+name: N10-N13 prefix bounds
+on:
+  push:
+    branches: [circle-packing-lean-n21]
+    paths:
+      - '.github/workflows/circle-packing-small-prefix.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [10,11,12,13]
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python generate_small_prefix.py ${{ matrix.n }} "$RUNNER_TEMP/modules"
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21SmallPrefix
+      - name: Kernel verification
+        run: lake env python check_cover_modules.py "$RUNNER_TEMP/modules" --jobs 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prefix-${{ matrix.n }}-proof
+          path: ${{ runner.temp }}/modules
+          retention-days: 90
