@@ -1,5 +1,6 @@
 import CirclePacking21Replay
 import CirclePacking21Trace
+import CirclePacking21Composition
 
 /-! Concrete rule dispatch for the archived integer-grid search. A
 certificate names the discarded region and its reason, never a success
@@ -32,6 +33,7 @@ def cyclicCount (c : List ℕ) (i j : ℕ) : ℕ :=
 original search formula, independently of the supplied matrix. -/
 def profileOK {n : ℕ} (c : List ℕ) (p : Params n) : Prop :=
   c.length = n ∧ c.sum = p.m ∧ n+p.m = 21 ∧
+  CirclePacking21.Composition.canonicalWord c = true ∧
   8 ≤ p.m ∧ p.m ≤ 13 ∧
   ∀ i j : Fin n, p.C i j = cyclicCount c i.val j.val
 
