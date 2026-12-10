@@ -41,19 +41,26 @@ def main():
         # Rebuild even if stale output was left by a failed invocation.
         (root/(name+'.olean')).unlink(missing_ok=True)
     keys={}
+    legacy_keys={}
+    # The first successful registry build used this exact checker.
+    # The later changes only add progress logging and cache migration.
+    legacy_checker='c855ee1ac78a5b68847d303e1de55a891531d2c3ea5d14c91a806ba31c0dccd9'
     def digest(path):
         with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
-    def module_key(name):
-        if name not in keys:
-            material={'environment':a.environment_key,'checker':digest(Path(__file__)),
+    def module_key(name,memo,checker):
+        if name not in memo:
+            material={'environment':a.environment_key,'checker':checker,
                 'name':name,'source':digest(root/(name+'.lean')),
-                'imports':{d:module_key(d) for d in sorted(deps[name])}}
-            keys[name]=hashlib.sha256(json.dumps(material,sort_keys=True).encode()).hexdigest()
-        return keys[name]
+                'imports':{d:module_key(d,memo,checker) for d in sorted(deps[name])}}
+            memo[name]=hashlib.sha256(json.dumps(material,sort_keys=True).encode()).hexdigest()
+        return memo[name]
     if a.registry:
         # Precompute keys in dependency order; source hashes transitively
         # cover all generated modules. Cache is only a build optimization.
-        for name in names:module_key(name)
+        current_checker=digest(Path(__file__))
+        for name in names:
+            module_key(name,keys,current_checker)
+            module_key(name,legacy_keys,legacy_checker)
     env=dict(os.environ)
     env['LEAN_PATH']=str(root)+os.pathsep+env.get('LEAN_PATH','')
     forbidden=re.compile(r'\b(?:sorryAx|ofReduceBool|native_decide)\b')
@@ -71,22 +78,36 @@ def main():
         olean=root/(name+'.olean')
         key=keys.get(name)
         entry=a.registry/key if a.registry else None
-        if entry and entry.is_dir():
-            try:
-                record=json.loads((entry/'record.json').read_text())
-                assert record['key']==key and record['module']==name
-                assert record['source_sha256']==digest(root/(name+'.lean'))
-                assert record['olean_sha256']==digest(entry/'module.olean')
-                assert record['log_sha256']==digest(entry/'module.log')
-                audits=audit((entry/'module.log').read_text(),name)
-                assert audits==record['audits']
-                shutil.copy2(entry/'module.olean',olean)
-                shutil.copy2(entry/'module.log',log)
-                print('Reused',name,key,flush=True)
-                return {'module':name,'seconds':round(time.monotonic()-start,3),'audits':audits,'reused':True,'key':key}
-            except (OSError,ValueError,KeyError,AssertionError,RuntimeError) as exc:
-                print('Discard invalid cache entry',name,str(exc),flush=True)
-                shutil.rmtree(entry)
+        def publish(audits):
+            if not entry or entry.exists():return
+            tmp=Path(tempfile.mkdtemp(prefix=key+'.',dir=a.registry))
+            shutil.copy2(olean,tmp/'module.olean');shutil.copy2(log,tmp/'module.log')
+            record={'key':key,'module':name,'source_sha256':digest(root/(name+'.lean')),
+                'olean_sha256':digest(tmp/'module.olean'),'log_sha256':digest(tmp/'module.log'),
+                'audits':audits}
+            (tmp/'record.json').write_text(json.dumps(record,sort_keys=True)+'\n')
+            try:tmp.rename(entry)
+            except FileExistsError:shutil.rmtree(tmp)
+        if entry:
+            candidates=[entry,a.registry/legacy_keys[name]]
+            for candidate in candidates:
+                if not candidate.is_dir():continue
+                try:
+                    record=json.loads((candidate/'record.json').read_text())
+                    assert record['key']==candidate.name and record['module']==name
+                    assert record['source_sha256']==digest(root/(name+'.lean'))
+                    assert record['olean_sha256']==digest(candidate/'module.olean')
+                    assert record['log_sha256']==digest(candidate/'module.log')
+                    audits=audit((candidate/'module.log').read_text(),name)
+                    assert audits==record['audits']
+                    shutil.copy2(candidate/'module.olean',olean)
+                    shutil.copy2(candidate/'module.log',log)
+                    publish(audits)
+                    print('Reused',name,key,'from',candidate.name,flush=True)
+                    return {'module':name,'seconds':round(time.monotonic()-start,3),'audits':audits,'reused':True,'key':key}
+                except (OSError,ValueError,KeyError,AssertionError,RuntimeError) as exc:
+                    print('Discard invalid cache entry',name,str(exc),flush=True)
+                    shutil.rmtree(candidate)
         with log.open('w') as f:
             r=subprocess.run(['/usr/bin/time','-f','kernel check wall=%e sec maxrss=%M KiB',
                 'lean','--root='+str(root),'-o',str(root/(name+'.olean')),
@@ -98,17 +119,7 @@ def main():
             if 'kernel check wall=' in line or 'depends on axioms:' in line:
                 print(name,line,flush=True)
         assert (root/(name+'.olean')).is_file()
-        if entry:
-            # Only a successful Lean process with the axiom audit can
-            # publish a record. Rename the complete entry atomically.
-            tmp=Path(tempfile.mkdtemp(prefix=key+'.',dir=a.registry))
-            shutil.copy2(olean,tmp/'module.olean');shutil.copy2(log,tmp/'module.log')
-            record={'key':key,'module':name,'source_sha256':digest(root/(name+'.lean')),
-                'olean_sha256':digest(tmp/'module.olean'),'log_sha256':digest(tmp/'module.log'),
-                'audits':audits}
-            (tmp/'record.json').write_text(json.dumps(record,sort_keys=True)+'\n')
-            try:tmp.rename(entry)
-            except FileExistsError:shutil.rmtree(tmp)
+        publish(audits)
         return {'module':name,'seconds':round(time.monotonic()-start,3),'audits':audits,'reused':False,'key':key}
     pending=set(names);finished=set();running={};results=[]
     started=time.monotonic()
