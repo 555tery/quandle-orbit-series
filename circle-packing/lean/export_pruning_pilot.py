@@ -17,6 +17,7 @@ p.add_argument('--table',default='bounds.npz')
 p.add_argument('--mode',type=int,choices=(0,1,2),default=1)
 p.add_argument('--max-nodes',type=int,default=100000)
 p.add_argument('--max-prefix',type=int,default=14)
+p.add_argument('--cover',action='store_true',help='retain only terminal boxes with a certified origin; never count them as exclusions')
 opt=p.parse_args()
 root=opt.root;z=np.load(root/opt.table);H=list(map(int,z['H']));D=[list(map(int,r)) for r in z['D']];A=int(z['alpha']);P=int(z['pair_min']);M=list(map(int,z['moment']));T=628318531;N=len(H)-1
 oldQ=F('4.2523174750')-4/F('4.2523174750')
@@ -72,7 +73,7 @@ def half_bad(i,a,b,l,u,par,lim):
   if b+u[j]<P:return ['triangle',i,j]
   if min(D[a][l[j]],D[a][u[j]],D[b][l[j]],D[b][u[j]])>upper[i][j]:return ['halfpair',i,j,*par]
  return None
-E=[];stats=Counter();cap=N
+E=[];stats=Counter();terminals=[];cap=N
 while cap>0 and 2*H[cap-1]+(m-1)*A>T:cap-=1
 # The last decrement checked H[cap]; reject the entire closed high half.
 # This records the archived initial cap as a checked transition.
@@ -124,7 +125,10 @@ def search(l,u):
      b=half_bad(i,mid,u[i],l,u,par,lim);assert b
     E.append(['shaveHi',i,mid,b]);u[i]=mid;change=True;stats['shaves']+=1
   if not change:break
- i=max(range(k),key=lambda i:u[i]-l[i]);assert u[i]-l[i]>1,'unresolved terminal'
+ i=max(range(k),key=lambda i:u[i]-l[i])
+ if u[i]-l[i]<=1:
+  assert opt.cover and any(a==b==0 for a,b in zip(l,u)), 'unresolved terminal'
+  E.append(['terminal']);stats['terminal']+=1;return
  mid=(l[i]+u[i])//2;E.append(['split',i,mid]);v=u[:];v[i]=mid;w=l[:];w[i]=mid
  search(l[:],v);search(w,u[:])
 search([0]*k,[cap]*k)
@@ -154,6 +158,9 @@ def reject(l,u,r):
 def verify(l,u):
  e=next(it);kind,*args=e;counts[kind]+=1
  if kind=='reject':assert reject(l,u,args[0]),(l,u,e);counts['reason_'+args[0][0]]+=1;return
+ if kind=='terminal':
+  assert opt.cover and any(a==b==0 for a,b in zip(l,u)) and max(b-a for a,b in zip(l,u))<=1
+  terminals.append([l[:],u[:]]);return
  if kind=='split':i,mid=args;v=u[:];v[i]=mid;w=l[:];w[i]=mid;verify(l[:],v);verify(w,u[:]);return
  if kind=='tighten':i,cut,j=args;assert i!=j and cut<=P-1-u[j];l[i]=cut
  elif kind=='origin':i=args[0];assert all(l[j]>=P for j in range(k) if i!=j);l[i]=u[i]=0
@@ -162,6 +169,6 @@ def verify(l,u):
  else:raise ValueError(e)
  verify(l,u)
 verify([0]*k,[N]*k);assert next(it,None) is None
-out={'c':c,'table':opt.table,'batch':opt.batch,'row':opt.row,'mode':opt.mode,'cap':cap,'grid':N,'scale':10**8,'alpha':A,'tau':T,'pair_min':P,'moment':M,'rad_grid':R,'trace':E,'counts':dict(counts),'stats':dict(stats)}
+out={'c':c,'table':opt.table,'batch':opt.batch,'row':opt.row,'mode':opt.mode,'cap':cap,'grid':N,'scale':10**8,'alpha':A,'tau':T,'pair_min':P,'moment':M,'rad_grid':R,'trace':E,'cover':opt.cover,'terminals':terminals,'counts':dict(counts),'stats':dict(stats)}
 p=opt.output;p.write_text(json.dumps(out,separators=(',',':'))+'\n')
 print('archived',batch['results'][opt.row].tolist(),'replay',dict(stats),'events',len(E),'counts',dict(counts),'sha256',hashlib.sha256(p.read_bytes()).hexdigest())
