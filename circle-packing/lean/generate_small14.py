@@ -143,16 +143,17 @@ def main():
     # A finite manifest equality, rather than a reported count, will
     # connect the complete set of checked modules to canonical14.
     out=['import '+name for name in names]
+    batch=f'Small14Batch_{a.start:05d}'
     out += ['open CirclePacking21.Global CirclePacking21.Replay CirclePacking21.SmallReplay',
-            'namespace Small14Batch',
+            f'namespace {batch}',
             'def masks : List ℕ := ['+','.join(map(str,selected))+']',
             'theorem excluded (m : ℕ) (hm : m ∈ masks) : ¬ HasPoint (Feasible 1000) (root14 (walls14 m)) := by',
             '  simp only [masks,List.mem_cons,List.not_mem_nil,or_false] at hm',
             '  rcases hm with '+' | '.join(['rfl']*len(names))]
     out += ['  · exact '+name+'.excluded' for name in names]
     if selected==masks:out += ['theorem complete : masks = canonical14 := by decide +kernel']
-    out += ['#print axioms excluded','end Small14Batch']
-    (a.out/'Small14Batch.lean').write_text('\n'.join(out)+'\n');names.append('Small14Batch')
+    out += ['#print axioms excluded',f'end {batch}']
+    (a.out/(batch+'.lean')).write_text('\n'.join(out)+'\n');names.append(batch)
     (a.out/'build-order.txt').write_text('\n'.join(names)+'\n')
     (a.out/'summary.json').write_text(json.dumps({'classes':len(selected),'events':sum(x['events'] for x in stats),'rows':stats},indent=2))
     print('classes',len(selected),'events',sum(x['events'] for x in stats))
