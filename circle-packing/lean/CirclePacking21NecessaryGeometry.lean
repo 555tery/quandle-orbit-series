@@ -255,6 +255,8 @@ transfer without relying on the reported number of unique boxes. -/
 
 namespace TerminalTransfer
 
+open CirclePacking21.Global
+
 def scaleFactor : ℤ := 33554432
 
 def projectedBox (b : Box 8) (e : Fin 7 → Fin 8) : Box 7 :=
@@ -335,11 +337,13 @@ theorem links_sound (p : Params 8) (roots : List (Box 7))
     cases ls with
     | nil => simp [linksOK] at h
     | cons l ls =>
-      simp only [linksOK,Bool.and_eq_true,decide_eq_true_eq] at h
+      have hh : decide (linkOK p roots a l) = true ∧
+          linksOK p roots as ls = true := by
+        simpa only [linksOK,Bool.and_eq_true] using h
       simp only [List.mem_cons] at hb
       rcases hb with rfl|hb
-      · exact ⟨l,h.1⟩
-      · exact ih ls h.2 hb
+      · exact ⟨l,of_decide_eq_true hh.1⟩
+      · exact ih ls hh.2 hb
 
 #print axioms projected_radius
 #print axioms link_sound
