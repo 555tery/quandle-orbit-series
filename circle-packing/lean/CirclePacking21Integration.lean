@@ -462,8 +462,8 @@ def fullLinkOK (e : (Fin 8 ⊕ Fin 13) ≃ Fin (8+13))
     (f : Fin 20 → Fin 21) : Prop :=
   Function.Injective f ∧ fullWinding f rev ∧
     ∀ i, match RadialAngular.coreAt i with
-      | some j => e.symm (f i) = Sum.inl (core j)
-      | none => ∃ w : Fin 13, e.symm (f i) = Sum.inr w
+      | some j => f i = e (Sum.inl (core j))
+      | none => ∃ w : Fin 13, f i = e (Sum.inr w)
 
 instance (e : (Fin 8 ⊕ Fin 13) ≃ Fin (8+13))
     (core : Fin 7 → Fin 8) (rev : Bool) (f : Fin 20 → Fin 21) :
@@ -545,6 +545,99 @@ theorem actual_terminal_transfer (p : Params 8) (roots : List (Box 7))
 #print axioms fullAngles_arc
 #print axioms fullLink_witness
 #print axioms actual_terminal_transfer
+
+
+/-- The canonical rank of a core/wall label in a word of length eight
+and sum thirteen. Modulo 21 is harmless for the checked words. -/
+def wordRank (c : List ℕ) (a : Fin 8 ⊕ Fin 13) : Fin 21 :=
+  ⟨(Sum.elim (fun i : Fin 8 => coreAt c i.val)
+    (fun j : Fin 13 => (wallPositions c).getD j.val 0) a) % 21, Nat.mod_lt _ (by decide)⟩
+
+def wordRankOK (c : List ℕ) : Prop :=
+  Function.Bijective (wordRank c)
+
+instance (c : List ℕ) : Decidable (wordRankOK c) := by
+  unfold wordRankOK Function.Bijective Function.Injective Function.Surjective
+  infer_instance
+
+noncomputable def wordEquiv (c : List ℕ) (h : wordRankOK c) :
+    (Fin 8 ⊕ Fin 13) ≃ Fin (8+13) :=
+  Equiv.ofBijective (wordRank c) h
+
+/-- Walk once from the first retained core (canonical position 17).
+Skip the deleted origin and use the orientation encoded in the link. -/
+def fullMap (c : List ℕ) (zero : Fin 8) (core : Fin 7 → Fin 8)
+    (rev : Bool) (i : Fin 20) : Fin 21 :=
+  let start := (wordRank c (Sum.inl (core 0))).val
+  let z := (wordRank c (Sum.inl zero)).val
+  let walk := ((List.range 21).map (fun k =>
+    (if rev then start+21-k else start+k)%21)).filter (fun k => k != z)
+  ⟨(walk.getD ((i.val+20-17)%20) 0)%21,Nat.mod_lt _ (by decide)⟩
+
+/-- This predicate has only forward evaluations of wordRank, so
+ordinary kernel decide can check it without evaluating a chosen inverse. -/
+def wordFullLinkOK (c : List ℕ) (zero : Fin 8) (core : Fin 7 → Fin 8)
+    (rev : Bool) : Prop :=
+  let f := fullMap c zero core rev
+  Function.Injective f ∧ fullWinding f rev ∧
+    ∀ i, match RadialAngular.coreAt i with
+      | some j => f i = wordRank c (Sum.inl (core j))
+      | none => ∃ w : Fin 13, f i = wordRank c (Sum.inr w)
+
+instance (c : List ℕ) (zero : Fin 8) (core : Fin 7 → Fin 8) (rev : Bool) :
+    Decidable (wordFullLinkOK c zero core rev) := by
+  unfold wordFullLinkOK Function.Injective
+  infer_instance
+
+theorem wordFullLink_sound (c : List ℕ) (h : wordRankOK c)
+    (zero : Fin 8) (core : Fin 7 → Fin 8) (rev : Bool)
+    (hf : wordFullLinkOK c zero core rev) :
+    fullLinkOK (wordEquiv c h) core rev (fullMap c zero core rev) := by
+  exact hf
+
+/-- Only the actual linked terminal need be used; retain list membership
+in the original links_sound theorem to reuse the separately checked
+finite layout of that link. -/
+theorem linked_mem (p : Params 8) (roots : List (Box 7))
+    (bs : List (Box 8)) (ls : List (TerminalTransfer.Link roots))
+    (h : TerminalTransfer.linksOK p roots bs ls = true) (d : Box 8) (hd : d ∈ bs) :
+    ∃ l ∈ ls, TerminalTransfer.linkOK p roots d l := by
+  induction bs generalizing ls with
+  | nil => simp at hd
+  | cons a as ih =>
+    cases ls with
+    | nil => simp [TerminalTransfer.linksOK] at h
+    | cons l ls =>
+      have hh : decide (TerminalTransfer.linkOK p roots a l) = true ∧
+          TerminalTransfer.linksOK p roots as ls = true := by
+        simpa only [TerminalTransfer.linksOK,Bool.and_eq_true] using h
+      rcases List.mem_cons.mp hd with rfl | hd
+      · exact ⟨l,by simp,of_decide_eq_true hh.1⟩
+      · obtain ⟨v,hv,hlink⟩ := ih ls hh.2 hd
+        exact ⟨v,by simp [hv],hlink⟩
+
+def wordLinksOK (c : List ℕ) {roots : List (Box 7)}
+    (ls : List (TerminalTransfer.Link roots)) : Bool :=
+  ls.all fun l => decide (wordFullLinkOK c l.zero l.core l.reversed)
+
+theorem word_terminal_coverage (c : List ℕ) (hword : wordRankOK c)
+    (p : Params 8) (roots : List (Box 7))
+    (bs : List (Box 8)) (ls : List (TerminalTransfer.Link roots))
+    (hlinks : TerminalTransfer.linksOK p roots bs ls = true)
+    (hfull : wordLinksOK c ls = true)
+    (d : Box 8) (hd : d ∈ bs) (x : Fin 8 → ℝ) (hx : InBox d x)
+    (b : ℝ) (hw : Witness 1024 b (wordEquiv c hword) x) :
+    ∃ y : Fin 7 → ℝ, FineWitness b y ∧ ∃ q ∈ roots, InBox q y := by
+  obtain ⟨l,hl,hcert⟩ := linked_mem p roots bs ls hlinks d hd
+  have hf : wordFullLinkOK c l.zero l.core l.reversed :=
+    of_decide_eq_true (List.all_eq_true.mp hfull l hl)
+  obtain ⟨y,hy,hw'⟩ := actual_terminal_transfer p roots d l x b
+    (wordEquiv c hword) (fullMap c l.zero l.core l.reversed)
+    hcert (wordFullLink_sound c hword l.zero l.core l.reversed hf) hx hw
+  exact ⟨y,hw',roots.get l.target,List.get_mem _ _,hy⟩
+
+#print axioms wordFullLink_sound
+#print axioms word_terminal_coverage
 
 end ActualReplay
 
