@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/circle-packing-original-cover.yml'
       - 'circle-packing/lean/export_pruning_pilot.py'
+      - 'circle-packing/lean/generate_pruning_pilot.py'
+      - 'circle-packing/lean/CirclePacking21Replay.lean'
+      - 'circle-packing/lean/CirclePacking21ReplayRules.lean'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,8 +29,25 @@ jobs:
           unzip -q "$RUNNER_TEMP/n21.zip" -d "$RUNNER_TEMP"
           row=$(python -c 'import numpy as np,sys; z=np.load(sys.argv[1]); print(min(range(len(z["compositions"])),key=lambda i:len(z["boxes_"+str(i)])))' "$RUNNER_TEMP/n21_phase/upper_cover/terminal_boxes.npz")
           python export_pruning_pilot.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/cover.json" --batch upper_cover/terminal_boxes.npz --table upper_cover/bounds_fine.npz --row "$row" --mode 0 --max-nodes 3000000 --max-prefix 8 --cover --original-cover
+      - name: Generate a real terminal-bearing stream chunk
+        working-directory: circle-packing/lean
+        run: |
+          python generate_pruning_pilot.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/cover.json" "$RUNNER_TEMP/CoverSmoke.lean" --stream-nodes 64 --cover-smoke
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify terminal-bearing chunk
+        working-directory: circle-packing/lean
+        run: |
+          lake update
+          lake exe cache get
+          lake build CirclePacking21NecessaryGeometry
+          lake env lean "$RUNNER_TEMP/CoverSmoke.lean"
       - uses: actions/upload-artifact@v4
         if: success()
         with:
           name: original-cover-trace
-          path: ${{ runner.temp }}/cover.json
+          path: |
+            ${{ runner.temp }}/cover.json
+            ${{ runner.temp }}/CoverSmoke.lean
