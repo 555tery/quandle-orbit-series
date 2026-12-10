@@ -880,6 +880,113 @@ theorem core_rank_from_gaps {k L : ℕ} (hk : 0 < k)
 
 #print axioms core_rank_from_gaps
 
+
+/-- A bijection of all physical ranks transports a packing into the
+archived word convention. It is enough to identify the core labels:
+the complement consists exactly of the thirteen walls. -/
+theorem witness_of_rank_map (b : ℝ) (c : List ℕ)
+    (hc : wordRankOK c) (N : ℕ) (hN : 0 < N)
+    (r : Fin 8 → ℝ) (a t : Fin 21 → ℝ)
+    (co : Fin 8 → Fin 21) (wa : Fin 13 → Fin 21)
+    (he : Function.Surjective (Sum.elim co wa))
+    (hr : ∀ i, a (co i) = r i ∧ 0 ≤ r i ∧ r i ≤ b)
+    (hw : ∀ j, a (wa j) = b)
+    (hm : Monotone t) (ht : ∀ i, -Real.pi < t i ∧ t i ≤ Real.pi)
+    (hs : ∀ i j, i ≠ j → 4 ≤ sqDist (a i) (a j) (Real.cos (t j-t i)))
+    (g : Fin 21 → Fin 21) (hg : Function.Injective g)
+    (rev : Bool) (hwind : TerminalTransfer.wordWinding g 0 rev)
+    (perm : Fin 8 → Fin 8) (hp : Function.Surjective perm)
+    (hcore : ∀ i, g (wordRank c (Sum.inl i)) = co (perm i)) :
+    Witness N b (wordEquiv c hc) (gridPoint N (fun i => r (perm i))) := by
+  let e := wordEquiv c hc
+  let v := TerminalTransfer.wordAngles t g 0 rev
+  have ha (i j : Fin 21) :
+      0 ≤ PruningGeometry.rarc t i j ∧ PruningGeometry.rarc t i j ≤ 2*Real.pi := by
+    by_cases hij : j < i
+    · have hh := hm hij.le
+      have hi := (ht i).2
+      have hj := (ht j).1
+      simp only [PruningGeometry.rarc,hij,if_true]
+      constructor <;> linarith
+    · have hh := hm (le_of_not_gt hij)
+      have hi := (ht i).1
+      have hj := (ht j).2
+      simp only [PruningGeometry.rarc,hij,if_false,add_zero]
+      constructor <;> linarith
+  have hv (i j : Fin 21) :
+      0 ≤ PruningGeometry.rarc v i j ∧ PruningGeometry.rarc v i j ≤ 2*Real.pi := by
+    rw [TerminalTransfer.wordAngles_arc t g 0 rev hwind i j]
+    cases rev
+    · exact ha (g i) (g j)
+    · exact ha (g j) (g i)
+  have hcos (i j : Fin 21) : Real.cos (v j-v i) = Real.cos (t (g j)-t (g i)) := by
+    rw [← cos_arc v i j,TerminalTransfer.wordAngles_arc t g 0 rev hwind i j]
+    cases rev
+    · exact cos_arc t (g i) (g j)
+    · simp only [if_true]
+      rw [cos_arc,show t (g i)-t (g j) = -(t (g j)-t (g i)) by ring,Real.cos_neg]
+  have hra (j : Fin 8 ⊕ Fin 13) :
+      radius N b (gridPoint N (fun i => r (perm i))) j = a (g (e j)) := by
+    cases j with
+    | inl i =>
+      change CoarseTable.rad N (gridPoint N (fun i => r (perm i)) i) =
+        a (g (wordRank c (Sum.inl i)))
+      rw [gridPoint_radius N hN,hcore]
+      exact (hr (perm i)).1.symm
+    | inr j =>
+      change b = a (g (e (Sum.inr j)))
+      obtain ⟨q,hq⟩ := he (g (e (Sum.inr j)))
+      cases q with
+      | inl i =>
+        obtain ⟨i',hi'⟩ := hp i
+        have hh : g (e (Sum.inl i')) = g (e (Sum.inr j)) := by
+          change g (wordRank c (Sum.inl i')) = _
+          rw [hcore,hi']
+          exact hq
+        have hh' := e.injective (hg hh)
+        cases hh'
+      | inr w =>
+        change wa w = _ at hq
+        rw [← hq,hw]
+  refine ⟨?_,fun i => v (e i),?_,?_,?_⟩
+  · intro i
+    rw [gridPoint_radius N hN]
+    exact (hr (perm i)).2
+  · intro i j hij
+    have hh := (hv (e i) (e j)).1
+    simp [PruningGeometry.rarc,not_lt_of_ge hij] at hh
+    linarith
+  · intro i j
+    have hh := (hv (e i) (e j)).2
+    by_cases hij : e j < e i
+    · simp [PruningGeometry.rarc,hij] at hh
+      linarith [Real.pi_pos]
+    · simpa [PruningGeometry.rarc,hij] using hh
+  · intro i j hij
+    rw [hra,hra,hcos]
+    exact hs _ _ (fun hh => hij (e.injective (hg hh)))
+
+/-- Distinct sorted core and wall ranks exhaust Fin 21 by cardinality.
+No geometric or numerical search is involved. -/
+theorem layer_rank_surjective (co : Fin 8 → Fin 21) (wa : Fin 13 → Fin 21)
+    (hc : StrictMono co) (hw : StrictMono wa)
+    (hdis : ∀ i j, co i ≠ wa j) : Function.Surjective (Sum.elim co wa) := by
+  have hi : Function.Injective (Sum.elim co wa) := by
+    intro i j h
+    cases i with
+    | inl i =>
+      cases j with
+      | inl j => exact congrArg Sum.inl (hc.injective h)
+      | inr j => exact False.elim (hdis i j h)
+    | inr i =>
+      cases j with
+      | inl j => exact False.elim (hdis j i h.symm)
+      | inr j => exact congrArg Sum.inr (hw.injective h)
+  exact Finite.surjective_of_injective_of_card_le hi (by simp)
+
+#print axioms witness_of_rank_map
+#print axioms layer_rank_surjective
+
 end ActualReplay
 
 /-- The precise radius-preserving output required of the global replay.
