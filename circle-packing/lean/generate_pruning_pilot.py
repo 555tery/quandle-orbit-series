@@ -108,10 +108,14 @@ def generate(root,trace,out):
             path=paths[b][a];witness(W,b,path,a,V[b][a])
             return f'(.halfWall {box(pl,pu)} {a} {b} {str(x==a).lower()} {pathstr(path)})'
         raise ValueError(r)
-    it=iter(data['trace'])
+    it=iter(data['trace']); terminal_boxes=[]
     def tree(l,u):
         kind,*args=next(it)
         if kind=='reject':return '(.reject '+fmt_rule(l,u,args[0])+')'
+        if kind=='terminal':
+            assert data.get('cover',False) and any(a==b==0 for a,b in zip(l,u))
+            terminal_boxes.append([l[:],u[:]])
+            return '.terminal'
         if kind=='split':
             i,mid=args;v=u[:];v[i]=mid;w=l[:];w[i]=mid
             return f'(.split {i} {mid} '+tree(l[:],v)+' '+tree(w,u[:])+')'
@@ -131,6 +135,7 @@ def generate(root,trace,out):
         else:raise ValueError(kind)
         return f'(.{kind} {i} {cut} {rule} '+tree(l,u)+')'
     tr=tree([0]*n,[N]*n);assert next(it,None) is None
+    assert terminal_boxes==data.get('terminals',[])
     # Sparse numerical table: all queried entries are kept, others are
     # conservatively zero. Geometric certification of entries is separate.
     arr=lambda a:'#['+','.join(map(str,a))+']'
@@ -191,6 +196,22 @@ theorem excluded (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P) :
 #print axioms excluded
 end CirclePacking21.PruningPilot
 """
+    if data.get('cover',False):
+        start=source.index('theorem checked :')
+        end=source.index('#print axioms hs_valid',start)
+        source=source[:start]+f"""theorem checked : CirclePacking21.Replay.verify (check params) (originOK params)
+    originTerminal (tightenOK params) tree root = true := by decide
+def terminalBoxes : List (Box {n}) := CirclePacking21.Replay.frontier tree root
+theorem terminal_count : terminalBoxes.length = {len(terminal_boxes)} := by decide
+theorem covered (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P)
+    (hp : CirclePacking21.Replay.HasPoint P root) :
+    ∃ d ∈ terminalBoxes, ∃ x, InBox d x ∧ P x ∧
+      (∃ i : Fin {n}, x i = 0) :=
+  origin_cover params P h tree root checked hp
+#print axioms terminal_count
+#print axioms covered
+"""+source[end:]
+        source=source.replace('#print axioms excluded','')
     if geometric:
         proof = f"""open LeapsInBounds LeapsInBounds.CircleInCircle
 theorem lower_one_any (k : ℕ) (hk : 0 < k) : LowerBound k 1 := by
@@ -225,6 +246,15 @@ theorem necessary_geometry : Necessary params (CirclePacking21.NecessaryGeometry
   excluded _ necessary_geometry
 #print axioms necessary_geometry
 #print axioms geometric_exclusion
+"""
+        if data.get('cover',False):
+            proof=proof[:proof.index('theorem geometric_exclusion :')]+f"""theorem geometric_cover
+    (hp : CirclePacking21.Replay.HasPoint (CirclePacking21.NecessaryGeometry.Feasible {N} params) root) :
+    ∃ d ∈ terminalBoxes, ∃ x, InBox d x ∧ CirclePacking21.NecessaryGeometry.Feasible {N} params x ∧
+      (∃ i : Fin {n}, x i = 0) :=
+  covered _ necessary_geometry hp
+#print axioms necessary_geometry
+#print axioms geometric_cover
 """
         source=source.replace("end CirclePacking21.PruningPilot",proof+"end CirclePacking21.PruningPilot")
     out.write_text(source)
