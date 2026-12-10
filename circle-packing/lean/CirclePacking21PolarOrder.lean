@@ -1,5 +1,6 @@
 import CirclePacking21LayerProjection
 import CirclePacking21GeneralChains
+import CirclePacking21LayerCounts
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Data.Fin.Tuple.Sort
 
@@ -185,6 +186,54 @@ noncomputable def unroll {L : ℕ} (hL : 0 < L) (r t : Fin L → ℝ)
     apply Fin.ext
     simp
   sep := ext_sep hL r t hs
+
+
+/-- The original layer transformation followed by the abstract physical
+partition yields one of the six profiles, with every non-wall center
+listed exactly once. The only smaller-packing hypothesis is explicit. -/
+theorem packing_layers (b : ℝ) (c : Fin 21 → Plane)
+    (hb : 2 < b) (hB : b ≤ (Table.B:ℝ))
+    (hp : IsPacking (1+b) c)
+    (h14 : LowerBound 14 (1+(3312:ℝ)/1000)) :
+    ∃ p : GeneralChains.Order 21, ∃ m k : ℕ,
+      8 ≤ m ∧ m ≤ 13 ∧ 8 ≤ k ∧ k ≤ 13 ∧ m+k = 21 ∧
+      ∃ wall : Fin m → ℕ, ∃ core : Fin k → ℕ,
+        (∀ i, wall i < 21) ∧ StrictMono wall ∧
+        (∀ i, p.radius (wall i) = (Table.B:ℝ)) ∧
+        (∀ i, core i < 21) ∧ StrictMono core ∧
+        (∀ i, 0 ≤ p.radius (core i) ∧ p.radius (core i) ≤ (Table.q:ℝ)) ∧
+        (∀ a : ℕ, a < 21 → (∀ j, core j ≠ a) → p.radius a = (Table.B:ℝ)) := by
+  obtain ⟨e,r,t,u,he,hm,ht,hu,hq,hsep⟩ := sorted_lifted b c hb hB hp
+  let p := unroll (by decide : 0 < 21) u t hm ht hsep
+  have hfirst (i : Fin 21) : p.radius i.val = u i := by
+    exact extRadius_first (by decide) u i.val i.isLt
+  have hcore (i : Fin 21) (hi : u i ≠ (Table.B:ℝ)) :
+      0 ≤ u i ∧ u i ≤ (Table.q:ℝ) := by
+    have h := hq i
+    split at h
+    · exact False.elim (hi h)
+    · exact ⟨(hu i).1,h.2.le⟩
+  obtain ⟨s,hs,wall,hwl,hws,hw,core,hcl,hcs,hcn,hall⟩ :=
+    LayerCounts.select_layers p
+  have hwall := LayerCounts.wall_card p s (fun i hi => (hs i).mp hi)
+  have hcores : (sᶜ : Finset (Fin 21)).card ≤ 13 := by
+    apply LayerCounts.core_card u t _ _ hsep h14
+    intro i hi
+    apply hcore i
+    intro hh
+    exact (Finset.mem_compl.mp hi) ((hs i).mpr ((hfirst i).trans hh))
+  obtain ⟨hm1,hm2,hk1,hk2,hmk⟩ := LayerCounts.profiles s hwall hcores
+  refine ⟨p,s.card,(sᶜ : Finset (Fin 21)).card,hm1,hm2,hk1,hk2,hmk,
+    wall,core,hwl,hws,hw,hcl,hcs,?_,hall⟩
+  intro i
+  let j : Fin 21 := ⟨core i,hcl i⟩
+  have hj : p.radius (core i) = u j := hfirst j
+  rw [hj]
+  apply hcore j
+  intro hh
+  exact hcn i (hj.trans hh)
+
+#print axioms packing_layers
 
 #print axioms point_asComplex
 #print axioms sorted_polar
