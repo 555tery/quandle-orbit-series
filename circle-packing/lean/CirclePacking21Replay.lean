@@ -264,23 +264,26 @@ theorem step_sound {n : ℕ} {R : Type}
       by_cases hr : reject b r = true
       · simp [step,hr] at h
         subst cs
-        rcases hd with rfl | hd
-        · exact False.elim (hreject b r hr hp)
+        rcases hd with he | hd
+        · subst d
+          exact False.elim (hreject b r hr hp)
         · exact Or.inr ⟨d,hd,hp⟩
       · simp [step,hr] at h
     | terminal =>
       by_cases ht : terminalOK b = true
       · simp [step,ht] at h
         subst cs
-        rcases hd with rfl | hd
-        · exact Or.inl (hterminal b ht hp)
+        rcases hd with he | hd
+        · subst d
+          exact Or.inl (hterminal b ht hp)
         · exact Or.inr ⟨d,hd,hp⟩
       · simp [step,ht] at h
     | split i c =>
       simp [step] at h
       subst cs
-      rcases hd with rfl | hd
-      · obtain ⟨x,hx,hp⟩ := hp
+      rcases hd with he | hd
+      · subst d
+        obtain ⟨x,hx,hp⟩ := hp
         rcases le_total (x i) (c:ℝ) with hl | hu
         · exact Or.inr ⟨leftBox b i c,by simp,x,leftBox_cover b x i c hx hl,hp⟩
         · exact Or.inr ⟨rightBox b i c,by simp,x,rightBox_cover b x i c hx hu,hp⟩
@@ -289,8 +292,9 @@ theorem step_sound {n : ℕ} {R : Type}
       by_cases hr : reject (leftBox b i c) r = true
       · simp [step,hr] at h
         subst cs
-        rcases hd with rfl | hd
-        · obtain ⟨x,hx,hp⟩ := hp
+        rcases hd with he | hd
+        · subst d
+          obtain ⟨x,hx,hp⟩ := hp
           have hz := shave_lower P b i c
             (fun y hy hpy => hreject _ r hr ⟨y,hy,hpy⟩) x hx hp
           exact Or.inr ⟨rightBox b i c,by simp,x,hz,hp⟩
@@ -300,8 +304,9 @@ theorem step_sound {n : ℕ} {R : Type}
       by_cases hr : reject (rightBox b i c) r = true
       · simp [step,hr] at h
         subst cs
-        rcases hd with rfl | hd
-        · obtain ⟨x,hx,hp⟩ := hp
+        rcases hd with he | hd
+        · subst d
+          obtain ⟨x,hx,hp⟩ := hp
           have hz := shave_upper P b i c
             (fun y hy hpy => hreject _ r hr ⟨y,hy,hpy⟩) x hx hp
           exact Or.inr ⟨leftBox b i c,by simp,x,hz,hp⟩
@@ -311,16 +316,18 @@ theorem step_sound {n : ℕ} {R : Type}
       by_cases ho : originOK b i = true
       · simp [step,ho] at h
         subst cs
-        rcases hd with rfl | hd
-        · exact Or.inr ⟨zeroBox b i,by simp,horigin b i ho hp⟩
+        rcases hd with he | hd
+        · subst d
+          exact Or.inr ⟨zeroBox b i,by simp,horigin b i ho hp⟩
         · exact Or.inr ⟨d,by simp [hd],hp⟩
       · simp [step,ho] at h
     | tighten i c r =>
       by_cases ht : tightenOK b i c r = true
       · simp [step,ht] at h
         subst cs
-        rcases hd with rfl | hd
-        · exact Or.inr ⟨rightBox b i c,by simp,htighten b i c r ht hp⟩
+        rcases hd with he | hd
+        · subst d
+          exact Or.inr ⟨rightBox b i c,by simp,htighten b i c r ht hp⟩
         · exact Or.inr ⟨d,by simp [hd],hp⟩
       · simp [step,ht] at h
 
