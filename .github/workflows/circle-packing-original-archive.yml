@@ -1,0 +1,46 @@
+name: N21 inspect original certificate archive
+on:
+  push:
+    branches: [circle-packing-lean-n21]
+    paths:
+      - '.github/workflows/circle-packing-original-archive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy
+      - name: Inspect pinned original archive without repeating search
+        run: |
+          curl -fL --retry 2 -o "$RUNNER_TEMP/n21.zip" https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip
+          echo '30a545595e13c09f9565f4e122ae95cafa2c0888af27759901f5adfaa6aee290  '"$RUNNER_TEMP/n21.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/n21.zip" -d "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/n21_phase"
+          python - <<'PY'
+          from pathlib import Path
+          import numpy as np
+          import zipfile
+          for p in sorted(Path('.').rglob('*')):
+              if p.is_file():
+                  print(str(p), p.stat().st_size)
+                  if p.suffix == '.npz':
+                      with zipfile.ZipFile(p) as z:
+                          print('NPZ keys', z.namelist())
+          for p in (Path('solve.py'), Path('propagate_layers.py'),
+                    Path('replay_global_exact.py'), Path('upper_cover/replay_cover.py')):
+              if p.exists():
+                  print('BEGIN ORIGINAL SOURCE',p)
+                  for i,line in enumerate(p.read_text().splitlines(),1):
+                      print(f'{i:05d} {line}')
+                  print('END ORIGINAL SOURCE',p)
+          PY
+      - name: Original saved bookkeeping audit
+        run: |
+          cd "$RUNNER_TEMP/n21_phase"
+          python audit_global.py
