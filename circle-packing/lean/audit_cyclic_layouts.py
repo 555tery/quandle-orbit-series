@@ -134,18 +134,19 @@ def emit_certified_shard(root,out,m,a,b):
         print('replay class',w,'candidate',batch,row,result,'preferred mode',preferred,flush=True)
         modes=list(dict.fromkeys([preferred,0,1,2]))
         success=False
+        budget=max(100000,4*result[0])
         for mode in modes:
             trace.unlink(missing_ok=True)
             run=subprocess.run([sys.executable,str(exporter),str(root),str(trace),
                 '--batch',batch,'--row',str(row),'--mode',str(mode),
-                '--max-nodes','100000','--max-prefix','9'])
+                '--max-nodes',str(budget),'--max-prefix','9'])
             if run.returncode==0 and trace.is_file():
                 success=True
                 break
         assert success, ('no replay certificate',w,candidates)
         data=json.loads(trace.read_text())
         assert tuple(data['c'])==w and data['grid']==256 and not data.get('cover',False)
-        generate(root,trace,out/(name+'.lean'),namespace=name)
+        generate(root,trace,out/(name+'.lean'),namespace=name,chunk_nodes=256)
         mods.append(name)
     tag=f'CertifiedM{m}A{a}B{b}'
     lines=[f'import {name}' for name in mods]
