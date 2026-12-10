@@ -379,6 +379,25 @@ theorem chunk_exclusion {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop)
     (fun d hd hP => chunkTerminal_sound P closed hclosed d hd hP)
     (tighten_sound p P N) tr b hc hp
 
+
+/-- An empty pending stack after replay of the supplied events is
+a formal exclusion. This is an arithmetic verifier, not a solver. -/
+theorem stream_exclusion {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop)
+    (N : Necessary p P) (es : List (Replay.Event n (Rule n))) (b : Box n)
+    (hc : Replay.runEvents (check p) (originOK p) (fun _ => false)
+      (tightenOK p) es [b] = some []) :
+    ¬ HasPoint P b := by
+  intro hp
+  have h := Replay.runEvents_sound P False (check p) (originOK p)
+    (fun _ => false) (tightenOK p) (check_sound p P N)
+    (origin_sound p P N) (by intro d hd; simp at hd)
+    (tighten_sound p P N) es [b] [] hc ⟨b,by simp,hp⟩
+  rcases h with h | ⟨d,hd,_⟩
+  · exact h
+  · simp at hd
+
+#print axioms stream_exclusion
+
 #print axioms chunk_exclusion
 
 #print axioms originTerminal_sound
