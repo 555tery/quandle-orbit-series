@@ -8,6 +8,7 @@ only a complete trace with an empty final stack yields root coverage.
 import argparse
 import json
 from pathlib import Path
+import numpy as np
 from generate_pruning_pilot import generate
 
 def update(stack,event):
@@ -29,6 +30,88 @@ def update(stack,event):
     else:
         raise ValueError(event)
     return None
+
+
+def box(lo,hi):
+    v=lambda a:'!['+','.join(map(str,a))+']'
+    return '⟨'+v(lo)+','+v(hi)+'⟩'
+
+def write_roots(root,out):
+    raw=np.load(root/'upper_cover'/'unique_core_boxes.npy',allow_pickle=False)
+    assert raw.shape==(976,2,7)
+    roots=raw.tolist()
+    factor=2**25
+    literal='['+','.join(box([factor*i for i in lo],[factor*i for i in hi]) for lo,hi in roots)+']'
+    src=f"""import CirclePacking21NecessaryGeometry
+open CirclePacking21.Global
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace CirclePacking21.OriginalCoverRoots
+def roots : List (Box 7) := {literal}
+theorem roots_count : roots.length = 976 := by decide
+def Localized : Prop :=
+  ∃ y : Fin 7 → ℝ, CirclePacking21.Polar.Feasible y ∧ ∃ b ∈ roots, InBox b y
+end CirclePacking21.OriginalCoverRoots
+"""
+    (out/'CoverRoots.lean').write_text(src)
+    return roots
+
+def make_linker(c,roots):
+    k=len(c);assert k==8
+    C=[[sum(c[(i+t)%k] for t in range((j-i)%k)) for j in range(k)] for i in range(k)]
+    word=[1,2,2,2,2,2,2]
+    expected=[[sum(word[(i+t)%7] for t in range((j-i)%7)) for j in range(7)] for i in range(7)]
+    maps=[]
+    for zero in range(8):
+        keep=[i for i in range(8) if i!=zero]
+        for rev in (False,True):
+            order=keep[::-1] if rev else keep
+            for shift in range(7):
+                e=order[shift:]+order[:shift]
+                if all((C[e[j]][e[i]] if rev else C[e[i]][e[j]])==expected[i][j]
+                       for i in range(7) for j in range(7)):
+                    maps.append((zero,e,rev))
+    index={tuple(lo+hi):j for j,(lo,hi) in enumerate(roots)}
+    def link(lo,hi):
+        for zero,e,rev in maps:
+            if lo[zero]!=0 or hi[zero]!=0:continue
+            a=[lo[i] for i in e];b=[hi[i] for i in e]
+            j=index.get(tuple(a+b))
+            if j is None:
+                j=next((t for t,(u,v) in enumerate(roots)
+                        if all(u[i]<=a[i]<=b[i]<=v[i] for i in range(7))),None)
+            if j is not None:
+                return '⟨'+str(zero)+',!['+','.join(map(str,e))+'],'+str(rev).lower()+',⟨'+str(j)+',by decide +kernel⟩⟩'
+        raise ValueError(('missing archived radial root',lo,hi))
+    return link
+
+def add_fine_segment(out,name,accepted,link):
+    f=out/(name+'.lean')
+    links='['+','.join(link(lo,hi) for lo,hi in reversed(accepted))+']'
+    src=f"""import CoverRoots
+"""+f.read_text()
+    src+=f"""
+namespace CirclePacking21.{name}
+open CirclePacking21.Global CirclePacking21.NecessaryGeometry
+open CirclePacking21.NecessaryGeometry.TerminalTransfer
+open CirclePacking21.OriginalCoverRoots
+def radialLinks : List (Link roots) := {links}
+theorem radialLinks_checked : linksOK params roots streamTerminals0 radialLinks = true := by decide +kernel
+theorem checked_fine_segment
+    (hp : ∃ d ∈ streamStack0, CirclePacking21.Replay.HasPoint (WordFeasible 1024 gapWord) d) :
+    (∃ d ∈ streamStack1, CirclePacking21.Replay.HasPoint (WordFeasible 1024 gapWord) d) ∨ Localized := by
+  rcases checked_word_segment hp with hn | ht
+  · exact Or.inl hn
+  · obtain ⟨d,hd,x,hx,hp',_⟩ := ht
+    obtain ⟨l,hl⟩ := links_sound params roots streamTerminals0 radialLinks radialLinks_checked d hd
+    have hf := (word_feasible_iff 1024 gapWord params profile_checked x).mp hp'
+    have hb := (link_sound params roots d l x hl hx).2.1
+    exact Or.inr ⟨projectedPoint x l.core,projected_feasible params roots d l x hl hf,
+      roots.get l.target,List.get_mem _ _,hb⟩
+#print axioms checked_fine_segment
+end CirclePacking21.{name}
+"""
+    f.write_text(src)
 
 def merge(out,name,a,b,n,N):
     # The two child checkpoint definitions must be definitionally equal;
@@ -55,6 +138,14 @@ theorem checked_word_segment
   · obtain ⟨d,hd,x,hx,hp',hz⟩ := ht
     exact Or.inr ⟨d,List.mem_append_left _ hd,x,hx,hp',hz⟩
 #print axioms checked_word_segment
+open CirclePacking21.OriginalCoverRoots
+theorem checked_fine_segment
+    (hp : ∃ d ∈ streamStack0, CirclePacking21.Replay.HasPoint (WordFeasible {N} gapWord) d) :
+    (∃ d ∈ streamStack1, CirclePacking21.Replay.HasPoint (WordFeasible {N} gapWord) d) ∨ Localized := by
+  rcases CirclePacking21.{a}.checked_fine_segment hp with hn | hf
+  · exact CirclePacking21.{b}.checked_fine_segment hn
+  · exact Or.inr hf
+#print axioms checked_fine_segment
 end CirclePacking21.{name}
 """
     (out/(name+'.lean')).write_text(text)
@@ -70,6 +161,7 @@ def main():
     data=json.loads(args.trace.read_text());assert data['cover'] and data.get('original_cover')
     n=len(data['c']);N=data['grid'];assert n==8 and N==1024
     out=args.out;out.mkdir(parents=True,exist_ok=False)
+    roots=write_roots(args.root,out);link=make_linker(data['c'],roots)
     stack=[([0]*n,[N]*n)];terms=[];names=[];order=[]
     events=data['trace'];total=(len(events)+args.events-1)//args.events
     meta={k:v for k,v in data.items() if k not in ('trace','terminals')}
@@ -89,6 +181,7 @@ def main():
         generate(args.root,tmp,out/(name+'.lean'),namespace=name,
                  stream_nodes=args.events,cover_smoke=True,cover_chunk=0)
         assert 'theorem checked_word_segment' in (out/(name+'.lean')).read_text(), 'missing geometric proof'
+        add_fine_segment(out,name,accepted,link)
         names.append(name);order.append(name)
         print('generated part',j+1,'of',total,'events',len(segment),'terminals',len(accepted),flush=True)
     tmp.unlink()
@@ -99,7 +192,7 @@ def main():
     # Importing Mathlib afresh for each 64-event segment is unnecessary.
     # Keep separate decide proofs, but compile adjacent segments together.
     # Each group's root still exposes precisely its first and last stack.
-    groups=[];order=[]
+    groups=[];order=['CoverRoots']
     for offset in range(0,len(names),args.group):
         parts=names[offset:offset+args.group]
         if len(parts)==1:
@@ -119,7 +212,7 @@ def main():
         for name in files:
             f=out/(name+'.lean')
             bodies.append('\n'.join(line for line in f.read_text().splitlines() if not line.startswith('import ')))
-        (out/(top+'.lean')).write_text('import CirclePacking21NecessaryGeometry\nimport CirclePacking21ReplayRules\nimport CirclePacking21CoarseTable\n'+'\n\n'.join(bodies)+'\n')
+        (out/(top+'.lean')).write_text('import CoverRoots\nimport CirclePacking21NecessaryGeometry\nimport CirclePacking21ReplayRules\nimport CirclePacking21CoarseTable\n'+'\n\n'.join(bodies)+'\n')
         for name in files:
             if name!=top:(out/(name+'.lean')).unlink()
         groups.append(top);order.append(top)
@@ -159,6 +252,23 @@ theorem root_coverage (r : Fin {n} → ℝ)
     simp at hd
   · exact ht
 #print axioms root_coverage
+theorem fine_root_coverage (r : Fin {n} → ℝ)
+    (hr : ∀ i, 0 ≤ r i ∧ r i ≤ (CirclePacking21.Table.q:ℝ))
+    (hp : PhysicalWordFeasible gapWord r) :
+    CirclePacking21.OriginalCoverRoots.Localized := by
+  have hroot : CirclePacking21.Replay.HasPoint (WordFeasible {N} gapWord)
+      (initialBox {n} {N}) :=
+    ⟨gridPoint {N} r,gridPoint_in {N} (by decide) r hr,
+      (word_grid_iff {N} (by decide) gapWord r).mpr hp⟩
+  have hinit : streamStack0 = [initialBox {n} {N}] := by decide +kernel
+  have hfinal : streamStack1 = [] := by decide +kernel
+  have h : ∃ d ∈ streamStack0, CirclePacking21.Replay.HasPoint (WordFeasible {N} gapWord) d :=
+    ⟨initialBox {n} {N},by rw [hinit];simp,hroot⟩
+  rcases checked_fine_segment h with ⟨d,hd,_⟩ | ht
+  · rw [hfinal] at hd
+    simp at hd
+  · exact ht
+#print axioms fine_root_coverage
 end CirclePacking21.CompleteCover
 """
         (out/(name+'.lean')).write_text(src);order.append(name)
