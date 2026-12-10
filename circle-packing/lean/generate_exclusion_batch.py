@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Replay a bounded, deterministic batch of archived excluded N21 words.
+
+The archive counters are used for scheduling only. Every exported word
+must close by explicit replay, and every Lean exclusion is a proof term.
+Large prefix cuts depend on the independent LargePrefixBounds theorem.
+"""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+import numpy as np
+from audit_cyclic_layouts import words,canonical
+from generate_pruning_pilot import generate
+
+SURVIVORS={
+(0,1,2,2,2,2,2,2),(0,2,1,2,2,2,2,2),(0,2,2,1,2,2,2,2),
+(0,2,2,2,1,2,2,2),(1,1,1,2,2,2,2,2),(1,1,2,1,2,2,2,2),(1,1,2,2,1,2,2,2)}
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('root',type=Path);p.add_argument('out',type=Path)
+    p.add_argument('--walls',type=int,required=True,choices=range(8,14))
+    p.add_argument('--start',type=int,default=0);p.add_argument('--limit',type=int,default=8)
+    p.add_argument('--budget',type=int,default=300000)
+    p.add_argument('--chunk',type=int,default=64)
+    a=p.parse_args();m=a.walls;n=21-m;root=a.root.resolve();out=a.out.resolve()
+    out.mkdir(parents=True,exist_ok=False)
+    expected=[w for w in words(n,m) if canonical(w) and not (m==13 and w in SURVIVORS)]
+    selected=expected[a.start:a.start+a.limit];assert selected
+    rows={w:[] for w in selected}
+    for f in sorted(root.glob('*.npz')):
+        with np.load(f,allow_pickle=False) as z:
+            if not {'compositions','results'}.issubset(z.files):continue
+            for j,row in enumerate(z['compositions']):
+                w=tuple(map(int,row))
+                if w in rows:rows[w].append((f.name,j,list(map(int,z['results'][j]))))
+    exporter=Path(__file__).with_name('export_pruning_pilot.py')
+    names=[];stats=[];failures=[]
+    for i,w in enumerate(selected,a.start):
+        name=f'ExcludeM{m}I{i:05d}'
+        trace=out/(name+'.json')
+        candidates=sorted(rows[w],key=lambda x:(x[2][2]!=0 or x[2][3]!=0,x[2][0],x[0]))
+        ok=False
+        for batch,row,result in candidates[:2]:
+            preferred=0 if batch.startswith(('search_','v3_')) else 1
+            parts=batch.removesuffix('.npz').split('_')
+            if batch.startswith('prop_') and len(parts)>4 and parts[4] in ('0','1','2'):preferred=int(parts[4])
+            for mode in dict.fromkeys([preferred,0,1,2]):
+                trace.unlink(missing_ok=True)
+                run=subprocess.run([sys.executable,str(exporter),str(root),str(trace),
+                    '--batch',batch,'--row',str(row),'--mode',str(mode),
+                    '--max-nodes',str(a.budget),'--max-prefix',str(n)])
+                if run.returncode==0 and trace.is_file():
+                    ok=True;break
+            if ok:break
+        if not ok:
+            failures.append({'index':i,'word':w,'archive_candidates':len(candidates)})
+            continue
+        d=json.loads(trace.read_text())
+        assert tuple(d['c'])==w and d['grid']==256 and not d.get('cover',False)
+        generate(root,trace,out/(name+'.lean'),namespace=name,stream_nodes=a.chunk,allow_large_prefix=True)
+        src=(out/(name+'.lean')).read_text()
+        assert 'theorem physical_word_exclusion' in src
+        needs_large='theorem physical_word_exclusion (hlarge' in src
+        names.append((name,needs_large));stats.append({'index':i,'word':w,'events':len(d['trace']),'large':needs_large})
+    (out/'summary.json').write_text(json.dumps({'walls':m,'start':a.start,'total':len(expected),
+        'selected':len(selected),'certificates':stats,'failures':failures},indent=2))
+    batch=f'ExclusionBatchM{m}I{a.start:05d}'
+    lines=['import CirclePacking21PrefixBridge']+['import '+name for name,_ in names]
+    lines+=['open CirclePacking21.Composition CirclePacking21.NecessaryGeometry CirclePacking21.PrefixBounds',
+        'set_option maxHeartbeats 0','set_option maxRecDepth 100000',f'namespace {batch}',
+        f'def cases (h : LargePrefixBounds) : List {{w // PhysicalExclusion {n} w}} := [']
+    lines += ['  ⟨CirclePacking21.'+name+'.gapWord, CirclePacking21.'+name+'.physical_word_exclusion'+(' h' if large else '')+'⟩'+(',' if j+1<len(names) else '') for j,(name,large) in enumerate(names)]
+    lines+= [']',f'theorem excluded (h : LargePrefixBounds) (w : List ℕ) (hw : w ∈ certifiedWords (PhysicalExclusion {n}) (cases h)) : PhysicalExclusion {n} w :=',
+             '  certifiedWords_sound (cases h) hw','#print axioms excluded',f'end {batch}']
+    (out/(batch+'.lean')).write_text('\n'.join(lines)+'\n')
+    (out/'build-order.txt').write_text('\n'.join([name for name,_ in names]+[batch])+'\n')
+    print('selected',len(selected),'certificates',len(names),'failures',len(failures),'events',sum(x['events'] for x in stats),flush=True)
+    # Preserve partial evidence, but never label an incomplete batch complete.
+    if failures:raise SystemExit(2)
+if __name__=='__main__':main()
