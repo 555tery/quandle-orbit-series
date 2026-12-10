@@ -6,7 +6,7 @@ from pathlib import Path
 from collections import Counter
 import numpy as np
 
-def generate(root,trace,out,namespace=None,chunk_nodes=0):
+def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0):
     data=json.loads(trace.read_text())
     z=np.load(root/data.get('table','bounds.npz'))
     H=list(map(int,z['H']));D=[list(map(int,row)) for row in z['D']]
@@ -148,9 +148,50 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0):
             idx=len(chunks);chunks.append((lo,hi,expr,deps))
             return '.terminal',1,[idx]
         return expr,size,deps
-    tr,sz,ds0=tree([0]*n,[N]*n);assert next(it,None) is None
-    if chunk_nodes:
-        chunks.append(([0]*n,[N]*n,tr,ds0))
+    stream_chunks=[]
+    if stream_nodes:
+        assert not chunk_nodes and not data.get('cover',False), 'stream exclusion only'
+        stack=[([0]*n,[N]*n)]
+        def snapshot():return [(lo[:],hi[:]) for lo,hi in stack]
+        initial=snapshot(); events=[]
+        for kind,*args in data['trace']:
+            assert stack, 'extra event after empty stack'
+            l,u=stack.pop()
+            if kind=='reject':
+                event='(.reject '+fmt_rule(l,u,args[0])+')'
+            elif kind=='split':
+                i,mid=args
+                v=u[:];v[i]=mid;w=l[:];w[i]=mid
+                stack.extend([(w,u[:]),(l[:],v)])
+                event=f'(.split {i} {mid})'
+            elif kind=='tighten':
+                i,cut,j=args;assert i!=j and cut<=P-1-u[j]
+                l[i]=cut;stack.append((l,u))
+                event=f'(.tighten {i} {cut} (.triangle {i} {j}))'
+            elif kind=='origin':
+                i=args[0];assert all(l[j]>=P for j in range(n) if i!=j)
+                l[i]=u[i]=0;stack.append((l,u))
+                event=f'(.origin {i})'
+            elif kind in ('shaveLo','shaveHi'):
+                i,cut,rule=args
+                if kind=='shaveLo':
+                    v=u[:];v[i]=cut;rr=fmt_rule(l,v,rule);l[i]=cut
+                else:
+                    v=l[:];v[i]=cut;rr=fmt_rule(v,u,rule);u[i]=cut
+                stack.append((l,u))
+                event=f'(.{kind} {i} {cut} {rr})'
+            else:raise ValueError(('invalid exclusion event',kind))
+            events.append(event)
+            if len(events)>=stream_nodes:
+                end=snapshot();stream_chunks.append((initial,events,end))
+                initial=end;events=[]
+        if events:stream_chunks.append((initial,events,snapshot()))
+        assert not stack and stream_chunks, 'incomplete exclusion stream'
+        tr='.terminal' # placeholder removed from emitted source below
+    else:
+        tr,sz,ds0=tree([0]*n,[N]*n);assert next(it,None) is None
+        if chunk_nodes:
+            chunks.append(([0]*n,[N]*n,tr,ds0))
     assert terminal_boxes==data.get('terminals',[])
     # Sparse numerical table: all queried entries are kept, others are
     # conservatively zero. Geometric certification of entries is separate.
@@ -212,6 +253,40 @@ theorem excluded (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P) :
 #print axioms excluded
 end CirclePacking21.PruningPilot
 """
+    if stream_nodes:
+        start=source.index('def tree :')
+        end=source.index('#print axioms hs_valid',start)
+        blocks=[]
+        def stack_text(st):return '['+','.join(box(l,u) for l,u in reversed(st))+']'
+        for idx,(before,events,after) in enumerate(stream_chunks):
+            blocks.append(f"""def streamStack{idx} : List (Box {n}) := {stack_text(before)}
+def streamEvents{idx} : List (CirclePacking21.Replay.Event {n} (Rule {n})) := [{','.join(events)}]
+""")
+        last=len(stream_chunks)
+        blocks.append(f'def streamStack{last} : List (Box {n}) := []\n')
+        for idx in range(last):
+            blocks.append(f"""theorem streamChecked{idx} : CirclePacking21.Replay.runEvents (check params)
+    (originOK params) (fun _ => false) (tightenOK params) streamEvents{idx}
+    streamStack{idx} = some streamStack{idx+1} := by decide
+""")
+        blocks.append(f"""theorem streamEmpty (P : (Fin {n} → ℝ) → Prop) :
+    ¬ ∃ d ∈ streamStack{last}, CirclePacking21.Replay.HasPoint P d := by simp [streamStack{last}]
+""")
+        for idx in reversed(range(last)):
+            nxt='streamEmpty P' if idx+1==last else f'streamExcluded{idx+1} P h'
+            blocks.append(f"""theorem streamExcluded{idx} (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P) :
+    ¬ ∃ d ∈ streamStack{idx}, CirclePacking21.Replay.HasPoint P d :=
+  stream_chunk_exclusion params P h streamEvents{idx} streamStack{idx}
+    streamStack{idx+1} streamChecked{idx} ({nxt})
+""")
+        blocks.append(f"""theorem excluded (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P) :
+    ¬ CirclePacking21.Replay.HasPoint P root := by
+  intro hp
+  exact streamExcluded0 P h ⟨root,by simp [root,streamStack0],hp⟩
+""")
+        source=source[:start]+'\n'.join(blocks)+source[end:]
+        source=source.replace('#print axioms checked','#print axioms streamChecked0')
+        print('linear replay chunks',last,'events per chunk',stream_nodes,flush=True)
     if chunk_nodes:
         start=source.index('def tree :')
         end=source.index('#print axioms hs_valid',start)
@@ -415,4 +490,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('root',type=Path);p.add_argument('trace',type=Path);p.add_argument('out',type=Path)
     p.add_argument('--chunk-nodes',type=int,default=0)
-    a=p.parse_args();generate(a.root,a.trace,a.out,chunk_nodes=a.chunk_nodes)
+    p.add_argument('--stream-nodes',type=int,default=0)
+    a=p.parse_args();generate(a.root,a.trace,a.out,chunk_nodes=a.chunk_nodes,stream_nodes=a.stream_nodes)
