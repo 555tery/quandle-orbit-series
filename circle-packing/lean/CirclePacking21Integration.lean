@@ -433,15 +433,15 @@ theorem fullAngles_zero (t : Fin 21 → ℝ) (f : Fin 20 → Fin 21)
 
 theorem fullAngles_arc (t : Fin 21 → ℝ) (f : Fin 20 → Fin 21)
     (rev : Bool) (h : fullWinding f rev) (i j : Fin 20) :
-    arc (fullAngles t f rev) i j =
-      if rev then rarc t (f j) (f i) else rarc t (f i) (f j) := by
+    AngularLocalization.arc (fullAngles t f rev) i j =
+      if rev then PruningGeometry.rarc t (f j) (f i) else PruningGeometry.rarc t (f i) (f j) := by
   have hw := h i j
   cases rev <;>
     by_cases hij : j < i <;>
     by_cases hab : f i < f j <;>
     by_cases hba : f j < f i <;>
     simp [hij,hab,hba] at hw <;>
-    simp [fullAngles,arc,rarc,hij,hab,hba] <;>
+    simp [fullAngles,AngularLocalization.arc,PruningGeometry.rarc,hij,hab,hba] <;>
     have hr := congrArg (fun z : ℤ => (z:ℝ)) hw <;>
     push_cast at hr <;>
     have hp := congrArg (fun z : ℝ => z*(2*Real.pi)) hr <;>
@@ -450,7 +450,7 @@ theorem fullAngles_arc (t : Fin 21 → ℝ) (f : Fin 20 → Fin 21)
 /-- Canonical fine-grid witness, retaining separation at b, not B. -/
 def FineWitness (b : ℝ) (y : Fin 7 → ℝ) : Prop :=
   ∃ t : Fin 20 → ℝ, t 0 = 0 ∧
-    (∀ i j, i ≠ j → 0 ≤ arc t i j) ∧
+    (∀ i j, i ≠ j → 0 ≤ AngularLocalization.arc t i j) ∧
     (∀ i j, i ≠ j → 4 ≤ sqDist (RadialAngular.actual y b i)
       (RadialAngular.actual y b j) (Real.cos (t j-t i)))
 
@@ -461,9 +461,8 @@ def fullLinkOK (e : (Fin 8 ⊕ Fin 13) ≃ Fin (8+13))
     (core : Fin 7 → Fin 8) (rev : Bool)
     (f : Fin 20 → Fin 21) : Prop :=
   Function.Injective f ∧ fullWinding f rev ∧
-    ∀ i, match RadialAngular.coreAt i with
-      | some j => f i = e (Sum.inl (core j))
-      | none => ∃ w : Fin 13, f i = e (Sum.inr w)
+    ∀ i, (∀ j : Fin 7, RadialAngular.coreAt i = some j → f i = e (Sum.inl (core j))) ∧
+      (RadialAngular.coreAt i = none → ∃ w : Fin 13, f i = e (Sum.inr w))
 
 instance (e : (Fin 8 ⊕ Fin 13) ≃ Fin (8+13))
     (core : Fin 7 → Fin 8) (rev : Bool) (f : Fin 20 → Fin 21) :
@@ -480,12 +479,11 @@ theorem fullLink_radius (b : ℝ) (x : Fin 8 → ℝ)
   have hi := h.2.2 i
   cases he : RadialAngular.coreAt i with
   | none =>
-    rw [he] at hi
-    obtain ⟨w,hw⟩ := hi
+    obtain ⟨w,hw⟩ := hi.2 he
     simp [RadialAngular.actual,he,hw,radius]
   | some j =>
-    rw [he] at hi
-    simp [RadialAngular.actual,he,hi,radius,TerminalTransfer.projected_radius]
+    have hj := hi.1 j he
+    simp [RadialAngular.actual,he,hj,radius,TerminalTransfer.projected_radius]
 
 /-- All twenty actual-radius pair inequalities survive deletion,
 rotation and reflection. The source angular order is explicit;
@@ -497,13 +495,13 @@ theorem fullLink_witness (b : ℝ) (x : Fin 8 → ℝ)
     FineWitness b (TerminalTransfer.projectedPoint x core) := by
   obtain ⟨_,t,hm,ht,hs⟩ := hw
   let u : Fin 21 → ℝ := fun i => t (e.symm i)
-  have ha (i j : Fin 21) : 0 ≤ rarc u i j := by
+  have ha (i j : Fin 21) : 0 ≤ PruningGeometry.rarc u i j := by
     by_cases hij : j < i
-    · simp only [rarc,hij,if_true]
+    · simp only [PruningGeometry.rarc,hij,if_true]
       have hh := ht (e.symm j) (e.symm i)
       dsimp [u]
       linarith
-    · simp only [rarc,hij,if_false,add_zero]
+    · simp only [PruningGeometry.rarc,hij,if_false,add_zero]
       apply sub_nonneg.mpr
       apply hm
       simpa using (le_of_not_gt hij)
@@ -511,7 +509,7 @@ theorem fullLink_witness (b : ℝ) (x : Fin 8 → ℝ)
       Real.cos (fullAngles u f rev j-fullAngles u f rev i) =
         Real.cos (u (f j)-u (f i)) := by
     rw [← cos_arc (fullAngles u f rev) i j]
-    change Real.cos (arc (fullAngles u f rev) i j) = _
+    change Real.cos (AngularLocalization.arc (fullAngles u f rev) i j) = _
     rw [fullAngles_arc u f rev h.2.1 i j]
     cases rev
     · exact cos_arc u (f i) (f j)
@@ -580,9 +578,8 @@ def wordFullLinkOK (c : List ℕ) (zero : Fin 8) (core : Fin 7 → Fin 8)
     (rev : Bool) : Prop :=
   let f := fullMap c zero core rev
   Function.Injective f ∧ fullWinding f rev ∧
-    ∀ i, match RadialAngular.coreAt i with
-      | some j => f i = wordRank c (Sum.inl (core j))
-      | none => ∃ w : Fin 13, f i = wordRank c (Sum.inr w)
+    ∀ i, (∀ j : Fin 7, RadialAngular.coreAt i = some j → f i = wordRank c (Sum.inl (core j))) ∧
+      (RadialAngular.coreAt i = none → ∃ w : Fin 13, f i = wordRank c (Sum.inr w))
 
 instance (c : List ℕ) (zero : Fin 8) (core : Fin 7 → Fin 8) (rev : Bool) :
     Decidable (wordFullLinkOK c zero core rev) := by
