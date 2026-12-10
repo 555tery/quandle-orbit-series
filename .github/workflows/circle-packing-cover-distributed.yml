@@ -1,0 +1,145 @@
+name: N21 distributed cover certification
+on:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Verify the entire smallest surviving class
+        type: boolean
+        default: false
+  push:
+    branches: [circle-packing-lean-n21]
+    paths:
+      - '.github/workflows/circle-packing-cover-distributed.yml'
+      - 'circle-packing/lean/assemble_cover_shards.py'
+permissions:
+  contents: read
+env:
+  ARCHIVE_URL: https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip
+  ARCHIVE_SHA: 30a545595e13c09f9565f4e122ae95cafa2c0888af27759901f5adfaa6aee290
+  FULL: ${{ inputs.full && '1' || '0' }}
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy numba mpmath
+      - name: Export pinned original trace
+        working-directory: circle-packing/lean
+        run: |
+          curl -fL --retry 2 -o "$RUNNER_TEMP/n21.zip" "$ARCHIVE_URL"
+          echo "$ARCHIVE_SHA  $RUNNER_TEMP/n21.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/n21.zip" -d "$RUNNER_TEMP"
+          row=$(python -c 'import numpy as np,sys; z=np.load(sys.argv[1]); print(min(range(len(z["compositions"])),key=lambda i:len(z["boxes_"+str(i)])))' "$RUNNER_TEMP/n21_phase/upper_cover/terminal_boxes.npz")
+          python export_pruning_pilot.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/cover.json" --batch upper_cover/terminal_boxes.npz --table upper_cover/bounds_fine.npz --row "$row" --mode 0 --max-nodes 3000000 --max-prefix 8 --cover --original-cover
+      - name: Plan consecutive shards
+        id: plan
+        run: |
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          d=json.loads((Path(os.environ['RUNNER_TEMP'])/'cover.json').read_text())
+          n=(len(d['trace'])+63)//64
+          size=512 if os.environ['FULL']=='1' else 8
+          limit=n if os.environ['FULL']=='1' else min(16,n)
+          shards=[dict(start=i,count=min(size,limit-i)) for i in range(0,limit,size)]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('matrix='+json.dumps({'include':shards},separators=(',',':')),file=f)
+          print('Segments',limit,'of',n,'shards',len(shards))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-trace
+          path: ${{ runner.temp }}/cover.json
+  shard:
+    needs: export
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: true
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.export.outputs.matrix) }}
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: original-trace
+          path: ${{ runner.temp }}
+      - name: Generate shard
+        run: |
+          curl -fL --retry 2 -o "$RUNNER_TEMP/n21.zip" "$ARCHIVE_URL"
+          echo "$ARCHIVE_SHA  $RUNNER_TEMP/n21.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/n21.zip" -d "$RUNNER_TEMP"
+          python generate_original_cover_modules.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/cover.json" "$RUNNER_TEMP/modules" --events 64 --start "${{ matrix.start }}" --limit "${{ matrix.count }}" --group 8
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21NecessaryGeometry
+      - name: Kernel verification
+        run: lake env python check_cover_modules.py "$RUNNER_TEMP/modules" --jobs 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-shard-${{ matrix.start }}
+          path: |
+            ${{ runner.temp }}/modules/*.lean
+            ${{ runner.temp }}/modules/*.olean
+            ${{ runner.temp }}/modules/*.log
+            ${{ runner.temp }}/modules/*.json
+            ${{ runner.temp }}/modules/build-order.txt
+          retention-days: 7
+  join:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: checked-shard-*
+          path: ${{ runner.temp }}/shards
+      - name: Assemble checked shards
+        run: |
+          if [ "$FULL" = 1 ]; then
+            python assemble_cover_shards.py "$RUNNER_TEMP/shards" "$RUNNER_TEMP/joined"
+          else
+            python assemble_cover_shards.py "$RUNNER_TEMP/shards" "$RUNNER_TEMP/joined" --partial
+          fi
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21NecessaryGeometry
+      - name: Verify cross-shard joins
+        run: lake env python check_cover_modules.py "$RUNNER_TEMP/joined" --jobs 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joined-cover
+          path: |
+            ${{ runner.temp }}/joined/FinalCoverMerge*.lean
+            ${{ runner.temp }}/joined/FinalCoverMerge*.olean
+            ${{ runner.temp }}/joined/CompleteCover.*
+            ${{ runner.temp }}/joined/assembly.json
+            ${{ runner.temp }}/joined/verification.json
