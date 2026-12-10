@@ -4,6 +4,8 @@ on:
     branches: [circle-packing-lean-n21]
     paths:
       - '.github/workflows/circle-packing-pruning-profiles.yml'
+      - 'circle-packing/lean/generate_pruning_pilot.py'
+      - 'circle-packing/lean/CirclePacking21ReplayRules.lean'
   workflow_dispatch:
 permissions:
   contents: read
