@@ -36,5 +36,44 @@ def main():
       '  all_roots _ target roots covers x hx hc\n',
       '#print axioms covers\n#print axioms localization\n',
       'end CirclePacking21.FullRadial\n']
+    # Keep the exact original order for the final actual-radius proof.
+    # Both equalities are checked in Lean, not inferred from archive metadata.
+    lines.insert(0,'import CoverRoots\nimport CirclePacking21TablePilot\n')
+    lines.insert(-1,'''def orderedRoots : List (Box 7) :=
+  CirclePacking21.GeneratedSmall0.rootBoxes ++
+  CirclePacking21.GeneratedSmall1.rootBoxes ++
+  CirclePacking21.GeneratedSmall2.rootBoxes.take 120 ++
+  [large] ++ CirclePacking21.GeneratedSmall2.rootBoxes.drop 120 ++
+  CirclePacking21.GeneratedSmall3.rootBoxes
+
+theorem archive_eq : CirclePacking21.OriginalCoverRoots.roots = orderedRoots := by
+  decide +kernel
+
+theorem target_eq : target = CirclePacking21.TablePilot.target := by
+  decide +kernel
+
+theorem covers_archive (b : Box 7) (hb : b ∈ CirclePacking21.OriginalCoverRoots.roots) :
+    Covers CirclePacking21.Polar.Feasible CirclePacking21.TablePilot.target b := by
+  rw [← target_eq]
+  apply covers
+  rw [archive_eq] at hb
+  simp only [orderedRoots,List.mem_append,List.mem_cons,List.not_mem_nil,or_false] at hb
+  simp only [roots,List.mem_cons,List.mem_append]
+  rcases hb with h | h | h | h | h | h
+  · exact Or.inr (Or.inl h)
+  · exact Or.inr (Or.inr (Or.inl h))
+  · exact Or.inr (Or.inr (Or.inr (Or.inl (by
+      rw [← List.take_append_drop 120 CirclePacking21.GeneratedSmall2.rootBoxes]
+      exact List.mem_append_left _ h))))
+  · exact Or.inl h
+  · exact Or.inr (Or.inr (Or.inr (Or.inl (by
+      rw [← List.take_append_drop 120 CirclePacking21.GeneratedSmall2.rootBoxes]
+      exact List.mem_append_right _ h))))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr h)))
+
+#print axioms archive_eq
+#print axioms target_eq
+#print axioms covers_archive
+''')
     (d/'AssembleRadial.lean').write_text(''.join(lines))
 if __name__=='__main__':main()
