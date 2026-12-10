@@ -171,6 +171,9 @@ def params : Params {n} := {{
   m := {sum(c)}
   radGrid := fun i => radGrid[i]?.getD 0
   moment := fun i => moments[i]?.getD 0 }}
+def gapWord : List ℕ := [{','.join(map(str,c))}]
+theorem profile_checked : profileOK gapWord params := by decide
+#print axioms profile_checked
 def root : Box {n} := {box([0]*n,[N]*n)}
 def tree : CirclePacking21.Replay.Tree {n} (Rule {n}) := {tr}
 theorem checked : CirclePacking21.Replay.verify (check params) (originOK params)
