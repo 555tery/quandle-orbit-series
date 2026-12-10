@@ -6,6 +6,10 @@ on:
         description: Events per kernel proof module
         default: '64'
         required: true
+      jobs:
+        description: Concurrent Lean processes (memory dependent)
+        default: '2'
+        required: true
       start:
         description: First segment index or terminal (0 required for complete coverage)
         default: '0'
@@ -23,6 +27,7 @@ on:
     paths:
       - '.github/workflows/circle-packing-cover-end-to-end.yml'
       - 'circle-packing/lean/generate_original_cover_modules.py'
+      - 'circle-packing/lean/check_cover_modules.py'
 permissions:
   contents: read
 jobs:
@@ -33,6 +38,7 @@ jobs:
       run:
         working-directory: circle-packing/lean
     env:
+      JOBS: ${{ inputs.jobs || '2' }}
       EVENTS: ${{ inputs.events || '64' }}
       START: ${{ github.event_name == 'push' && 'terminal' || inputs.start || '0' }}
       GROUP: ${{ inputs.group || '8' }}
@@ -63,15 +69,7 @@ jobs:
       - run: lake build CirclePacking21NecessaryGeometry
       - name: Check every module with Lean kernel
         run: |
-          export CERT_DIR="$RUNNER_TEMP/modules"
-          lake env bash -e -o pipefail -c '
-            export LEAN_PATH="$CERT_DIR:$LEAN_PATH"
-            while IFS= read -r module; do
-              echo "Checking $module"
-              /usr/bin/time -f "kernel check wall=%e sec maxrss=%M KiB" lean --root="$CERT_DIR" -o "$CERT_DIR/$module.olean" "$CERT_DIR/$module.lean" 2>&1 | tee "$CERT_DIR/$module.log"
-              if grep -E "sorryAx|Lean.ofReduceBool|ofReduceBool|native_decide" "$CERT_DIR/$module.log"; then exit 1; fi
-            done < "$CERT_DIR/build-order.txt"
-          '
+          lake env python check_cover_modules.py "$RUNNER_TEMP/modules" --jobs "$JOBS"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -80,4 +78,5 @@ jobs:
             ${{ runner.temp }}/modules/*.lean
             ${{ runner.temp }}/modules/*.log
             ${{ runner.temp }}/modules/summary.json
+            ${{ runner.temp }}/modules/verification.json
             ${{ runner.temp }}/modules/build-order.txt
