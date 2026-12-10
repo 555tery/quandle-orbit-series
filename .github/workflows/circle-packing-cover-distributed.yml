@@ -21,6 +21,7 @@ permissions:
 env:
   ARCHIVE_URL: https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip
   ARCHIVE_SHA: 30a545595e13c09f9565f4e122ae95cafa2c0888af27759901f5adfaa6aee290
+  ARITHMETIC_REF: 2914d55e75da1c766d158d32212da07e51b75f4f
   FULL: ${{ inputs.full && '1' || '0' }}
   PREFIX_SEGMENTS: ${{ inputs.prefix_segments || '0' }}
 jobs:
@@ -30,12 +31,18 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: plan-source
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ARITHMETIC_REF }}
+          path: arithmetic
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: python -m pip install numpy numba mpmath
       - name: Export pinned original trace
-        working-directory: circle-packing/lean
+        working-directory: arithmetic/circle-packing/lean
         run: |
           curl -fL --retry 2 -o "$RUNNER_TEMP/n21.zip" "$ARCHIVE_URL"
           echo "$ARCHIVE_SHA  $RUNNER_TEMP/n21.zip" | sha256sum -c -
@@ -51,7 +58,7 @@ jobs:
           d=json.loads((Path(os.environ['RUNNER_TEMP'])/'cover.json').read_text())
           n=(len(d['trace'])+63)//64
           size=64
-          planned=json.loads(Path('circle-packing/lean/cover-plan.json').read_text())['prefix_segments']
+          planned=json.loads(Path('plan-source/circle-packing/lean/cover-plan.json').read_text())['prefix_segments']
           requested=int(os.environ['PREFIX_SEGMENTS']) or planned
           limit=n if os.environ['FULL']=='1' else min(n,requested)
           assert limit>0
@@ -77,6 +84,8 @@ jobs:
         working-directory: circle-packing/lean
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ARITHMETIC_REF }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -158,6 +167,8 @@ jobs:
         working-directory: circle-packing/lean
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ARITHMETIC_REF }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
