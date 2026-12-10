@@ -153,12 +153,10 @@ def emit_certified_shard(root,out,m,a,b):
         'open CirclePacking21.Composition CirclePacking21.NecessaryGeometry',
         'set_option maxHeartbeats 0','set_option maxRecDepth 100000',
         f'namespace CirclePacking21.{tag}',
-        f'def Q (w : List ℕ) : Prop := ∀ r : Fin {n} → ℝ,',
-        '  (∀ i, 0 ≤ r i ∧ r i ≤ (CirclePacking21.Table.q:ℝ)) →',
-        '  ¬ WordFeasible 256 w (gridPoint 256 r)',
+        f'def Q (w : List ℕ) : Prop := PhysicalExclusion {n} w',
         'def cases : List {w // Q w} := [']
     lines+=['  ⟨CirclePacking21.'+name+'.gapWord, CirclePacking21.'+name+
-             '.original_word_exclusion⟩'+(',' if i+1<len(mods) else '')
+             '.physical_word_exclusion⟩'+(',' if i+1<len(mods) else '')
              for i,name in enumerate(mods)]
     lines+= [']',
         f'theorem checked : manifestOK {n-2} {m} {a} {b} (certifiedWords Q cases) = true := by decide',
