@@ -53,6 +53,10 @@ jobs:
         run: |
           python generate_pruning_pilot.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/profiles/P10.json" "$RUNNER_TEMP/profiles/ChunkedPilot.lean" --chunk-nodes 32
           lake env lean "$RUNNER_TEMP/profiles/ChunkedPilot.lean"
+      - name: Test linear certificate verifier on the original pilot
+        run: |
+          python generate_pruning_pilot.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/profiles/P10.json" "$RUNNER_TEMP/profiles/StreamPilot.lean" --stream-nodes 32
+          lake env lean "$RUNNER_TEMP/profiles/StreamPilot.lean"
       - name: Generate complete proof-bearing shard
         run: |
           python audit_cyclic_layouts.py --archive "$RUNNER_TEMP/n21_phase" --manifests "$RUNNER_TEMP/profiles/certified" --certified-shard 11 1 1
