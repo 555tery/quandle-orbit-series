@@ -160,3 +160,28 @@ each generation. The full run has not been compiled; the emitted source
 files are about 66 MB before compression. The checker uses only ordinary
 `decide` and proved composition, not native_decide. The final global
 cover and local root/optimality bridges remain incomplete.
+
+
+## Verification architecture (2026-12-10)
+
+Do not port the search/optimization algorithm to Lean. The original Python
+solver remains the certificate producer. Lean must check the resulting
+data using a generic sound verifier, and prove the geometric reduction and
+coverage independently of the producer. Saved success counters are not
+certificates; if a complete event trace was not saved, export it by
+instrumenting the original Python search.
+
+The new linear replay format consists of the supplied rejection, split,
+shave, origin, and tightening events. `Replay.runEvents` checks the events
+against a pending-box stack, and `stream_chunk_exclusion` composes checked
+consecutive segments through explicit intermediate stacks. Empty final
+stack is required. The generator's `--stream-nodes` option emits data and
+generic verifier applications rather than a separate mathematical proof
+for each search node. This new path still needs successful CI confirmation.
+
+Outstanding obligations: connect arbitrary Cartesian packings to the
+canonical classes (including the smaller-packing lower bounds), certify
+all exclusions and seven-class origin covers, verify the radial forest,
+and preserve the full packing witnesses through angular/Cartesian
+localization to discharge `Integration.GlobalLocalization`. Do not
+interpret the successful local root and pilot checks as global optimality.
