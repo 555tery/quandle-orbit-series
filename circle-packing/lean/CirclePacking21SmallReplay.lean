@@ -1,0 +1,140 @@
+import CirclePacking21SmallBounds
+import CirclePacking21Replay
+
+/-! A radius-independent certificate interface for small packing lower
+bounds. All radii are integer grid coordinates divided by d, and
+all angular lower bounds use scale 10^8. The search is external;
+the Lean kernel checks only exported paths and subdivisions. -/
+namespace CirclePacking21.SmallReplay
+
+open CirclePacking21.Global CirclePacking21.Geometry
+open CirclePacking21.PruningGeometry CirclePacking21.Replay
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+
+def Feasible {n : ℕ} (d : ℤ) (x : Fin n → ℝ) : Prop :=
+  ∃ t : Fin n → ℝ, (∀ i j, i ≠ j → 0 ≤ rarc t i j) ∧
+    (∀ i j, i ≠ j → 4 ≤ sqDist (x i/d) (x j/d) (Real.cos (rarc t i j)))
+
+def edgeOK {n : ℕ} (d : ℤ) (b : Box n) (i j : Fin n) (a : ℤ) : Bool :=
+  decide (i ≠ j ∧ CoarseTable.intAngleOK d (b.lo i) (b.lo j) a ∧
+    CoarseTable.intAngleOK d (b.lo i) (b.hi j) a ∧
+    CoarseTable.intAngleOK d (b.hi i) (b.lo j) a ∧
+    CoarseTable.intAngleOK d (b.hi i) (b.hi j) a)
+
+theorem edge_sound {n : ℕ} (d : ℤ) (b : Box n) (x t : Fin n → ℝ)
+    (hx : InBox b x)
+    (ha : ∀ i j, i ≠ j → 0 ≤ rarc t i j)
+    (hs : ∀ i j, i ≠ j → 4 ≤ sqDist (x i/d) (x j/d) (Real.cos (rarc t i j)))
+    (i j : Fin n) (a : ℤ) (h : edgeOK d b i j a = true) :
+    (a:ℝ) ≤ (100000000:ℝ)*rarc t i j := by
+  obtain ⟨hne,hll,hlu,hul,huu⟩ := of_decide_eq_true h
+  have hd : (0:ℝ) < d := by exact_mod_cast hll.1
+  have hcert (r s : ℤ) (hh : CoarseTable.intAngleOK d r s a)
+      (hp : 4 ≤ sqDist ((r:ℝ)/d) ((s:ℝ)/d) (Real.cos (rarc t i j))) :
+      (a:ℝ)/100000000 ≤ rarc t i j := by
+    have hc := Table.validAngle_sound _ _ _ _ (CoarseTable.intAngle_sound _ _ _ _ hh)
+      (ha i j hne) (by exact_mod_cast hp)
+    push_cast at hc
+    exact hc
+  have hh := interval_angle ((b.lo i:ℝ)/d) (x i/d) ((b.hi i:ℝ)/d)
+    ((b.lo j:ℝ)/d) (x j/d) ((b.hi j:ℝ)/d) (rarc t i j) ((a:ℝ)/100000000)
+    ((div_le_div_iff_of_pos_right hd).2 (hx i).1)
+    ((div_le_div_iff_of_pos_right hd).2 (hx i).2)
+    ((div_le_div_iff_of_pos_right hd).2 (hx j).1)
+    ((div_le_div_iff_of_pos_right hd).2 (hx j).2)
+    (hs i j hne) (hcert _ _ hll) (hcert _ _ hlu) (hcert _ _ hul) (hcert _ _ huu)
+  linarith
+
+def edgeWeight {n : ℕ} (i j : Fin n) (a : ℤ) : ℤ :=
+  a - if j < i then 628318531 else 0
+
+def pathOK {n : ℕ} (d : ℤ) (b : Box n) :
+    Fin n → List (Fin n × ℤ) → Bool
+  | _, [] => true
+  | i, (j,a)::ps => edgeOK d b i j a && pathOK d b j ps
+
+def pathWeight {n : ℕ} : Fin n → List (Fin n × ℤ) → ℤ
+  | _, [] => 0
+  | i, (j,a)::ps => edgeWeight i j a + pathWeight j ps
+
+def pathEnd {n : ℕ} : Fin n → List (Fin n × ℤ) → Fin n
+  | i, [] => i
+  | _, (j,_)::ps => pathEnd j ps
+
+theorem path_sound {n : ℕ} (d : ℤ) (b : Box n) (x t : Fin n → ℝ)
+    (hx : InBox b x)
+    (ha : ∀ i j, i ≠ j → 0 ≤ rarc t i j)
+    (hs : ∀ i j, i ≠ j → 4 ≤ sqDist (x i/d) (x j/d) (Real.cos (rarc t i j)))
+    (i : Fin n) (ps : List (Fin n × ℤ)) (h : pathOK d b i ps = true) :
+    (pathWeight i ps:ℝ) ≤ 100000000*(t (pathEnd i ps)-t i) := by
+  induction ps generalizing i with
+  | nil => simp [pathWeight,pathEnd]
+  | cons p ps ih =>
+    obtain ⟨j,a⟩ := p
+    have hh : edgeOK d b i j a = true ∧ pathOK d b j ps = true := by
+      simpa only [pathOK,Bool.and_eq_true] using h
+    have he := edge_sound d b x t hx ha hs i j a hh.1
+    have hp := ih j hh.2
+    have ht := PruningGeometry.tau_cert
+    simp only [pathWeight,pathEnd,Int.cast_add,edgeWeight,Int.cast_sub]
+    by_cases hw : j < i
+    · simp [rarc,hw] at he ⊢
+      linarith
+    · simp [rarc,hw] at he ⊢
+      linarith
+
+inductive Rule (n : ℕ) where
+  | cycle (start : Fin n) (path : List (Fin n × ℤ))
+  | pair (i j : Fin n)
+
+def reject {n : ℕ} (d : ℤ) (b : Box n) : Rule n → Bool
+  | .cycle i ps => pathOK d b i ps &&
+      decide (pathEnd i ps = i ∧ 0 < pathWeight i ps)
+  | .pair i j => decide (0 < d ∧ i ≠ j ∧ 0 ≤ b.lo i ∧ 0 ≤ b.lo j ∧
+      b.hi i + b.hi j < 2*d)
+
+theorem reject_sound {n : ℕ} (d : ℤ) (b : Box n) (rule : Rule n)
+    (h : reject d b rule = true) : ¬ HasPoint (Feasible d) b := by
+  rintro ⟨x,hx,t,ha,hs⟩
+  cases rule with
+  | cycle i ps =>
+    have hh : pathOK d b i ps = true ∧ decide (pathEnd i ps = i ∧
+        0 < pathWeight i ps) = true := by simpa only [reject,Bool.and_eq_true] using h
+    obtain ⟨hend,hpos⟩ := of_decide_eq_true hh.2
+    have hp := path_sound d b x t hx ha hs i ps hh.1
+    rw [hend,sub_self,mul_zero] at hp
+    have hpos' : (0:ℝ) < pathWeight i ps := by exact_mod_cast hpos
+    linarith
+  | pair i j =>
+    obtain ⟨hd,hne,hli,hlj,hu⟩ := of_decide_eq_true h
+    have hd' : (0:ℝ) < d := by exact_mod_cast hd
+    have hi : 0 ≤ x i/d := div_nonneg (le_trans (by exact_mod_cast hli) (hx i).1) hd'.le
+    have hj : 0 ≤ x j/d := div_nonneg (le_trans (by exact_mod_cast hlj) (hx j).1) hd'.le
+    have hh := Profile.pair_radius_sum _ _ _ hi hj (hs i j hne)
+    have hsum : (b.hi i:ℝ)+(b.hi j:ℝ) < 2*(d:ℝ) := by exact_mod_cast hu
+    rw [← add_div] at hh
+    have hmul := (le_div_iff₀ hd').mp hh
+    linarith [(hx i).2,(hx j).2]
+
+/-- Check an arbitrary finite stream of the existing subdivision and
+shaving events. There is no terminal-success or budget-exhaustion
+case for a smaller-packing lower bound. -/
+theorem stream_exclusion {n : ℕ} (d : ℤ) (es : List (Event n (Rule n)))
+    (bs cs : List (Box n))
+    (h : runEvents (reject d) (fun _ _ => false) (fun _ => false)
+      (fun _ _ _ _ => false) es bs = some cs)
+    (hp : ∃ b ∈ bs, HasPoint (Feasible d) b) :
+    ∃ b ∈ cs, HasPoint (Feasible d) b := by
+  rcases runEvents_sound (Feasible d) False (reject d)
+    (fun _ _ => false) (fun _ => false) (fun _ _ _ _ => false)
+    (reject_sound d) (by simp) (by simp) (by simp) es bs cs h hp with hf | hh
+  · exact False.elim hf
+  · exact hh
+
+#print axioms edge_sound
+#print axioms path_sound
+#print axioms reject_sound
+#print axioms stream_exclusion
+
+end CirclePacking21.SmallReplay
