@@ -319,6 +319,25 @@ theorem terminal_transfer (d : Box 8) (hd : d ∈ terminalBoxes)
 #print axioms transfer_checked
 #print axioms terminal_transfer
 """
+        transfer+=f"""theorem terminal_feasible_transfer (d : Box 8) (hd : d ∈ terminalBoxes)
+    (x : Fin 8 → ℝ) (hx : InBox d x)
+    (hp : CirclePacking21.NecessaryGeometry.Feasible 1024 params x) :
+    ∃ y : Fin 7 → ℝ, CirclePacking21.Polar.Feasible y ∧
+      ∃ b ∈ fineRoots, InBox b y := by
+  obtain ⟨l,hl,_,hb,_⟩ := terminal_transfer d hd x hx
+  exact ⟨projectedPoint x l.core,projected_feasible params fineRoots d l x hl hp,
+    fineRoots.get l.target,List.get_mem _ _,hb⟩
+#print axioms terminal_feasible_transfer
+"""
+        if geometric:
+            transfer+=f"""theorem fine_root_cover
+    (hp : CirclePacking21.Replay.HasPoint (CirclePacking21.NecessaryGeometry.Feasible 1024 params) root) :
+    ∃ y : Fin 7 → ℝ, CirclePacking21.Polar.Feasible y ∧
+      ∃ b ∈ fineRoots, InBox b y := by
+  obtain ⟨d,hd,x,hx,hp,_⟩ := geometric_cover hp
+  exact terminal_feasible_transfer d hd x hx hp
+#print axioms fine_root_cover
+"""
         source=source.replace("end CirclePacking21.PruningPilot",transfer+"end CirclePacking21.PruningPilot")
     out.write_text(source)
     print('path certificate:',dict(stats),'H',len(usedH),'D',len(usedD),'bytes',len(source.encode()))
