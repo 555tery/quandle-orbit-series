@@ -45,7 +45,64 @@ def layout(w):
         assert all(a<b for a,b in zip(ws,ws[1:]))
     return arcs,n
 
+
+def emit_manifests(root, out, smoke=False):
+    """Extract the actual saved class lists, never synthesize missing rows.
+    Lean independently enumerates the relevant shard via canonicalShard.
+    Presence in an NPZ is NOT a geometric certificate."""
+    import math
+    import numpy as np
+    from pathlib import Path
+    from collections import defaultdict
+    root,out=Path(root),Path(out)
+    out.mkdir(parents=True,exist_ok=True)
+    groups=defaultdict(set)
+    for f in sorted(root.rglob('*.npz')):
+        with np.load(f,allow_pickle=False) as z:
+            if 'compositions' not in z.files: continue
+            arr=z['compositions']
+            if arr.ndim!=2: continue
+            for row in arr:
+                w=tuple(map(int,row))
+                n=len(w);m=sum(w)
+                if n+m==21 and 8<=m<=13 and min(w)>=0 and canonical(w):
+                    groups[m,w[0],w[1]].add(w)
+    for m in range(8,14):
+        n=21-m
+        pairs=[(a,b) for a in range(m+1) for b in range(m+1)]
+        if smoke:
+            # Select a nonempty, cheap shard, independent of solver outcomes.
+            viable=[(a,b) for a,b in pairs if groups[m,a,b] and a+b<=m]
+            assert viable, ('no archived words',m)
+            pairs=[min(viable,key=lambda ab:math.comb(m-sum(ab)+n-3,n-3))]
+        for a,b in pairs:
+            archive=sorted(groups[m,a,b])
+            word_text='['+','.join('['+','.join(map(str,w))+']' for w in archive)+']'
+            tag=f'M{m}A{a}B{b}'
+            src=f"""import CirclePacking21Composition
+open CirclePacking21.Composition
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+namespace CirclePacking21.Manifest{tag}
+def archive : List (List ℕ) := {word_text}
+theorem checked : manifestOK {n-2} {m} {a} {b} archive = true := by decide
+#print axioms checked
+end CirclePacking21.Manifest{tag}
+"""
+            (out/f'{tag}.lean').write_text(src)
+        print('profile',m,'archive words',sum(len(v) for (mm,_,_),v in groups.items() if mm==m),'shards emitted',len(pairs))
+
 if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser()
+    p.add_argument('--archive')
+    p.add_argument('--manifests')
+    p.add_argument('--smoke',action='store_true')
+    args=p.parse_args()
+    if args.manifests:
+        assert args.archive
+        emit_manifests(args.archive,args.manifests,args.smoke)
+        raise SystemExit(0)
     total=arcs=full=0
     for m in range(8,14):
         n=21-m;count=partial=turns=0
