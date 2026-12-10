@@ -34,7 +34,7 @@ theorem edge_sound {n : ℕ} (d : ℤ) (b : Box n) (x t : Fin n → ℝ)
       (hp : 4 ≤ sqDist ((r:ℝ)/d) ((s:ℝ)/d) (Real.cos (rarc t i j))) :
       (a:ℝ)/100000000 ≤ rarc t i j := by
     have hc := Table.validAngle_sound _ _ _ _ (CoarseTable.intAngle_sound _ _ _ _ hh)
-      (ha i j hne) (by exact_mod_cast hp)
+      (ha i j hne) (by push_cast; exact hp)
     push_cast at hc
     exact hc
   have hh := interval_angle ((b.lo i:ℝ)/d) (x i/d) ((b.hi i:ℝ)/d)
@@ -136,5 +136,58 @@ theorem stream_exclusion {n : ℕ} (d : ℤ) (es : List (Event n (Rule n)))
 #print axioms path_sound
 #print axioms reject_sound
 #print axioms stream_exclusion
+
+
+/-- The box uses a common 1/1000 radius grid. Walls are exact, while
+the core cap is rounded strictly outwards. -/
+def root14 (walls : Finset (Fin 14)) : Box 14 :=
+  ⟨fun i => if i ∈ walls then 3312 else 0,
+    fun i => if i ∈ walls then 3312 else 2105⟩
+
+theorem lower14_of_boxes
+    (h : ∀ s : Finset (Fin 14), 7 ≤ s.card → s.card ≤ 10 →
+      ¬ HasPoint (Feasible 1000) (root14 s)) :
+    LeapsInBounds.CircleInCircle.LowerBound 14 (1+(3312:ℝ)/1000) := by
+  open LeapsInBounds LeapsInBounds.CircleInCircle in
+  intro R c hp
+  by_contra! hR
+  have hp' : IsPacking (1+(3312:ℝ)/1000) c := by
+    refine ⟨by linarith,?_,hp.2.2⟩
+    intro i p hmem
+    have hh := hp.2.1 i hmem
+    rw [Metric.mem_closedBall] at hh ⊢
+    linarith
+  obtain ⟨r,t,s,hmlo,hmhi,_,_,hmem,hcore,hm,ht,hsep⟩ :=
+    SmallBounds.layers14 c hp'
+  apply h s hmlo hmhi
+  let x : Fin 14 → ℝ := fun i => 1000*r i
+  have hbox : InBox (root14 s) x := by
+    intro i
+    by_cases hi : i ∈ s
+    · have hh := (hmem i).mp hi
+      simp [root14,hi,x,hh]
+    · have hh := hcore i hi
+      have hc : LayerProjection.threshold ((3312:ℝ)/1000) ≤ 2105/1000 := by
+        norm_num [LayerProjection.threshold]
+      simp only [root14,hi,if_false,Int.cast_zero,Int.cast_ofNat,x]
+      constructor <;> linarith [hh.1,hh.2]
+  refine ⟨x,hbox,t,?_,?_⟩
+  · intro i j _
+    by_cases hij : j < i
+    · have hi := (ht i).2
+      have hj := (ht j).1
+      simp [rarc,hij]
+      linarith
+    · have hh := hm (le_of_not_gt hij)
+      simp [rarc,hij]
+      linarith
+  · intro i j hij
+    have he (k : Fin 14) : x k / (1000:ℝ) = r k := by
+      dsimp [x]
+      ring
+    rw [he,he,CirclePacking21.NecessaryGeometry.cos_arc]
+    exact hsep i j hij
+
+#print axioms lower14_of_boxes
 
 end CirclePacking21.SmallReplay
