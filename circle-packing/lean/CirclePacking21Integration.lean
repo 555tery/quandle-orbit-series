@@ -278,6 +278,32 @@ def GlobalLocalization : Prop :=
         (∀ i : Fin 19, z.center i =
           (ra (pos i)*Real.cos (t (pos i)),ra (pos i)*Real.sin (t (pos i))))
 
+
+/-- The precise radius-preserving output required of the global replay.
+An existential feasible configuration at the enlarged radius B alone
+does not imply this statement. -/
+def ActualTargetCoverage : Prop :=
+  ∀ R : ℝ, ∀ p : Fin 21 → Plane, IsPacking R p →
+    (5252317475 : ℝ)/1000000000 ≤ R →
+    R ≤ (52523174751 : ℝ)/10000000000 →
+    ∃ x : Fin 7 → ℝ, CirclePacking21.Global.InBox CirclePacking21.TablePilot.target x ∧
+      ∃ t : Fin 20 → ℝ, t 0 = 0 ∧
+        (∀ i j, i ≠ j → 0 ≤ arc t i j) ∧
+        (∀ i j, i ≠ j → 4 ≤ CirclePacking21.Geometry.sqDist
+          (RadialAngular.actual x (R-1) i) (RadialAngular.actual x (R-1) j)
+          (Real.cos (t j-t i)))
+
+theorem global_of_actual_target (h : ActualTargetCoverage) : GlobalLocalization := by
+  intro R p hp hlo hhi
+  obtain ⟨x,hx,t,ht,ha,hs⟩ := h R p hp hlo hhi
+  have hb : (170092699:ℝ)/40000000 ≤ R-1 := by linarith
+  have hB : R-1 ≤ (CirclePacking21.Table.B:ℝ) := by
+    norm_num [CirclePacking21.Table.B] 
+    linarith
+  simpa using target_framework x hx (R-1) hb hB t ht ha hs
+
+#print axioms global_of_actual_target
+
 theorem exact_optimum_of_global (hg : GlobalLocalization) :
     ∃ z : V, F z = 0 ∧
       IsPacking (1+z 36) (centers z) ∧ LowerBound 21 (1+z 36) ∧
@@ -304,6 +330,14 @@ theorem exact_optimum_of_global (hg : GlobalLocalization) :
   rw [encode_radius,hwb] at hm
   linarith
 
+theorem exact_optimum_of_actual_target (h : ActualTargetCoverage) :
+    ∃ z : V, F z = 0 ∧
+      IsPacking (1+z 36) (centers z) ∧ LowerBound 21 (1+z 36) ∧
+      (5252317475 : ℝ)/1000000000 < 1+z 36 ∧
+      1+z 36 < (52523174751 : ℝ)/10000000000 :=
+  exact_optimum_of_global (global_of_actual_target h)
+
 #print axioms exact_optimum_of_global
+#print axioms exact_optimum_of_actual_target
 
 end CirclePacking21.Integration
