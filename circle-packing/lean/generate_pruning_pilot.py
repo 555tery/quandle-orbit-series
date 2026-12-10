@@ -259,6 +259,15 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
                             [f'({i},{H[i]})' for i in sorted(usedH)])+'\n'+checked_rows(
                             'ds','CirclePacking21.Table.DTable','pairOK','pairRowsOK','pairRows_sound',
                             [f'(({i},{j}),{D[i][j]})' for i,j in sorted(usedD)])
+    # Keep the certified entries, but use a balanced sparse integer tree
+    # during each event check. Its inorder entries are exactly the rows
+    # checked above; the kernel checks these equalities as well.
+    def bst(rows):
+        if not rows:return '.empty'
+        m=len(rows)//2;k,v=rows[m]
+        return f'(.node {bst(rows[:m])} {k} {v} {bst(rows[m+1:])})'
+    htree=bst([(str(i),str(int(H[i]))) for i in sorted(usedH)])
+    dtree=bst([(f'({i},{j})',str(int(D[i,j]))) for i,j in sorted(usedD)])
     # Retain precisely the prefix thresholds actually cited in the
     # certificate. Dropping unused thresholds cannot invalidate a rule.
     # No change to the search or its recorded tree.
@@ -272,12 +281,20 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 namespace CirclePacking21.PruningPilot
 {rows_proofs}
+def hsTree : CirclePacking21.CoarseTable.SearchTree ℤ := {htree}
+def dsTree : CirclePacking21.CoarseTable.SearchTree (ℤ × ℤ) := {dtree}
+theorem hsTree_valid : ∀ e ∈ hsTree.entries, CirclePacking21.CoarseTable.wallOK {N} e := by
+  change ∀ e ∈ hs, CirclePacking21.CoarseTable.wallOK {N} e
+  exact hs_valid
+theorem dsTree_valid : ∀ e ∈ dsTree.entries, CirclePacking21.CoarseTable.pairOK {N} e := by
+  change ∀ e ∈ ds, CirclePacking21.CoarseTable.pairOK {N} e
+  exact ds_valid
 def counts : Fin {n} → Fin {n} → ℕ := ![{','.join(vec(row) for row in C)}]
 def radGrid : Array ℤ := {arr(prefix_values)}
 def moments : Array ℤ := {arr(data['moment'])}
 def params : Params {n} := {{
-  H := CirclePacking21.CoarseTable.H hs
-  D := CirclePacking21.CoarseTable.D ds
+  H := CirclePacking21.CoarseTable.fastH hsTree
+  D := CirclePacking21.CoarseTable.fastD dsTree
   C := counts
   alpha := {A}
   tau := {T}
@@ -474,7 +491,9 @@ theorem lower_one_any (k : ℕ) (hk : 0 < k) : LowerBound k 1 := by
   exact (LeapsInBounds.Proofs.CircleInCircleBasic.center_norm_sq (hc.2.1 ⟨0,hk⟩)).1
 
 theorem necessary_geometry : Necessary params (CirclePacking21.NecessaryGeometry.Feasible {N} params) := by
-  apply CirclePacking21.NecessaryGeometry.necessary {N} params hs ds hs_valid ds_valid rfl rfl
+  apply CirclePacking21.NecessaryGeometry.necessary_of_valid {N} params
+    (CirclePacking21.CoarseTable.fastH_valid {N} hsTree hsTree_valid)
+    (CirclePacking21.CoarseTable.fastD_valid {N} dsTree dsTree_valid)
   · exact CirclePacking21.PruningGeometry.alpha_cert
   · exact CirclePacking21.PruningGeometry.tau_cert
   · norm_num [CirclePacking21.Table.q]
