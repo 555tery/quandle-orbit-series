@@ -476,6 +476,67 @@ theorem arc_count_period {L : ℕ} (p : GeneralChains.Order L)
       exact ⟨by omega,by omega,(p.radius_period u (by omega)).trans hr⟩
   rw [he,Finset.card_map]
 
+
+/-- Core positions in the two-turn extension are strictly ordered,
+including the join between the revolutions. -/
+theorem cyclicCore_step {k L : ℕ} (core : Fin k → ℕ)
+    (hc : ∀ i, core i < L) (hm : StrictMono core)
+    (i : ℕ) (hi : i+1 < 2*k) :
+    cyclicCore L core i < cyclicCore L core (i+1) := by
+  by_cases h : i+1 < k
+  · rw [cyclicCore_first L core i (by omega),cyclicCore_first L core (i+1) h]
+    exact hm (by change i < i+1; omega)
+  · by_cases h' : i < k
+    · have he : i+1 = k := by omega
+      rw [cyclicCore_first L core i h',he,show k = 0+k by omega,
+        cyclicCore_second L core 0 (by omega)]
+      have ht := hc ⟨i,h'⟩
+      omega
+    · have ha : i-k < k := by omega
+      have hb : i+1-k < k := by omega
+      have h1 : cyclicCore L core i = core ⟨i-k,ha⟩+L := by
+        simpa [show i-k+k = i by omega] using cyclicCore_second L core (i-k) ha
+      have h2 : cyclicCore L core (i+1) = core ⟨i+1-k,hb⟩+L := by
+        simpa [show i+1-k+k = i+1 by omega] using cyclicCore_second L core (i+1-k) hb
+      rw [h1,h2]
+      have ht := hm (show (⟨i-k,ha⟩ : Fin k) < ⟨i+1-k,hb⟩ by
+        change i-k < i+1-k
+        omega)
+      omega
+
+theorem cyclicCore_nonwall {k L : ℕ} (p : GeneralChains.Order L)
+    (core : Fin k → ℕ) (hc : ∀ i, core i < L)
+    (hn : ∀ i, p.radius (core i) ≠ B)
+    (i : ℕ) (hi : i < 2*k) :
+    p.radius (cyclicCore L core i) ≠ B := by
+  by_cases h : i < k
+  · rw [cyclicCore_first L core i h]
+    exact hn _
+  · have ha : i-k < k := by omega
+    have he : cyclicCore L core i = core ⟨i-k,ha⟩+L := by
+      simpa [show i-k+k = i by omega] using cyclicCore_second L core (i-k) ha
+    rw [he,p.radius_period _ (hc _)]
+    exact hn _
+
+/-- Arbitrary arcs in the two-turn core sequence decompose into
+exactly the physical wall counts of consecutive gaps. -/
+theorem cyclic_arc_count {k L : ℕ} (p : GeneralChains.Order L)
+    (core : Fin k → ℕ) (hc : ∀ i, core i < L)
+    (hm : StrictMono core) (hn : ∀ i, p.radius (core i) ≠ B)
+    (a d : ℕ) (h : a+d < 2*k) :
+    (GeneralChains.arcWalls p (cyclicCore L core a)
+      (cyclicCore L core (a+d))).card =
+      ((List.range d).map (fun j =>
+        (GeneralChains.arcWalls p (cyclicCore L core (a+j))
+          (cyclicCore L core (a+j+1))).card)).sum := by
+  apply arc_count_range
+  · intro j hj
+    exact (cyclicCore_step core hc hm (a+j) (by omega)).le
+  · intro j hj
+    exact cyclicCore_nonwall p core hc hn (a+j) (by omega)
+
+#print axioms cyclic_arc_count
+
 #print axioms arc_count_range
 #print axioms cyclicCore_second
 #print axioms arc_count_period
