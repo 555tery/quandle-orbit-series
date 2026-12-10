@@ -607,11 +607,13 @@ theorem cyclicCount_eq_arc {k L : ℕ} (hk : 0 < k)
     · change j.val < i.val at h
       simp only [if_pos (show j < i from h),Nat.mod_eq_of_lt (show j.val+k-i.val < k by omega)]
       omega
-    · have h' : i.val ≤ j.val := by omega
+    · have h' : i.val ≤ j.val := le_of_not_gt h
       have he : j.val+k-i.val = (j.val-i.val)+k := by omega
-      rw [he,Nat.add_mod,Nat.mod_self,Nat.add_zero,
-        Nat.mod_eq_of_lt (show j.val-i.val < k by omega)]
-      simp only [if_neg h]
+      have hlt : j.val-i.val < k := by omega
+      have hmod : (j.val+k-i.val)%k = j.val-i.val := by
+        rw [he]
+        simp [Nat.add_mod,Nat.mod_eq_of_lt hlt]
+      rw [hmod,if_neg h,Nat.add_zero]
       omega
   have hend : cyclicCore L core (i.val+d) =
       core j+(if j < i then L else 0) := by
