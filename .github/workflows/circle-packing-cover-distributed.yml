@@ -9,19 +9,20 @@ on:
       prefix_segments:
         description: Number of consecutive 64-event segments from the start (ignored in full mode)
         type: number
-        default: 128
+        default: 512
   push:
     branches: [circle-packing-lean-n21]
     paths:
       - '.github/workflows/circle-packing-cover-distributed.yml'
       - 'circle-packing/lean/assemble_cover_shards.py'
+      - 'circle-packing/lean/cover_environment_key.py'
 permissions:
   contents: read
 env:
   ARCHIVE_URL: https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip
   ARCHIVE_SHA: 30a545595e13c09f9565f4e122ae95cafa2c0888af27759901f5adfaa6aee290
   FULL: ${{ inputs.full && '1' || '0' }}
-  PREFIX_SEGMENTS: ${{ inputs.prefix_segments || '128' }}
+  PREFIX_SEGMENTS: ${{ inputs.prefix_segments || '512' }}
 jobs:
   export:
     runs-on: ubuntu-latest
@@ -112,6 +113,7 @@ jobs:
       - name: Kernel verification
         run: |
           lake env python check_cover_modules.py "$RUNNER_TEMP/modules" --jobs 1 --registry "$RUNNER_TEMP/checked-registry" --environment-key "${{ steps.fingerprint.outputs.environment }}"
+          python -c 'import json,sys; d=json.load(open(sys.argv[1])); print("Registry reused",d["reused"],"of",len(d["modules"]),"modules; elapsed",d["elapsed"])' "$RUNNER_TEMP/modules/verification.json"
       - name: Save successful modules, even after a later module fails
         if: always() && steps.fingerprint.outcome == 'success'
         uses: actions/cache/save@v4
@@ -127,6 +129,13 @@ jobs:
             ${{ runner.temp }}/modules/*.log
             ${{ runner.temp }}/modules/*.json
             ${{ runner.temp }}/modules/build-order.txt
+          retention-days: 90
+      - name: Preserve partial verification ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: progress-${{ matrix.start }}
+          path: ${{ runner.temp }}/modules/progress.json
           retention-days: 90
   join:
     needs: shard
