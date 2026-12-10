@@ -414,6 +414,47 @@ theorem stream_chunk_exclusion {n : ℕ} (p : Params n) (P : (Fin n → ℝ) →
   · exact hf
   · exact hn hs
 
+
+/-- Each streaming chunk emits its own terminal list. The continuation
+and every accepted terminal must imply the same final localization
+statement Q. No cumulative list needs to be copied into later chunks. -/
+theorem stream_chunk_cover {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop)
+    (Q : Prop) (N : Necessary p P) (es : List (Replay.Event n (Rule n)))
+    (bs cs ts : List (Box n))
+    (hc : Replay.runCover (check p) (originOK p) originTerminal
+      (tightenOK p) es (bs,[]) = some (cs,ts))
+    (hn : (∃ d ∈ cs, HasPoint P d) → Q)
+    (ht : ∀ d ∈ ts, HasPoint P d → Q)
+    (hp : ∃ d ∈ bs, HasPoint P d) : Q := by
+  have hstart : ∃ d ∈ (bs,([] : List (Box n))).1 ++
+      (bs,([] : List (Box n))).2, HasPoint P d := by simpa using hp
+  obtain ⟨d,hd,hp'⟩ := Replay.runCover_sound P (check p) (originOK p)
+    originTerminal (tightenOK p) (check_sound p P N)
+    (origin_sound p P N) (tighten_sound p P N)
+    es (bs,[]) (cs,ts) hc hstart
+  change d ∈ cs ++ ts at hd
+  rcases List.mem_append.mp hd with hs | hs
+  · exact hn ⟨d,hs,hp'⟩
+  · exact ht d hs hp'
+
+/-- For the original cover, the final theorem states existence in
+an explicitly supplied list of accepted terminal boxes. -/
+theorem stream_cover {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop)
+    (N : Necessary p P) (es : List (Replay.Event n (Rule n)))
+    (b : Box n) (ts : List (Box n))
+    (hc : Replay.runCover (check p) (originOK p) originTerminal
+      (tightenOK p) es ([b],[]) = some ([],ts))
+    (hp : HasPoint P b) : ∃ d ∈ ts, HasPoint P d := by
+  apply stream_chunk_cover p P _ N es [b] [] ts hc
+  · rintro ⟨d,hd,_⟩
+    simp at hd
+  · intro d hd hp'
+    exact ⟨d,hd,hp'⟩
+  · exact ⟨b,by simp,hp⟩
+
+#print axioms stream_chunk_cover
+#print axioms stream_cover
+
 #print axioms stream_chunk_exclusion
 
 #print axioms stream_exclusion
