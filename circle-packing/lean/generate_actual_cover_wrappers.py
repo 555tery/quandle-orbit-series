@@ -52,7 +52,32 @@ def body(ns,src):
   · obtain ⟨d,hd,x,hx,hp',hz⟩ := ht
     exact Or.inr ⟨d,List.mem_append_left _ hd,x,hx,hp',hz⟩
 """
-    return h+'#print axioms checked_actual_segment\nend CirclePacking21.Actual'+ns+'\n',children
+    h+='#print axioms checked_actual_segment\n'
+    h+='''open CirclePacking21.OriginalCoverRoots
+theorem word_rank_checked : wordRankOK gapWord := by decide +kernel
+theorem checked_actual_fine_segment (b : ℝ) (hb : 2 ≤ b)
+    (hp : ∃ d ∈ streamStack0, CirclePacking21.Replay.HasPoint
+      (Feasible 1024 gapWord b (wordEquiv gapWord word_rank_checked)) d) :
+    (∃ d ∈ streamStack1, CirclePacking21.Replay.HasPoint
+      (Feasible 1024 gapWord b (wordEquiv gapWord word_rank_checked)) d) ∨
+    (∃ y : Fin 7 → ℝ, FineWitness b y ∧ CirclePacking21.Polar.Feasible y ∧
+      ∃ d ∈ roots, InBox d y) := by
+'''
+    if not children:
+        h+='''  rcases checked_actual_segment b hb _ hp with hn | ht
+  · exact Or.inl hn
+  · obtain ⟨d,hd,x,hx,hp',_⟩ := ht
+    exact Or.inr (word_terminal_coverage gapWord word_rank_checked params roots
+      streamTerminals0 radialLinks radialLinks_checked (by decide +kernel)
+      d hd x hx b hp' profile_checked)
+'''
+    else:
+        a,z=children
+        h+=f"""  rcases CirclePacking21.Actual{a}.checked_actual_fine_segment b hb hp with hn | hf
+  · exact CirclePacking21.Actual{z}.checked_actual_fine_segment b hb hn
+  · exact Or.inr hf
+"""
+    return h+'#print axioms checked_actual_fine_segment\nend CirclePacking21.Actual'+ns+'\n',children
 
 def main():
     p=argparse.ArgumentParser()
@@ -73,7 +98,7 @@ def main():
     order=[]
     # Dependencies may come from a separate previously certified shard.
     for module,items in blocks.items():
-        imports={module,'CirclePacking21Integration'}
+        imports={module,'CirclePacking21Integration','CoverRoots'}
         pieces=[]
         for ns,src in items:
             proof,children=body(ns,src)
