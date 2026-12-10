@@ -1,0 +1,48 @@
+name: N21 actual-radius replay wrappers
+on:
+  push:
+    branches: [circle-packing-lean-n21]
+    paths:
+      - '.github/workflows/circle-packing-actual-replay.yml'
+      - 'circle-packing/lean/generate_actual_cover_wrappers.py'
+      - 'circle-packing/lean/CirclePacking21Integration.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Retrieve already certified arithmetic modules
+        uses: actions/download-artifact@v4
+        with:
+          name: checked-shard-0
+          path: ${{ runner.temp }}/original
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 48555498661
+      - name: Generate semantic wrappers
+        run: python generate_actual_cover_wrappers.py "$RUNNER_TEMP/original" "$RUNNER_TEMP/actual"
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21Integration
+      - name: Check only the new semantic theorems
+        run: |
+          lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP/original:$LEAN_PATH"; python check_cover_modules.py "$RUNNER_TEMP/actual" --jobs 1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actual-radius-wrappers
+          path: ${{ runner.temp }}/actual
+          retention-days: 90
