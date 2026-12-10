@@ -1,0 +1,27 @@
+[
+  {
+    "walls": 9,
+    "start": 0,
+    "limit": 16
+  },
+  {
+    "walls": 10,
+    "start": 0,
+    "limit": 16
+  },
+  {
+    "walls": 11,
+    "start": 0,
+    "limit": 16
+  },
+  {
+    "walls": 12,
+    "start": 0,
+    "limit": 16
+  },
+  {
+    "walls": 13,
+    "start": 0,
+    "limit": 16
+  }
+]
