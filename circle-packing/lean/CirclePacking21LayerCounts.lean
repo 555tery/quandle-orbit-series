@@ -413,7 +413,7 @@ theorem arc_count_range {L : ℕ} (p : GeneralChains.Order L)
     have he : GeneralChains.arcWalls p (f a) (f a) = ∅ := by
       ext z
       simp only [GeneralChains.mem_arcWalls,Finset.notMem_empty]
-      omega
+      exact ⟨fun h => (not_lt_of_ge h.1.le) h.2.1,False.elim⟩
     simp [he]
   | succ d ih =>
     have hm' : ∀ j, j < d → f (a+j) ≤ f (a+j+1) :=
@@ -488,8 +488,9 @@ theorem cyclicCore_step {k L : ℕ} (core : Fin k → ℕ)
     exact hm (by change i < i+1; omega)
   · by_cases h' : i < k
     · have he : i+1 = k := by omega
-      rw [cyclicCore_first L core i h',he,show k = 0+k by omega,
-        cyclicCore_second L core 0 (by omega)]
+      have hsecond : cyclicCore L core k = core ⟨0,by omega⟩+L := by
+        simpa only [Nat.zero_add] using cyclicCore_second L core 0 (by omega)
+      rw [cyclicCore_first L core i h',he,hsecond]
       have ht := hc ⟨i,h'⟩
       omega
     · have ha : i-k < k := by omega
