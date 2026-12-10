@@ -6,7 +6,7 @@ from pathlib import Path
 from collections import Counter
 import numpy as np
 
-def generate(root,trace,out,namespace=None):
+def generate(root,trace,out,namespace=None,chunk_nodes=0):
     data=json.loads(trace.read_text())
     z=np.load(root/data.get('table','bounds.npz'))
     H=list(map(int,z['H']));D=[list(map(int,row)) for row in z['D']]
@@ -108,33 +108,49 @@ def generate(root,trace,out,namespace=None):
             path=paths[b][a];witness(W,b,path,a,V[b][a])
             return f'(.halfWall {box(pl,pu)} {a} {b} {str(x==a).lower()} {pathstr(path)})'
         raise ValueError(r)
-    it=iter(data['trace']); terminal_boxes=[]
+    it=iter(data['trace']); terminal_boxes=[]; chunks=[]
+    assert not chunk_nodes or not data.get('cover',False), 'chunking currently for exclusion trees'
     def tree(l,u):
+        lo,hi=l[:],u[:]
         kind,*args=next(it)
-        if kind=='reject':return '(.reject '+fmt_rule(l,u,args[0])+')'
-        if kind=='terminal':
+        deps=[];size=1
+        def child(a,b):
+            nonlocal size
+            tr,sz,ds=tree(a,b)
+            size+=sz;deps.extend(ds)
+            return tr
+        if kind=='reject':
+            expr='(.reject '+fmt_rule(l,u,args[0])+')'
+        elif kind=='terminal':
             assert data.get('cover',False) and any(a==b==0 for a,b in zip(l,u))
             terminal_boxes.append([l[:],u[:]])
-            return '.terminal'
-        if kind=='split':
+            expr='.terminal'
+        elif kind=='split':
             i,mid=args;v=u[:];v[i]=mid;w=l[:];w[i]=mid
-            return f'(.split {i} {mid} '+tree(l[:],v)+' '+tree(w,u[:])+')'
-        if kind=='tighten':
+            expr=f'(.split {i} {mid} '+child(l[:],v)+' '+child(w,u[:])+')'
+        elif kind=='tighten':
             i,cut,j=args;assert i!=j and cut<=P-1-u[j]
             l[i]=cut
-            return f'(.tighten {i} {cut} (.triangle {i} {j}) '+tree(l,u)+')'
-        if kind=='origin':
+            expr=f'(.tighten {i} {cut} (.triangle {i} {j}) '+child(l,u)+')'
+        elif kind=='origin':
             i=args[0];assert all(l[j]>=P for j in range(n) if j!=i)
             l[i]=u[i]=0
-            return f'(.origin {i} '+tree(l,u)+')'
-        i,cut,r=args
-        if kind=='shaveLo':
-            v=u[:];v[i]=cut;rule=fmt_rule(l,v,r);l[i]=cut
-        elif kind=='shaveHi':
-            v=l[:];v[i]=cut;rule=fmt_rule(v,u,r);u[i]=cut
-        else:raise ValueError(kind)
-        return f'(.{kind} {i} {cut} {rule} '+tree(l,u)+')'
-    tr=tree([0]*n,[N]*n);assert next(it,None) is None
+            expr=f'(.origin {i} '+child(l,u)+')'
+        else:
+            i,cut,r=args
+            if kind=='shaveLo':
+                v=u[:];v[i]=cut;rule=fmt_rule(l,v,r);l[i]=cut
+            elif kind=='shaveHi':
+                v=l[:];v[i]=cut;rule=fmt_rule(v,u,r);u[i]=cut
+            else:raise ValueError(kind)
+            expr=f'(.{kind} {i} {cut} {rule} '+child(l,u)+')'
+        if chunk_nodes and size>=chunk_nodes:
+            idx=len(chunks);chunks.append((lo,hi,expr,deps))
+            return '.terminal',1,[idx]
+        return expr,size,deps
+    tr,sz,ds0=tree([0]*n,[N]*n);assert next(it,None) is None
+    if chunk_nodes:
+        chunks.append(([0]*n,[N]*n,tr,ds0))
     assert terminal_boxes==data.get('terminals',[])
     # Sparse numerical table: all queried entries are kept, others are
     # conservatively zero. Geometric certification of entries is separate.
@@ -196,6 +212,39 @@ theorem excluded (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P) :
 #print axioms excluded
 end CirclePacking21.PruningPilot
 """
+    if chunk_nodes:
+        start=source.index('def tree :')
+        end=source.index('#print axioms hs_valid',start)
+        blocks=[]
+        for idx,(lo,hi,expr,deps) in enumerate(chunks):
+            refs='['+','.join(f'chunkBox{j}' for j in deps)+']'
+            blocks.append(f"""def chunkBox{idx} : Box {n} := {box(lo,hi)}
+def chunkChildren{idx} : List (Box {n}) := {refs}
+def chunkTree{idx} : CirclePacking21.Replay.Tree {n} (Rule {n}) := {expr}
+theorem chunkChecked{idx} : CirclePacking21.Replay.verify (check params) (originOK params)
+    (chunkTerminal chunkChildren{idx}) (tightenOK params) chunkTree{idx} chunkBox{idx} = true := by decide
+theorem chunkExcluded{idx} (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P) :
+    ¬ CirclePacking21.Replay.HasPoint P chunkBox{idx} := by
+  apply chunk_exclusion params P h chunkChildren{idx} _ chunkTree{idx} chunkBox{idx} chunkChecked{idx}
+  intro d hd
+""")
+            if deps:
+                blocks[-1]+=f'  simp only [chunkChildren{idx},List.mem_cons,List.not_mem_nil,or_false] at hd\n'
+                if len(deps)==1:
+                    blocks[-1]+='  subst d\n'
+                else:
+                    blocks[-1]+='  rcases hd with '+' | '.join(['rfl']*len(deps))+'\n'
+                blocks[-1]+='\n'.join(('  ' if len(deps)==1 else '  · ')+f'exact chunkExcluded{j} P h' for j in deps)+'\n'
+            else:
+                blocks[-1]+=f'  simp [chunkChildren{idx}] at hd\n'
+        last=len(chunks)-1
+        blocks.append(f"""theorem excluded (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P) :
+    ¬ CirclePacking21.Replay.HasPoint P root :=
+  chunkExcluded{last} P h
+""")
+        source=source[:start]+'\n'.join(blocks)+source[end:]
+        source=source.replace('#print axioms checked','#print axioms chunkChecked'+str(last))
+        print('bounded replay chunks',len(chunks), 'limit',chunk_nodes,flush=True)
     if data.get('cover',False):
         start=source.index('theorem checked :')
         end=source.index('#print axioms hs_valid',start)
@@ -361,4 +410,9 @@ theorem terminal_transfer (d : Box 8) (hd : d ∈ terminalBoxes)
         source=source.replace('CirclePacking21.PruningPilot', 'CirclePacking21.'+namespace)
     out.write_text(source)
     print('path certificate:',dict(stats),'H',len(usedH),'D',len(usedD),'bytes',len(source.encode()))
-if __name__=='__main__':generate(*map(Path,sys.argv[1:]))
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser()
+    p.add_argument('root',type=Path);p.add_argument('trace',type=Path);p.add_argument('out',type=Path)
+    p.add_argument('--chunk-nodes',type=int,default=0)
+    a=p.parse_args();generate(a.root,a.trace,a.out,chunk_nodes=a.chunk_nodes)
