@@ -360,8 +360,14 @@ theorem walls14_surjective : ∀ s : Finset (Fin 14), ∃ m < 16384, walls14 m =
     by_cases hi : i < 14
     · let j : Fin 14 := ⟨i,hi⟩
       have hh : j ∈ f a ↔ j ∈ f b := by rw [h]
-      have hbit : (a.val.testBit i = true) ↔ (b.val.testBit i = true) := by
-        simpa only [f,walls14,mask14,Finset.mem_filter,Finset.mem_univ,true_and,bits14,j] using hh
+      have hmem (z : Fin 16384) : j ∈ f z ↔ z.val.testBit i = true := by
+        change j ∈ Finset.univ.filter (fun k : Fin 14 => z.val.testBit k.val = true) ↔ _
+        constructor
+        · intro hz
+          exact (Finset.mem_filter.mp hz).2
+        · intro hz
+          exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,hz⟩
+      have hbit := (hmem a).symm.trans (hh.trans (hmem b))
       cases ha : a.val.testBit i <;> cases hb : b.val.testBit i <;> simp_all
     · have hp : (2:ℕ)^14 ≤ 2^i := Nat.pow_le_pow_right (by decide) (by omega)
       rw [Nat.testBit_lt_two_pow (lt_of_lt_of_le a.isLt (by simpa using hp)),
