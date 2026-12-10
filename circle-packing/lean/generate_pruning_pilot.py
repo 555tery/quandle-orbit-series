@@ -344,14 +344,14 @@ def streamTerminals{idx} : List (Box {n}) := {stack_text(accepted)}
         for idx in range(last):
             blocks.append(f"""theorem streamChecked{idx} : CirclePacking21.Replay.runCover (check params)
     (originOK params) originTerminal (tightenOK params) streamEvents{idx}
-    (streamStack{idx},[]) = some (streamStack{idx+1},streamTerminals{idx}) := by decide
+    (streamStack{idx},[]) = some (streamStack{idx+1},streamTerminals{idx}) := by decide +kernel
 theorem streamOrigin{idx} : ∀ b ∈ streamTerminals{idx}, originTerminal b = true := by
   intro b hb
   simp only [streamTerminals{idx},List.mem_cons,List.not_mem_nil,or_false] at hb
 """)
             nterm=len(stream_chunks[idx][3])
             if nterm==0:
-                blocks[-1]+='  contradiction\n'
+                blocks[-1]=blocks[-1].split(f'theorem streamOrigin{idx}')[0]+f'theorem streamOrigin{idx} : ∀ b ∈ streamTerminals{idx}, originTerminal b = true := by simp [streamTerminals{idx}]\n'
             elif nterm==1:
                 blocks[-1]+='  subst b\n  decide\n'
             else:
