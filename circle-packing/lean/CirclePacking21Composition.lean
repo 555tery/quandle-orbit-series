@@ -201,13 +201,15 @@ theorem mem_canonicalShard {k m a b : ℕ} {u : List ℕ} :
     a::b::u ∈ canonicalShard k m a b ↔
       u.length = k ∧ a+b+u.sum = m ∧ canonicalWord (a::b::u) = true := by
   by_cases h : a+b ≤ m
-  · simp only [canonicalShard,if_pos h,List.mem_filter,List.mem_map,
-      List.cons.injEq,mem_words]
+  · simp only [canonicalShard,if_pos h,List.mem_filter,List.mem_map]
     constructor
-    · rintro ⟨⟨v,⟨hv,hs⟩,_,_,rfl⟩,hc⟩
-      exact ⟨hv,by omega,hc⟩
+    · rintro ⟨⟨v,hv,he⟩,hc⟩
+      have huv : v = u := by simpa using he
+      subst v
+      obtain ⟨hl,hs⟩ := mem_words.mp hv
+      exact ⟨hl,by omega,hc⟩
     · rintro ⟨hu,hs,hc⟩
-      exact ⟨⟨u,⟨hu,by omega⟩,rfl⟩,hc⟩
+      exact ⟨⟨u,mem_words.mpr ⟨hu,by omega⟩,rfl⟩,hc⟩
   · simp [canonicalShard,h]
     omega
 
