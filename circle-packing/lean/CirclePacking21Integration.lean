@@ -763,6 +763,69 @@ theorem packing_actual_layers (b : ℝ) (c : Fin 21 → Plane)
 #print axioms paired_layers
 #print axioms packing_actual_layers
 
+
+/-- A change of cyclic labels carries an actual packing at the same
+radius. The winding identity is on ranks, independent of real angles.
+This is the semantic part of canonicalization for every gap profile. -/
+theorem witness_relabel {n m N : ℕ} {b : ℝ}
+    {e e' : (Fin n ⊕ Fin m) ≃ Fin (n+m)}
+    {x y : Fin n → ℝ}
+    (f : (Fin n ⊕ Fin m) ≃ (Fin n ⊕ Fin m))
+    (rev : Bool) (anchor : Fin (n+m))
+    (h : Witness N b e x)
+    (hr : ∀ i, 0 ≤ CoarseTable.rad N (y i) ∧ CoarseTable.rad N (y i) ≤ b)
+    (hrad : ∀ i, radius N b y i = radius N b x (f i))
+    (hwind : TerminalTransfer.wordWinding
+      (fun i => e (f (e'.symm i))) anchor rev) :
+    Witness N b e' y := by
+  obtain ⟨_,t,hm,ht,hs⟩ := h
+  let u : Fin (n+m) → ℝ := fun i => t (e.symm i)
+  let g : Fin (n+m) → Fin (n+m) := fun i => e (f (e'.symm i))
+  let v := TerminalTransfer.wordAngles u g anchor rev
+  have ha (i j : Fin (n+m)) :
+      0 ≤ PruningGeometry.rarc u i j ∧ PruningGeometry.rarc u i j ≤ 2*Real.pi := by
+    by_cases hij : j < i
+    · have hh := ht (e.symm j) (e.symm i)
+      have hle := hm (e.symm j) (e.symm i) (by simpa using hij.le)
+      simp only [PruningGeometry.rarc,hij,if_true]
+      dsimp [u]
+      constructor <;> linarith
+    · have hle := hm (e.symm i) (e.symm j) (by simpa using le_of_not_gt hij)
+      have hh := ht (e.symm i) (e.symm j)
+      simp only [PruningGeometry.rarc,hij,if_false,add_zero]
+      dsimp [u]
+      constructor <;> linarith
+  have hv (i j : Fin (n+m)) :
+      0 ≤ PruningGeometry.rarc v i j ∧ PruningGeometry.rarc v i j ≤ 2*Real.pi := by
+    rw [TerminalTransfer.wordAngles_arc u g anchor rev hwind i j]
+    cases rev
+    · exact ha (g i) (g j)
+    · exact ha (g j) (g i)
+  have hcos (i j : Fin (n+m)) :
+      Real.cos (v j-v i) = Real.cos (u (g j)-u (g i)) := by
+    rw [← cos_arc v i j]
+    rw [TerminalTransfer.wordAngles_arc u g anchor rev hwind i j]
+    cases rev
+    · exact cos_arc u (g i) (g j)
+    · simp only [if_true]
+      rw [cos_arc,show u (g i)-u (g j) = -(u (g j)-u (g i)) by ring,Real.cos_neg]
+  refine ⟨hr,fun i => v (e' i),?_,?_,?_⟩
+  · intro i j hij
+    have hh := (hv (e' i) (e' j)).1
+    simp [PruningGeometry.rarc,not_lt_of_ge hij] at hh
+    linarith
+  · intro i j
+    have hh := (hv (e' i) (e' j)).2
+    by_cases hij : e' j < e' i
+    · simp [PruningGeometry.rarc,hij] at hh
+      linarith [Real.pi_pos]
+    · simpa [PruningGeometry.rarc,hij] using hh
+  · intro i j hij
+    rw [hrad,hrad,hcos]
+    simpa [u,g] using hs (f i) (f j) (fun he => hij (f.injective he))
+
+#print axioms witness_relabel
+
 end ActualReplay
 
 /-- The precise radius-preserving output required of the global replay.
