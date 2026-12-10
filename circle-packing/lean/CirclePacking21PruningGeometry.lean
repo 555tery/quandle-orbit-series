@@ -197,7 +197,7 @@ theorem angles_of_valid {n : ℕ} (N : ℕ) (p : Params n)
       rw [CoarseTable.ang_cast] at h1 h2
       unfold pairLower
       change (CoarseTable.pairLowerFn p.D b i j:ℝ) ≤ arc u T i j ∧
-        (CoarseTable.pairLower d b i j:ℝ) ≤ T-arc u T i j
+        (CoarseTable.pairLowerFn p.D b i j:ℝ) ≤ T-arc u T i j
       have harc : arc u T i j = S*rarc t i j := scaled_arc t i j
       rw [harc]
       change _ ≤ _ ∧ _ ≤ S*(2*Real.pi)-_
