@@ -202,7 +202,8 @@ theorem packing_layers (b : ℝ) (c : Fin 21 → Plane)
         (∀ i, p.radius (wall i) = (Table.B:ℝ)) ∧
         (∀ i, core i < 21) ∧ StrictMono core ∧
         (∀ i, 0 ≤ p.radius (core i) ∧ p.radius (core i) ≤ (Table.q:ℝ)) ∧
-        (∀ a : ℕ, a < 21 → (∀ j, core j ≠ a) → p.radius a = (Table.B:ℝ)) := by
+        (∀ a : ℕ, a < 21 → (∀ j, core j ≠ a) → p.radius a = (Table.B:ℝ)) ∧
+        (∀ i, (GeneralChains.arcWalls p (core i) (core i+21)).card = m) := by
   obtain ⟨e,r,t,u,he,hm,ht,hu,hq,hsep⟩ := sorted_lifted b c hb hB hp
   let p := unroll (by decide : 0 < 21) u t hm ht hsep
   have hfirst (i : Fin 21) : p.radius i.val = u i := by
@@ -224,14 +225,40 @@ theorem packing_layers (b : ℝ) (c : Fin 21 → Plane)
     exact (Finset.mem_compl.mp hi) ((hs i).mpr ((hfirst i).trans hh))
   obtain ⟨hm1,hm2,hk1,hk2,hmk⟩ := LayerCounts.profiles s hwall hcores
   refine ⟨p,s.card,(sᶜ : Finset (Fin 21)).card,hm1,hm2,hk1,hk2,hmk,
-    wall,core,hwl,hws,hw,hcl,hcs,?_,hall⟩
-  intro i
-  let j : Fin 21 := ⟨core i,hcl i⟩
-  have hj : p.radius (core i) = u j := hfirst j
-  rw [hj]
-  apply hcore j
-  intro hh
-  exact hcn i (hj.trans hh)
+    wall,core,hwl,hws,hw,hcl,hcs,?_,hall,?_⟩
+  · intro i
+    let j : Fin 21 := ⟨core i,hcl i⟩
+    have hj : p.radius (core i) = u j := hfirst j
+    rw [hj]
+    apply hcore j
+    intro hh
+    exact hcn i (hj.trans hh)
+  · intro i
+    exact LayerCounts.full_arc_count p s hs (core i) (hcl i) (hcn i)
+
+
+/-- The actual original gap word of any packing is present in the
+exhaustive composition list and satisfies the exact physical predicate
+consumed by the original replay certificates. -/
+theorem packing_word (b : ℝ) (c : Fin 21 → Plane)
+    (hb : 2 < b) (hB : b ≤ (Table.B:ℝ))
+    (hp : IsPacking (1+b) c)
+    (h14 : LowerBound 14 (1+(3312:ℝ)/1000)) :
+    ∃ m k : ℕ, 8 ≤ m ∧ m ≤ 13 ∧ 8 ≤ k ∧ k ≤ 13 ∧ m+k = 21 ∧
+      ∃ w ∈ Composition.words k m, ∃ r : Fin k → ℝ,
+        (∀ i, 0 ≤ r i ∧ r i ≤ (Table.q:ℝ)) ∧
+        NecessaryGeometry.PhysicalWordFeasible w r := by
+  obtain ⟨p,m,k,hm1,hm2,hk1,hk2,hmk,wall,core,hwl,hws,hw,hcl,hcs,hr,hall,hfull⟩ :=
+    packing_layers b c hb hB hp h14
+  have hk : 0 < k := by omega
+  have hword := LayerCounts.gap_word hk 21 core hcl hcs
+  rw [show 21-k = m by omega] at hword
+  refine ⟨m,k,hm1,hm2,hk1,hk2,hmk,List.ofFn (LayerCounts.gaps hk 21 core),
+    hword,fun i => p.radius (core i),hr,?_⟩
+  exact LayerCounts.physical_word_of_order hk (by omega) (by omega)
+    p core wall hcl hcs hwl hws hw hr hall hfull
+
+#print axioms packing_word
 
 #print axioms packing_layers
 
