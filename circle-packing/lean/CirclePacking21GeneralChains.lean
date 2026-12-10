@@ -200,6 +200,72 @@ theorem angular {n m L N : ℕ} {C : Fin n → Fin n → ℕ}
     rw [p.radius_period _ (d.core_lt i),hr,p.theta_period _ (d.core_lt i)] at h
     convert h using 1 <;> ring
 
+
+/-- A finite nonempty set of actual wall positions in any ordered arc
+gives the corresponding chain, regardless of how many core centers
+lie between them. The cardinality determines the number of middle
+wall-to-wall constraints. -/
+theorem finite_chain {L : ℕ} (p : Order L) (a b : ℕ)
+    (s : Finset ℕ) (hn : 0 < s.card)
+    (hbetween : ∀ z ∈ s, a < z ∧ z < b)
+    (hwall : ∀ z ∈ s, p.radius z = B)
+    (hspan : b ≤ a+L) (hcap : b < 2*L) :
+    Nonempty (Polar.WallChain (p.radius a) (p.radius b)
+      (p.theta b-p.theta a) (s.card-1)) := by
+  classical
+  let e := s.orderEmbOfFin (rfl : s.card = s.card)
+  let w : ℕ → ℕ := fun j =>
+    if hj : j < s.card then e ⟨j,hj⟩ else 0
+  have hmem (j : ℕ) (hj : j < s.card) : w j ∈ s := by
+    simp only [w,dif_pos hj]
+    exact Finset.orderEmbOfFin_mem s rfl _
+  apply chain p a b w (s.card-1)
+  · exact (hbetween _ (hmem 0 hn)).1
+  · exact (hbetween _ (hmem (s.card-1) (by omega))).2
+  · intro j hj
+    have h₁ : j < s.card := by omega
+    have h₂ : j+1 < s.card := by omega
+    simp only [w,dif_pos h₁,dif_pos h₂]
+    apply e.strictMono
+    change j < j+1
+    omega
+  · intro j hj
+    exact hwall _ (hmem j (by omega))
+  · exact hspan
+  · exact hcap
+
+/-- Select precisely the wall centers strictly inside an unrolled arc.
+The selection is abstract geometry, not a numerical pruning rule. -/
+noncomputable def arcWalls {L : ℕ} (p : Order L) (a b : ℕ) : Finset ℕ := by
+  classical
+  exact (Finset.range b).filter (fun z => a < z ∧ p.radius z = B)
+
+theorem mem_arcWalls {L : ℕ} (p : Order L) (a b z : ℕ) :
+    z ∈ arcWalls p a b ↔ a < z ∧ z < b ∧ p.radius z = B := by
+  classical
+  simp only [arcWalls,Finset.mem_filter,Finset.mem_range]
+  tauto
+
+/-- The exact number of physical wall centers on any nonempty arc
+produces the geometric inequality, including a whole revolution when
+the endpoints represent the same core center. -/
+theorem arc_chain {L : ℕ} (p : Order L) (a b : ℕ)
+    (hn : 0 < (arcWalls p a b).card)
+    (hspan : b ≤ a+L) (hcap : b < 2*L) :
+    Nonempty (Polar.WallChain (p.radius a) (p.radius b)
+      (p.theta b-p.theta a) ((arcWalls p a b).card-1)) := by
+  apply finite_chain p a b (arcWalls p a b) hn
+  · intro z hz
+    obtain ⟨h₁,h₂,_⟩ := (mem_arcWalls p a b z).mp hz
+    exact ⟨h₁,h₂⟩
+  · intro z hz
+    exact ((mem_arcWalls p a b z).mp hz).2.2
+  · exact hspan
+  · exact hcap
+
+#print axioms finite_chain
+#print axioms arc_chain
+
 #print axioms chain
 #print axioms outer_gaps
 #print axioms angular
