@@ -1,6 +1,8 @@
 import CirclePacking21RootPacking
 import CirclePacking21CartesianLocalization
 import CirclePacking21LocalOptimality
+import CirclePacking21RadialAngular
+import CirclePacking21LayerProjection
 
 /-! Integration of the local certificate. The only global hypothesis in
 the final conditional theorem is an ordered, localized packing witness.
@@ -121,6 +123,147 @@ theorem localized_vector (z : Framework) (r t ra : Fin 20 → ℝ)
   have hid : encode z-encode nom+(encode nom-c) = encode z-c := by abel
   rw [hid] at htri
   linarith [nominal_close]
+
+
+/-- Recover the actual (not enlarged) local framework from the
+canonical 20-point polar representation. The unused outer disk is
+dropped by pos; no contact equality is imposed on the core disks. -/
+noncomputable def polarFramework (x : Fin 7 → ℝ) (b : ℝ)
+    (t : Fin 20 → ℝ) : Framework :=
+  ⟨fun i => (RadialAngular.actual x b (pos i)*Real.cos (t (pos i)),
+    RadialAngular.actual x b (pos i)*Real.sin (t (pos i))), b⟩
+
+theorem pos_injective : Function.Injective pos := by
+  intro i j h
+  have hh : lift i = lift j := by
+    rw [← pos_order i, ← pos_order j,h]
+  apply Fin.ext
+  exact congrArg Fin.val hh
+
+theorem pos_wall (i : Fin 19) (hi : 7 ≤ i.val) :
+    RadialAngular.coreAt (pos i) = none := by
+  fin_cases i <;> norm_num at hi <;> decide
+
+theorem polar_gap (r s a b : ℝ) :
+    (r*Real.cos a-s*Real.cos b)^2+(r*Real.sin a-s*Real.sin b)^2 =
+      CirclePacking21.Geometry.sqDist r s (Real.cos (b-a)) := by
+  rw [CirclePacking21.Geometry.sqDist,Real.cos_sub]
+  linear_combination r^2 * Real.sin_sq_add_cos_sq a +
+    s^2 * Real.sin_sq_add_cos_sq b
+
+theorem framework_feasible (x : Fin 7 → ℝ) (b : ℝ) (t : Fin 20 → ℝ)
+    (ht : t 0 = 0)
+    (hsep : ∀ i j, i ≠ j → 4 ≤ CirclePacking21.Geometry.sqDist
+      (RadialAngular.actual x b i) (RadialAngular.actual x b j)
+      (Real.cos (t j-t i))) :
+    LocalFeasible (polarFramework x b t) := by
+  constructor
+  · intro i j hij
+    change 4 ≤
+      (RadialAngular.actual x b (pos i)*Real.cos (t (pos i))-
+        RadialAngular.actual x b (pos j)*Real.cos (t (pos j)))^2+
+      (RadialAngular.actual x b (pos i)*Real.sin (t (pos i))-
+        RadialAngular.actual x b (pos j)*Real.sin (t (pos j)))^2
+    rw [polar_gap]
+    exact hsep _ _ (fun h => hij (pos_injective h))
+  · intro i hi
+    have hw := pos_wall i (by omega)
+    change (RadialAngular.actual x b (pos i)*Real.cos (t (pos i)))^2+
+      (RadialAngular.actual x b (pos i)*Real.sin (t (pos i)))^2 = b^2
+    simp only [RadialAngular.actual,hw]
+    linear_combination b^2 * Real.sin_sq_add_cos_sq (t (pos i))
+  · have hw := pos_wall (7 : Fin 19) (by decide)
+    change (RadialAngular.actual x b (pos 7)*Real.cos (t (pos 7)),
+      RadialAngular.actual x b (pos 7)*Real.sin (t (pos 7))) = (b,0)
+    simp [RadialAngular.actual,hw,show pos 7 = 0 by decide,ht]
+
+/-- The radial target has only small core radii. Hence lifting the
+actual walls from b to B is legitimate, even for a replacement packing
+created by the origin rule. -/
+theorem target_core_small (x : Fin 7 → ℝ)
+    (hx : CirclePacking21.Global.InBox CirclePacking21.TablePilot.target x)
+    (j : Fin 7) : CirclePacking21.Polar.rad (x j) ≤ 3 := by
+  apply (RadialAngular.target_radial x hx j).2.trans
+  fin_cases j <;> norm_num [RadialAngular.corePos,rhi,hiN]
+
+theorem target_actual_lift (x : Fin 7 → ℝ)
+    (hx : CirclePacking21.Global.InBox CirclePacking21.TablePilot.target x)
+    (b : ℝ) (hb : 170092699/40000000 ≤ b) (hB : b ≤ (CirclePacking21.Table.B:ℝ))
+    (i : Fin 20) :
+    (0 ≤ RadialAngular.actual x b i ∧ RadialAngular.actual x b i ≤ b) ∧
+    CirclePacking21.LayerProjection.lift b (CirclePacking21.Table.B:ℝ)
+      (RadialAngular.actual x b i) = RadialAngular.lifted x i := by
+  have hb0 : 2 < b := by linarith
+  have hb3 : 3 < CirclePacking21.LayerProjection.threshold b := by
+    have h := CirclePacking21.LayerProjection.threshold_mono
+      (show (0:ℝ) < 170092699/40000000 by norm_num) hb
+    exact lt_of_lt_of_le (by norm_num [CirclePacking21.LayerProjection.threshold]) h
+  cases hi : RadialAngular.coreAt i with
+  | none =>
+    have hth : CirclePacking21.LayerProjection.threshold b ≤ b := by
+      unfold CirclePacking21.LayerProjection.threshold
+      exact sub_le_self _ (by positivity)
+    simp [RadialAngular.actual,RadialAngular.lifted,hi,
+      CirclePacking21.LayerProjection.lift,hth,show 0 ≤ b by linarith]
+  | some j =>
+    have hs := target_core_small x hx j
+    have h0 : 0 ≤ CirclePacking21.Polar.rad (x j) := by
+      have hl := (RadialAngular.target_radial x hx j).1
+      exact (show (0:ℝ) ≤ (rlo (RadialAngular.corePos j):ℝ) by
+        exact_mod_cast lo_nonneg (RadialAngular.corePos j)).trans hl
+    have hth : ¬ CirclePacking21.LayerProjection.threshold b ≤
+        CirclePacking21.Polar.rad (x j) := by linarith
+    simp [RadialAngular.actual,RadialAngular.lifted,hi,
+      CirclePacking21.LayerProjection.lift,hth,h0,show CirclePacking21.Polar.rad (x j) ≤ b by linarith]
+
+theorem target_ordered_of_actual (x : Fin 7 → ℝ)
+    (hx : CirclePacking21.Global.InBox CirclePacking21.TablePilot.target x)
+    (b : ℝ) (hb : 170092699/40000000 ≤ b) (hB : b ≤ (CirclePacking21.Table.B:ℝ))
+    (t : Fin 20 → ℝ) (ht : t 0 = 0)
+    (hangle : ∀ i j, i ≠ j → 0 ≤ arc t i j)
+    (hsep : ∀ i j, i ≠ j → 4 ≤ CirclePacking21.Geometry.sqDist
+      (RadialAngular.actual x b i) (RadialAngular.actual x b j)
+      (Real.cos (t j-t i))) :
+    Ordered (RadialAngular.lifted x) t := by
+  refine ⟨RadialAngular.lifted_in x hx,ht,?_⟩
+  intro i j hij
+  refine ⟨hangle i j hij,?_⟩
+  have hi := target_actual_lift x hx b hb hB i
+  have hj := target_actual_lift x hx b hb hB j
+  have h := CirclePacking21.LayerProjection.lift_pair b (CirclePacking21.Table.B:ℝ)
+    (RadialAngular.actual x b i) (RadialAngular.actual x b j)
+    (Real.cos (t j-t i)) (by linarith) hB hi.1 hj.1 (Real.cos_le_one _)
+    (hsep i j hij)
+  rw [hi.2,hj.2] at h
+  unfold arc
+  by_cases hji : j < i
+  · simpa [hji,Real.cos_add_two_pi] using h
+  · simpa [hji] using h
+
+/-- A stronger geometric input is not needed: an actual canonical
+polar configuration in the radial target already supplies the complete
+localization hypothesis at the original radius b. -/
+theorem target_framework (x : Fin 7 → ℝ)
+    (hx : CirclePacking21.Global.InBox CirclePacking21.TablePilot.target x)
+    (b : ℝ) (hb : 170092699/40000000 ≤ b) (hB : b ≤ (CirclePacking21.Table.B:ℝ))
+    (t : Fin 20 → ℝ) (ht : t 0 = 0)
+    (hangle : ∀ i j, i ≠ j → 0 ≤ arc t i j)
+    (hsep : ∀ i j, i ≠ j → 4 ≤ CirclePacking21.Geometry.sqDist
+      (RadialAngular.actual x b i) (RadialAngular.actual x b j)
+      (Real.cos (t j-t i))) :
+    ∃ z : Framework, LocalFeasible z ∧ z.b = b ∧
+      ∃ r t' ra : Fin 20 → ℝ, Ordered r t' ∧
+        (∀ i, (actualLo i : ℝ) ≤ ra i ∧ ra i ≤ (actualHi i : ℝ)) ∧
+        (∀ i : Fin 19, z.center i =
+          (ra (pos i)*Real.cos (t' (pos i)),ra (pos i)*Real.sin (t' (pos i)))) := by
+  exact ⟨polarFramework x b t,framework_feasible x b t ht hsep,rfl,
+    RadialAngular.lifted x,t,RadialAngular.actual x b,
+    target_ordered_of_actual x hx b hb hB t ht hangle hsep,
+    RadialAngular.actual_in x hx b hb hB,fun _ => rfl⟩
+
+#print axioms framework_feasible
+#print axioms target_ordered_of_actual
+#print axioms target_framework
 
 /-- The one remaining geometric obligation: every putatively smaller
 packing, after the existence-preserving transformations, has a localized
