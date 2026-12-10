@@ -155,7 +155,9 @@ theorem projected_counts {L M K : ℕ} (b a : ℚ) (l : ℝ)
       hmem,hcore,hm,ht,hsep⟩
   · have hzero : L = 0 := by omega
     subst L
-    exact ⟨r,t,s,by simp,by simp,by simp,hmem,hcore,hm,ht,hsep⟩
+    have hz : s.card = 0 := by simpa using (Finset.card_le_univ s)
+    have hz' : (sᶜ : Finset (Fin 0)).card = 0 := by simpa using (Finset.card_le_univ (sᶜ : Finset (Fin 0)))
+    exact ⟨r,t,s,by omega,by omega,by omega,hmem,hcore,hm,ht,hsep⟩
 
 /-- The 4.312 lower bound required for N=21 reduces to only four
 profiles: 7+7, 8+6, 9+5, 10+4. The inner bound is already formalized
