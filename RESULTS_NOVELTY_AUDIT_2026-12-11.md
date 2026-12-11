@@ -3605,3 +3605,63 @@ Source: [original research log](https://github.com/555tery/quandle-orbit-series/
 ## Outcome after pass 104
 
 10 C→B, 3 C→D. 602 distinct detailed comparisons plus earlier revisits and screenings. B 402→412, C 394→381, D 136→139 numbered. No A/S/E transfers. Original evidence and source links retained; no independent full proof review or unrestricted sparse-halves solution.
+
+## Pass 105 — semiprime CRT spectra, shifted Smith forms and geometric windows (2026-12-12)
+
+Original #115 source logs inspected for -415–427. Targeted external comparisons: Lam–Leung (2000), Klotz–Sander (2007), Ducey–Jalil (2014), Lorenzini's complete-bipartite critical-group framework, and integer-hull / CG / McCormick literature. Search results for the first four references inspected; later geometry references retained from original source logs, not independently full-text reviewed. Direct algebraic proofs below do not require novelty of the cited methods. No new efficient algorithm, compact invariant evaluation, or independent large-scale benchmark.
+
+### U-20261212-415 — B (pass 105)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7418740348). For prime p the square map has one fibre of size 1, (p−1)/2 fibres of size 2 and (p−1)/2 empty fibres. Tensor the two maps by CRT. SSᵀ is diagonal with product fibre sizes, giving all multiplicities and the stated rank and second moment by summation. The image is the coordinate sublattice on nonempty fibres, so all nonzero Smith factors are units. No compact evaluation from N.
+
+### U-20261212-416 — B (pass 105)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7418740348). Compare Lam–Leung, On vanishing sums of roots of unity (2000), https://doi.org/10.1006/jabr.1999.8089. Over Q the additive arrays a_i+b_j are contained in the primitive evaluation kernel by summing prime-root cycles. Their dimension is p+q−1, exactly N−φ(N), hence equality. Fewer than min(p,q) nonzeros force a zero row and column; these force every additive entry zero. At an order-p root, after grouping exponents modulo p, the only rational relation between all p distinct powers is the constant coefficient vector. Sparsity <p forces all grouped coefficients zero, requiring a collision for a nonzero polynomial. Analogous for q. This does not rely on applying positive-coefficient weight bounds to signed rational coefficients.
+
+### U-20261212-417 — D (pass 105)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7418812720). CRT gives precisely the complete bipartite graph on nonzero multiples of the two primes, with all units isolated. Its spectrum and cubic relation follow from the two-dimensional quotient. For odd N, (x,y)↦(x−y,x+y) is invertible, so square collisions equal the count of uv=0, namely Σ gcd(u,N). Counting ordered pairs involving zero gives 2N−1; the rest are the entries counted by tr(B²). Thus the claimed moment is exactly -415. Compare classical zero-divisor graphs https://doi.org/10.1080/09728600.2021.1873060 and Tóth gcd sums https://cs.uwaterloo.ca/journals/JIS/VOL20/Toth/toth25.pdf. No independent invariant.
+
+### U-20261212-418 — B (pass 105)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7418911365). Klotz–Sander, Some properties of unitary Cayley graphs (2007), https://www.combinatorics.org/ojs/index.php/eljc/article/view/v14i1r45. CRT gives A=(J_p−I_p)⊗(J_q−I_q). Subtracting I gives the stated margin formula and the four eigenvalues by splitting each factor into constants and zero-sum subspaces. If T(X)=0, summing all entries gives (pq−p−q)s=0, so s=0; row and column sums of T(X) then force all margins zero. The integral cycle lattice of the oriented complete bipartite graph is exactly this kernel. In the group ring the margins vanish iff the polynomial is divisible by both t^p−1 and t^q−1, whose monic lcm is the stated generator. Monic division preserves integer coefficients. Direct specialization, not a compact factorization algorithm.
+
+### U-20261212-419 — B (pass 105)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7418911365). The additive arrays form a saturated lattice as kernel of integral rectangle-difference maps. Its row and column generators have sole relation ΣR_i=ΣC_j=J. Columns of T are J−R_i−C_j, so quotienting identifies all rows and all columns respectively and imposes pr=qc=r+c. Eliminate c=(p−1)r to obtain (pq−p−q)r=0, with no further relations. The free quotient of the ambient lattice by U has rank φ(N), hence splits off. Since rank T=p+q−1 the remaining nonzero Smith factors are p+q−2 units and φ(N)−1. Related prior framework Ducey–Jalil (2014), https://arxiv.org/abs/1308.2335; the exact shifted formula not asserted verbatim in that paper. Complete elementary presentation, no independent efficient invariant.
+
+### U-20261212-420 — B (pass 105)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7419029068). The rectangle vectors are an integral basis: the upper-left (p−1)×(q−1) entries uniquely determine the remaining margins. Their inner products factor, giving the stated Gram tensor. Eigenvalues of I+J are 1 (multiplicity size−1) and size+1; the Smith form of I+J is units and size+1, since its column relations identify the standard generators and impose (size+1) times that generator zero. Tensor unimodular operations give the indicated cyclic summands and determinant. Compare classical complete multipartite critical groups (including Lorenzini's bipartite formula), https://www-users.cse.umn.edu/~reiner/Papers/CritComplete.pdf, and Bacher–de la Harpe–Nagnibeda (1997), https://doi.org/10.24033/bsmf.2303. Direct basis calculation of established group, not coker T.
+
+### U-20261212-421 — D (pass 105)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7419157831). Substitute p=√N e^(−u), q=√N e^u in ln(p^(q−1)q^(p−1)) to obtain F. Differentiate using ds/du=2√N sinh u: F′=½ln N−1−u coth u. Since u≤sinh u and 0≤u<ln2/2, u coth u≤cosh u≤3/(2√2). For N≥77 the lower bound is positive. The mean-value theorem bounds the diameter of the compatible interval by 2E/m, shorter than the even-integer spacing when E<m. Entirely conditional on an independently computed log estimate, not supplied.
+
+### U-20261212-422 — B (pass 105)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7419243007). The chord difference is N(x−a)(b−x)/(abx)≤N(x−a)(b−x)/a³. Integrating gives N(b−a)³/(6a³). The cap is convex as the intersection of an epigraph and a half-plane strip; any three noncollinear lattice points span a triangle of area at least det(Λ)/2 (ordinary integer lattice determinant 1). Thus all are collinear below the threshold, and a line intersects the strictly convex hyperbola at most twice. Compare Alcántara et al., On the convex hull of integer points above the hyperbola, https://arxiv.org/abs/2501.19193. Local direct consequence; not an enumeration algorithm.
+
+### U-20261212-423 — B (pass 105)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7419315262). AM–GM and integer linear forms give first-round cuts; sum and divide by gcd, then round the RHS upwards, exactly the standard CG rule. Source example N=9991 gives ceil(2√(20N))=895, ceil(2√(42N))=1296, and the sum divided by two rounds to 1096, versus direct ceil(2√(30N))=1095. On a forbidden real abscissa x≤√N the excess of ax+bN/x over 2√(abN) is <1; its square identity gives |x−√(bN/a)|<N^(1/4)/√a. Thus each fixed direction removes at most the stated length. Compare https://doi.org/10.1137/130926389 and https://arxiv.org/abs/2501.19193. No bound for arbitrary growing direction families.
+
+### U-20261212-424 — B (pass 105)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7419528630). For positive block endpoints, the continuous product takes every value between the minimum and maximum corners. Thus compatible integer-corner rectangles are precisely those intersecting xy=N as real rectangles. Their interiors are separated by gaps or, at D=1, are distinct points. Along the decreasing hyperbola the ordered row index never decreases and the column index never increases; passing between distinct cells changes at least one index. Each index can change at most R−1 times. This gives ≤2R−1 including ordered pairs, not actual divisors.
+
+### U-20261212-425 — D (pass 105)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7419609868). Expand (MX+r)(MY+s) modulo M². The first congruence fixes s uniquely for each odd r, the second is one surjective linear congruence because r is invertible. Its kernel has determinant M by index, and scaling both axes by M multiplies determinant by M². Thus each original-coordinate coset has determinant M³ and -422 applies with this threshold. M/2 branches balance the local improvement; no improved complexity.
+
+### U-20261212-426 — B (pass 105)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7419795185). From A≤p/2^r<A+1 and C≤q/2^r<C+1, product prefix K lies between AC and AC+A+C inclusive. Extend A,C to 2A+e,2C+f and K to 4K+d; subtract their product to obtain exactly the recurrence. At final depth K=N, exact completion iff E=0. No bound on compressed state count.
+
+### U-20261212-427 — D (pass 105)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7419795185). For a child rectangle the convex hull of its lifted product graph is contained in the parent lifted hull. Intersect with z=N and project; feasible odd integer pairs are a subset, and distinct child integer partitions are disjoint. Thus counts sum to at most the parent count. For interval targets introduce N_lo≤z≤N_hi in the four McCormick affine bounds and eliminate z by pairwise lower-upper comparisons; resulting polygon has constant complexity. A zero count persists under refinement. Compare McCormick (1976), Computability of global solutions to factorable nonconvex programs: Part I, https://doi.org/10.1007/BF01580665. Reported node savings did not yield runtime gains.
+
+## Outcome after pass 105
+
+9 C→B, 4 C→D. 615 distinct detailed comparisons plus earlier revisits and screenings. B 412→421, C 393→380, D 139→143 numbered. No A/S/E transfers. Original evidence and source links retained; no full independent proof review or factoring complexity improvement.
