@@ -1,0 +1,113 @@
+name: N21 final residual theorem
+on:
+  push:
+    branches: [circle-packing-lean-n21]
+    paths:
+      - '.github/workflows/circle-packing-final-residual.yml'
+      - 'circle-packing/lean/final/FinalN21Residual.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48719885222
+          name: verified-family-union
+          path: ${{ runner.temp }}/proofs/exclusions
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48714923018
+          name: small14-final-proof
+          path: ${{ runner.temp }}/proofs/small14
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48714923018
+          name: n21-full-radial
+          path: ${{ runner.temp }}/proofs/radial
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48634875308
+          pattern: n21-small-*
+          path: ${{ runner.temp }}/proofs/radial-small
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48421023772
+          pattern: n21-608-*
+          path: ${{ runner.temp }}/proofs/radial-large
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48635968642
+          pattern: actual-shard-*
+          path: ${{ runner.temp }}/proofs/actual
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48711216717
+          name: actual-prefix-joined
+          path: ${{ runner.temp }}/proofs/actual-join
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48718308887
+          pattern: survivor-rank-*-prefix
+          path: ${{ runner.temp }}/proofs/other-survivors
+      - name: Collect verified dependency modules
+        run: |
+          python - <<'PY'
+          import os,shutil
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          dst=root/'joined'; dst.mkdir()
+          for f in sorted((root/'proofs').rglob('*.lean')):
+              target=dst/f.name
+              if target.exists():
+                  assert target.read_bytes()==f.read_bytes(),('source collision',f)
+              else:
+                  shutil.copy2(f,target)
+          for f in sorted((root/'proofs').rglob('*.olean')):
+              target=dst/f.name
+              if not target.exists():shutil.copy2(f,target)
+              elif target.read_bytes()!=f.read_bytes():
+                  # Same generated source may have been compiled twice.
+                  assert f.with_suffix('.lean').is_file(),('binary collision',f)
+                  assert (dst/f.with_suffix('.lean').name).read_bytes()==f.with_suffix('.lean').read_bytes(),f
+          required=['Small14Complete','AssembleRadial','JoinActualCover','ActualS1CoverMerge000000_000_000000','ActualS2CoverMerge000000_000_000000']+[f'VerifiedFamilyM{m}' for m in range(8,14)]
+          assert all((dst/(n+'.olean')).exists() for n in required)
+          shutil.copy2('final/FinalN21Residual.lean',dst/'FinalN21Residual.lean')
+          (dst/'build-order.txt').write_text('FinalN21Residual\n')
+          print('Collected',len(list(dst.glob('*.olean'))),'previously checked modules')
+          PY
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21Integration CirclePacking21SmallPrefix CirclePacking21PrefixBridge
+      - name: Check final theorem reduced to exact remaining obligations
+        run: lake env python check_cover_modules.py "$RUNNER_TEMP/joined" --jobs 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-residual-proof
+          path: |
+            ${{ runner.temp }}/joined/FinalN21Residual.*
+            ${{ runner.temp }}/joined/verification.json
+          retention-days: 90
