@@ -26,7 +26,7 @@ Companion to [RESULTS_INDEX.md](RESULTS_INDEX.md). Baseline: commit [c2f50cc](ht
 
 Returned 17 updated threads, 818 comments in those threads, 440 comments created or updated since baseline. This is not a full-repository recount. The old 2026-12-04 ledger remains a historical snapshot.
 
-Collatz: [canonical index](COLLATZ_RESULTS_INDEX.md) covers #116 through source ordinal 162 and #118 through the previous snapshot; this ledger provides links to later #116 comments and all #119 research logs pending full statement-level integration. No separate proof status is inferred from comment titles.
+Collatz: [canonical index](COLLATZ_RESULTS_INDEX.md) now covers #116 through source ordinal 196 (176 is administrative) and all six #118 comments, with 432 statement IDs. [RESULTS_INDEX.md](RESULTS_INDEX.md#second-statement-extraction--2026-12-11) links at least one selected statement from each of the nine #119 research logs. This is source-level coverage, not exhaustive extraction of all auxiliary lemmas. No separate proof status is inferred from comment titles.
 
 ## #117 — Li–Nasybullov–Yan Conjecture 1 (2026) — recognition by orbit series trees in tOS
 
