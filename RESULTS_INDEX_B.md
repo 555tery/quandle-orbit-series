@@ -2,13 +2,13 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-11, methodology review 19 (audit pass 17). **101 entries** (89 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-11, methodology review 20 (audit pass 18). **104 entries** (92 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
 - [Quandles, racks and free biquandles](#quandles-racks-and-free-biquandles) — 14
 - [Groups, braces and operator series](#groups-braces-and-operator-series) — 39
-- [Braid groups and representations](#braid-groups-and-representations) — 1
+- [Braid groups and representations](#braid-groups-and-representations) — 4
 - [Combinatorics, Burnside groups, graphs and analysis](#combinatorics-burnside-groups-graphs-and-analysis) — 2
 - [Known earlier — numbered results (A/B)](#known-earlier--numbered-results-ab) — 19
 - [Results from earlier literature](#results-from-earlier-literature) — 12
@@ -82,6 +82,9 @@ Snapshot: 2026-12-11, methodology review 19 (audit pass 17). **101 entries** (89
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
+| B-14 | [#43](https://github.com/555tery/quandle-orbit-series/issues/43) | Membership in ker θ has a linear-time word test (for fixed n) by tracking two permutations and freely reduced y-words for the x-coordinate images. | Supporting algorithm | **B — Direct established consequence** — Direct implementation of the published generator formulas using two permutations and reduced word deques. [Audit pass 18](RESULTS_NOVELTY_AUDIT_2026-12-11.md#b-14--b-pass-18). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/43#issuecomment-7182797514) |
+| B-16 | [#26](https://github.com/555tery/quandle-orbit-series/issues/26) | For a Bieberbach group Γ with translation lattice T and rational holonomy module V, embedding into a split crystallographic group M⋊P is equivalent to the existence of ρ:Γ→P with kerρ≤T and a rational imρ-equivariant embedding V→M_ℚ via imρ→Γ/T. Invariant-lattice/crossed-homomorphism subgroup parametrization has a torsion-free test on all prime-order holonomy elements. | Classical machinery; explicit criterion | **B — Direct established consequence** — Classical complement/cocycle parametrization and finite-group cocycle averaging; intrinsic translation projection may be nontrivial. [Audit pass 18](RESULTS_NOVELTY_AUDIT_2026-12-11.md#b-16--b-pass-18). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/26#issuecomment-7158950748) · [Supplement](https://github.com/555tery/quandle-orbit-series/issues/26#issuecomment-7194342459) |
+| B-19 | [#26](https://github.com/555tery/quandle-orbit-series/issues/26) | For fixed n, embedding a given finitely presented Bieberbach group in VB_n/VP_n′ is decidable by enumerating finite permutation assignments, solving linear translation equations, testing nonzero translation minors and clearing denominators. A finite list of abstract types can be constructed by Jordan–Zassenhaus and extension cohomology; no complete enumeration is reported. | Effective criterion; classical algorithms | **B — Direct established consequence** — Direct finite permutation assignment and rational rank-minor decision test, followed by classical effective Bieberbach enumeration. [Audit pass 18](RESULTS_NOVELTY_AUDIT_2026-12-11.md#b-19--b-pass-18). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/26#issuecomment-7159554715) · [Supplement](https://github.com/555tery/quandle-orbit-series/issues/26#issuecomment-7159564618) |
 | B-22 | [#28](https://github.com/555tery/quandle-orbit-series/issues/28) | For n≥4, σ₁σ₂⁻¹ has order three in B_n/P_n′ although the induced permutation has fixed points. This corrects the fixed-point torsion claim; odd-order lifting was known earlier. | Correction / earlier result | **B — Direct established consequence** — Known odd-order torsion lifting and direct zero signed pairwise crossing-number calculation for the specified braid. [Audit pass 8](RESULTS_NOVELTY_AUDIT_2026-12-11.md#b-22--b-pass-8). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/28#issuecomment-7160298069) |
 
 ## Combinatorics, Burnside groups, graphs and analysis
