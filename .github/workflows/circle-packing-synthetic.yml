@@ -32,7 +32,7 @@ jobs:
           curl -fL --retry 2 -o "$RUNNER_TEMP/n21.zip" https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip
           echo "30a545595e13c09f9565f4e122ae95cafa2c0888af27759901f5adfaa6aee290  $RUNNER_TEMP/n21.zip" | sha256sum -c -
           unzip -q "$RUNNER_TEMP/n21.zip" -d "$RUNNER_TEMP"
-          python generate_synthetic_family.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/seed/ExcludeM10I00072.json" "$RUNNER_TEMP/seed/ExcludeM10I00072.support.json" "$RUNNER_TEMP/modules"
+          python generate_synthetic_family.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/seed/ExcludeM10I00072.json" "$RUNNER_TEMP/seed/ExcludeM10I00072.support.json" "$RUNNER_TEMP/modules" --attempts 4 --proposals 16
       - name: Install elan
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
