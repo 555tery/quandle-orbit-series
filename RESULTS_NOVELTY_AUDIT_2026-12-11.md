@@ -339,3 +339,40 @@ Comparison: [Nikolov–Segal (2012), Generators and commutators in finite groups
 ## Outcome after pass 4
 
 Eight additional distinct IDs: four C→B (G-39, G-41, C-138, C-51); two C→E (Q-53, U-20261211-10); two C retained (G-06, Q-54). Total 54 detailed comparisons over passes 1–4. This pass used targeted external searches and explicit elementary implications; it did not independently verify every repository proof or establish priority of the retained claims.
+
+
+## Pass 5 — two-root recognition, operator filtrations and canonical localization (2026-12-11)
+
+Six fresh C entries assessed and one earlier E decision revisited. External targeted search included the original LNY paper, the December 8 aiXiv report, cyclic augmentation quotient literature, and Cartesian-product Hamilton path literature. No independent proof replay.
+
+### U-20261211-10 — S (pass 5; revision of pass 4)
+
+Comparison: [Li–Nasybullov–Yan, arXiv:2612.03141 (2 Dec 2026)](https://arxiv.org/abs/2612.03141), [aiXiv:2612.03126 (8 Dec 2026)](https://aixiv.online/abs/2612.03126) and its [problem tracker](https://aixiv.online/problems/li-nasybullov-yan-conjecture-on-orbit-series-tree-recognition). The original height-at-most-two classification and the reported order-at-most-15 theorem / divisibility-defined family do not imply nonrecognition for every two-root finite tOS realization with nonabelian metabelian inner group, at unrestricted height and order. The repository's [log 6](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7469379970) gives a complete handwritten marked Laurent-module argument, and [log 27](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7551414322) explicitly rechecks the seed-change invariant and gives a shorter construction using the augmented degree group. In particular the normalized norm parameter is invariant because changing seeds multiplies both the commutator generator and parameter by the same unit; the visible central derived twist changes exactly one multiset entry while retaining tower indices. This is a substantive partial theorem, not merely an open proof checkpoint. Revise E→S provisionally. No exact external match was identified in the targeted search. The complete proof has not been independently certified; two-root nonmetabelian and general multi-root cases remain open. No priority claim for the classical relation module itself.
+
+### U-20261211-12 — S (pass 5)
+
+Comparison: same [LNY paper](https://arxiv.org/abs/2612.03141) and [aiXiv report/problem tracker](https://aixiv.online/problems/li-nasybullov-yan-conjecture-on-orbit-series-tree-recognition). Neither inspected scope supplies the exact all-prime arithmetic criterion b,e≤2s, |b−e|≤s (s=min(a,d)) for two primary height-at-most-three root profiles, including p=2, or nonrecognition for all realizable height-three primary profiles with second exponents at most two and arbitrary root count. The [log 70 construction](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7599051184) explicitly supplies the dyadic carry relation M c=−binom(M,2)(u+v), M=p^s, and solves the norm equations; the separation uses the log 6 invariant reviewed above. Promote the specific arithmetic classification and restricted multi-root theorem provisionally to S. Necessity and multi-root separation inherit earlier repository proof dependencies; no independent validation or exhaustive priority search, and no global height-three theorem.
+
+### U-20261211-03 — B (pass 5)
+
+Comparison: ordinary binomial expansion on a generalized fixed-point group, and the repository's [finite kernel ascent / image plateau theorem U-20261211-02](https://github.com/555tery/quandle-orbit-series/issues/6#issuecomment-7499056561). For x with D^(r+1)x=0, D=1−S, the expansion S^k x=Σ_(j=0)^r (−1)^j binom(k,j)D^j x and the reverse triangle inequality give liminf ||S^k x||/k^r ≥ ||D^r x||/r! under integer homogeneity. The assumed zero liminf forces D^r x=0. Thus the growth condition is a direct elementary test for kernel ascent at most r, and the orbit-depth statement follows from U-20261211-02 and the standard Alexander image formula. B for the direct criterion, with its internal dependency explicitly recorded; not an independent novelty finding for the plateau theorem itself.
+
+### U-20261211-05 — B (pass 5)
+
+Comparison: [A basis for augmentation quotients of finite abelian groups, J. Algebra (2011)](https://www.sciencedirect.com/science/article/pii/S0021869310004060), classical cyclic group ring augmentation filtration. Conjugation by a has permutation cycles of sizes 1 and 5 because a^5=1. Each length-five summand is the regular Z[C5] module. Writing t for the generator, its augmentation ideal I=(1−t) identifies with Z[t]/(1+t+...+t^4) by multiplication by 1−t. Consequently I^m/I^(m+1)≅Z/5 for m≥1 (multiplication by 1−t is injective on the cyclotomic domain and quotient by 1−t evaluates the norm polynomial at 1). Fixed-point summands give zero. Direct sums commute with image powers and quotient. Thus any nontrivial length-five orbit prevents a finite plateau; this detects centralization on the entire group or on an invariant subgroup K. The entire statement is a direct classical module calculation; transfer B, not a resolution of the residual Burnside problem.
+
+### U-20261211-38 — B (pass 5)
+
+Comparison: standard normal-subgroup orbit congruences for quandles and the elementary correspondence of group actions under quotient. In the [log 48 localization construction](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7586668315), M_S is a normal product of the omitted source normal closures. Its orbit relation is a quandle congruence: replacing a source by m·x conjugates its translation by m, which is trivial on the quotient. The omitted translations act trivially, so the retained rows generate the induced action and preserve transitivity of each retained root. Successive quotient by the image of another normal subgroup is exactly quotient by the product of the two normal subgroups. Hence R_S R_T=R_S for S⊆T, and surjections take inner orbits onto inner orbits at every level, so branch height does not increase. These directly give the indexed construction and functoriality; the more substantial gluing and reflector assertions in the source are NOT classified by this transfer. B for the precise indexed row.
+
+### U-20261211-07 — C (pass 5)
+
+The reported finite residue checks plus an analytic deficit-trace bound claim a uniform infinite-dimensional congruence-class theorem for order-11 lens spaces. A finite check in a proof does not by itself make the theorem E. No fresh lens-space literature comparison or certificate replay was conducted in this pass; retain C pending those checks. This is a screening record rather than a new external comparison.
+
+### U-20261211-20 — C (pass 5)
+
+Comparison: [Hamiltonicity of Cartesian products of graphs (2025)](https://link.springer.com/article/10.1007/s00373-025-03005-5), [Partitioning the Cartesian product of a tree and a cycle (2018)](https://www.sciencedirect.com/science/article/abs/pii/S0096300318301802). The latter reports a closely related sufficient traceability condition for T□C_n with a path containing all degree-(n+1) vertices, and C_n is a spanning subgraph of K_n for n≥3. This overlaps the unmarked sufficiency conclusion, but does not establish from the abstract alone the full specified-endpoint criterion and prescribed horizontal multigraph 2T−[a,b], including L=2. Retain C; inspect the full theorem and construction before choosing A/B/S. Do not claim the unmarked sufficiency condition as novel.
+
+## Outcome after pass 5
+
+Six fresh C entries: three C→B (U-20261211-03, -05, -38), one C→S (-12), two C retained (-07, -20). One E→S reconsideration (-10). Of the six fresh rows, five received a direct comparison/deduction and one (-07) was screened only. Cumulative 59 detailed comparisons plus one new screening record, not 60 detailed literature reviews. S remains provisional; evidence statuses are unchanged.
