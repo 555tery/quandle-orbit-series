@@ -51,7 +51,6 @@ These are provisional novelty candidates selected from the dated comparisons and
 | G-90 | Finite generation of a closed normal kernel with finite-rank quotient, and equivalence of solubility with finite rank/analyticity in the flat pro-p class; classical finite-rank equivalence credited. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#g-90--s-pass-61) |
 | G-113 | Dense elementary amenable subgroup criterion and the resulting discrete flat-group nilpotence theorem; uses G-90/G-93 and the classical Chou hierarchy. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#g-113--s-pass-61) |
 | G-94 | Central-power normal-generator elimination and the reduction of the full finitely generated flat-group nilpotence conjecture to torsion-free groups; the classical splitting-automorphism bound and G-93 credited. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#g-94--s-pass-62) |
-
 | U-20261212-267 | Exact all-spoke Hamilton-path iff criterion in odd vertex-transitive generalized Petersen graphs under the stated arithmetic hypotheses. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-267--s-pass-95) |
 
 ## Contents
