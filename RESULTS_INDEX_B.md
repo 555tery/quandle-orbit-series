@@ -2,10 +2,11 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-11, methodology review 10 (category-file migration). **60 entries** (48 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-11, methodology review 11 (audit pass 9). **64 entries** (52 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
+- [Quandles, racks and free biquandles](#quandles-racks-and-free-biquandles) — 4
 - [Groups, braces and operator series](#groups-braces-and-operator-series) — 12
 - [Braid groups and representations](#braid-groups-and-representations) — 1
 - [Combinatorics, Burnside groups, graphs and analysis](#combinatorics-burnside-groups-graphs-and-analysis) — 2
@@ -13,6 +14,15 @@ Snapshot: 2026-12-11, methodology review 10 (category-file migration). **60 entr
 - [Results from earlier literature](#results-from-earlier-literature) — 12
 - [Incremental mathematical results — 2026-12-11](#incremental-mathematical-results--2026-12-11) — 8
 - [Second statement extraction — 2026-12-11](#second-statement-extraction--2026-12-11) — 6
+
+## Quandles, racks and free biquandles
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| Q-15 | [#12](https://github.com/555tery/quandle-orbit-series/issues/12) | For biquandle structures on a trivial quandle with translations constant on each orbit, all structures are parametrized by a finite abelian group A, subgroups H_i with intersection zero, and a_i generating A; the carrier is ⊔A/H_i with (i,x)*(j,y)=(j,y+a_i). Isomorphism data and orbit-translation automorphisms are explicit. | Supporting structural result / possible known reformulation | **B — Direct established consequence** — Classical distributive cycle-set constant-action construction and faithful abelian permutation-group coset decomposition. [Audit pass 9](RESULTS_NOVELTY_AUDIT_2026-12-11.md#q-15--b-pass-9). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/12#issuecomment-7129942957) |
+| Q-20 | [#64](https://github.com/555tery/quandle-orbit-series/issues/64) | Every finite partial permutation table satisfying partial row injectivity and a partial matching of diagonal witnesses embeds in a finite total table. This separates any finite set of free-table symbols in a finite table. | Supporting analytical lemma | **B — Direct established consequence** — Direct finite partial matching and permutation completion; finite defining histories give symbol separation. [Audit pass 9](RESULTS_NOVELTY_AUDIT_2026-12-11.md#q-20--b-pass-9). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/64#issuecomment-7163368017) |
+| Q-50 | [#70](https://github.com/555tery/quandle-orbit-series/issues/70) | Every active greedy quotient G_i→G_(i+1) induces a strictly noninjective map G_i/⟨a⟩→G_(i+1)/⟨a⟩. If infinitely many steps occur, the limit of these marked quandles is not finitely presented. | Exact conditional statement | **B — Direct established consequence** — Elementary kernel action on cosets and compactness of finitely generated congruences; infinitude of the active sequence remains conditional. [Audit pass 9](RESULTS_NOVELTY_AUDIT_2026-12-11.md#q-50--b-pass-9). | [Proof](https://github.com/555tery/quandle-orbit-series/issues/70#issuecomment-7211811497) |
+| Q-51 | [#70](https://github.com/555tery/quandle-orbit-series/issues/70) | Local finite embeddability of a finitely generated quandle implies LEF of its inner group; the converse holds for faithful quandles. Connectedness need not survive arbitrary marked finite-quandle limits (odd dihedral quandles converge to the two-orbit integer quandle). | Exact local-embedding comparison | **B — Direct established consequence** — Standard finite local-embedding criterion applied to generating translations; explicit dihedral limit counterexample. [Audit pass 9](RESULTS_NOVELTY_AUDIT_2026-12-11.md#q-51--b-pass-9). | [Proof](https://github.com/555tery/quandle-orbit-series/issues/70#issuecomment-7211771607) |
 
 ## Groups, braces and operator series
 
