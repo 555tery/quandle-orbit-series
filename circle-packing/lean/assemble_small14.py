@@ -45,10 +45,11 @@ def main():
           '    rcases List.mem_append.mp hk with h | h',
           '    · exact hu k h',
           '    · exact hv k h']
-    # Left-associated append, exactly as in the manifest definition.
-    expr=radial[0]+'.excluded'
-    for n in radial[1:]:
-        expr='(combine _ _ '+expr+' '+n+'.excluded)'
+    # Lean's ++ is right-associative; match the manifest without
+    # asking the elaborator to prove List.append_assoc by reduction.
+    expr=radial[-1]+'.excluded'
+    for n in reversed(radial[:-1]):
+        expr='(combine _ _ '+n+'.excluded '+expr+')'
     out+=['  exact '+expr+' m hm']
     out+=['theorem coverage (m : ℕ) (hm : m < 16384) : maskCoverage14 m := by']
     for i,n in enumerate(masks):
