@@ -39,7 +39,19 @@ jobs:
           run-id: 48717116409
           pattern: exclusion-m*
           path: ${{ runner.temp }}/artifacts/families2
-      - run: python assemble_family_coverage.py "$RUNNER_TEMP/artifacts" "$RUNNER_TEMP/joined"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48717669930
+          pattern: exclusion-m*
+          path: ${{ runner.temp }}/artifacts/families3
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48717947085
+          name: joined-partial-exclusions
+          path: ${{ runner.temp }}/artifacts/individual
+      - run: python assemble_family_coverage.py "$RUNNER_TEMP/artifacts" "$RUNNER_TEMP/joined" --orbit --individual
       - name: Install elan
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
