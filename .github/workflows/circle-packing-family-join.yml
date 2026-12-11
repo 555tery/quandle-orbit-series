@@ -51,6 +51,12 @@ jobs:
           run-id: 48717947085
           name: joined-partial-exclusions
           path: ${{ runner.temp }}/artifacts/individual
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48720254248
+          name: exclusion-m9-i256
+          path: ${{ runner.temp }}/artifacts/families4/exclusion-m9-i256
       - run: python assemble_family_coverage.py "$RUNNER_TEMP/artifacts" "$RUNNER_TEMP/joined" --orbit --individual
       - name: Install elan
         run: |
