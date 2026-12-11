@@ -39,7 +39,11 @@ def main():
                 w=tuple(map(int,row))
                 if w in rows:rows[w].append((f.name,j,list(map(int,z['results'][j]))))
     exporter=Path(__file__).with_name('export_pruning_pilot.py')
-    names=[];stats=[];failures=[];rowsets={};tables={}
+    names=[];stats=[];failures=[];rowsets={};tables={};family_union=set()
+    # Prefix sums give each directed cyclic wall count in O(1).
+    # This is an audit of potential reuse, not a proof of exclusion.
+    from itertools import accumulate
+    candidates_prefix=[(w,list(accumulate(w+w,initial=0))) for w in expected]
     assert a.group>0 and a.group_events>0
     for i,w in enumerate(selected,a.start):
         name=f'ExcludeM{m}I{i:05d}'
@@ -63,12 +67,19 @@ def main():
             continue
         d=json.loads(trace.read_text())
         assert tuple(d['c'])==w and d['grid']==256 and not d.get('cover',False)
-        rowsets[name]=generate(root,trace,out/(name+'.lean'),namespace=name,stream_nodes=a.chunk,allow_large_prefix=True)
+        support=out/(name+'.support.json')
+        rowsets[name]=generate(root,trace,out/(name+'.lean'),namespace=name,stream_nodes=a.chunk,allow_large_prefix=True,support_out=support)
+        req=json.loads(support.read_text())['requirements']
+        matched={v for v,ps in candidates_prefix if all(ps[i+(j-i)%n]-ps[i]>=k for i,j,k in req)}
+        assert w in matched
+        family_union.update(matched)
+        print('count support',name,len(req),'candidate classes',len(matched),flush=True)
         tables[name]=(root/d.get('table','bounds.npz')).resolve()
         src=(out/(name+'.lean')).read_text()
         assert 'theorem physical_word_exclusion' in src
         needs_large='theorem physical_word_exclusion (hlarge' in src
-        names.append((name,needs_large));stats.append({'index':i,'word':w,'events':len(d['trace']),'large':needs_large})
+        names.append((name,needs_large));stats.append({'index':i,'word':w,'events':len(d['trace']),'large':needs_large,
+            'count_support':len(req),'candidate_family_size':len(matched)})
     # Group small classes, sharing exactly the union of their used
     # angle rows. Heavy classes retain their own standalone module.
     # The generated geometry/theorem namespaces do not change.
@@ -135,7 +146,8 @@ def main():
     print('angle row checks',row_before,'->',row_after,'modules',len(imports),
           'shared certificates',len(common),flush=True)
     (out/'summary.json').write_text(json.dumps({'walls':m,'start':a.start,'total':len(expected),
-        'selected':len(selected),'certificates':stats,'failures':failures,'row_checks_before':row_before,'row_checks_after':row_after,'arithmetic_modules':len(imports)},indent=2))
+        'selected':len(selected),'certificates':stats,'failures':failures,
+        'candidate_family_union':len(family_union),'row_checks_before':row_before,'row_checks_after':row_after,'arithmetic_modules':len(imports)},indent=2))
     batch=f'ExclusionBatchM{m}I{a.start:05d}'
     lines=['import CirclePacking21PrefixBridge']+['import '+name for name in imports]
     lines+=['open CirclePacking21.Composition CirclePacking21.NecessaryGeometry CirclePacking21.PrefixBounds',
