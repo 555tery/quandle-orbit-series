@@ -2,7 +2,7 @@
 
 Updated 12 December 2026. This is a problem-oriented index, complementary to the [S-result index](RESULTS_INDEX_S.md) and [novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md). It starts with the external problems examined in the recent research discussion. It is not an exhaustive catalogue of the repository.
 
-The statement-level extraction of the new results in this overview is now in [the December 12 provisional B batch of the full results index](RESULTS_INDEX_B.md#third-statement-extraction--2026-12-12), with permanent IDs U-20261212-01–28. Problem-index sections A–D describe mathematical coverage, not the A–E/S novelty categories of the main index.
+The statement-level extraction of the new results in this overview is now in [the December 12 category C batch of the full results index](RESULTS_INDEX_C.md#third-statement-extraction--2026-12-12), with permanent IDs U-20261212-01–28. Problem-index sections A–D describe mathematical coverage, not the A–E/S novelty categories of the main index.
 
 **Inclusion rule.** An entry needs an identifiable external formulation and a proof file that addresses its literal scope. A full mathematical argument in a repository draft is not independent peer review, machine certification, or proof of historical priority. Keep these questions separate. Do not count several equivalent formulations or immediate corollaries as independent discoveries. Use links to existing proof files rather than duplicating manuscripts.
 
