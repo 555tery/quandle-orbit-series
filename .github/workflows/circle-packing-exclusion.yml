@@ -51,6 +51,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/n21.zip" -d "$RUNNER_TEMP"
           flags=()
           if [ "${{ matrix.relax }}" = "true" ]; then flags+=(--relax-counts); fi
+          if [ -n "${{ matrix.family_budget }}" ]; then flags+=(--family-budget "${{ matrix.family_budget }}"); fi
           python generate_exclusion_batch.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/modules" --walls ${{ matrix.walls }} --start ${{ matrix.start }} --limit ${{ matrix.limit }} "${flags[@]}"
       - name: Install elan
         run: |
