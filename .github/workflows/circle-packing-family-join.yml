@@ -63,6 +63,24 @@ jobs:
           run-id: 48721401625
           name: exclusion-slack-m10
           path: ${{ runner.temp }}/artifacts/families5/exclusion-slack-m10
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48720254248
+          name: exclusion-m8-i256
+          path: ${{ runner.temp }}/artifacts/families6/exclusion-m8-i256
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48720764614
+          name: exclusion-residual-m8
+          path: ${{ runner.temp }}/artifacts/families7/exclusion-residual-m8
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48720764614
+          name: exclusion-residual-m9
+          path: ${{ runner.temp }}/artifacts/families7/exclusion-residual-m9
       - run: python assemble_family_coverage.py "$RUNNER_TEMP/artifacts" "$RUNNER_TEMP/joined" --orbit --individual
       - name: Install elan
         run: |
