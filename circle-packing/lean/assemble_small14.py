@@ -36,10 +36,20 @@ def main():
           'def manifest : List ℕ := '+' ++ '.join(n+'.masks' for n in radial),
           'theorem manifest_checked : manifest = canonical14 := by decide +kernel',
           'theorem exclusions (m : ℕ) (hm : m ∈ canonical14) : ¬ HasPoint (Feasible 1000) (root14 (walls14 m)) := by',
-          '  rw [← manifest_checked] at hm',
-          '  simp only [manifest,List.mem_append] at hm',
-          '  rcases hm with '+' | '.join(['h']*len(radial))]
-    out+=['  · exact '+n+'.excluded m h' for n in radial]
+          '  rw [← manifest_checked] at hm', 
+          '  have combine (u v : List ℕ)',
+          '      (hu : ∀ k ∈ u, ¬ HasPoint (Feasible 1000) (root14 (walls14 k)))',
+          '      (hv : ∀ k ∈ v, ¬ HasPoint (Feasible 1000) (root14 (walls14 k))) :',
+          '      ∀ k ∈ u ++ v, ¬ HasPoint (Feasible 1000) (root14 (walls14 k)) := by',
+          '    intro k hk',
+          '    rcases List.mem_append.mp hk with h | h',
+          '    · exact hu k h',
+          '    · exact hv k h']
+    # Left-associated append, exactly as in the manifest definition.
+    expr=radial[0]+'.excluded'
+    for n in radial[1:]:
+        expr='(combine _ _ '+expr+' '+n+'.excluded)'
+    out+=['  exact '+expr+' m hm']
     out+=['theorem coverage (m : ℕ) (hm : m < 16384) : maskCoverage14 m := by']
     for i,n in enumerate(masks):
         base=i*1024;end=base+1024
