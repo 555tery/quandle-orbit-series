@@ -2,11 +2,11 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-11, methodology review 10 (category-file migration). **21 entries** (21 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-11, methodology review 11 (audit pass 9). **23 entries** (23 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
-- [Quandles, racks and free biquandles](#quandles-racks-and-free-biquandles) — 1
+- [Quandles, racks and free biquandles](#quandles-racks-and-free-biquandles) — 3
 - [Groups, braces and operator series](#groups-braces-and-operator-series) — 3
 - [Combinatorics, Burnside groups, graphs and analysis](#combinatorics-burnside-groups-graphs-and-analysis) — 12
 - [External applications and acknowledgements](#external-applications-and-acknowledgements) — 1
@@ -16,6 +16,8 @@ Snapshot: 2026-12-11, methodology review 10 (category-file migration). **21 entr
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
+| Q-09 | [#5](https://github.com/555tery/quandle-orbit-series/issues/5) | For a rack X and its quandle reflection X^q, d_X(x)=d_(X^q)([x]); the rack extension inequality uses the full inverse image of the base kink orbit, not the ordinary point fibre. | Supporting analytical result | **D — Internal consequence / consolidation** — Internal transfer of Q-01 via saturated kink orbits and quandle reflection, retaining the enlarged-fibre hypothesis. [Audit pass 9](RESULTS_NOVELTY_AUDIT_2026-12-11.md#q-09--d-pass-9). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/5#issuecomment-7129938741) |
+| Q-19 | [#55](https://github.com/555tery/quandle-orbit-series/issues/55) | Every biquandle projective with respect to surjective biquandle maps has free associated quandle, by the free-quandle lift and the subquandle-freeness theorem. The projectivity strengthening is stated separately from the closed original conjecture. | Supporting theorem; conditional on lift as recorded | **D — Internal consequence / consolidation** — Direct internal consequence of Q-31 and the published subquandle-freeness theorem; lifting hypothesis retained. [Audit pass 9](RESULTS_NOVELTY_AUDIT_2026-12-11.md#q-19--d-pass-9). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/55#issuecomment-7162112516) |
 | Q-26 | [#11](https://github.com/555tery/quandle-orbit-series/issues/11) | The graph-realization candidate implies a cofinite realization spectrum for every finite automorphism group, and log a_n≥(1/144)n log n−O(n) for the number a_n of rigid biquandle isomorphism classes. The bound is not an asymptotic equivalence; the graph extension and padding require separate verification. | Supporting analytical candidate; not certified by original issue closure | **D — Internal consequence / consolidation** — Consequences of the repository's graph-realization candidate Q-14; its unverified hypothesis remains. | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/11#issuecomment-7130860025) |
 
 ## Groups, braces and operator series
