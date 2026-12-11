@@ -1,0 +1,98 @@
+name: N21 continue actual-radius cover
+on:
+  push:
+    branches: [circle-packing-lean-n21]
+    paths:
+      - '.github/workflows/circle-packing-actual-continue.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        start: [2048, 2176, 2304, 2432]
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48624090731
+          name: original-trace
+          path: ${{ runner.temp }}
+      - name: Export only the next unverified interval
+        run: |
+          curl -fL --retry 2 -o "$RUNNER_TEMP/n21.zip" https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip
+          echo "30a545595e13c09f9565f4e122ae95cafa2c0888af27759901f5adfaa6aee290  $RUNNER_TEMP/n21.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/n21.zip" -d "$RUNNER_TEMP"
+          python generate_original_cover_modules.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/cover.json" "$RUNNER_TEMP/shard/original" --events 64 --start "${{ matrix.start }}" --limit 128 --group 8
+          cat "$RUNNER_TEMP/shard/original/summary.json"
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21Integration
+      - name: Verify the replay and its actual-radius consequences
+        run: |
+          lake env python check_cover_modules.py "$RUNNER_TEMP/shard/original" --jobs 1
+          python generate_actual_cover_wrappers.py "$RUNNER_TEMP/shard/original" "$RUNNER_TEMP/shard/actual"
+          lake env bash -euc 'export LEAN_PATH="$RUNNER_TEMP/shard/original:$LEAN_PATH"; python check_cover_modules.py "$RUNNER_TEMP/shard/actual" --jobs 1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actual-shard-${{ matrix.start }}
+          path: ${{ runner.temp }}/shard
+          retention-days: 90
+  join:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: actual-shard-*
+          path: ${{ runner.temp }}/shards
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48635968642
+          pattern: actual-shard-*
+          path: ${{ runner.temp }}/shards
+      - run: python assemble_actual_cover.py "$RUNNER_TEMP/shards" "$RUNNER_TEMP/joined"
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21Integration
+      - name: Verify contiguous coverage from the original initial box
+        run: lake env python check_cover_modules.py "$RUNNER_TEMP/joined" --jobs 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actual-prefix-2560
+          path: |
+            ${{ runner.temp }}/joined/JoinActualCover.*
+            ${{ runner.temp }}/joined/actual-assembly.json
+            ${{ runner.temp }}/joined/verification.json
+          retention-days: 90
