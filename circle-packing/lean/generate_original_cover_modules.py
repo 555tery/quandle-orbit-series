@@ -202,6 +202,7 @@ def main():
     p.add_argument('--limit',type=int,default=0,help='number of segments; zero means complete trace')
     p.add_argument('--group',type=int,default=8,help='adjacent proof segments per compiled Lean module')
     p.add_argument('--start',default='0',help='first segment index, or terminal for the first terminal-bearing segment')
+    p.add_argument('--word-tag',default='',help='unique module and namespace prefix for this surviving gap word')
     args=p.parse_args()
     assert args.events>0 and args.limit>=0 and args.group>0
     data=json.loads(args.trace.read_text());assert data['cover'] and data.get('original_cover')
@@ -297,8 +298,26 @@ def main():
         names=nxt;level+=1
     top=names[0]
     if complete:order.append(write_complete(out,top,n,N))
+    if args.word_tag:
+        # Distinct surviving gap words must coexist in one Lean import DAG.
+        # All generated Cover* names except the common root module are
+        # namespaced by word. Rename references as well as file names.
+        import re
+        assert re.fullmatch(r'[A-Z][A-Za-z0-9_]*',args.word_tag)
+        pattern=re.compile(r'\bCover(?:Part|Group|Inside|Merge|Angles)[A-Za-z0-9_]+\b|\bCompleteCover\b')
+        def rename(s):
+            return pattern.sub(lambda m:args.word_tag+m.group(),s)
+        for f in sorted(out.glob('*.lean')):
+            source=f.read_text()
+            target=out/(rename(f.stem)+'.lean')
+            if target!=f:
+                assert not target.exists(),target
+                f.unlink()
+            target.write_text(rename(source))
+        order=[rename(x) for x in order]
+        top=rename(top)
     (out/'build-order.txt').write_text('\n'.join(order)+'\n')
-    (out/'summary.json').write_text(json.dumps(dict(complete=complete,segments_generated=min(total-first,args.limit or total),segments_total=total,first_segment=first,
+    (out/'summary.json').write_text(json.dumps(dict(complete=complete,segments_generated=min(total-first,args.limit or total),segments_total=total,first_segment=first,gap_word=data['c'],word_tag=args.word_tag,
         terminals=len(terms),group_size=args.group,top=top,row_checks_before_sharing=row_sum,row_checks_after_sharing=row_unique),indent=2)+'\n')
     print('generated',len(order),'modules, complete trace:',complete,'terminal boxes:',len(terms),flush=True)
 if __name__=='__main__':
