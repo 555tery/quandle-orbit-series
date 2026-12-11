@@ -95,3 +95,46 @@ Sources actually reopened in this pass:
 5. The 1999 bibliographic item is precisely E. Zelmanov, *On some open problems related to the restricted Burnside problem*, Contemp. Math. 224, 237–243, DOI:10.1090/conm/224/03192. The AMS and DOI full-text requests did not succeed. An exact-title search for the Avni–Gelander companion and author-index searches again located only its reference in the accessible paper, not the companion's full text. Thus the previous priority blocker remains unresolved. The official Northwestern faculty pages list [nir.avni@northwestern.edu](https://www.math.northwestern.edu/people/faculty/nir-avni1.html) and [tsachik.gelander@northwestern.edu](https://www.math.northwestern.edu/people/faculty/tsachik-gelander.html), enabling a direct request for the manuscript; no message was sent.
 
 **Revised verdict:** distinguish the already known primitive-unipotent implication, the low-dimensional classical consequences, and the general fixed-spectrum/trace-collapse bound. The last is a candidate for substantive novelty (especially the trace-only theorem in §6), not a certified first result. No equivalence to the accessible public statements of Avni–Gelander was established, but absence of an equivalent result in the inaccessible companion cannot be inferred. Retain provisional S-candidate, not confirmed S. No independent refereeing; no claim that all historic variants of Zelmanov's conjecture have been resolved.
+
+
+## 8. Fourth audit: irredundant matrix generation, invariant theory and a bounded primitive test (12 December 2026)
+
+This pass directly reopened the public [Avni–Gelander v2](https://arxiv.org/html/2609.27204v2), §§4.1–4.2 (Theorem 4.1, Corollaries 4.2, 4.4, Theorem 4.3), Remark 4.13 and reference [10]. Its actual hypotheses distinguish one primitive characteristic polynomial, primitive unipotence, Zariski redundancy, and characteristic representations. The companion's dimension bound \(d\le n+3\) requires primitive unipotence, not simply constant trace or an arbitrary fixed characteristic polynomial. Its connected-proper-factor criterion requires a further hypothesis. Neither the companion itself nor Zelmanov's 1999 original text was retrieved in this pass; renewed exact-title searches and author-index searches returned the public paper and its bibliography, not the companion. This limits the priority verdict.
+
+### 8.1. A genuine additional overlap with the matrix-generation literature
+
+Y. Blumenthal and U. A. First, [*Irredundant Generating Sets for Matrix Algebras*, arXiv:2503.19387v2, Theorem 1.1](https://arxiv.org/html/2503.19387v2), 3 April 2025, prove that every generating set of the unital matrix algebra \(M_d(\mathbb C)\), \(d>1\), contains a generating subset of size at most \(2d-1\). They explicitly correct the erroneous bound \(2d-2\) in Laffey (1983). Their Theorem 3.7 also quotes a valid, distinct theorem of Laffey concerning nontriangularizable proper subsets of larger irredundant families. See also [Longstaff, *Minimally irreducible families of complex matrices*, Bull. Aust. Math. Soc. 113 (2026), 455–466](https://doi.org/10.1017/S0004972725100634), Theorem 1.1.
+
+Combine this published result with the elementary trace obstruction in [dimension three, §1](zelmanov-dimension-three.md): if all primitive traces equal \(c\), the image of a proper free factor cannot act irreducibly in dimension \(d>1\). Indeed, a complementary generator \(A\) satisfies \(\operatorname{tr}(A(h-I))=0\) for the entire factor image \(H\), whereas for irreducible \(H\) the nonzero ideal \(\operatorname{span}(H-I)\) equals \(M_d(\mathbb C)\).
+
+It follows that any irreducible constant-primitive-trace representation with \(d>1\) requires \(n\le 2d-1\): otherwise the generating matrices for its full image algebra have a proper generating subset by Blumenthal–First. This is a straightforward combination, not a substantive original bound, and supersedes the older quadratic **irreducible-only** estimate in the repository. It does not by itself prove the full diagonal theorem (reducible representations may have nonconstant primitive traces on individual constituents).
+
+### 8.2. Classical trace identities are not already a primitive-word test
+
+Procesi (1976), Razmyslov (1974) and subsequent work show that traces of matrix words generate simultaneous-conjugation invariants and bound the required word lengths (classically \(d^2\)); see [Vaccarino, *Symmetric products, linear representations and trace identities*](https://doi.org/10.1007/s13366-021-00577-0), and [Makam's IAS lecture, *Algorithms in invariant theory* (2018), matrix invariants](https://www.ias.edu/sites/default/files/video/talk_3.pdf). Radjavi's [*A Trace Condition Equivalent to Simultaneous Triangularizability*](https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/trace-condition-equivalent-to-simultaneous-triangularizability/7587256637D266CFF8463C6AF450710B) and the classical Levitzki theorem address final triangularization. These are relevant established mechanisms; no novelty is claimed for character determination by all word traces, the trace pairing, or nilpotent-semigroup triangularization.
+
+The distinction is that the usual generators are traces of arbitrary matrix words, which may have no letter occurring exactly once and need not be primitive in the free group (e.g. a square). A degree bound does not establish that the invariant values at the identity tuple are forced by the primitive subset of words. No such deduction for the entire diagonal region was found in the accessible sources.
+
+### 8.3. Elementary finite primitive-word version of §6
+
+The following refinement makes the distinction precise; it is a deduction from our existing proof, not a separately certified novelty claim.
+
+**Proposition.** Let \(n\ge d\ge1\), and take a fixed free basis \(x_1,\ldots,x_n\). Suppose
+\[
+\operatorname{tr}\rho(w)=d
+\]
+for every positive word \(w\) of length at most \(d^2+1\) containing at least one basis letter exactly once. Then \(\rho\) is unipotent. In particular every test word is primitive, because \(u x_i v\) with \(u,v\) in the complementary free factor is primitive.
+
+To prove the bounded version of the ideal argument, let \(H_+\) be the monoid of positive words evaluated in the generator matrices of a proper basis-complement subgroup, including the identity. Write \(\mathcal A\) for the unital algebra they generate, and \(I_\ell\) for the linear span of \(h-I\) for such positive words of length at most \(\ell\). Since \(I_0=0\), \(\dim\mathcal A\le d^2\), and
+\[
+I_{\ell+1}=I_1+\sum_j A_j I_\ell
+\]
+where \(j\) ranges over the complement generators, equality at one stage implies equality at every later stage. Thus \(I_{d^2}=\operatorname{span}(H_+-I)\). The latter is a two-sided ideal of \(\mathcal A\), since multiplying a difference on either side by a generator expresses it as a difference of two positive-word differences. Inverses of the invertible generators belong to \(\mathcal A\) by Cayley–Hamilton. Consequently this is also the span of \(h-I\) for the whole complementary subgroup (it contains all generator differences, and \(A_j^{-1}-I=-A_j^{-1}(A_j-I)\)).
+
+For the omitted generator \(A_i\), the bounded tests imply \(\operatorname{tr}(A_i I_{d^2})=0\), and \(\operatorname{tr}(A_i)=d\). The nonzero trace ideal lemma of §2 then supplies a trivial composition factor of the complementary subgroup. Pass to its semisimplification and remove that factor. The remaining dimension \(d-1\), rank \(n-1\) representation satisfies the same type of bounded positive tests, since \((d-1)^2+1\le d^2+1\). Induction (dimension one immediate) makes all complementary subgroup representations unipotent. To finish, use the cyclic-product proof of §3; its only additional trace test is the product of distinct generators at \(n=d\), of length \(d\). Hence the original conclusion follows using only the finite designated words.
+
+For \(n\ge d\ge5\), one may replace the required value \(d\) by an unknown common value \(c\), provided the test family additionally includes \(w_S w_T^{-1}\) for distinct subsets of any fixed \(d\) basis generators, where each \(w_S\) is their ordered product. These are primitive and have word length at most \(2d\le d^2+1\). The \(2^d\)-square Gram matrix has rank at least \(2^d-1>d^2\) if \(c\ne d\); therefore \(c=d\) and the finite positive test applies. Thus a test restricted to signed words of length at most \(d^2+1\) with a singleton basis letter also suffices throughout \(n\ge d\ge5\).
+
+This strengthens the presentation of the trace-collapse theorem by making its required primitive data explicit and finite; the classical invariant-theoretic length bound alone does not give this restricted test.
+
+**Audit verdict:** downgrade the old quadratic irreducibility obstruction to an elementary partial observation superseded by prior matrix-generation theory. The general fixed-spectrum diagonal theorem and the trace-only theorem remain candidates for substantive novelty, with no established historical priority. The bounded primitive test is a new deduction within this note, not a certified literature-first result. No independent proof review, no full companion text, and no contact with the authors in this pass.
