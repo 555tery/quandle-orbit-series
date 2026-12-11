@@ -2973,3 +2973,47 @@ Source: [log 37 §2](https://github.com/555tery/quandle-orbit-series/issues/98#i
 ## Outcome after pass 93
 
 U-20261212-197, -199, -242, -245, -250 C→B; -198, -200, -216, -222, -224 C→D. 466 distinct detailed comparisons plus earlier screenings/revisits. C 335→325, B 317→322 numbered, D 98→103. Concurrent intake preserved. Original statements, evidence, qualifications and proof links retained; 839 numbered and 22 unnumbered entries preserved. Exact original logs checked for -197/-198/-199, -200, -242 and -245/-250; source excerpts for blossom inequalities, Mader and arc-orbit dichotomy compared. The pending -200 sharpness check is complete. The last implication in -250 remains conditional on -249; no promotion of -249 itself. No exhaustive historical priority or formal replay, no S/A transfers; Fair Traversal remains open.
+
+## Pass 94 — exact interval, fractional forest and factor repair deductions (2026-12-12)
+
+Original logs 24, 25 and 40 inspected. Classifications refer to complete recorded statements, not to independent priority or verification. Established-theorem implications and internal dependencies are distinguished.
+
+### U-20261212-261 — B (pass 94)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7569420345). Log 40 §2: a path with q+r pieces has qh−q−r internal edges and q+r−1 crossing edges. Multiplication by bc/a and −c respectively gives exactly the displayed weight. Dividing by positive c/a and taking the integer floor gives the equivalence; no lifting existence follows.
+
+### U-20261212-268 — B (pass 94)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315611430). Log 24 §1: disjoint conservative footprints ensure disjoint boundary replacements, so changes add. The interval-incidence matrix is totally unimodular by the consecutive-ones property; integral feasible points are exactly disjoint move sets. Its affine image is the displayed hull. Rational decomposition follows from rational polyhedral feasibility. Compare the classical dynasearch framework (https://doi.org/10.1287/ijoc.14.1.52.7712) and interval packing (https://bpb-us-e1.wpmucdn.com/sites.gatech.edu/dist/7/1474/files/2022/07/interval_scheduling_revision.pdf); this is a direct specialization, not an earlier verbatim Hamilton-profile claim.
+
+### U-20261212-269 — B (pass 94)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315611430). Log 24 §1: an optimal packing through position t either uses no interval ending there or takes an interval [l,t] plus an optimal packing through l−1. Bucketing by integer right endpoints gives the stated linear number of operations after gains are computed. Dualizing the capacity inequalities of -268 gives exactly the nonnegative covering dual; the packing is integral. Standard weighted interval scheduling (Kleinberg–Tardos, Algorithm Design, §6.1), not a full Hamilton-path oracle.
+
+### U-20261212-270 — B (pass 94)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315611430). Log 24 §2: a convex combination of points of the seed hulls gives z_(j,I)=alpha_j times its local packing variables. Conversely divide by alpha_j when positive; when zero all its z vanish by capacity. This is the direct bounded-polytope disjunctive formulation of Balas (https://doi.org/10.1137/0606047). Group averaging on each edge orbit gives equal marginals when the target is the fair orbit profile; actual-edge coordinates require no averaging. Rational feasible systems give rational mixtures. No conclusion from infeasibility for selected seeds about the full hull.
+
+### U-20261212-271 — B (pass 94)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315824220). Log 25 §1: sum the edge-cover constraints to get |E|≤Σ alpha_F |E(F)|≤(n−1)Σ alpha_F. Equality forces all positively weighted spanning forests to have n−1 edges, hence one spanning path, and every edge constraint to be tight. Conversely a fair multiset gives a tight fractional cover after normalization. Rational optimal solutions permit clearing denominators. Compare the established fractional linear arboricity definition in https://doi.org/10.1002/jgt.22830; no claim of earlier verbatim fairness terminology.
+
+### U-20261212-273 — B (pass 94)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315824220). Log 25 §3: for d≥3 each summand in the odd-cut b-factor inequality for x=2/d is ≥1/d, and every nonempty cut has ≥d edges. For d=2 the graph is a cycle. The rational factor law and uniform deletion give the stated marginals. On each factor, r/n is feasible in the rank-r truncated partition matroid with cycle capacities ell−1, since ell≥g and r≤n(1−1/g); integrality yields the exact-r law. Separately delete one edge uniformly per cycle and thin retained edges to marginal 1−1/g conditional on the factor; this yields the stated non-rounded fractional-cover bound. Compare Edmonds–Johnson (1973), https://doi.org/10.1007/BF01580113 and Letchford–Reinelt–Theis https://doi.org/10.1137/060664793. No Hamiltonicity inference.
+
+### U-20261212-274 — B (pass 94)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315824220). Log 25 §4: Mader gives cut size ≥d. For d≥4 the basic box lies in [1/d,1−1/d]. For the improved box it lies in [1/(d+1),1−1/(d+1)], giving every nonsingleton blossom inequality termwise; singleton cuts satisfy 2+|F|−2x(F)≥1 for odd F by x≤1 and degree sum 2. In the cubic case y=1−x has degree sum 1 and entries ≥1/5; every nonsingleton odd-vertex cut has odd size ≥5 and singleton sums are 1. Edmonds matching polytope gives complementary simple factors. Thus the exact radii follow from the known inequalities and the stated cut hypotheses, not a sharp-radius assertion. Sources: https://arxiv.org/abs/1110.4885 and https://doi.org/10.1137/060664793.
+
+### U-20261212-275 — B (pass 94)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315824220). Log 25 §4: subtract the baseline 2/d using centered weights and the weighted zero-sum constraint on perturbations. For any median M, the objective is at most (n eta/2)Σ d_i|w_i−M|; choose delta_i=eta sign(w_i−M) off the tie set, balancing on ties using the weighted median condition. The maximum is attained in the box. Convex decomposition into factors by -274 yields a factor attaining at least this value and uniform deletion scales expectation by (n−1)/n. This is an elementary exact LP optimization with the specified box input, not full-polytope support.
+
+### U-20261212-276 — D (pass 94)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315824220). Log 25 §5: deleting t edges of a factor and inserting t−1 edges of a Hamilton path loses at most t max(w)−(t−1)min(w)=t omega+min(w); centered nonconstant weights have min(w)<0. Substituting -275 gives the stated sufficient threshold. The weighted absolute deviation is at least omega because the minimum and maximum each have positive integer valency, so eta=2/15 yields floor(n/15). Internal application, conditional on existence of a sufficiently close Hamilton path, not a repair theorem.
+
+## Outcome after pass 94
+
+Eight C→B, one C→D; 475 distinct detailed comparisons plus earlier revisits and screenings. C 339→330, B 322→330 numbered, D 103→104. Original statements, evidence, qualifications and proof links retained. No S/A/E transfers, independent proof review, Lean replay or full conjecture solution. The substantive all-spoke theorem -267 and balanced-port construction -262/-263 remain C pending their own priority review.

@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 95 (audit pass 93). **103 entries** (103 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 96 (audit pass 94). **104 entries** (104 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -33,6 +33,8 @@ Snapshot: 2026-12-12, methodology review 95 (audit pass 93). **103 entries** (10
 - [Eighteenth statement extraction — 2026-12-12](#eighteenth-statement-extraction--2026-12-12) — 6
 
 - [Nineteenth statement extraction — 2026-12-12](#nineteenth-statement-extraction--2026-12-12) — 2
+
+- [Twenty-second statement extraction — 2026-12-12](#twenty-second-statement-extraction--2026-12-12) — 1
 
 ## Quandles, racks and free biquandles
 
@@ -227,3 +229,9 @@ Snapshot: 2026-12-12, methodology review 95 (audit pass 93). **103 entries** (10
 |---|---|---|---|---|---|
 | U-20261212-234 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For a fixed quotient Hamilton chain with fixed crossing-edge laws, use the intermediate endpoint marginals α_j,β_j and defects δ_j of the preceding result. There exists a globally consistent law on one-visit lifts with expected number of nonoptimal-endpoint repairs exactly Σδ_j, and probability of all intermediate segments being minimum-cost Hamilton paths at least 1−Σδ_j. Zero local defects characterize an all-optimal lift law with those marginals; Σδ_j<1 guarantees existence of an exact all-optimal lift, though not necessarily with the prescribed marginals. | Integer Hall-defect budget on block chains; independent audit pending | **D — Internal consequence / consolidation** — Positive disintegration U-20261211-22 and union bound; no independence or universal successful lift assumed. Internal consequence of -233 by disintegration along a path and the union bound. [Audit pass 92](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-234--d-pass-92). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7589137657) |
 | U-20261212-235 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For the optimal-endpoint relation R of a transitive block of order h, let U be uniform and K a symmetric stochastic operator supported on R. For any α,β, δ_F(α,β)≤TV(αK,β)≤TV(α,U)+TV(β,U). With ρ=‖K−11ᵀ/h‖₂ it also satisfies δ≤min(1,√h[ρ‖α−U‖₂+‖β−U‖₂]/2), and the reverse bound exchanging α,β. | Transport and spectral bounds on Hall defect; independent audit pending | **D — Internal consequence / consolidation** — Maximal coupling, contraction and symmetry; sufficient bounds, not a new spectral gap estimate. Internal bounds on -233 via maximal coupling, stochastic contraction and the spectral norm. [Audit pass 92](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-235--d-pass-92). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7589137657) |
+
+## Twenty-second statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-276 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | Let w be nonconstant centered orbit weights, ω=max_i w_i−min_i w_i, and C a maximum-weight simple 2-factor. If a Hamilton path P omits t edges of C then w(P)≥w(C)−tω−min_i w_i≥w(C)−tω. Thus t≤w(C)/ω suffices for nonnegative weight; in particular t≤(nη/(2ω))Σ_i d_i\|w_i−M_w\| suffices with the box radius and median of log 25. For super-edge-connected cubic graphs floor(n/15) is a uniform sufficient deletion budget. | Weighted factor-to-path repair margin; independent audit pending | **D — Internal consequence / consolidation** — Conditional on existence of a sufficiently close Hamilton path; no universal repair theorem. Internal repair inequality from -275 and elementary changed-edge counting. [Audit pass 94](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-276--d-pass-94). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315824220) |
