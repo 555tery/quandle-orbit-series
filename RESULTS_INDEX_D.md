@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 56 (audit pass 54). **56 entries** (56 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 60 (audit pass 58). **57 entries** (57 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -12,6 +12,7 @@ Snapshot: 2026-12-12, methodology review 56 (audit pass 54). **56 entries** (56 
 - [Combinatorics, Burnside groups, graphs and analysis](#combinatorics-burnside-groups-graphs-and-analysis) — 28
 - [External applications and acknowledgements](#external-applications-and-acknowledgements) — 1
 - [Incremental mathematical results — 2026-12-11](#incremental-mathematical-results--2026-12-11) — 4
+- [Second statement extraction — 2026-12-11](#second-statement-extraction--2026-12-11) — 1
 
 ## Quandles, racks and free biquandles
 
@@ -98,3 +99,9 @@ Snapshot: 2026-12-12, methodology review 56 (audit pass 54). **56 entries** (56 
 | U-20261211-28 | [#116](https://github.com/555tery/quandle-orbit-series/issues/116) | For protected coefficient-expanding shortcut words of length N, the joint all-depth unit-cofactor Haar coverage of strict-coefficient-paying inverse words, summed over origins, words and valuations, is O((N+1)³ B₊ᴺ), B₊=2(1+√37)/3≈4.721841687. | Analytic limitation theorem; not convergence | **D — Internal consequence / consolidation** — Cross-index entry for COL-166a; classify as C there. Here it is a duplicate navigation entry, not an additional independent result. | [Source](https://github.com/555tery/quandle-orbit-series/issues/116#issuecomment-7570257610) |
 | U-20261211-30 | [#116](https://github.com/555tery/quandle-orbit-series/issues/116) | With W_t(y)=Σ_{x>0:Tᵗ(x)=y}3^{q_t(x)}/2ᵗ, the uniform inverse charge satisfies (3/2)ᵗ≤sup_y W_t(y)≤(5/2)(3/2)ᵗ. The last Principia family is a single tripling-label defect on the odd-unit class 13 mod 192. | Repository proof; no global contradiction | **D — Internal consequence / consolidation** — Cross-index entry for COL-195a (inverse charge and affine defect identity); counted here as a navigation consolidation, not a second discovery. | [Source](https://github.com/555tery/quandle-orbit-series/issues/116#issuecomment-7610164640) |
 | U-20261211-31 | [#118](https://github.com/555tery/quandle-orbit-series/issues/118) | A primitive-recursive sparse up/down modification of Collatz can encode a Rosser sentence so that its convergence is PA-independent assuming consistency of PA. Even a presentation agreeing pointwise in the standard model need not be provably equal to the canonical map in PA. | Modified dynamics only; original Collatz PA independence open | **D — Internal consequence / consolidation** — Cross-index entry for the #118 sparse-modification/Rosser construction already recorded in the dedicated Collatz index; no claim for canonical Collatz. | [Source](https://github.com/555tery/quandle-orbit-series/issues/118#issuecomment-7562690743) |
+
+## Second statement extraction — 2026-12-11
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261211-60 | [#119](https://github.com/555tery/quandle-orbit-series/issues/119) | For a finite list (a_i,b_i) and admissible odd cofactor u, starts n_i(h)=2^{h+a_i}3^{b_i}u−1 merge after h+a_i+N steps on a subprogression of every prescribed exponent progression, with uniformly bounded suffix N and every nonempty forward prefix expanding; clock differences a_i−a_j and odd-weight differences −(b_i−b_j) are exact. | Exponential-family theorem; not all exponents or starts | **D — Internal consequence / consolidation** — Direct internal consequence of U-20261211-57 via the initial all-odd runs, the dyadic order of 3, and a uniform finite set of suffix cylinders. [Audit pass 58](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-60--d-pass-58). | [Source](https://github.com/555tery/quandle-orbit-series/issues/119#issuecomment-7586880035) |
