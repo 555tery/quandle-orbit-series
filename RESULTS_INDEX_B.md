@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 79 (audit pass 77). **272 entries** (260 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 80 (audit pass 78). **274 entries** (262 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -16,6 +16,7 @@ Snapshot: 2026-12-12, methodology review 79 (audit pass 77). **272 entries** (26
 - [Incremental mathematical results — 2026-12-11](#incremental-mathematical-results--2026-12-11) — 10
 - [Second statement extraction — 2026-12-11](#second-statement-extraction--2026-12-11) — 12
 
+- [Third statement extraction — 2026-12-12](#third-statement-extraction--2026-12-12) — 2
 
 ## Quandles, racks and free biquandles
 
@@ -337,3 +338,10 @@ These are solutions, deductions or special cases already attributed to earlier w
 | U-20261211-58 | [#119](https://github.com/555tery/quandle-orbit-series/issues/119) | For D coprime to 6, OE/EO both have clock 2 and weight 1. K=(D−1)ord_D(3/4) such pairs suffice for fixed-grade residue control of every endpoint modulo D, using equal suffix weights at spaced positions; every chosen word is realizable by cylinder refinement. | Exact finite controller; target-side only | **B — Direct established consequence** — Direct Terras–Everett parity-cylinder realization and additive cyclic-group reachability by equally weighted positions of two affine words. [Audit pass 42](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-58--b-pass-42).  | [Source](https://github.com/555tery/quandle-orbit-series/issues/119#issuecomment-7586450652) |
 | U-20261211-59 | [#119](https://github.com/555tery/quandle-orbit-series/issues/119) | For two positive integers in one component the slopes of certified affine merger germs form a singleton if their common tail is nonperiodic, and otherwise ρ₀λ^ℤ, λ=3^s/2^l the multiplier of the minimal cycle. Self-holonomy is trivial or infinite cyclic respectively. | Exact germ holonomy; no existence of universal descending germs | **B — Direct established consequence** — Deterministic clock alignment and affine parity-word slopes; periodicity accounts for all holonomy. [Audit pass 6](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-59--b-pass-6). | [Source](https://github.com/555tery/quandle-orbit-series/issues/119#issuecomment-7586688109) |
 | U-20261211-52 | [#78](https://github.com/555tery/quandle-orbit-series/issues/78) | For open B⊂T^d and integer c>0, let M_m be the least range bound for a potential on B∩(1/m!ℤ/ℤ)^d satisfying f(x)+f(z)−2f(y)≥‖c(x−z)‖_T² for every modular AP there. A bounded measurable lattice-block potential exists iff sup_m M_m<∞. | Grid/flow characterization; no improved Behrend constant in this step | **B — Direct established consequence** — Nested finite-grid compactness, bounded midpoint convexity on rational charts and continuity give the exact equivalence for fixed c and open B. [Audit pass 46](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-52--b-pass-46). | [Source](https://github.com/555tery/quandle-orbit-series/issues/78#issuecomment-7560480364) |
+
+## Third statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-21 | [#84](https://github.com/555tery/quandle-orbit-series/issues/84) | For k-term-AP-free extremal size A_k(N), put τ_k(N)=N−A_k(N). Then w₂(k;r)=min{N:τ_k(N)≥r}; τ is superadditive with increments 0 or 1, w₂ is subadditive, and for fixed k≥3 the excess δ(r)=w₂(k;r)−r satisfies δ(r)∼A_k(r) and eventually 0≤δ(r)−A_k(r)≤2A_k(A_k(r)). In particular w₂ is not eventually quasipolynomial. | Elementary exact transfer and asymptotic deductions; no full exact-value solution | **B — Direct established consequence** — Direct inverse relation and subadditivity of the extremal function, then Szemerédi's theorem and an elementary nested-error bound. [Audit pass 78](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-21--b-pass-78). | [Proof](https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7631167330) · [Transfer](research/potentially-solved/khodkar-landman-question-4.md) |
+| U-20261212-01 | [#6](https://github.com/555tery/quandle-orbit-series/issues/6) | For an integer matrix Q with characteristic polynomial ∏f_i^{e_i}, let u=∏_{\|f_i(0)\|=1} f_i^{e_i}. Then the stable image ∩_{n≥0}Q^nℤ^m equals ker_ℤ u(Q), a saturated lattice of rank deg u; factorization and Smith normal form compute its basis. | Complete draft; Carvalho Q3.3; full journal comparison pending | **B — Direct established consequence** — Direct primary decomposition, eventual kernel stabilization, unimodularity on the stable lattice, and Smith normal form; answers Carvalho Q3.3 in the preprint. [Audit pass 78](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-01--b-pass-78). | [Proof](research/potentially-solved/carvalho-question-3-3.md) |
