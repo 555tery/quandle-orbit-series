@@ -28,6 +28,7 @@ def main():
     p.add_argument('--group',type=int,default=8)
     p.add_argument('--group-events',type=int,default=4096)
     p.add_argument('--relax-counts',action='store_true')
+    p.add_argument('--minimize-counts',action='store_true')
     p.add_argument('--family-budget',type=int,default=0,help='check only this many greedily selected witnesses after scanning the candidate batch')
     p.add_argument('--stride',type=int,default=1,help='sample a spread of canonical indices rather than nearby words')
     p.add_argument('--orbit-score',action='store_true',help='score witnesses over all orientations; final transport is checked in the family join')
@@ -87,7 +88,7 @@ def main():
         d=json.loads(trace.read_text())
         assert tuple(d['c'])==w and d['grid']==256 and not d.get('cover',False)
         support=out/(name+'.support.json')
-        rowsets[name]=generate(root,trace,out/(name+'.lean'),namespace=name,stream_nodes=a.chunk,allow_large_prefix=True,support_out=support,relax_counts=a.relax_counts)
+        rowsets[name]=generate(root,trace,out/(name+'.lean'),namespace=name,stream_nodes=a.chunk,allow_large_prefix=True,support_out=support,relax_counts=a.relax_counts,minimize_counts=a.minimize_counts)
         req=json.loads(support.read_text())['requirements']
         matched={v for v,ps in candidates_prefix if all(ps[i+(j-i)%n]-ps[i]>=k for i,j,k in req)}
         assert w in matched
