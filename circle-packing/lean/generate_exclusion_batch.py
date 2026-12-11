@@ -32,13 +32,21 @@ def main():
     p.add_argument('--stride',type=int,default=1,help='sample a spread of canonical indices rather than nearby words')
     p.add_argument('--orbit-score',action='store_true',help='score witnesses over all orientations; final transport is checked in the family join')
     p.add_argument('--known',type=Path,help='optional previously covered words JSON, used only to score marginal gain')
+    p.add_argument('--uncovered',action='store_true',help='choose a bounded scan from the complement of known coverage')
     a=p.parse_args();m=a.walls;n=21-m;root=a.root.resolve();out=a.out.resolve()
     out.mkdir(parents=True,exist_ok=False)
     expected=[w for w in words(n,m) if canonical(w) and not (m==13 and w in SURVIVORS)]
     assert a.stride>0 and (not a.orbit_score or a.family_budget)
-    indices=list(range(a.start,min(len(expected),a.start+a.limit*a.stride),a.stride))
-    selected=[expected[i] for i in indices];assert selected
     known={tuple(w) for w in json.loads(a.known.read_text())} if a.known else set()
+    assert known<=set(expected), 'known list contains a different profile or survivor'
+    if a.uncovered:
+        assert a.known and a.family_budget and a.orbit_score
+        pool=[i for i,w in enumerate(expected) if w not in known]
+        indices=pool[a.start:a.start+a.limit*a.stride:a.stride]
+    else:
+        indices=list(range(a.start,min(len(expected),a.start+a.limit*a.stride),a.stride))
+    selected=[expected[i] for i in indices];assert selected
+    print('known coverage',len(known),'of',len(expected),'scanned',len(selected),flush=True)
     rows={w:[] for w in selected}
     for f in sorted(root.glob('*.npz')):
         with np.load(f,allow_pickle=False) as z:
@@ -57,7 +65,7 @@ def main():
         oriented=[(w,[list(accumulate(v+v,initial=0)) for v in dict.fromkeys(u[i:]+u[:i] for u in (w,w[::-1]) for i in range(n))]) for w in expected if w not in known]
     assert a.group>0 and a.group_events>0
     for i,w in zip(indices,selected):
-        name=f'ExcludeM{m}I{i:05d}'
+        name=(f'ExcludeResidualM{m}B{a.start:05d}I{i:05d}' if a.uncovered else f'ExcludeM{m}I{i:05d}')
         trace=out/(name+'.json')
         candidates=sorted(rows[w],key=lambda x:(x[2][2]!=0 or x[2][3]!=0,x[2][0],x[0]))
         ok=False
@@ -94,7 +102,7 @@ def main():
         src=(out/(name+'.lean')).read_text()
         assert 'theorem physical_word_exclusion' in src
         needs_large='theorem physical_word_exclusion (hlarge' in src
-        names.append((name,needs_large));stats.append({'index':i,'word':w,'events':len(d['trace']),'large':needs_large,
+        names.append((name,needs_large));stats.append({'index':i,'name':name,'word':w,'events':len(d['trace']),'large':needs_large,
             'count_support':len(req),'candidate_family_size':len(matched)})
     scanned=len(selected)
     if a.family_budget:
@@ -156,12 +164,12 @@ def main():
             imports+=group
             row_after+=len(hu)+len(du)
             continue
-        tag=f'ExcludeGroupM{m}I{a.start:05d}G{j:03d}'
+        tag=f'ExcludeGroup{"Residual" if a.uncovered else ""}M{m}I{a.start:05d}G{j:03d}'
         headers=set()
         bodies=[]
         if frequencies[sig]>1:
             if sig not in common:
-                module=f'ExcludeAnglesM{m}I{a.start:05d}G{j:03d}'
+                module=f'ExcludeAngles{"Residual" if a.uncovered else ""}M{m}I{a.start:05d}G{j:03d}'
                 ns='CirclePacking21.'+module
                 tab=load_table(table)
                 shared=angle_source(256,tab['H'],tab['D'],hu,du)
@@ -194,11 +202,11 @@ def main():
         imports.append(tag)
     print('angle row checks',row_before,'->',row_after,'modules',len(imports),
           'shared certificates',len(common),flush=True)
+    batch=f'ExclusionBatch{"Residual" if a.uncovered else ""}M{m}I{a.start:05d}'
     (out/'summary.json').write_text(json.dumps({'walls':m,'start':a.start,'total':len(expected),
         'selected':len(selected),'scanned':scanned,'family_budget':a.family_budget,'certificates':stats,'failures':failures,
-        'scan_failures':scan_failures,'stride':a.stride,'orbit_score':a.orbit_score,
+        'scan_failures':scan_failures,'stride':a.stride,'orbit_score':a.orbit_score,'module':batch,'known_count':len(known),
         'candidate_family_union':len(family_union),'row_checks_before':row_before,'row_checks_after':row_after,'arithmetic_modules':len(imports)},indent=2))
-    batch=f'ExclusionBatchM{m}I{a.start:05d}'
     lines=['import CirclePacking21PrefixBridge']+['import '+name for name in imports]
     lines+=['open CirclePacking21.Composition CirclePacking21.NecessaryGeometry CirclePacking21.PrefixBounds',
         'set_option maxHeartbeats 0','set_option maxRecDepth 100000',f'namespace {batch}',
