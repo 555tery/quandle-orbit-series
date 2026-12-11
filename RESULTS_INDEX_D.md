@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 84 (audit pass 82). **69 entries** (69 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 85 (audit pass 83). **70 entries** (70 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -15,6 +15,8 @@ Snapshot: 2026-12-12, methodology review 84 (audit pass 82). **69 entries** (69 
 - [Second statement extraction — 2026-12-11](#second-statement-extraction--2026-12-11) — 1
 - [Third statement extraction — 2026-12-12](#third-statement-extraction--2026-12-12) — 4
 - [Sixth statement extraction — 2026-12-12](#sixth-statement-extraction--2026-12-12) — 3
+
+- [Eleventh statement extraction — 2026-12-12](#eleventh-statement-extraction--2026-12-12) — 1
 
 ## Quandles, racks and free biquandles
 
@@ -129,3 +131,9 @@ Snapshot: 2026-12-12, methodology review 84 (audit pass 82). **69 entries** (69 
 | U-20261212-68 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For a primary height≤3 marked coset realization, put F=C_i/T_i, V=Tor(F), L=F/V≅ℤ^(r−1), B=(C_i∩N_i)/T_i, q=log_p[E:N_iC_i], ell=log_p[N_i:N_i∩C_i]. If V is central elementary abelian, the commutator pairing ω on L/pL has values in V. At fixed second exponent b=ell+t, the exact minimum first exponent is q+n−d_t, n=r−1, d_t=max dim U over U≤L/pL with dim(B∩ω(U,U))≤dim B−t. | Exact local stabilizer optimization | **D — Internal consequence / consolidation** — Elementary central torsion specialization of U-20261212-69: extend the torsion kernel to a supplement of B and take the full inverse image of the isotropic subspace modulo p. [Audit pass 82](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-68--d-pass-82). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7597608658) |
 | U-20261212-70 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For the preceding central torsion optimization at t=1, a_min(ell+1)=q+min_(χ:cardinality χ(B)=p)(d(χ)−1+(1/2)log_p[L:Rad(χω)]), where χ:V→ℚ/ℤ has image of order p^d(χ). The scalar alternating pairing has maximal isotropic index sqrt([L:Rad]); the radical index is computed by Smith factors modulo p^d(χ). | Exact scalar character optimization; classical symplectic ingredients credited | **D — Internal consequence / consolidation** — The t=1 specialization of U-20261212-69 via a cyclic character, classical finite alternating-pairing duality and Smith normal form. [Audit pass 82](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-70--d-pass-82). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7598111374) |
 | U-20261212-76 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | Under the preceding optimal and character-feasible hypotheses at all roots, a simultaneous elementary replacement annihilating Z₀≤Z exists iff dim(B̄_i∩z_i(Z₀))≤d_i−t_i for every i. A nonzero Z₀ yields ordinary nonrecognition by decreasing the derived inner-group order. | Exact simultaneous annihilation criterion | **D — Internal consequence / consolidation** — Simultaneous zero-rank criterion in the U-20261212-75 elementary replacement family, obtained by passing to each quotient by the image of the chosen central subspace. [Audit pass 82](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-76--d-pass-82). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7598517978) |
+
+## Eleventh statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-142 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For the joint mark–stabilizer incidence theorem, stratify feasible labelled tuples by patterns s=((v_i,U_i)), with complete local pool sizes m_i(s). The stabilizer of a pattern in Aut(G) is a p-group since the v_i span G/Φ(G). Hence the ordinary count is at least ceil((Σ_G Σ_[s] ∏_i s_p(m_i(s)))/M), where [s] runs over distinct automorphism orbits of feasible patterns, and M is the profile permutation group order. | Joint digit-sum lower bound; independent audit pending | **D — Internal consequence / consolidation** — Complete local pool counts required; no assertion that every feasible pattern gives multiple classes. [Audit pass 83](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-142--d-pass-83). Internal refinement of -141 using the Frattini automorphism kernel and base-p digit sums of local orbit counts. | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7556446204) |
