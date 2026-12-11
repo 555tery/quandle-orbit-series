@@ -105,3 +105,9 @@ The graph-product proof in Section 2 works with an arbitrary finitely generated 
 For the quaternion seed the proof verifies the condition in full for \(d=4,r=2\) and every \(m\ge2\), using the explicit primitive sequence rather than a general growth assumption. Thus the result covers \(k=8,12,16,\dots\), but not \(k=6,7,9,10,11,\dots\) merely by divisibility. A quotient of a finitely presented group need not be finitely presented, so there is no automatic transfer from one \(k\) to its multiples or divisors.
 
 The finite presentation obstruction adapts the graph-product truncation in the earlier Question 1(d) proof (classical wreath-product methods). The new step is the exact extremal coefficient in an explicit Nielsen orbit, proving failure of an additional primitive-power relator itself. The quaternion seed also overlaps the standard torsion-primitive affine construction discussed by Gelander (2024), Example 6.1; no priority is claimed for the seed. A targeted search did not locate this parameter-family result, but the inaccessible Dlugie preprint and the wider literature must be checked before claiming novelty. No formal certification or independent review. AI-assisted research.
+
+
+## 5. Exact small-step diagnostic
+
+The group-ring recurrence was independently evaluated by integer dictionary convolution of the exact signed quaternion multiplication and lattice translations (not floating point). The support sizes of the integral lamps \(h_t\) for \(t=1,\ldots,6\) were respectively 52, 388, 1556, 4324, 9716, and 19012. In every case the coefficients at \(\gamma^t\) and \(y\gamma^t\) were both exactly 1. This computation is only a diagnostic; the all-\(t\), all-\(m\) argument is the extremal-coefficient proof of Section 3.
+
