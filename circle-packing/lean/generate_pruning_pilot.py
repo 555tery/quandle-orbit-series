@@ -68,7 +68,7 @@ theorem dsTree_valid : ∀ e ∈ dsTree.entries, CirclePacking21.CoarseTable.pai
   exact ds_valid
 """
 
-def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_smoke=False,cover_chunk=None,allow_large_prefix=False):
+def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_smoke=False,cover_chunk=None,allow_large_prefix=False,support_out=None):
     data=json.loads(trace.read_text())
     z=load_table((root/data.get('table','bounds.npz')).resolve())
     H=z['H'];D=z['D']
@@ -80,6 +80,7 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
     C=[[sum(c[(i+s)%n] for s in range((j-i)%n)) for j in range(n)] for i in range(n)]
     stats=Counter(); usedH=set(); usedD=set(); usedPrefix=set(); cache={}
     searchH=set(); searchD=set()
+    count_support={}
     def h(i):
         assert 0<=i<=N
         usedH.add(i);return int(H[i])
@@ -133,7 +134,10 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
                 # checker, but no other edge of the closure matrix.
                 w=pair(l,u,x,y)
                 hx,hy=h(l[x]),h(l[y])
-                if C[x][y]:w=max(w,hx+hy+(C[x][y]-1)*A)
+                if C[x][y]:
+                    wall=hx+hy+(C[x][y]-1)*A
+                    if wall>w:count_support[x,y]=C[x][y]
+                    w=max(w,wall)
                 assert w-(T if y<x else 0)==W[x][y]
             else:assert W[x][y]==0
             s+=W[x][y];x=y
@@ -184,6 +188,7 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
                 assert 2*h(l[i])+(sum(c)-1)*A>T
                 return f'(.wall {i})'
             _,a,b,x,y=reason;assert x==i and {a,b}=={x,y} and C[a][b]>0
+            count_support[a,b]=C[a][b]
             assert -V[b][a]+(T if b<a else 0)<h(l[x])+h(pl[y])+(C[a][b]-1)*A
             path=paths[b][a];witness(W,b,path,a,V[b][a],pl,pu)
             return f'(.halfWall {box(pl,pu)} {a} {b} {str(x==a).lower()} {pathstr(path)})'
@@ -673,6 +678,12 @@ theorem terminal_transfer (d : Box 8) (hd : d ∈ terminalBoxes)
         assert namespace.isidentifier()
         source=source.replace('CirclePacking21.PruningPilot', 'CirclePacking21.'+namespace)
     out.write_text(source)
+    # Diagnostic only: a relaxed matrix preserves every checked edge
+    # value when all other counts are replaced by zero. No coverage
+    # claim is made until the relaxed replay and geometry bridge check.
+    if support_out is not None:
+        support_out.write_text(json.dumps({'word':c,'requirements':[
+            [i,j,v] for (i,j),v in sorted(count_support.items())]}))
     print('path certificate:',dict(stats),'H',len(usedH),'D',len(usedD),'bytes',len(source.encode()),
           'uncompressed H',len(searchH|usedH),'uncompressed D',len(searchD|usedD))
     return usedH,usedD
