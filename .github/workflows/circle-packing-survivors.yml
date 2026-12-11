@@ -1,0 +1,53 @@
+name: N21 multiple surviving classes
+on:
+  push:
+    branches: [circle-packing-lean-n21]
+    paths:
+      - '.github/workflows/circle-packing-survivors.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        rank: [1, 2]
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy numba mpmath
+      - name: Export another surviving class
+        run: |
+          curl -fL --retry 2 -o "$RUNNER_TEMP/n21.zip" https://github.com/user-attachments/files/35836528/n21_exact_optimum_candidate_issue113.8.zip
+          echo "30a545595e13c09f9565f4e122ae95cafa2c0888af27759901f5adfaa6aee290  $RUNNER_TEMP/n21.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/n21.zip" -d "$RUNNER_TEMP"
+          row=$(python -c 'import numpy as np,sys; z=np.load(sys.argv[1]); print(sorted(range(len(z["compositions"])),key=lambda i:(len(z["boxes_"+str(i)]),i))[int(sys.argv[2])])' "$RUNNER_TEMP/n21_phase/upper_cover/terminal_boxes.npz" "${{ matrix.rank }}")
+          python export_pruning_pilot.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/cover.json" --batch upper_cover/terminal_boxes.npz --table upper_cover/bounds_fine.npz --row "$row" --mode 0 --max-nodes 10000000 --max-prefix 8 --cover --original-cover
+          python generate_original_cover_modules.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/cover.json" "$RUNNER_TEMP/shard/original" --events 64 --start 0 --limit 16 --group 8 --word-tag "S${{ matrix.rank }}"
+          cat "$RUNNER_TEMP/shard/original/summary.json"
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21Integration
+      - name: Verify the arithmetic and actual-radius implications
+        run: |
+          lake env python check_cover_modules.py "$RUNNER_TEMP/shard/original" --jobs 1
+          python generate_actual_cover_wrappers.py "$RUNNER_TEMP/shard/original" "$RUNNER_TEMP/shard/actual"
+          lake env bash -euc 'export LEAN_PATH="$RUNNER_TEMP/shard/original:$LEAN_PATH"; python check_cover_modules.py "$RUNNER_TEMP/shard/actual" --jobs 1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: survivor-rank-${{ matrix.rank }}-prefix
+          path: ${{ runner.temp }}/shard
+          retention-days: 90
