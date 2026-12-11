@@ -12,7 +12,8 @@ from pathlib import Path
 # Only jobs whose individual conclusion is success are listed.
 PLAN = [(8,0,4,'first'), (8,4,8,'next')] + [
     (m,0,16,'second') for m in range(9,14)] + [
-    (9,16,16,'next'), (9,32,16,'next')]
+    (9,16,16,'next'), (9,32,16,'next'),
+    (10,16,16,'next'), (10,32,16,'next'), (11,16,16,'next')]
 
 def main():
     p=argparse.ArgumentParser()
@@ -37,6 +38,7 @@ def main():
     assert (a.out/'PrefixAllComplete.olean').is_file()
     groups={m:[] for m in range(8,14)}
     imports=['import PrefixAllComplete']
+    adapters=[]
     for m,start,limit,run in PLAN:
         d=a.artifacts/run/f'exclusion-m{m}-i{start}'
         s=json.loads((d/'summary.json').read_text())
@@ -52,10 +54,30 @@ def main():
         for name in order:
             copy_module(d,name)
         imports.append('import '+top)
+        # The earliest batch predates the expected/complete API. Adapt
+        # its already checked individual theorems; no solver rerun.
+        if 'theorem complete ' not in (d/(top+'.lean')).read_text():
+            old=top
+            top='Legacy'+old
+            n=21-m
+            words=['['+','.join(map(str,row['word']))+']' for row in s['certificates']]
+            adapters += [f'namespace {top}',
+                f'def expected : List (List ℕ) := ['+','.join(words)+']',
+                f'def proofs : List {{w // PhysicalExclusion {n} w}} := [']
+            for row in s['certificates']:
+                ns=f"CirclePacking21.ExcludeM{m}I{row['index']:05d}"
+                adapters.append(f'  ⟨{ns}.gapWord, by first | exact {ns}.physical_word_exclusion | exact {ns}.physical_word_exclusion PrefixAllComplete.large⟩'+(',' if row['index']!=start+limit-1 else ''))
+            adapters += [']',
+                f'theorem manifest : CirclePacking21.Composition.certifiedWords (PhysicalExclusion {n}) proofs = expected := by rfl',
+                f'theorem complete (_h : CirclePacking21.PrefixBounds.LargePrefixBounds) (w : List ℕ) (hw : w ∈ expected) : PhysicalExclusion {n} w := by',
+                '  rw [← manifest] at hw',
+                '  exact CirclePacking21.Composition.certifiedWords_sound proofs hw',
+                '#print axioms complete',f'end {top}']
         groups[m].append((top,limit))
     lines=imports+[
         'open CirclePacking21.NecessaryGeometry',
         'set_option maxHeartbeats 0','set_option maxRecDepth 100000',
+        *adapters,
         'namespace VerifiedExclusions',
         'theorem combine {P : List ℕ → Prop} (u v : List (List ℕ))',
         '    (hu : ∀ w ∈ u, P w) (hv : ∀ w ∈ v, P w) :',
