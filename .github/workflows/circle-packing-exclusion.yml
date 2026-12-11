@@ -49,7 +49,9 @@ jobs:
           curl -fL --retry 2 -o "$RUNNER_TEMP/n21.zip" "$ARCHIVE_URL"
           echo "$ARCHIVE_SHA  $RUNNER_TEMP/n21.zip" | sha256sum -c -
           unzip -q "$RUNNER_TEMP/n21.zip" -d "$RUNNER_TEMP"
-          python generate_exclusion_batch.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/modules" --walls ${{ matrix.walls }} --start ${{ matrix.start }} --limit ${{ matrix.limit }}
+          flags=()
+          if [ "${{ matrix.relax }}" = "true" ]; then flags+=(--relax-counts); fi
+          python generate_exclusion_batch.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/modules" --walls ${{ matrix.walls }} --start ${{ matrix.start }} --limit ${{ matrix.limit }} "${flags[@]}"
       - name: Install elan
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
