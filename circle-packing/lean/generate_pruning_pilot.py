@@ -68,7 +68,7 @@ theorem dsTree_valid : ∀ e ∈ dsTree.entries, CirclePacking21.CoarseTable.pai
   exact ds_valid
 """
 
-def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_smoke=False,cover_chunk=None,allow_large_prefix=False,support_out=None):
+def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_smoke=False,cover_chunk=None,allow_large_prefix=False,support_out=None,relax_counts=False):
     data=json.loads(trace.read_text())
     z=load_table((root/data.get('table','bounds.npz')).resolve())
     H=z['H'];D=z['D']
@@ -315,6 +315,8 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
     largedecl=' (hlarge : CirclePacking21.PrefixBounds.LargePrefixBounds)' if large else ''
     largearg=' hlarge' if large else ''
     prefix_cert='CirclePacking21.PrefixBounds.certified_thirteen hlarge' if large else 'CirclePacking21.PrefixBounds.certified'
+    assert not relax_counts or (geometric and not is_cover and A>=0)
+    replay_counts=[[count_support.get((i,j),0) for j in range(n)] for i in range(n)] if relax_counts else C
     source=f"""import CirclePacking21ReplayRules
 import CirclePacking21NecessaryGeometry
 import CirclePacking21CoarseTable
@@ -323,7 +325,7 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 namespace CirclePacking21.PruningPilot
 {angle_tables}
-def counts : Fin {n} → Fin {n} → ℕ := ![{','.join(vec(row) for row in C)}]
+def counts : Fin {n} → Fin {n} → ℕ := ![{','.join(vec(row) for row in replay_counts)}]
 def radGrid : Array ℤ := {arr(prefix_values)}
 def moments : Array ℤ := {arr(data['moment'])}
 def params : Params {n} := {{
@@ -354,6 +356,10 @@ theorem excluded (P : (Fin {n} → ℝ) → Prop) (h : Necessary params P) :
 #print axioms excluded
 end CirclePacking21.PruningPilot
 """
+    if relax_counts:
+        start=source.index('theorem profile_checked :')
+        end=source.index('def root :',start)
+        source=source[:start]+source[end:]
     if stream_nodes and not is_cover:
         start=source.index('def tree :')
         end=source.index('#print axioms hs_valid',start)
@@ -569,6 +575,31 @@ theorem physical_word_exclusion{largedecl} : CirclePacking21.NecessaryGeometry.P
 #print axioms original_word_exclusion
 #print axioms necessary_geometry
 #print axioms geometric_exclusion
+"""
+        if relax_counts:
+            old=f"""theorem necessary_geometry{largedecl} : Necessary params (CirclePacking21.NecessaryGeometry.Feasible {N} params) := by
+  apply CirclePacking21.NecessaryGeometry.necessary_of_valid {N} params"""
+            new=f"""theorem necessary_geometry{largedecl} (word : List ℕ)
+    (hm : params.m = word.sum)
+    (hc : ∀ i j : Fin {n}, params.C i j ≤ cyclicCount word i.val j.val) :
+    Necessary params (CirclePacking21.NecessaryGeometry.WordFeasible {N} word) := by
+  apply CirclePacking21.NecessaryGeometry.necessary_of_valid_word {N} params word hm hc (by norm_num [params])"""
+            assert old in proof
+            proof=proof.replace(old,new)
+            proof=proof[:proof.index('theorem geometric_exclusion')]+f"""theorem physical_family_exclusion{largedecl} (word : List ℕ)
+    (hm : params.m = word.sum)
+    (hc : ∀ i j : Fin {n}, params.C i j ≤ cyclicCount word i.val j.val) :
+    CirclePacking21.NecessaryGeometry.PhysicalExclusion {n} word := by
+  apply CirclePacking21.NecessaryGeometry.physical_excluded {N} (by decide)
+  intro r hr hw
+  apply excluded _ (necessary_geometry{largearg} word hm hc)
+  refine ⟨CirclePacking21.NecessaryGeometry.gridPoint {N} r, ?_, hw⟩
+  rw [root_eq]
+  exact CirclePacking21.NecessaryGeometry.gridPoint_in {N} (by decide) r hr
+theorem physical_word_exclusion{largedecl} : CirclePacking21.NecessaryGeometry.PhysicalExclusion {n} gapWord :=
+  physical_family_exclusion{largearg} gapWord (by decide) (by decide +kernel)
+#print axioms physical_family_exclusion
+#print axioms physical_word_exclusion
 """
         if cover_smoke:
             proof=proof[:proof.index('theorem geometric_exclusion :')]+f"""theorem checked_word_segment
