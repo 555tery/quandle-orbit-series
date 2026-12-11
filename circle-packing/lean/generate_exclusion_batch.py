@@ -40,7 +40,7 @@ def main():
                 w=tuple(map(int,row))
                 if w in rows:rows[w].append((f.name,j,list(map(int,z['results'][j]))))
     exporter=Path(__file__).with_name('export_pruning_pilot.py')
-    names=[];stats=[];failures=[];rowsets={};tables={};family_union=set()
+    names=[];stats=[];failures=[];rowsets={};tables={};family_union=set();family_matches={}
     # Prefix sums give each directed cyclic wall count in O(1).
     # This is an audit of potential reuse, not a proof of exclusion.
     from itertools import accumulate
@@ -74,6 +74,7 @@ def main():
         matched={v for v,ps in candidates_prefix if all(ps[i+(j-i)%n]-ps[i]>=k for i,j,k in req)}
         assert w in matched
         family_union.update(matched)
+        family_matches[name]=matched
         print('count support',name,len(req),'candidate classes',len(matched),flush=True)
         tables[name]=(root/d.get('table','bounds.npz')).resolve()
         src=(out/(name+'.lean')).read_text()
@@ -163,6 +164,63 @@ def main():
                   f'theorem manifest (h : LargePrefixBounds) : certifiedWords (PhysicalExclusion {n}) (cases h) = expected := by rfl',
                   f'theorem complete (h : LargePrefixBounds) (w : List ℕ) (hw : w ∈ expected) : PhysicalExclusion {n} w := by',
                   '  rw [← manifest h] at hw','  exact excluded h w hw','#print axioms complete',f'end {batch}']
+    if a.relax_counts:
+        # Assign each candidate to only one witness. Python proposes
+        # the assignment, but every membership test is independently
+        # recomputed by Lean against the actual relaxed parameters.
+        remaining=set(family_union)
+        assignments=[]
+        for name,large in sorted(names,key=lambda row:(-len(family_matches[row[0]]),row[0])):
+            matched=sorted(remaining & family_matches[name])
+            remaining.difference_update(matched)
+            if matched:assignments.append((name,large,matched))
+        assert not remaining
+        lines += ['namespace '+batch+'.Family',
+            'open CirclePacking21.ReplayRules',
+            'theorem combine (u v : List (List ℕ))',
+            f'    (hu : ∀ w ∈ u, PhysicalExclusion {n} w)',
+            f'    (hv : ∀ w ∈ v, PhysicalExclusion {n} w) :',
+            f'    ∀ w ∈ u ++ v, PhysicalExclusion {n} w := by',
+            '  intro w hw',
+            '  rcases List.mem_append.mp hw with hh | hh',
+            '  · exact hu w hh','  · exact hv w hh']
+        blocks=[]
+        for j,(name,large,matched) in enumerate(assignments):
+            ns='CirclePacking21.'+name
+            predicate=f'(fun w : List ℕ => decide ({ns}.params.m = w.sum ∧ ∀ i j : Fin {n}, {ns}.params.C i j ≤ cyclicCount w i.val j.val))'
+            lines += [f'def accepts{j} : List ℕ → Bool := {predicate}',
+                f'theorem accepts{j}_sound (h : LargePrefixBounds) (w : List ℕ) (hw : accepts{j} w = true) : PhysicalExclusion {n} w := by',
+                f'  have hh : {ns}.params.m = w.sum ∧ ∀ i j : Fin {n}, {ns}.params.C i j ≤ cyclicCount w i.val j.val := of_decide_eq_true hw',
+                f'  exact {ns}.physical_family_exclusion'+(' h' if large else '')+' w hh.1 hh.2']
+            for start in range(0,len(matched),32):
+                tag=f'block{j}_{start//32}'
+                words_text='['+','.join('['+','.join(map(str,w))+']' for w in matched[start:start+32])+']'
+                lines += [f'def {tag} : List (List ℕ) := {words_text}',
+                    f'theorem {tag}_checked : {tag}.all accepts{j} = true := by decide +kernel',
+                    f'theorem {tag}_sound (h : LargePrefixBounds) : ∀ w ∈ {tag}, PhysicalExclusion {n} w := by',
+                    f'  intro w hw; exact accepts{j}_sound h w (List.all_eq_true.mp {tag}_checked w hw)']
+                blocks.append(tag)
+        assert blocks
+        # A balanced tree keeps proof size and elaboration depth small.
+        level=0
+        while len(blocks)>1:
+            next_blocks=[]
+            for j in range(0,len(blocks),2):
+                if j+1==len(blocks):
+                    next_blocks.append(blocks[j]);continue
+                u,v=blocks[j:j+2]
+                tag=f'merge{level}_{j//2}'
+                lines += [f'def {tag} := {u} ++ {v}',
+                    f'theorem {tag}_sound (h : LargePrefixBounds) : ∀ w ∈ {tag}, PhysicalExclusion {n} w :=',
+                    f'  combine {u} {v} ({u}_sound h) ({v}_sound h)']
+                next_blocks.append(tag)
+            blocks=next_blocks;level+=1
+        lines += [f'def words := {blocks[0]}',
+            f'theorem covered (h : LargePrefixBounds) : ∀ w ∈ words, PhysicalExclusion {n} w := {blocks[0]}_sound h',
+            f'theorem count : words.length = {len(family_union)} ∧ words.Nodup := by decide +kernel',
+            '#print axioms covered','#print axioms count',
+            'end '+batch+'.Family']
+        (out/'family-words.json').write_text(json.dumps(sorted(family_union)))
     (out/(batch+'.lean')).write_text('\n'.join(lines)+'\n')
     (out/'build-order.txt').write_text('\n'.join(imports+[batch])+'\n')
     print('selected',len(selected),'certificates',len(names),'failures',len(failures),'events',sum(x['events'] for x in stats),flush=True)
