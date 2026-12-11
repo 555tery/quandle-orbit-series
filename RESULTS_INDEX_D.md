@@ -2,14 +2,14 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-11, methodology review 33 (audit pass 31). **48 entries** (48 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 49 (audit pass 47). **49 entries** (49 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
 - [Quandles, racks and free biquandles](#quandles-racks-and-free-biquandles) — 10
 - [Groups, braces and operator series](#groups-braces-and-operator-series) — 8
 - [Braid groups and representations](#braid-groups-and-representations) — 5
-- [Combinatorics, Burnside groups, graphs and analysis](#combinatorics-burnside-groups-graphs-and-analysis) — 20
+- [Combinatorics, Burnside groups, graphs and analysis](#combinatorics-burnside-groups-graphs-and-analysis) — 21
 - [External applications and acknowledgements](#external-applications-and-acknowledgements) — 1
 - [Incremental mathematical results — 2026-12-11](#incremental-mathematical-results--2026-12-11) — 4
 
@@ -75,6 +75,7 @@ Snapshot: 2026-12-11, methodology review 33 (audit pass 31). **48 entries** (48 
 | C-262 | [#80](https://github.com/555tery/quandle-orbit-series/issues/80) | In C-27 at boundary c=q=p^h, r_(h,q)=L+b−R_h, where R_h counts reduced nonconstant monomials of degree≤h(p−1)+1 congruent1 mod p−1. Thus truncated quotient length jL+b−R_h; for h≥b−1 it is jL+b−(p^b−1)/(p−1). Below c=q length jL. Explicit Smith type in comparison range has L−r factors p^(j−1) and r factors p^j. | Exact boundary specialization of diagonal transfer | **D — Internal consequence / consolidation** — Boundary specialization extending the internal diagonal-transfer framework C-27; retained as its useful refined statement, not an earlier-art claim. | [Proof](https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7261635503) |
 | C-263 | [#100](https://github.com/555tery/quandle-orbit-series/issues/100) | For the normalized cubic trace setup, E:Y²+TXY+NY=X³ is semistable: fibers I_(3s) at roots of N of multiplicity s, I_e at zeros of T³−27N of multiplicity e, and I₂ at infinity; χ=D. At c_g the component map modulo the order-three torsion sends a sparse exponent triple to 0 and (0,x,s−x) to ±x mod s. | Repository deduction; elliptic approach historical for cubic rigidity | **D — Internal consequence / consolidation** — Historical elliptic reformulation for the cubic rigidity branch later closed by C-268; retains separate component-map information. | [Proof / log 5](https://github.com/555tery/quandle-orbit-series/issues/100#issuecomment-7274630450) |
 | C-266 | [#100](https://github.com/555tery/quandle-orbit-series/issues/100) | For the same normalized elliptic setup, Shioda height h(P)=2D/3−1/2−Σ_O x_O(s_O−x_O)/s_O−ε_P, where ε_P≥0 sums the remaining finite-fiber corrections; analogously for Q. In the rank-one case h(P)/h(Q)=m²/n². | Repository deduction; residual correction terms not evaluated | **D — Internal consequence / consolidation** — Internal elliptic-height calculation for the same historical cubic approach; residual terms remain unevaluated. | [Proof / log 5](https://github.com/555tery/quandle-orbit-series/issues/100#issuecomment-7274630450) |
+| C-232 | [#80](https://github.com/555tery/quandle-orbit-series/issues/80) | Put t_r=a_r−p^b a_(r−1), s_r=C_r−C_(r−1)−(b−1)(p^b−1)a_(r−1). Exact f=bk+Σ_r[s_r+(b−1)(p^((k−r)b)−1)t_r]. Baseline replaces t_r by binom(b+p^r−2,b) and s_r by prime-exponent polynomial E(b,p^r); counterexamples f−F0=7,129,6,75 at (3,2,3),(3,2,4),(3,3,2),(4,2,3). Difference of scalar and graph residuals is polynomial via h,d. | Exact decomposition; baseline not exact | **D — Internal consequence / consolidation** — Internal consolidation of C-219/C-221 by telescoping the first-layer recursions; baseline residuals are arithmetic evaluations on previously computed data, not a new order formula. [Audit pass 47](RESULTS_NOVELTY_AUDIT_2026-12-11.md#c-232--d-pass-47). | [Proof](https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7244104597) |
 
 ## External applications and acknowledgements
 
