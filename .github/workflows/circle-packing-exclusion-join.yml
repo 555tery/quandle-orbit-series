@@ -45,7 +45,19 @@ jobs:
           run-id: 48713931163
           pattern: exclusion-m*
           path: ${{ runner.temp }}/artifacts/next
-      - run: python assemble_exclusions.py "$RUNNER_TEMP/artifacts" "$RUNNER_TEMP/joined"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48715304852
+          pattern: exclusion-m*
+          path: ${{ runner.temp }}/artifacts/more
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48716357958
+          pattern: exclusion-m*
+          path: ${{ runner.temp }}/artifacts/extra
+      - run: python assemble_exclusions.py "$RUNNER_TEMP/artifacts" "$RUNNER_TEMP/joined" --check-shards
       - name: Install elan
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
