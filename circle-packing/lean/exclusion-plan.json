@@ -1,57 +1,12 @@
 [
   {
-    "walls": 8,
-    "start": 4,
-    "limit": 8
-  },
-  {
     "walls": 9,
-    "start": 16,
+    "start": 48,
     "limit": 16
   },
   {
     "walls": 9,
-    "start": 32,
-    "limit": 16
-  },
-  {
-    "walls": 10,
-    "start": 16,
-    "limit": 16
-  },
-  {
-    "walls": 10,
-    "start": 32,
-    "limit": 16
-  },
-  {
-    "walls": 11,
-    "start": 16,
-    "limit": 16
-  },
-  {
-    "walls": 11,
-    "start": 32,
-    "limit": 16
-  },
-  {
-    "walls": 12,
-    "start": 16,
-    "limit": 16
-  },
-  {
-    "walls": 12,
-    "start": 32,
-    "limit": 16
-  },
-  {
-    "walls": 13,
-    "start": 16,
-    "limit": 16
-  },
-  {
-    "walls": 13,
-    "start": 32,
+    "start": 64,
     "limit": 16
   }
 ]
