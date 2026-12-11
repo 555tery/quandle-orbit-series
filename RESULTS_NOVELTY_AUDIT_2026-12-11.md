@@ -3069,3 +3069,63 @@ Source: [original research log](https://github.com/555tery/quandle-orbit-series/
 ## Outcome after pass 95
 
 One C→S, five C→B, five C→D. 486 distinct detailed comparisons plus earlier revisits and screenings. C 362→351, B 330→335, D 104→109, S 41→42 numbered. Original evidence, statements, limitations and proof links retained. No A/E transfers. -260 remains C for separate prior-art comparison. No independent full proof review, Lean replay, or resolution of Fair Traversal.
+
+## Pass 96 — cycle and tree repair, exact packing and port interfaces (2026-12-12)
+
+Original logs 19, 20, 26, 27 and 28 inspected; classical sources compared, including Gavril's subtree graph theorem and Bellman–Held–Karp. Statement-level classification, not independent proof certification. The explicit -286 witness was independently checked. No inferred solution of the global conjecture.
+
+### U-20261212-277 — B (pass 96)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7316077797). Log 26 §1. Open and concatenate s+1 spine cycles. Attach each off-spine cycle in parent-first order by deleting its reserved edge and a still-present parent reserved edge, then adding the two cross edges of the square splice; this replaces a path edge by a path through the entire child cycle and preserves both endpoints. Distinct reserved edges remain available even if they share vertices. Distinct tree adjacencies give distinct cross edges. Counting gives (s+1)+2(q−1−s) deletions and s+2(q−1−s) insertions. This is a direct iterative patching argument (compare classical cycle-cover patching, https://www.cse.wustl.edu/~jon.turner/gads/approxAlgorithms/hpc/hpc.html), not an existence assertion for suitable splices.
+
+### U-20261212-278 — D (pass 96)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7316077797). Log 26 §2. For a fixed incoming reserved edge f, the only coupling among child subproblems is distinct parent cut choices e_u≠f; their costs are independently minimized over child incoming cut g. Thus minimum-cost assignment realizes the displayed recurrence, including infeasible states. Along the fixed spine, oriented cut states form a layered acyclic graph with transition cost minus the connector weight and vertex cost w(f)+F_v(f). Its shortest path gives the exact repair loss. There are n unoriented cut states across all cycles, each assignment uses O(n³) arithmetic operations, with O(n²) total pair/transition preprocessing, so the conservative O(n⁴) bound follows. Internal optimization of the preceding repair class, not over all trees.
+
+### U-20261212-279 — D (pass 96)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7316077797). Log 26 §3. Removing the one already reserved incoming or spine cut decreases each union of available parent ports by at most one. The stated slack implies Hall's condition for assigning distinct cuts to all children. For each choose a corresponding child cut meeting its ceiling, then recurse. By -277 the splices realize a path; the additive spine and branch losses in -278 give the bound. This is a direct internal sufficient criterion, not a proof of universal Hall feasibility.
+
+### U-20261212-280 — B (pass 96)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7316495142). Log 27 §1. Each of the q factor cycles must lose at least one edge in a path; equality means each retained factor fragment is a spanning path of one cycle, hence contiguous, and the q fragments form a compatible chain. For each cycle there are twice its length oriented cuts, 2n states in total. Initialize singleton visited-cycle masks with their fragment weight; append any oriented cut of an unvisited cycle through an available connector, adding its fragment and connector weights. Optimal substructure proves exactness by induction on mask size; full-mask states certify the optimum or infeasibility in this class. Time O(2^q n²), space O(2^q n). Direct specialization of Bellman–Held–Karp (1962), https://mathworld.wolfram.com/Held-KarpAlgorithm.html, not an unrestricted Hamilton solver.
+
+### U-20261212-281 — B (pass 96)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7316495142). Log 27 §2. The prism factor uses all m rungs and m rim edges; any 2-factor has 2m edges and at most m rungs, so its weight is at most m. The selected factor has m/2 cycles, forcing at least m/2 cuts, above m/3. In each square cut its top rim edge, traverse down its first rung, across the bottom rim and up its second rung; concatenate successive pieces via top rim edges. The path retains m rungs, uses m−1 rim edges, hence weight m+1, deleting exactly m/2 factor edges. Since |C\P|=|P\C|+1, substituting w=M−c gives the stated signed identity. Direct construction disproves necessity of the coarse sufficient budget only for the specified optimum factor.
+
+### U-20261212-282 — B (pass 96)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7316495142). Log 27 §3. A tree retaining n−q factor edges contains a basis of the restriction to C and a basis of the contraction by C. The first is obtained by cutting a minimum-weight edge per cycle; the second is a maximum spanning tree of the contracted multigraph. Greedy attains all threshold ranks simultaneously: r(A_j∩C) for restriction and r(A_j∪C)−r(C) for contraction. The unconstrained tree attains r(A_j). Both tree sizes are n−1, so summation by parts gives exactly the displayed sum of rank submodularity gaps. If C has maximum weight, C⊆A_j for every threshold and every gap vanishes. Classical matroid greedy/rank identity; see https://cse.unl.edu/~riedesel/pub/cse310h/matroid.pdf (contraction/greedy). No path inference.
+
+### U-20261212-285 — B (pass 96)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7316918444). Log 28 §3. Vertex-disjoint footprints change no common internal edge or vertex degree; replacing each induced connected tree by another spanning tree on its footprint preserves global tree connectivity and degree bound. Their changes add. The conflict graph is the intersection graph of subtrees of a tree and hence chordal (Gavril 1974, https://www.sciencedirect.com/science/article/pii/009589567490094X); every clique of subtrees shares a vertex by Helly. Since chordal graphs are perfect, nonnegativity and clique inequalities describe its stable-set polytope, exactly the displayed packing. Alternatively root the host tree and allocate rational marginal sets in increasing depth of each subtree's root-nearest vertex; any earlier overlapping subtree contains that vertex, ensuring capacity. Every integral repair selection has final D≥0. A convex mixture with expected D=0 has D=0 in every positively weighted term, and expected nonnegative weight implies some term of nonnegative weight. Conversely a qualifying selection is a feasible indicator. Direct polyhedral consequence in the given catalogue, not a global Hamiltonicity claim.
+
+### U-20261212-286 — B (pass 96)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7316918444). Log 28 explicit prism example. Under labels 0..5 and 6..11, the initial tree is connected with 11 edges, one branch at 7 and weight 4. Its leaves are 4,8,11. A branch-removing exchange must delete an edge incident with 7. Deleting 7−8 isolates 8, which has no unused edge to either other leaf. Deleting 7−1 leaves eligible endpoints among {1,4,8,11}, with no joining edge. Deleting 7−6 leaves eligible endpoints among {6,4,8,11}; the only unused eligible edge 6−11 stays in the same component. Hence no single exchange gives a path. Independently enumerated all 7×11=77 add/delete pairs, zero connected defect-zero results. The two stated exchanges preserve connectivity and weight 4 and give defects 1 then 0, as independently rechecked. This is an exact finite counterexample with an elementary degree proof, not merely a computational report or a refutation of fairness.
+
+### U-20261212-296 — B (pass 96)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7313568995). Log 19 §2. A positive-degree regular endpoint graph has |N(S)|≥|S| by edge counting. A matching of size m_j loses at most h−m_j reachable exits, so starting with all h vertices, a positive set survives all transitions under the cumulative strict inequality; backtracking gives the lift. For the second criterion, if all exits are reachable then a size-m matching supplies m entrances, meeting every exit's neighborhood of size≥r when m+r>h; thus all exits stay reachable by induction. Direct counting, no necessary criterion claimed.
+
+### U-20261212-298 — B (pass 96)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7313568995). Log 19 §5. For each base Hamilton cycle, its two ports at each vertex are distinct and can be joined by a uniformly ordered spanning clique path, yielding a Hamilton cycle of the truncation. For b≥3 the conditional probability of an internal edge uv is (2−1_{u is a prescribed port}−1_{v is a prescribed port})/(b−2); the given base law makes each port prescribed with probability 2/b, so expectation is (2−4/b)/(b−2)=2/b. External edges inherit 2/b. For b=2 both graphs are cycles. Rational sampling and deleting a uniform cycle edge give fairness. Compare ordinary truncation lifting in Alspach–Dobson, https://www.dlib.si/details/URN%3ANBN%3ASI%3ADOC-BJRX7J58?language=eng; the uniform-incidence assertion follows directly from the displayed conditional count, not a prior verbatim theorem.
+
+### U-20261212-301 — B (pass 96)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7314122467). Log 20 §3. The unordered adjacent-pair stabilizer acts transitively on the crossing edges; its ordered-pair subgroup has index at most two, giving at most two edge orbits and nonisolated vertex types on each side. Hall deficiency |S|−|N(S)| is supermodular, so the union of maximizing subsets is an invariant maximizer and a union of left types. Its neighborhood is precisely the union of incident right types, giving the minimum over at most four type subsets. In the arc-transitive case the supports are biregular and have equal sizes by block reversal, hence Hall gives a matching saturating them. Counting vertex/neighbor-block incidences gives support ht/b. Direct exact matching deduction, no equal-size claim in the half-arc-transitive case.
+
+### U-20261212-302 — B (pass 96)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7314122467). Log 20 §4. K normal in G_B; its orbits have equal size and their number is [G_B:KG_u]=[A:image(G_u)]≤b!. Ports are K-invariant. If the induced block action is quasiprimitive, a nontrivial image of K is transitive, making every nonempty port full. A deficient port thus forces trivial image and singleton cells, yielding h≤b!. For an invariant endpoint relation, translate any witnessing pair by K to match any entrance vertex in the same cell while keeping the exit cell. The Boolean representation is exact per relation, not a global cross-cell compatibility result.
+
+### U-20261212-303 — B (pass 96)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7314122467). Log 20 §4. For fixed u and incoming block C∈N(u), a permitted turn to every distinct outgoing block is equivalent to all quotient neighbors except C belonging to T_R(u). Intersecting requirements over all possible C yields precisely the stated two cases: one neighbor or at least two. Transitivity carries a representative test to every u. Choose each permitted internal path sequentially along the quotient chain; initial and terminal paths with a prescribed single endpoint exist by transitivity and nonempty R. No necessary condition for some particular global lift is inferred.
+
+## Outcome after pass 96
+
+Eleven C→B, two C→D. 499 distinct detailed comparisons plus earlier revisits and screenings. C 369→356, B 335→346, D 109→111 numbered. Original evidence, statements, limitations and proof links retained. No S/A/E transfers. -287/-288 and -299/-300 remain C pending closer scope/priority comparison. No independent full proof review, Lean replay, or resolution of Fair Traversal.

@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 97 (audit pass 95). **109 entries** (109 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 98 (audit pass 96). **111 entries** (111 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -38,7 +38,7 @@ Snapshot: 2026-12-12, methodology review 97 (audit pass 95). **109 entries** (10
 
 - [Twenty-first statement extraction — 2026-12-12](#twenty-first-statement-extraction--2026-12-12) — 1
 
-- [Twenty-third statement extraction — 2026-12-12](#twenty-third-statement-extraction--2026-12-12) — 1
+- [Twenty-third statement extraction — 2026-12-12](#twenty-third-statement-extraction--2026-12-12) — 3
 
 ## Quandles, racks and free biquandles
 
@@ -254,3 +254,6 @@ Snapshot: 2026-12-12, methodology review 97 (audit pass 95). **109 entries** (10
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-284 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | In a connected VT graph of degree d≥2 and order n, put p=2(n−1)/(nd). The orbit-constant box slice Σ_i d_i x_i=2−2/n and \|x_i−p\|≤η=2/(nd) belongs to the degree-2 spanning-tree LP. For d≥3 with all nontrivial cuts at least d+1, take η=2(n+d−1)/(nd(d+1)). Hence for any centered orbit weights some subcubic spanning tree has weight at least (nη/2)Σ_i d_i\|w_i−M_w\|, with weighted median M_w. | Quantitative subcubic-tree reserve; independent audit pending | **D — Internal consequence / consolidation** — Uses Singh–Lau and weighted-median box support; degree-three elimination remains open. Combination of -283 with weighted-median support -275. [Audit pass 95](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-284--d-pass-95). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7316918444) |
+| U-20261212-278 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For fixed cycle tree T and spine S, the minimum weight loss in the tree-and-spine repair class is computable by bottom-up DP and minimum-cost bipartite assignments. With κ_vu(e,g) the square-splice loss, define A_vu(e)=min_g[κ_vu(e,g)+F_u(g)], and F_v(f)=min over injective child-to-cut assignments excluding f of Σ_u A_vu(e_u). A shortest-path DP over oriented spine cuts completes the optimization. A conservative bound is O(n⁴) arithmetic operations for fixed S. | Exact weighted repair optimization for fixed tree and spine; independent audit pending | **D — Internal consequence / consolidation** — Does not optimize over all cycle trees; unavailable splices have infinite cost. Internal exact optimization of -277 by tree DP and assignment. [Audit pass 96](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-278--d-pass-96). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7316077797) |
+| U-20261212-279 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | In the tree-and-spine setting, choose a feasible spine of loss B_S and branch loss ceilings L_vu. Let D_vu be the set of parent cut edges e admitting a child cut g with κ_vu(e,g)≤L_vu. If each nonempty child subset J at each parent satisfies \|∪_(u∈J)D_vu\|≥\|J\|+1, an affordable global repair exists with loss≤B_S+Σ_(vu)L_vu. | Robust Hall criterion for affordable repairs; independent audit pending | **D — Internal consequence / consolidation** — Hall matching after exclusion of any single reserved parent or spine cut; no universal Hall condition asserted. Internal Hall sufficient condition for -277/-278. [Audit pass 96](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-279--d-pass-96). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7316077797) |
+
