@@ -27,6 +27,7 @@ def main():
     p.add_argument('--chunk',type=int,default=64)
     p.add_argument('--group',type=int,default=8)
     p.add_argument('--group-events',type=int,default=4096)
+    p.add_argument('--relax-counts',action='store_true')
     a=p.parse_args();m=a.walls;n=21-m;root=a.root.resolve();out=a.out.resolve()
     out.mkdir(parents=True,exist_ok=False)
     expected=[w for w in words(n,m) if canonical(w) and not (m==13 and w in SURVIVORS)]
@@ -68,7 +69,7 @@ def main():
         d=json.loads(trace.read_text())
         assert tuple(d['c'])==w and d['grid']==256 and not d.get('cover',False)
         support=out/(name+'.support.json')
-        rowsets[name]=generate(root,trace,out/(name+'.lean'),namespace=name,stream_nodes=a.chunk,allow_large_prefix=True,support_out=support)
+        rowsets[name]=generate(root,trace,out/(name+'.lean'),namespace=name,stream_nodes=a.chunk,allow_large_prefix=True,support_out=support,relax_counts=a.relax_counts)
         req=json.loads(support.read_text())['requirements']
         matched={v for v,ps in candidates_prefix if all(ps[i+(j-i)%n]-ps[i]>=k for i,j,k in req)}
         assert w in matched
