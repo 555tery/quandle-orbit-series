@@ -68,7 +68,7 @@ theorem dsTree_valid : ∀ e ∈ dsTree.entries, CirclePacking21.CoarseTable.pai
   exact ds_valid
 """
 
-def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_smoke=False,cover_chunk=None,allow_large_prefix=False,support_out=None,relax_counts=False):
+def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_smoke=False,cover_chunk=None,allow_large_prefix=False,support_out=None,relax_counts=False,minimize_counts=False):
     data=json.loads(trace.read_text())
     z=load_table((root/data.get('table','bounds.npz')).resolve())
     H=z['H'];D=z['D']
@@ -81,6 +81,8 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
     stats=Counter(); usedH=set(); usedD=set(); usedPrefix=set(); cache={}
     searchH=set(); searchD=set()
     count_support={}
+    constraints=[]
+    assert not minimize_counts or relax_counts
     def h(i):
         assert 0<=i<=N
         usedH.add(i);return int(H[i])
@@ -127,13 +129,14 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
         cache[key]=result
         return result
     def witness(W,i,path,j,v,l,u):
-        x=i;s=0
+        x=i;s=0;terms=[]
         for y in path:
             if x!=y:
                 # Retain every corner queried by the actual Lean edge
                 # checker, but no other edge of the closure matrix.
                 w=pair(l,u,x,y)
                 hx,hy=h(l[x]),h(l[y])
+                if minimize_counts:terms.append((x,y,w,hx+hy,T if y<x else 0))
                 if C[x][y]:
                     wall=hx+hy+(C[x][y]-1)*A
                     if wall>w:count_support[x,y]=C[x][y]
@@ -144,6 +147,7 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
         assert x==j and s==v
         stats['paths']+=1;stats['path_edges']+=len(path)
         stats['max_path']=max(stats['max_path'],len(path))
+        return terms
     def vec(v):return '!['+','.join(map(str,v))+']'
     def box(l,u):return '⟨'+vec(l)+','+vec(u)+'⟩'
     def pathstr(p):return '['+','.join(map(str,p))+']'
@@ -170,7 +174,8 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
                 a=0;path=list(range(1,n))+[0];v=sum(W[i][(i+1)%n] for i in range(n))
             else:
                 a,path=cyc;v=V[a][a]
-            assert v>0;witness(W,a,path,a,v,l,u)
+            assert v>0;terms=witness(W,a,path,a,v,l,u)
+            if minimize_counts:constraints.append((terms,0,None))
             return f'(.cycle {a} {pathstr(path)})'
         i,reason,pl,pu=args
         assert all(a<=b<=c<=d for a,b,c,d in zip(pl,l,u,pu))
@@ -181,7 +186,10 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
             co=T-V[i][j]-(T if j<i else 0)
             assert min(up,co)<pair(l,u,i,j)
             f=up<=co;a,b=(j,i) if f else (i,j);path=paths[a][b]
-            witness(W,a,path,b,V[a][b],pl,pu)
+            terms=witness(W,a,path,b,V[a][b],pl,pu)
+            if minimize_counts:
+                threshold=((T if j<i else 0) if f else T-(T if j<i else 0))-pair(l,u,i,j)
+                constraints.append((terms,threshold,None))
             return f'(.halfPair {box(pl,pu)} {i} {j} {str(f).lower()} {pathstr(path)})'
         if kind=='halfwall':
             if reason[0]=='full':
@@ -190,7 +198,9 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
             _,a,b,x,y=reason;assert x==i and {a,b}=={x,y} and C[a][b]>0
             count_support[a,b]=C[a][b]
             assert -V[b][a]+(T if b<a else 0)<h(l[x])+h(pl[y])+(C[a][b]-1)*A
-            path=paths[b][a];witness(W,b,path,a,V[b][a],pl,pu)
+            path=paths[b][a];terms=witness(W,b,path,a,V[b][a],pl,pu)
+            if minimize_counts:
+                constraints.append((terms,T if b<a else 0,(a,b,h(l[x])+h(pl[y]))))
             return f'(.halfWall {box(pl,pu)} {a} {b} {str(x==a).lower()} {pathstr(path)})'
         raise ValueError(r)
     it=iter(data['trace']); terminal_boxes=[]; chunks=[]
@@ -316,6 +326,41 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
     largearg=' hlarge' if large else ''
     prefix_cert='CirclePacking21.PrefixBounds.certified_thirteen hlarge' if large else 'CirclePacking21.PrefixBounds.certified'
     assert not relax_counts or (geometric and not is_cover and A>=0)
+    if minimize_counts:
+        # Exact integer slack of the actual chosen paths.  Dropping an
+        # edge count can only weaken these inequalities. Every affected
+        # constraint is retested; the Lean replay is still checked later.
+        assert A>=0 and not is_cover
+        from collections import defaultdict
+        affected=defaultdict(list)
+        def valid(constraint):
+            terms,threshold,wall=constraint
+            total=0
+            for i,j,base,hij,wrap in terms:
+                k=count_support.get((i,j),0)
+                total+=(max(base,hij+(k-1)*A) if k else base)-wrap
+            if wall is not None:
+                i,j,hij=wall
+                k=count_support.get((i,j),0)
+                if not k:return False
+                total+=hij+(k-1)*A
+            return total>threshold
+        for idx,(terms,threshold,wall) in enumerate(constraints):
+            keys={(i,j) for i,j,_,_,_ in terms}
+            if wall is not None:keys.add(wall[:2])
+            for key in keys:affected[key].append(idx)
+        assert all(map(valid,constraints))
+        before=(len(count_support),sum(count_support.values()))
+        for key in sorted(count_support,key=lambda k:(-count_support[k],len(affected[k]),k)):
+            original=count_support[key]
+            for k in range(original):
+                count_support[key]=k
+                if all(valid(constraints[idx]) for idx in affected[key]):break
+            else:count_support[key]=original
+        count_support={k:v for k,v in count_support.items() if v}
+        assert all(map(valid,constraints))
+        print('count slack minimization',before,'->',(len(count_support),sum(count_support.values())),
+              'constraints',len(constraints),flush=True)
     replay_counts=[[count_support.get((i,j),0) for j in range(n)] for i in range(n)] if relax_counts else C
     source=f"""import CirclePacking21ReplayRules
 import CirclePacking21NecessaryGeometry
