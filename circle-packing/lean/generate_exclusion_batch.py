@@ -29,10 +29,16 @@ def main():
     p.add_argument('--group-events',type=int,default=4096)
     p.add_argument('--relax-counts',action='store_true')
     p.add_argument('--family-budget',type=int,default=0,help='check only this many greedily selected witnesses after scanning the candidate batch')
+    p.add_argument('--stride',type=int,default=1,help='sample a spread of canonical indices rather than nearby words')
+    p.add_argument('--orbit-score',action='store_true',help='score witnesses over all orientations; final transport is checked in the family join')
+    p.add_argument('--known',type=Path,help='optional previously covered words JSON, used only to score marginal gain')
     a=p.parse_args();m=a.walls;n=21-m;root=a.root.resolve();out=a.out.resolve()
     out.mkdir(parents=True,exist_ok=False)
     expected=[w for w in words(n,m) if canonical(w) and not (m==13 and w in SURVIVORS)]
-    selected=expected[a.start:a.start+a.limit];assert selected
+    assert a.stride>0 and (not a.orbit_score or a.family_budget)
+    indices=list(range(a.start,min(len(expected),a.start+a.limit*a.stride),a.stride))
+    selected=[expected[i] for i in indices];assert selected
+    known={tuple(w) for w in json.loads(a.known.read_text())} if a.known else set()
     rows={w:[] for w in selected}
     for f in sorted(root.glob('*.npz')):
         with np.load(f,allow_pickle=False) as z:
@@ -46,8 +52,11 @@ def main():
     # This is an audit of potential reuse, not a proof of exclusion.
     from itertools import accumulate
     candidates_prefix=[(w,list(accumulate(w+w,initial=0))) for w in expected]
+    scored={}
+    if a.orbit_score:
+        oriented=[(w,[list(accumulate(v+v,initial=0)) for v in dict.fromkeys(u[i:]+u[:i] for u in (w,w[::-1]) for i in range(n))]) for w in expected if w not in known]
     assert a.group>0 and a.group_events>0
-    for i,w in enumerate(selected,a.start):
+    for i,w in zip(indices,selected):
         name=f'ExcludeM{m}I{i:05d}'
         trace=out/(name+'.json')
         candidates=sorted(rows[w],key=lambda x:(x[2][2]!=0 or x[2][3]!=0,x[2][0],x[0]))
@@ -76,6 +85,10 @@ def main():
         assert w in matched
         family_union.update(matched)
         family_matches[name]=matched
+        if a.orbit_score:
+            scored[name]={v for v,pss in oriented if any(all(ps[i+(j-i)%n]-ps[i]>=k for i,j,k in req) for ps in pss)}
+            print('orbit score',name,len(scored[name]),flush=True)
+        else:scored[name]=matched-known
         print('count support',name,len(req),'candidate classes',len(matched),flush=True)
         tables[name]=(root/d.get('table','bounds.npz')).resolve()
         src=(out/(name+'.lean')).read_text()
@@ -95,9 +108,9 @@ def main():
         chosen=[]
         while pool and len(chosen)<a.family_budget:
             name=max(sorted(pool),key=lambda name:
-                (len(family_matches[name]-covered)/max(1,pool[name][1]['events']),
-                 len(family_matches[name]-covered)))
-            gain=family_matches[name]-covered
+                (len(scored[name]-covered)/max(1,pool[name][1]['events']),
+                 len(scored[name]-covered)))
+            gain=scored[name]-covered
             if not gain:break
             chosen.append(name)
             covered.update(gain)
@@ -111,9 +124,11 @@ def main():
         stats=[row for row,(name,_) in zip(stats,names) if name in keep]
         names=[row for row in names if row[0] in keep]
         selected=[row['word'] for row in stats]
-        family_union=covered
+        family_union=set().union(*(family_matches[name] for name,_ in names))
         print('greedy selection',scanned,'scanned',len(names),'witnesses',
-              len(family_union),'candidate covered words',flush=True)
+              len(family_union),'direct candidate words;',len(covered),'marginal scored words',flush=True)
+    scan_failures=failures if a.family_budget else []
+    if a.family_budget:failures=[] # abandoned scan candidates were not selected for proof
     # Group small classes, sharing exactly the union of their used
     # angle rows. Heavy classes retain their own standalone module.
     # The generated geometry/theorem namespaces do not change.
@@ -181,6 +196,7 @@ def main():
           'shared certificates',len(common),flush=True)
     (out/'summary.json').write_text(json.dumps({'walls':m,'start':a.start,'total':len(expected),
         'selected':len(selected),'scanned':scanned,'family_budget':a.family_budget,'certificates':stats,'failures':failures,
+        'scan_failures':scan_failures,'stride':a.stride,'orbit_score':a.orbit_score,
         'candidate_family_union':len(family_union),'row_checks_before':row_before,'row_checks_after':row_after,'arithmetic_modules':len(imports)},indent=2))
     batch=f'ExclusionBatchM{m}I{a.start:05d}'
     lines=['import CirclePacking21PrefixBridge']+['import '+name for name in imports]
