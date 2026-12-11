@@ -88,6 +88,7 @@ def main():
                 variants=list(dict.fromkeys(v[i:]+v[:i] for v in (w,w[::-1]) for i in range(n)))
             oriented[w]=[(v,list(accumulate(v+v,initial=0))) for v in variants]
         matched={}
+        requirements={name:req for _,name,_,_,req in rs}
         for _,name,_,_,req in rs:
             found={}
             for w,vs in oriented.items():
@@ -131,12 +132,22 @@ def main():
             ns='CirclePacking21.'+name
             # Certify explicit orientation pairs, avoiding an expensive
             # existential search in the kernel for each canonical word.
-            lines += [f'def accepts{j} (p : List ℕ × List ℕ) : Bool :=',
-                f'  decide (p.1.length = {n} ∧ p.2 ∈ CirclePacking21.Composition.orbitWords p.1 ∧ {ns}.params.m = p.2.sum ∧ ∀ i j : Fin {n}, {ns}.params.C i j ≤ cyclicCount p.2 i.val j.val)',
+            req='['+','.join(f'({i},{k},{v})' for i,k,v in requirements[name])+']'
+            lines += [f'def support{j} : List (Fin {n} × Fin {n} × ℕ) := '+req,
+                f'theorem support{j}_complete : ∀ i k : Fin {n}, {ns}.params.C i k = 0 ∨ (i,k,{ns}.params.C i k) ∈ support{j} := by decide +kernel',
+                f'def sparse{j} (w : List ℕ) : Bool :=',
+                f'  support{j}.all (fun r => decide (r.2.2 ≤ cyclicCount w r.1.val r.2.1.val))',
+                f'theorem sparse{j}_sound (w : List ℕ) (hw : sparse{j} w = true) : ∀ i k : Fin {n}, {ns}.params.C i k ≤ cyclicCount w i.val k.val := by',
+                '  intro i k',
+                f'  rcases support{j}_complete i k with hz | hm',
+                '  · rw [hz]; exact Nat.zero_le _',
+                f'  · exact of_decide_eq_true (List.all_eq_true.mp hw (i,k,{ns}.params.C i k) hm)',
+                f'def accepts{j} (p : List ℕ × List ℕ) : Bool :=',
+                f'  decide (p.1.length = {n} ∧ p.2 ∈ CirclePacking21.Composition.orbitWords p.1 ∧ {ns}.params.m = p.2.sum ∧ sparse{j} p.2 = true)',
                 f'theorem accepts{j}_sound (p : List ℕ × List ℕ) (hw : accepts{j} p = true) : PhysicalExclusion {n} p.1 := by',
-                f'  have hh : p.1.length = {n} ∧ p.2 ∈ CirclePacking21.Composition.orbitWords p.1 ∧ {ns}.params.m = p.2.sum ∧ ∀ i j : Fin {n}, {ns}.params.C i j ≤ cyclicCount p.2 i.val j.val := of_decide_eq_true hw',
+                f'  have hh : p.1.length = {n} ∧ p.2 ∈ CirclePacking21.Composition.orbitWords p.1 ∧ {ns}.params.m = p.2.sum ∧ sparse{j} p.2 = true := of_decide_eq_true hw',
                 f'  apply CirclePacking21.NecessaryGeometry.TerminalTransfer.orbit_exclusion_transport (by decide : 8 ≤ {n} ∧ {n} ≤ 13) p.1 p.2 hh.1 hh.2.1',
-                f'  exact {ns}.physical_family_exclusion'+(' PrefixAllComplete.large' if large else '')+' p.2 hh.2.2.1 hh.2.2.2']
+                f'  exact {ns}.physical_family_exclusion'+(' PrefixAllComplete.large' if large else '')+f' p.2 hh.2.2.1 (sparse{j}_sound p.2 hh.2.2.2)']
             for start in range(0,len(ws),32):
                 tag=f'block{j}_{start//32}'
                 pairs='['+','.join('('+list_text([w])[1:-1]+','+list_text([matched[name][w]])[1:-1]+')' for w in ws[start:start+32])+']'
