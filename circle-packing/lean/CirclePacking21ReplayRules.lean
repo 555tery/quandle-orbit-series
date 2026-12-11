@@ -136,6 +136,53 @@ structure Necessary {n : ℕ} (p : Params n) (P : (Fin n → ℝ) → Prop) : Pr
         (pairLower p b i j:ℝ) ≤ arc t T i j ∧
         (pairLower p b i j:ℝ) ≤ T-arc t T i j))
 
+/-- Relaxing the wall counts preserves every necessary condition of
+the replay, provided the common wall-angle coefficient is nonnegative.
+The origin rule retains the original predicate P, rather than assuming
+that an arbitrary submatrix is itself realizable by a cyclic word. -/
+theorem necessary_weaken_counts {n : ℕ} (p : Params n)
+    (C : Fin n → Fin n → ℕ) (P : (Fin n → ℝ) → Prop)
+    (hC : ∀ i j, p.C i j ≤ C i j) (ha : 0 ≤ p.alpha)
+    (h : Necessary {p with C := C} P) : Necessary p P := by
+  refine ⟨h.nonneg,h.triangle,h.prefixRadius,h.prefixMoment,h.origin,?_⟩
+  intro x hx
+  obtain ⟨t,v,T,hT,hm,hfull,hchain,hboxes⟩ := h.angles x hx
+  have hc (i j : Fin n) (hne : i ≠ j) (hn : p.C i j ≠ 0) :
+      v i+v j+((p.C i j-1:ℕ):ℝ)*(p.alpha:ℝ) ≤ arc t T i j := by
+    have hn' : C i j ≠ 0 := by have hh := hC i j; omega
+    have hh := hchain i j hne hn'
+    change v i+v j+((C i j-1:ℕ):ℝ)*(p.alpha:ℝ) ≤ arc t T i j at hh
+    have hs : p.C i j-1 ≤ C i j-1 := Nat.sub_le_sub_right (hC i j) 1
+    have hs' : ((p.C i j-1:ℕ):ℝ) ≤ ((C i j-1:ℕ):ℝ) := by exact_mod_cast hs
+    have ha' : (0:ℝ) ≤ p.alpha := by exact_mod_cast ha
+    linarith [mul_le_mul_of_nonneg_right hs' ha']
+  refine ⟨t,v,T,hT,hm,hfull,hc,?_⟩
+  intro b hb
+  obtain ⟨_,hv,hp⟩ := hboxes b hb
+  have hv' : ∀ i, (p.H (b.lo i):ℝ) ≤ v i := hv
+  have hp' : ∀ i j, i ≠ j →
+      (pairLower p b i j:ℝ) ≤ arc t T i j ∧
+      (pairLower p b i j:ℝ) ≤ T-arc t T i j := hp
+  refine ⟨?_,hv',hp'⟩
+  intro i j
+  by_cases he : i = j
+  · subst j
+    simp [weights]
+  · unfold weights
+    rw [if_neg he]
+    apply CirclePacking21.Geometry.arcWeight_sound (pairLower p b i j)
+      (p.H (b.lo i)) (p.H (b.lo j)) p.alpha p.tau (p.C i j)
+      (decide (j < i)) (t i) (t j) T hT
+    · have hh := (hp' i j he).1
+      by_cases hw : j < i <;> simpa [arc,hw] using hh
+    · intro hn
+      have hh := hc i j he hn
+      have hi := hv' i
+      have hj := hv' j
+      by_cases hw : j < i <;> simp [arc,hw] at hh ⊢ <;> linarith
+
+#print axioms necessary_weaken_counts
+
 inductive Rule (n : ℕ) where
   | empty (i : Fin n)
   | triangle (i j : Fin n)
