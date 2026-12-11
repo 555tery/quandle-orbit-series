@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 104 (audit pass 102). **135 entries** (135 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 105 (audit pass 103). **136 entries** (136 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -51,6 +51,8 @@ Snapshot: 2026-12-12, methodology review 104 (audit pass 102). **135 entries** (
 - [Twenty-eighth statement extraction — 2026-12-12](#twenty-eighth-statement-extraction--2026-12-12) — 4
 
 - [Twenty-ninth statement extraction — 2026-12-12](#twenty-ninth-statement-extraction--2026-12-12) — 1
+
+- [Thirtieth statement extraction — 2026-12-12](#thirtieth-statement-extraction--2026-12-12) — 1
 
 
 ## Quandles, racks and free biquandles
@@ -327,3 +329,11 @@ Selected additional analytical statements from #107. C-281 records the coarse ce
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-376 | [#107](https://github.com/555tery/quandle-orbit-series/issues/107) | Allow an integral primitive generator of a cubic field with index m, so 4P³−Q²=27Dm² for field discriminant D. For fixed (P₀,m₀) and another (P,m), put N=m₀²P³−m²P₀³. The equal-field-discriminant equation is equivalent to uv=N with u=(m₀Q−mQ₀)/2,v=(m₀Q+mQ₀)/2. Recover Q₀=(v−u)/m,Q=(v+u)/m₀ and D=(4P₀³−Q₀²)/(27m₀²). Signed factors, integrality, N=0 and maximal-order checks are required. | Field-discriminant gluing with arbitrary generator index; independent audit pending | **D — Internal consequence / consolidation** — Factor variables may be half-integral unless parity is imposed (equivalently use doubled variables with product 4N); no efficiency claim. Unrestricted primitive generators cover nonmonogenic fields. Direct deduction detailed in audit. [Audit pass 102](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-376--d-pass-102). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7348484586) |
+
+## Thirtieth statement extraction — 2026-12-12
+
+Selected additional statements from #112 and #107. C-283 records the restricted DNA computation; exact geometric and counting statements are isolated here. The finite-field exclusions are explicitly computer-assisted and pending independent replay, not analytical universal impossibility results. Classical Plotkin, Weil pairing and point-counting inputs credited. No solution of either target.
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-393 | [#112](https://github.com/555tery/quandle-orbit-series/issues/112) | Let D₁₈(n,n/2) denote the best minimum distance among even-length constant-half-GC codes with 18 full RC orbits, when such codes exist, and c₁₈(n)=floor(27n/35)−D₁₈(n,n/2). Concatenating an exactly balanced half-GC equidistant 36-word RC block of length L and pair distance 27L/35 gives c₁₈(n+L)≤c₁₈(n); pairing full RC words consistently across the two blocks and placing the mirror halves in reverse order preserves RC closure. Thus the nonnegative integer defect eventually stabilizes along each admissible residue progression modulo L. | Conditional defect stabilization by balanced RC concatenation; independent audit pending | **D — Internal consequence / consolidation** — Requires an actual equidistant block with the stated properties; no verified L=70 construction or full residue table claimed. Internal defect formulation using the Plotkin identity -392. [Audit pass 103](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-393--d-pass-103). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/112#issuecomment-7349394617) |

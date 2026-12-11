@@ -3493,3 +3493,55 @@ Source: [original research log](https://github.com/555tery/quandle-orbit-series/
 ## Outcome after pass 102
 
 1 C→A, 12 C→B, 1 C→D, 1 C→E. 578 distinct detailed comparisons plus earlier revisits and screenings. A 2→3, B 383→395, C 402→387, D 134→135, E 46→47 numbered. No S transfers. Original evidence and source links retained; no independent computational or Lean replay, no rank-ten verdict.
+
+## Pass 103 — DNA mirror features, Plotkin defects and finite-field certificates (2026-12-12)
+
+Original #112 Progress I–II and #107 logs for -396–398 inspected. External targeted comparisons: King (2003), constant-GC reverse-complement DNA codes; Polak (2018), q-ary Plotkin counting; Mackworth (1977), path consistency. These references establish the standard frameworks, not verbatim priority of each coordinate identity. Independently enumerated the six signed-sum patterns in -389 and all 4913 residue triples for the terminal condition in -398 (20 retained). No finite-field Frobenius or Cantor replay, and no global code-size exclusion. -394 remains C pending odd-characteristic scope correction; -399–400 require closer comparison of the explicit constructions.
+
+### U-20261212-386 — B (pass 103)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/112#issuecomment-7349372965). The self-RC distance is twice the number of nondiagonal pairs, hence at least 7 iff at most one diagonal. In each mirror pair write a,b for the two ordered letters after complementing the second and c,d for the second word. The total match count across the two orientations is (e_a+e_b)·(e_c+e_d), and the signed match difference is (e_a−e_b)·(e_c−e_d). Summation gives both identities; the two individual distances are (D±signed difference)/2, proving the exact compatibility inequalities. Equal multiset profiles have overlap ≥10, so D≤10, impossible. King (2003), Bounds for DNA Codes with Constant GC-Content, https://www.combinatorics.org/ojs/index.php/eljc/article/view/v10i1r33 , establishes the earlier standard DNA-code setting; no verbatim mirror-feature theorem claimed. This is a complete direct indicator calculation.
+
+### U-20261212-387 — B (pass 103)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/112#issuecomment-7349372965). Five centered blocks have coordinate sums zero, leaving dimension 15; total GC weight imposes one further independent linear relation. Each nondiagonal block has norm² 1, each diagonal norm² 3, giving 5 or 7. The inner product is Σ b_l(x)·b_l(y)−5=15−D. In the D≥15 branch the Gram matrix is PSD with nonpositive off-diagonal entries; its negative-entry components are orthogonal. For a connected block G, choose t≥max diagonal so tI−G is irreducible nonnegative. If G is singular, its zero eigenspace is the Perron eigenspace of tI−G, hence one-dimensional with positive generator. Rank≤14 gives nullity≥4 for 18 vectors. Standard linear algebra; no archived UNSAT replay.
+
+### U-20261212-388 — B (pass 103)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/112#issuecomment-7349372965). The quotient of the five orientation bits by simultaneous reversal is F2^4. The three relative differences satisfy p_x+p_z=(p_x+p_y)+(p_y+p_z); conversely any two allowed differences whose sum is allowed determine a triple after setting one orientation to zero. Diagonal redundancies do not change distances. Each relational composition/intersection preserves every global assignment; any empty domain rejects. There are 153 unordered pairs and at most 16 values each, so at most 2448 deletions. Compare Montanari's 1974 path consistency and Mackworth, Consistency in networks of relations (1977), https://www.sciencedirect.com/science/article/pii/0004370277900078 . No completeness of the fixed point asserted.
+
+### U-20261212-389 — B (pass 103)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/112#issuecomment-7349372965). At D=14 the overlap is six; each |u_l·u_l′|≤b_l·b_l′, so the sum of magnitudes is ≤6, with ≤5 nonzero terms. A signed zero sum requires even total; enumerate counts a of ones and b of twos with a+b≤5 and a+2b≤6. Independent enumeration of every sign vector reproduced exactly the six listed patterns. For (1,1),(2,2) signs oppose; (2,1,1) both unit signs oppose the double; (2,2,1,1) signs within each equal-magnitude pair oppose. For four ones, fix one sign positive: exactly one of the other three is positive. For (2,1,1,1,1), fix the double positive: exactly one of four units is positive. Thus the first four are affine bit constraints and last two exactly-one constraints. No global exclusion.
+
+### U-20261212-390 — B (pass 103)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/112#issuecomment-7349394617). The Hamming formula and RC action follow positionwise. For a fixed GC mask the fillings are a binary length-10 code of distance≥7, so Plotkin gives M≤floor(14/(14−10))=3, and the sharpened odd-distance parity extension to length 11, distance 8 gives M≤floor(16/5)=3; in fact three binary words of length 10 cannot have all pair distances≥7 since their three pair distances sum to at most 20. Hence at most two. If the common mask has exactly one mixed mirror pair, the four homogeneous mirror pairs each have overlap≥2 except when both words use opposite diagonal letters in one position. Total overlap must be ≤6, so that exception is forced, consumes the sole diagonal of both words, and the other three homogeneous pairs have overlap exactly 2; the mixed pair has overlap zero. Each of the three homogeneous nondiagonal pairs contributes signed ±2 and the other two contribute zero. Total signed difference cannot vanish, contradicting D=14 compatibility. Compare King (2003) and Polak (2018), New nonbinary code bounds based on divisibility arguments, https://pmc.ncbi.nlm.nih.gov/articles/PMC6743706/ . No global classification.
+
+### U-20261212-391 — B (pass 103)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/112#issuecomment-7349394617). Puncturing the r potentially different GC positions reduces every distance by at most r, and the remaining alphabet per coordinate has two letters. Since r<d puncturing is injective, giving the binary code bound. In the length-8 four-word case append parity; all distances become even and ≥6. At length 9 each column of four binary words contributes at most 4 to the total of six distances, so total≤36 and ≥36. Thus all columns balanced and every distance 6. Compare standard Plotkin counting in Polak (2018), https://pmc.ncbi.nlm.nih.gov/articles/PMC6743706/ .
+
+### U-20261212-392 — B (pass 103)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/112#issuecomment-7349394617). For each of 36-word columns with letter counts m_a, the total unordered-pair Hamming contribution is (36²−Σm_a²)/2=486−Σ(m_a−9)²/2. RC closure makes the squared deviation equal in mirror columns; hence total distance sum equals 486n−B. It also equals 630d+S. Rearrange B+S=18(27n−35d), giving 450 at n=10,d=7. This is a direct identity behind the usual q-ary Plotkin bound (Polak 2018, cited above), not a new exclusion of 36 words.
+
+### U-20261212-393 — D (pass 103)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/112#issuecomment-7349394617). Assume the required full 36-word balanced equidistant RC block exists. Fix any bijection between the 18 two-element RC orbits of the old code and the block, respecting the involutions. Place first halves in old/block order and second halves in block/old order so that RC acts on both simultaneously. Distances add, GC weight adds, and closure is preserved. Thus D18(n+L)≥D18(n)+27L/35; the block distance is integral, so subtracting from the Plotkin floors gives nonincreasing nonnegative integer defects. Each progression starting from an existing code stabilizes. This is an internal conditional consequence, not a construction of L=70 or the residue table.
+
+### U-20261212-396 — E (pass 103)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7346955106). Log 7 reports all 11^4 and 13^4 monic quartics, with smoothness and Frobenius/divisibility filtering and two residual Cantor tests at 13. The necessary bad-reduction conclusion follows if the enumerations are correct: the fixed factor (z+1)(z²−rz+1) is squarefree at 11 and 13 because r=1297/36 is distinct from ±2 there; factorization through z+1/z gives repeated roots precisely when Q(±2)Q(r)disc(Q)=0. No exhaustive calculation or Cantor replay in this audit. Restrict to the stated monic family, not arbitrary twists or numerical class-group rank.
+
+### U-20261212-397 — E (pass 103)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7349326058). For irreducible degree-six F over F5 and nonconstant quartic S with unit leading term, a root of F(S) cannot be a zero of S′: a critical value has degree≤3, unlike any F root. Hence squarefree degree 24, genus 11. Translation kills the cubic coefficient in characteristic 5, so 4·5³=500 representatives suffice. A fixed rational isotropic rank-ten subgroup forces the stated degree-22 L-polynomial shape by pairing and the residual two-dimensional similitude determinant. The actual point counts and survivor eliminations remain reported computations, not independently rerun. No claim for rational-map substitutions or specializations.
+
+### U-20261212-398 — E (pass 103)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7350747536). The source reports Frobenius-coefficient sieves through six and a quotient test, not independently reproduced here. Independently enumerated v∈F17* with v^4=1, obtaining eight distinct depressed triples from the two listed orbits, then enumerated all 17³ triples (b,c,d) and evaluated the stated B,L,E congruences. Exactly 20 pass the reported terminal orbit condition. This verifies the final combinatorial count conditional on the arithmetic sieve; it does not verify exclusion of the other 4893 triples. No generic rank-ten construction.
+
+## Outcome after pass 103
+
+7 C→B, 1 C→D, 3 C→E. 589 distinct detailed comparisons plus earlier revisits and screenings. B 395→402, C 395→384, D 135→136, E 47→50 numbered. No A/S transfers. Original evidence and source links retained; no independent full computational or Lean replay, no solution of either global target.
