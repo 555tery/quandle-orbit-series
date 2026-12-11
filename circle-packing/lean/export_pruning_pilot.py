@@ -17,6 +17,7 @@ p.add_argument('--table',default='bounds.npz')
 p.add_argument('--mode',type=int,choices=(0,1,2),default=1)
 p.add_argument('--max-nodes',type=int,default=100000)
 p.add_argument('--max-prefix',type=int,default=14)
+p.add_argument('--count-matrix',type=Path,help='relaxed directed count matrix for an entire family; exclusion only')
 p.add_argument('--cover',action='store_true',help='retain only terminal boxes with a certified origin; never count them as exclusions')
 p.add_argument('--original-cover',action='store_true',help='instrument archived upper_cover/leaves.py rather than reconstruct its search')
 opt=p.parse_args()
@@ -30,6 +31,12 @@ if opt.original_cover:
 R=[math.ceil(F(x)*N/oldQ) for x in ('0','1','1.1547','1.4142','1.7013','2','2','2.3047','2.6131','2.8130','2.9238','3.0296','3.2360','3.3284')]
 batch=np.load(root/opt.batch); c=list(map(int,batch['compositions'][opt.row]));k=len(c);m=sum(c)
 C=[[sum(c[(i+t)%k] for t in range((j-i)%k)) for j in range(k)] for i in range(k)]
+if opt.count_matrix:
+ assert not opt.cover and not opt.original_cover
+ relaxed=json.loads(opt.count_matrix.read_text())
+ assert len(relaxed)==k and all(len(row)==k for row in relaxed)
+ assert all(type(relaxed[i][j]) is int and 0<=relaxed[i][j]<=C[i][j] for i in range(k) for j in range(k))
+ C=relaxed
 def matrix(l,u):
  w=[[0]*k for _ in range(k)]
  for i in range(k):
@@ -221,5 +228,6 @@ verify([0]*k,[N]*k);assert next(it,None) is None
 if opt.original_cover:
  assert key(terminals)==key(saved), 'certificate terminal frontier differs from archive'
 out={'c':c,'table':opt.table,'batch':opt.batch,'row':opt.row,'mode':opt.mode,'cap':cap,'grid':N,'scale':10**8,'alpha':A,'tau':T,'pair_min':P,'moment':M,'rad_grid':R,'trace':E,'cover':opt.cover,'terminals':terminals,'counts':dict(counts),'stats':dict(stats),'original_cover':opt.original_cover}
+if opt.count_matrix:out['count_matrix']=C
 p=opt.output;p.write_text(json.dumps(out,separators=(',',':'))+'\n')
 print('archived',batch['results'][opt.row].tolist() if 'results' in batch else {'terminal':len(saved)},'replay',dict(stats),'events',len(E),'counts',dict(counts),'sha256',hashlib.sha256(p.read_bytes()).hexdigest())
