@@ -1,12 +1,15 @@
 # Free skew braces and free Yang–Baxter solutions
 
-Research drafts addressing questions in [Jespers et al., arXiv:2606.27056v2](https://arxiv.org/abs/2606.27056v2). The arguments retain their draft status and are intended for independent mathematical review.
+Research manuscript addressing questions in [Jespers et al., arXiv:2606.27056v2](https://arxiv.org/abs/2606.27056v2). The arguments are intended for independent mathematical review.
 
-## Consolidated manuscript
+## Manuscript for the authors
 
-**[Free skew braces and free Yang–Baxter solutions: explicit models and residual finiteness (LaTeX)](free-braces-and-YBE.tex)**
+**Free skew braces and free Yang–Baxter solutions: explicit models and residual finiteness** — Danil Pokulevskii, 12 December 2026.
 
-The self-contained manuscript combines the free-table construction, residual finiteness of free skew braces, the twisted free-rack model, residual finiteness of unrestricted free solutions, the exact fibres of injectivisation, and a separate affirmative argument for Question 8.6. It explicitly leaves the Nielsen–Schreier problem and Conjecture (*) for arbitrary subvarieties open. No independent peer review or certified priority is claimed.
+- [Reviewed LaTeX source](free-braces-and-YBE.tex)
+- PDF: generated from this source by the [manuscript build workflow](../../.github/workflows/build-ybe-manuscript.yml).
+
+The manuscript contains self-contained proofs of residual finiteness and group freeness for unrestricted free skew braces; residual finiteness of free nondegenerate bijective solutions; the negative answer to Question 3.9; finite detection of identities in the full solution and injective-solution categories; a counterexample to the universal-subvariety interpretation of Conjecture (★); and the affirmative answer to Question 8.6. The general Nielsen–Schreier problem and its partial results are not included. No independent peer review or certified priority is claimed. Substantive AI assistance is disclosed in the manuscript.
 
 ## Earlier research notes
 
@@ -16,9 +19,7 @@ The self-contained manuscript combines the free-table construction, residual fin
 | Q-38: negative answer to Question 3.9 | [Markdown](Q-38-free-YBE-injectivity.md) | [Source](Q-38-free-YBE-injectivity.tex) |
 | Unrestricted free solutions: rack model and residual finiteness | [Markdown](free-YBE-residual-finiteness.md) | Included in manuscript |
 
-Q-21 includes the construction of the free object; Q-38 also has an independent two-element obstruction proof. The additional strong-biquandle claim in Q-21 is not needed for the consolidated manuscript.
-
-## Build the consolidated PDF
+## Build locally
 
 With a standard TeX Live installation, run twice from this directory:
 
