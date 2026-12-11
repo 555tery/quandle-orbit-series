@@ -68,9 +68,9 @@ def main():
         if i+1==len(names):lines+=['  · exact Or.inl hn']
         else:lines+=[f'  · exact tail{i+1} b hb hn']
         lines+=['  · exact Or.inr hf']
-    lines += ['theorem prefix (b : ℝ) (hb : 2 ≤ b) (hp : Pending b firstStack) :',
+    lines += ['theorem prefix_coverage (b : ℝ) (hb : 2 ≤ b) (hp : Pending b firstStack) :',
               '    Pending b lastStack ∨ Localized b := tail0 b hb hp',
-              '#print axioms prefix']
+              '#print axioms prefix_coverage']
     if a.full:
         lines+=['theorem cover (hd : wordRankOK gapWord) (b : ℝ) (hb : 2 ≤ b)',
                 '    (x : Fin 8 → ℝ) (hx : InBox (initialBox 8 1024) x)',
@@ -78,7 +78,7 @@ def main():
                 '  have hinit : firstStack = [initialBox 8 1024] := by decide +kernel',
                 '  have hend : lastStack = [] := by decide +kernel',
                 '  have h : Pending b firstStack := ⟨_,by rw [hinit]; simp,x,hx,hp⟩',
-                '  rcases prefix b hb h with hn | hf',
+                '  rcases prefix_coverage b hb h with hn | hf',
                 '  · obtain ⟨d,hd,_⟩ := hn',
                 '    rw [hend] at hd',
                 '    simp at hd',
