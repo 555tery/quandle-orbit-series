@@ -91,3 +91,155 @@ For nonnegative b with total m, the maximum z(I) over z∈P(ρ), z≤b equals mi
 ## Outcome
 
 Two C→B transfers, eleven C retained, one E retained. No newly established priority or proof status. Next: full-text comparison of the free-skew-brace and metabelian literature; focused audits of G-01, G-35, G-83, Q-05, Q-18, B-series, C-09 and C-268.
+
+## Pass 2 — operator series, representation kernels, and primary extremal results (2026-12-11)
+
+24 additional numbered IDs inspected; 7 complete direct consequences transferred C→B and 17 retained in C. The first-pass decisions are retained. The selected rows were compared with earlier references and direct implications, not all papers were available in full. In particular the 2012 Isaacs–Meierfrankenfeld paper, the 2020 Ishikawa article, and the June 2026 free-skew-brace paper were not retrieved in full; those comparisons are explicitly limited. No new proof or Lean validation.
+
+### G-02 — B (pass 2)
+
+**Comparison source:** [Doerk–Hawkes, Finite Soluble Groups (1992), §A.14, definitions 14.5, 14.7, lemma 14.6, pp.48–49; §14.14](https://djvu.online/file/3RvEXLqPKtpdv).
+
+The textbook explicitly uses iterated normal closures and gives T_i=H[G,{}_iH], together with containment in each term of an arbitrary subnormal chain. The proof uses only commutator identities, not finiteness: for X=D_iH, the normal closure of H is H[X,H]=H[D_i,H]. The stable term has a finite subnormal chain and is contained in every finite-defect subnormal overgroup by induction on its chain. Thus the entire stated identity/minimality is a direct established consequence, even for an arbitrary group when the tower stabilizes. The separate quantitative G-35 is NOT transferred; the trailing navigation reference in G-02 does not assert its proof.
+
+### G-01 — C (pass 2)
+
+**Comparison source:** [Isaacs–Meierfrankenfeld, Repeated and final commutators in group actions (2012), Proc. AMS 140, 3777–3783; Doerk–Hawkes (1992), §A.14](https://doi.org/10.1090/S0002-9939-2012-11228-6).
+
+The inspected abstract of the 2012 paper covers finite group actions, normality of the final commutator under nilpotence and induced permutation groups. The textbook gives the closure tower identity, not this additive extension bound for arbitrary groups. Full text of the 2012 article was inaccessible here. Retain C; finite coprime-action identities do not by themselves imply the noncoprime bound.
+
+### G-03 — C (pass 2)
+
+**Comparison source:** [Isaacs–Meierfrankenfeld (2012), same article (abstract); Doerk–Hawkes, lemma 14.6](https://doi.org/10.1090/S0002-9939-2012-11228-6).
+
+The endomorphism monoid and quotient-surjectivity absorption D_i=R_iD_j are broader than the inspected finite automorphism-action statements. The additive module analogue follows immediately from ideal powers, already acknowledged in #6. No earlier theorem covering the general nonabelian absorption was established. Full-text audit of the 2012 paper remains necessary.
+
+### G-35 — C (pass 2)
+
+**Comparison source:** [Doerk–Hawkes, Finite Soluble Groups (1992), §14.1, §14.6, §14.8 and §14.14; Isaacs–Meierfrankenfeld (2012), abstract](https://djvu.online/file/3RvEXLqPKtpdv).
+
+Known: the canonical normal-closure chain and its comparison with subnormal chains, quotient and intersection properties, finite subnormal closure. These cover G-02, but concatenating chains only bounds actual subnormal defect when H is subnormal in the relevant groups. G-35 concerns stabilization at an arbitrary overgroup (possibly H not subnormal), and the inspected source does not give the quantitative sum or product identity for that setting. Retain C; no priority or independent proof certification.
+
+### G-05 — C (pass 2)
+
+**Comparison source:** [Gonçalves–Nasybullov, arXiv:1705.06842v1 (2017), p.9 Problem 2 and p.17 Example 2, eq. (11)](https://arxiv.org/pdf/1705.06842v1).
+
+The problem is explicitly about the inner condition, with a strictly descending chain in the surrounding text. The authors' own affine construction supplies the mechanism used in our later rational triangular example, but their scalar construction does not give the retained rational E13 intersection along the strict 2-adic filtration. The separate residual-nilpotence correction G-19 is B. Keep C for the full explicit counterexample, already attributed as an adaptation; no full journal-version or priority audit.
+
+### G-19 — B (pass 2)
+
+**Comparison source:** [Gonçalves–Nasybullov, arXiv:1705.06842v1 (2017), p.17 Example 2 and eq. (11)](https://arxiv.org/pdf/1705.06842v1).
+
+Let A be the additive translations F(T). The quotient by A is abelian, and for any nonidentity h in H the scalar h−1 is invertible in F(T), so [A,h]=A. Hence G'=A and every gamma_n for n≥2 equals A. This is a direct consequence of the source's own formula, contradicting the residual-nilpotence sentence in that preprint. The journal wording has NOT been verified. Reclassify B without claiming the correction was published earlier.
+
+### G-10 — C (pass 2)
+
+**Comparison source:** [Gonçalves–Nasybullov, arXiv:1705.06842v1, p.7 Corollary 1, Problem 1 and metabelian refinement (2017)](https://arxiv.org/pdf/1705.06842v1).
+
+The original bound is n^(k−2)(n−1)/2 for k≥3 and a binomial metabelian refinement; neither gives the recorded extremal asymptotic in the specified regular-affine subclass or the unrestricted quadratic lower bound at weight four. Do not equate the restricted asymptotic with solution of the general sharp-width problem. No earlier matching lower bound found in this targeted search; correctness not independently audited.
+
+### G-83 — C (pass 2)
+
+**Comparison source:** [Gonçalves–Nasybullov, arXiv:1705.06842v1 (2017), p.7 Problem 1; repository 25 Nov 2026 construction](https://arxiv.org/pdf/1705.06842v1).
+
+The original upper bounds do not imply a superlinear lower bound. The repository construction uses a truncated commutative polynomial layer and an alternating pairing hiding that layer in the operator derived algebra. Classical polynomial dimension counting is not by itself a prior theorem for flat-group verbal width. No earlier result covering the exact bound located. The full flatness verification and sharp global upper bound remain separate.
+
+### G-33 — B (pass 2)
+
+**Comparison source:** [O'Brien–Voll, Enumerating classes and characters of p-groups, arXiv:1203.3050v2 (5 Sep 2013), Theorem A, p.3, equations (3.1)–(3.3) and §4.2](https://arxiv.org/pdf/1203.3050v2).
+
+The general class/character incidence theorem covers the class-two Lazard model. Directly, the conjugacy classes over v are cosets of im β(v,−) in W, giving the first sum. Count pairs (v,λ) with λβ(v,−)=0 either by v or λ to obtain the second. This holds also with unused central coordinates in W or radical in V. The rank/counting model is therefore established; later concrete code constructions and extremal prime-target results are not automatically subsumed. Move G-33 to B.
+
+### G-42 — B (pass 2)
+
+**Comparison source:** [Classical finite-group Fitting decomposition (see the cited 2018 IMN exposition, p.12, and #38 source)](https://www.oemg.ac.at/db/IMN/238).
+
+For finite G, take stable kernel K and stable image H, G=K⋊H, φ|H an automorphism and φ|K nilpotent. On K the map k↦k⁻¹φ(k) is bijective: equality implies k₂k₁⁻¹ is fixed by φ, hence trivial. Writing g=kh gives Dφ=K·D(φ|H). H is a retract, and for any retraction r:G→H and α∈Aut(H), applying r to D(iαr) gives Dα. Thus the End condition on G is equivalent to the Aut condition for every retract. The other compact/character tests are separately indexed; the full finite equivalence is a direct consequence, not a new structural classification.
+
+### G-43 — B (pass 2)
+
+**Comparison source:** [Classical direct-limit localization of an injective endomorphism and its ascending HNN/mapping-torus description; #38 recorded proof](https://github.com/555tery/quandle-orbit-series/issues/38#issuecomment-7133834674).
+
+Write K=union ker φ^n. For k∈K, φ^m(k)=1, and x=φ^(m−1)(k⁻¹)⋯φ(k⁻¹)k⁻¹ satisfies x⁻¹φ(x)=k. For arbitrary g, δ(kg)=g⁻¹δ(k)g δ(g), so δ(G) is saturated by K and its subgroup property is equivalent to the quotient. On the injective quotient A, pass to A∞=union φ^(−n)A with automorphism φ. If δ(z)∈φ^nA for z∈A then z∈φ^nA by iterating z=φ(z)δ(z)⁻¹ and injectivity. Hence δ(A∞)∩A=δ(A), and δ(A∞)=union φ^(−n)δ(A). Subgroup property passes both ways. In the mapping torus, commutators with the stable letter are exactly this δ-set (φ-invariance), up to convention/inversion. No new historical verbatim claim; B as direct standard construction with explicit elementary implications.
+
+### G-63 — B (pass 2)
+
+**Comparison source:** [Classical Clifford correspondence, cyclic inertia-quotient character extension, Gallagher's theorem and Brauer permutation lemma (Clifford theory, Encyclopedia of Mathematics; see #73 source)](https://encyclopediaofmath.org/index.php?title=Clifford_theory).
+
+Let O_l count orbits of size l on Irr(K) under C_m. Each such orbit contributes m/l irreducibles of G: invariant characters extend to the cyclic inertia quotient by rescaling an intertwining operator to satisfy the power relation, and the m/l linear twists give all characters over it by Clifford/Gallagher. Brauer's permutation lemma gives equal fixed counts F(d) on K-classes and Irr(K), so F(d)=Σ_{l|d}l O_l. Then Σ_{d|m}J₂(m/d)F(d)/m=Σ_{l|m}(l O_l/m)(m/l)^2=Σ_l(m/l)O_l. No splitting assumption is used. Entire formula is a direct classical consequence; move to B.
+
+### U-20261211-01 — B (pass 2)
+
+**Comparison source:** [Standard compactness/finite intersection property and Alexander-quandle image formula; BCNW, Quandles with orbit series conditions (2020)](https://arxiv.org/abs/2004.10227).
+
+For x in A_ω the compact nonempty sets D^n A intersected with D^(-1){x} are nested (because x∈D^(n+1)A). Their common point proves D(A_ω)=A_ω. The principal Alexander orbit terms are exactly D^n A, so the final cosets are connected in the algebraic sense. On Z₂ with f=−1, D=2 and images 2^n Z₂ are all strictly decreasing with intersection 0. This is a direct compactness and image-series consequence, not a new priority assertion. Move to B; nonabelian/profinite generalizations are not thereby settled.
+
+### U-20261211-02 — C (pass 2)
+
+**Comparison source:** [Classical ascent/descent equality and Fitting decomposition; finite-group version discussed in 2018 IMN exposition](https://www.oemg.ac.at/db/IMN/238).
+
+Finite joint stabilization and semidirect decomposition are classical; finite kernel ascent alone does not force image stabilization (multiplication by 2 on Z). The recorded arbitrary-group theorem also gives the exact transfinite dichotomy r or ω, automorphy of the intersection, and the largest surjective subgroup. The inspected earlier sources do not explicitly cover that entire scope. Retain C, acknowledge the classical finite part, and do not claim priority for Fitting decomposition.
+
+### Q-05 — C (pass 2)
+
+**Comparison source:** [Horvat, The topological biquandle of a link, arXiv:1803.04546v3 (Nov 2019), p.1 and §3; Ishikawa, Knot quandles vs. knot biquandles (2020)](https://arxiv.org/pdf/1803.04546v3).
+
+Horvat explicitly constructs a topological biquandle of a classical link which is a quotient of the fundamental biquandle, using two paths, not a general isomorphism for virtual links. Ishikawa's published abstract concerns recovering classical/surface-link biquandles from quandles. These are close prior art, not full coverage of the proposed virtual-link path-Wirtinger model with stable surface equivalence. Retain C; exact category and compatibility proofs still require specialist review.
+
+### Q-18 — C (pass 2)
+
+**Comparison source:** [Bardakov–Nasybullov–Singh, arXiv:1908.08301v1 (2019), p.24 following Proposition 4.24; Jespers et al. arXiv:2606.27056 (2026)](https://arxiv.org/pdf/1908.08301v1).
+
+The source explicitly conjectures the free-quandle construction following a special lift of structures from trivial quandles. It does not show the full associated-quandle freeness or the indexed basis. June 2026 free-YBE work is a close lead (pass 1); a complete implication to this strong-biquandle statement is not established without comparing the categories and full text. Retain C.
+
+### B-01 — C (pass 2)
+
+**Comparison source:** [Bardakov–Nasybullov–Singh (2019), arXiv:1908.08301v1, p.6 Problem 2.4 and p.13; general universal-algebra equational reflection](https://arxiv.org/pdf/1908.08301v1).
+
+The left adjoint is the routine congruence quotient imposing x over* y=x (with division operations), so generic existence should not be advertised as new. The source explicitly asks the adjoint question. The three-element no-right-adjoint argument addresses the other direction and was not found verbatim or as a complete earlier implication. Keep C for the compound row; a future statement-level split should distinguish the reflection from the obstruction.
+
+### B-02 — C (pass 2)
+
+**Comparison source:** [Bardakov–Nasybullov–Singh (2019), p.13 Problem 4.1; Ishikawa, Knot quandles vs. knot biquandles (2020), DOI 10.1142/S0129167X20500159](https://doi.org/10.1142/S0129167X20500159).
+
+Earlier publication explicitly advertises an adjoint pair, and repository attributes existence of the left adjoint to Ishikawa (2020); the full theorem text remains unavailable, so exact theorem number/category comparison is not completed. The separate no-right-adjoint statement uses the three-element example and is not supplied by that abstract. Retain mixed C; no novelty claimed for known existence.
+
+### B-03 — C (pass 2)
+
+**Comparison source:** [Bardakov et al., Virtual and universal braid groups, their quotients and representations, arXiv:2107.03875v1 (2021), p.24 Proposition 5.2 and Problem 5.1](https://arxiv.org/pdf/2107.03875v1).
+
+Prop.5.2 concerns the other family tilde φ_k, not tilde ψ_{k,k}; Problem 5.1 is stated for the latter. The n≥3 part also follows from B-04 by setting y=1 and l=k, but rank-two exact parameter classification is additional. Retain C for full compound row; do not double count overlapping n≥3 answers as independent discoveries.
+
+### B-04 — C (pass 2)
+
+**Comparison source:** [Bardakov et al., arXiv:2107.03875v1, p.24 Problem 5.2, generator formulas inspected](https://arxiv.org/pdf/2107.03875v1).
+
+The original paper defines Aut(F_{n+1}) on n+1 generators, while the question prints F_{n−1}. The prior nonfaithfulness result for tilde φ_k does not settle all Ψ_{k,l}. Searched for follow-up by exact problem number/family, found no earlier uniform kernel word. Retain C; a complete external priority and kernel-word proof check remains.
+
+### B-06 — C (pass 2)
+
+**Comparison source:** [Bardakov et al., arXiv:2010.03162v1 (2020), p.9 Cor.1/Problem 1; Representations of Flat Virtual Braids by Automorphisms of Free Group (2023), Symmetry 15, 1538, §§3–4, Lemma 2 and Thm 4](https://www.mdpi.com/2073-8994/15/8/1538).
+
+The 2023 paper explicitly identifies the 2020 representation as w(A,B)=B, shows containment of the kernel in FVP_n∩FH_n and proves a free rank-two subgroup of its kernel. Thus nonfaithfulness and containment are earlier facts, but not the full image K⋊(S_n×S_n) or finite normal generators of the entire kernel. Keep C; cite the 2023 work, not only the 2020 question.
+
+### B-07 — C (pass 2)
+
+**Comparison source:** [Bardakov et al., arXiv:2010.03162v1, pp.12–13 Thm 3/Problem 2; 2023 Symmetry paper 15,1538](https://arxiv.org/pdf/2010.03162v1).
+
+The 2020 paper constructs Δ and excludes particular kernel words, then asks for the whole kernel. The later 2023 paper treats automorphism representations, not an explicit computation of ker Δ. Earlier upper containment/nonfaithfulness results are not the asserted equality with the derived-subgroup intersection. Retain C; full priority and representation computation need review.
+
+### C-09 — C (pass 2)
+
+**Comparison source:** [Maran–Reddy–Sharma–Tripathi (2018), Some results on a class of mixed van der Waerden numbers; public upstream pinned commit 5d69175, README explicit bound](https://github.com/igor9silva/open-math-agents/blob/5d69175e7bb3567f2906c3c437d5029ce904b7a9/research/erdos142/sublinear-prime-offset/README.md).
+
+The upstream explicitly proves F(p)=p(p−1)+o(p) and O(p/log log p) offset, with formal checks reported. The repository 29 Nov upper bound O(p/log p) strictly strengthens that explicit estimate; the matching Ω(p/log p) is not implied by any such upper bound. Credit upstream grouped-step incidence construction. Keep C for matching order, not a proof of leading constant or fixed-length Erdős #142; external Lean report E-01 is not locally replayed.
+
+### C-268 — C (pass 2)
+
+**Comparison source:** [Lauret–Linowitz, NYJM 30 (9 May 2024), Question 4.10; Kao NOTE.md §5, Prop.5.6, Conj.5.7; Hexagon 2612.00642v1 (Dec 2026)](https://github.com/koolkao/lauret-linowitz-highest-volume/blob/main/NOTE.md).
+
+Kao's inspected note states cubic relative-trace rigidity as a conjecture for h=3, k>3 after finite scans and explains the missing second symmetric invariant. The repository result claims an arbitrary-list B3 theorem, a strictly stronger scope including q=7 and no orbit assumption. The December Hexagon paper reports generic spectral uniqueness and small-totient classification, not arbitrary prime-conductor three-sum rigidity. No earlier theorem covering the full statement located. The original issue proof was inspected, but multiplicative independence and coefficient arguments were not independently audited; no priority or global Q4.10 claim.
+
+## Cumulative outcome after pass 2
+
+38 distinct numbered IDs compared. 9 transferred C→B, 28 remain C, one remains E. No new A assignments or independent novelty certifications. Continue the detailed comparison of exact prime-power metabelian orders (C-214), unrestricted free-object results and G-01/G-35, especially where full-text access remains a blocker. Other C entries are still unaudited by these targeted passes.
