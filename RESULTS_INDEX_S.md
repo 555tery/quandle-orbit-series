@@ -2,11 +2,11 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 99 (audit pass 97). **43 entries** (43 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 100 (audit pass 98). **44 entries** (44 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Scope of presumed novelty
 
-These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–97 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
+These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–98 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
 
 | ID | Scope of presumed novelty | Prior-art audit |
 |---|---|---|
@@ -53,6 +53,7 @@ These are provisional novelty candidates selected from the dated comparisons and
 | G-94 | Central-power normal-generator elimination and the reduction of the full finitely generated flat-group nilpotence conjecture to torsion-free groups; the classical splitting-automorphism bound and G-93 credited. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#g-94--s-pass-62) |
 | U-20261212-267 | Exact all-spoke Hamilton-path iff criterion in odd vertex-transitive generalized Petersen graphs under the stated arithmetic hypotheses. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-267--s-pass-95) |
 | U-20261212-300 | Exact fairness–traceability equivalence for invariant clique truncations, including simultaneous internal-orbit marginals and parallel quotient edges. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-300--s-pass-97) |
+| U-20261212-306 | Arbitrary-rank homocyclic relative commutator defect lift, preserving prefix profile and endpoint property E beyond the explicit G25 boundary. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-306--s-pass-98) |
 
 ## Contents
 
@@ -66,6 +67,8 @@ These are provisional novelty candidates selected from the dated comparisons and
 - [Twenty-second statement extraction — 2026-12-12](#twenty-second-statement-extraction--2026-12-12) — 1
 
 - [Twenty-fourth statement extraction — 2026-12-12](#twenty-fourth-statement-extraction--2026-12-12) — 1
+
+- [Twenty-fifth statement extraction — 2026-12-12](#twenty-fifth-statement-extraction--2026-12-12) — 1
 
 ## Quandles, racks and free biquandles
 
@@ -149,3 +152,9 @@ These are provisional novelty candidates selected from the dated comparisons and
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-300 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | Let X be finite connected simple VT with a transitive-group invariant partition into q≥2 cliques of common size h, each vertex having exactly one external neighbor. Let Y be the loopless h-regular quotient multigraph retaining parallel edges. Then X is fair iff the underlying simple graph of Y has a Hamilton path. A smaller traceable quotient thus excludes such clique partitions from minimum-order counterexamples. | Exact fairness–traceability equivalence for clique truncations; independent audit pending | **S — Presumed novel** — Mix q−1 and q external-edge lifts, using three-port detachment; no fairness or Hamilton-cycle hypothesis on Y. Ordinary truncation Hamiltonicity literature credited. Exact uniform-edge Hamilton-path fairness iff quotient traceability, beyond ordinary truncation Hamiltonicity. [Audit pass 97](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-300--s-pass-97). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7314122467) |
+
+## Twenty-fifth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-306 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | Let p be odd, K=<H,c> a finite p-group of class at most two with H<K, L≤H and relative commutator defect W=K′/(K′∩H) trivial or homocyclic (ℤ/p^a)^r. Suppose a fixed Hamilton-path profile in H/L has endpoint representative set Δ (paths starting at L) not annihilated by any nonzero homomorphism H→𝔽_p (property E). Then a prefix-preserving Hamilton-path lift to K/L replicates every inside profile [K:H] times, adds [K:H]−1 edges of the new color c, and preserves property E on K. | Arbitrary-rank homocyclic defect lift; independent audit pending | **S — Presumed novel** — Credits lnv-louis G21/G25 for signed coset coordinates, property E and rank-two drift; rank induction recorded here. Mixed-exponent defects and p=2 excluded. Arbitrary-rank and arbitrary common-exponent homocyclic drift extension beyond the explicit G21/G25 boundary. [Audit pass 98](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-306--s-pass-98). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7312108341) |
