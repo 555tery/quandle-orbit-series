@@ -4,6 +4,8 @@ on:
     branches: [circle-packing-lean-n21]
     paths:
       - '.github/workflows/circle-packing-proof-rejoin.yml'
+      - 'circle-packing/lean/assemble_small14.py'
+      - 'circle-packing/lean/assemble_radial.py'
   workflow_dispatch:
 permissions:
   contents: read
