@@ -31,6 +31,8 @@ We construct the unrestricted free skew left brace by completing a permutation t
 \end{abstract}
 \noindent\textbf{Keywords:} Yang--Baxter equation, skew braces, free objects, residual finiteness, racks, radical rings.
 
+\noindent\textbf{2020 Mathematics Subject Classification:} 16T25 (primary); 08B20, 20N99 (secondary).
+
 \section{Introduction and main results}
 Jespers et al.~\cite{JLP} ask about the group structure and residual finiteness of unrestricted free skew braces, and about injectivity and finite detection of identities for free solutions. Their right-nilpotent results do not directly extend to the unrestricted case. We give the following statements, with proofs in the indicated sections. A solution is a nonempty set $Y$ with a bijection $r:Y^2\to Y^2$ satisfying the braid relation
 \[
@@ -52,7 +54,7 @@ q^{-}(q(x,y),y)=x,\quad &q(q^{-}(x,y),y)=x,\\
 \bar l(l(x,y),q(x,y))=x,\quad &\bar q(l(x,y),q(x,y))=y,\\
 l(\bar l(x,y),\bar q(x,y))=x,\quad &q(\bar l(x,y),\bar q(x,y))=y.
 \end{align*}
-These eleven identities give an equational presentation of precisely the nonempty bijective nondegenerate solutions (cf.~\cite[Theorem 3.6]{JLP}). The inverse operations are uniquely determined by $r$. Every solution morphism preserves them by uniqueness of the relevant preimages.
+These eleven identities give an equational presentation of precisely the nonempty bijective nondegenerate solutions (cf.~\cite[Theorem 3.6]{JLP}). The inverse operations are uniquely determined by $r$. Every solution morphism preserves them by uniqueness of the relevant preimages. By Jedli\v{c}ka and Pilitowska~\cite[Corollary 3.4 of the arXiv version]{JP}, bilateral nondegeneracy already implies bijectivity. Thus one may equivalently use the four operations $l,q,l^{-},q^{-}$ with the first seven identities: each such algebra has a unique expansion to the six-operation signature above, and all morphisms preserve that expansion. We use the latter signature to display the inverse switch explicitly.
 
 \begin{theorem}[Main results]\label{main}
 The following statements hold (in the assertions about free objects, $X$ is any nonempty set).
@@ -65,9 +67,12 @@ The following statements hold (in the assertions about free objects, $X$ is any 
 \end{enumerate}
 \end{theorem}
 \paragraph{Correspondence with the questions in \cite{JLP}.}
-The questions in the introduction on residual finiteness and group freeness are answered by Lemma~\ref{cocycle} and Theorem~\ref{braceRF}; torsion-freeness follows immediately. Question 3.9 receives a negative answer in Theorem~\ref{fibres}, and Question 8.6 an affirmative answer in Section~\ref{radical}. Conjecture~($\star$) is established for the unrestricted solution category in Theorem~\ref{solRF}, and for its full subcategory of injective solutions in Corollary~\ref{injRF}. Theorem~\ref{burnside} shows that the assertion is false if ``in a given category'' is interpreted as quantification over all equational subvarieties of $\Sol$. This does not decide the assertion for each particular category that the authors may have intended.
+The questions in the introduction on residual finiteness and group freeness are answered by Lemma~\ref{cocycle} and Theorem~\ref{braceRF}; torsion-freeness follows immediately. Question 3.9 receives a negative answer in Theorem~\ref{fibres}, and Question 8.6 an affirmative answer in Section~\ref{radical}. Conjecture~($\star$) is established for the unrestricted solution category in Theorem~\ref{solRF}, and for its full subcategory of injective solutions in Corollary~\ref{injRF}. Theorem~\ref{burnside} shows that the assertion is false if ``in a given category'' is interpreted as quantification over all equational subvarieties of $\Sol$. This does not decide the assertion for each particular category that the authors may have intended. The question of whether every sub-skew brace of a free skew brace is itself free, also raised in \cite{JLP}, is not addressed in this paper.
 
-The construction of free post-groups on diagonal left-regular magmas and the isomorphism of their two underlying free groups are due to Al-Kaabi, Ebrahimi-Fard and Manchon~\cite[Sections 5.4--5.5]{post}. We include a direct free-table construction and its universal property to prepare the finite separation arguments. The right-nilpotent residual finiteness theorem is due to \cite[Theorem 5.4]{JLP}. Our finite quotient step adapts the characteristic-subgroup argument in the proof of their Theorem 5.4; the unrestricted argument uses finite completion of the free table. The rack twists and the diagonal properties are standard (see Albano and Stefanelli~\cite[Theorem 1.14 and Proposition 1.15]{AS} and Jedli\v{c}ka and Pilitowska~\cite{JP}); we give the required arguments directly. We also derive the classical structure-brace construction of Guarnieri and Vendramin~\cite{GV} from the table model, so that no specialized existence theorem is required for our proof. The additional radical-ring argument is independent of the free-table construction.
+\paragraph{Relation to earlier constructions.}
+Explicit constructions of the free skew brace precede this work: see Orza~\cite{Orza}, whose construction uses recursively introduced formal symbols and a free circle group, and Pompili~\cite[Chapter 4]{Pompili}. In particular, we do not claim priority for constructing a free skew brace. A table in our terminology is a diagonal left-regular magma, and Al-Kaabi, Ebrahimi-Fard and Manchon~\cite[Theorem 12 and Proposition 14]{post} construct its free post-group and identify the two underlying groups. Since post-groups and skew braces are equivalent, the freeness of both groups is already a consequence of their theory. We include the direct table construction and Cayley-tree proof to provide the precise finite separation mechanism used here. The key additional step is finite completion of finite partial tables (Lemma~\ref{completion}); the characteristic-subgroup quotient argument adapts the proof of the right-nilpotent residual finiteness theorem of Jespers et al.~\cite[Theorem 5.4]{JLP} to the unrestricted case.
+
+The free-rack model used below is classical (Fenn and Rourke~\cite[p.~351]{FR}). Residual finiteness of free quandles was established by Bardakov, Singh and Singh~\cite[Theorem 5.3]{BSS}. Their ordinary rack/quandle separation arguments do not by themselves establish separation for the twisted solution: we must retain both the rack coordinates and the additional brace action in the finite factor. For the relation between racks and solutions constructed from skew braces, see Bachiller~\cite{Bachiller}, Lebed and Vendramin~\cite{LV}, and the twist characterization of Albano and Stefanelli~\cite[Theorem 1.14 and Proposition 1.15]{AS}. The diagonal properties are also treated by Jedli\v{c}ka and Pilitowska~\cite[Theorem 3.3 of the arXiv version]{JP}. We prove the particular rack, diagonal and lifting statements required here and derive the classical structure-brace construction of Guarnieri and Vendramin~\cite{GV} from our table model. The purpose is to make the free-solution universal property and finite separation arguments self-contained, not to claim these standard structural results as new. The radical-ring argument is independent of the table construction.
 
 \paragraph{Skew braces and racks.}
 A skew left brace is a set with two group laws, written here as the additive product $ab$ and the circle product $a\circ b$, satisfying
@@ -147,7 +152,12 @@ D^{-1}(e)&=(e^{-1})^{\circ-1}.
 \]
 These follow from $\lambda_e(e^{\circ-1})=e^{-1}$. A table morphism $f:S\to E$ extends to the group maps $h:H\to(E,\cdot)$ and $k:G\to(E,\circ)$. Checking on the two free bases and extending to products and inverses shows $h\Lambda_g=\lambda_{k(g)}h$. Viewed as functions into the additive group of $E$, $h\pi$ and $k$ obey the same cocycle identity with action $\lambda_{k(g)}$ and agree on the free basis. They therefore coincide, so $h$ respects the circle law. Taking $E=A(S^{\prime})$ and composing a table map $S\to S^{\prime}$ with the inclusion of its basis into $A(S^{\prime})$ gives the asserted brace homomorphism; the inclusion is a table morphism by construction. If $S$ is free on $X$, every map $X\to E$ yields such $f$ uniquely, and the symbols of $S$ are generated by $X$ via brace-term-definable table operations. The brace is generated by $S$, so $h$ is the unique extension.
 \end{proof}
-In particular, both groups are torsion-free.
+In particular, both groups are torsion-free. Their ranks can also be determined. Put $\kappa=\max(\aleph_0,|X|)$ for nonempty $X$. Each stage of the free-table construction introduces at most $\kappa$ symbols, so $|S|\leq\kappa$. The generators give $|S|\geq |X|$. Moreover, on the set $\mathbb Z$ the maps $L_s(t)=t+1$ for every $s$ form a table, since its diagonal is $D(s)=s-1$. Map the initial generators to $0$ in this table and extend by freeness. For any chosen $x\in X$, the iterates $L_x^n(x)$, $n\geq 0$, have pairwise distinct images $n$, hence $S$ is infinite. Therefore
+\[
+|S|=\kappa,\qquad
+\operatorname{rank}(B,+)=\operatorname{rank}(B,\circ)=\kappa,
+\]
+where $B$ denotes the unrestricted free skew brace on $X$.
 
 \section{Finite quotients of free skew braces}\label{rfbrace}
 \begin{lemma}[Quotient of a table brace]\label{tablequot}
@@ -165,7 +175,7 @@ Invariance and normality of $K$ give a homomorphism to $(H/K)\rtimes P$. Here th
 If $U$ is a finite nonempty table, $A(U)$ is residually finite. More precisely, for $H=F_+(U)$ and $G=F_\circ(U)$, put $P=\Lambda(G)\leq\Sym(U)$ and $J=\pi(\ker\Lambda)$. For every nonidentity $w\in H$ there is a characteristic finite-index subgroup $K\leq J$ with $w\notin K$, such that the quotient $H/K$ is a finite skew brace and the original action of $(A(U),\circ)$ on $U$ descends to $(H/K,\circ)$ with values in $P$.
 \end{lemma}
 \begin{proof}
-Write $N=\ker\Lambda$. The restriction of $\pi$ to $N$ is a group homomorphism, so $J$ is an additive subgroup. Since $\pi(Ng)=J\pi(g)$, its index in $H$ is $[G:N]<\infty$. By the classical residual finiteness of ordinary free groups, $H$ has a finite-index normal subgroup $M$ excluding $w$. Put $d=[H:M\cap J]$. Because $H$ is finitely generated, it has only finitely many subgroups of index at most $d$. Their intersection $K$ is characteristic, has finite index, lies in $J$ and excludes $w$. Lemma~\ref{tablequot} gives the required finite quotient and the descended permutation action.
+Write $N=\ker\Lambda$. The restriction of $\pi$ to $N$ is a group homomorphism, so $J$ is an additive subgroup. For $n\in N$ and $g\in G$, the cocycle identity gives $\pi(ng)=\pi(n)\pi(g)$ because $\Lambda_n=1$. Hence $\pi(Ng)=J\pi(g)$, so $\pi$ induces a bijection on right cosets and the index of $J$ in $H$ is $[G:N]<\infty$. By the classical residual finiteness of ordinary free groups, $H$ has a finite-index normal subgroup $M$ excluding $w$. Put $d=[H:M\cap J]$. Because $H$ is finitely generated, it has only finitely many subgroups of index at most $d$. Their intersection $K$ is characteristic, has finite index, lies in $J$ and excludes $w$. Lemma~\ref{tablequot} gives the required finite quotient and the descended permutation action.
 \end{proof}
 \begin{theorem}\label{braceRF}
 Every unrestricted free skew brace is residually finite.
@@ -291,7 +301,7 @@ The embedding of $X$ is $x\mapsto(x,1)$.
 \begin{proof}
 The rack operation on $T$ has inverse right translations obtained by multiplying the second coordinate on the right by $(h^{-1}th)^{-1}$. Writing $p(s,g)=g^{-1}sg$, one has $p(a*b)=p(b)^{-1}p(a)p(b)$ and hence $(a*b)*c=(a*c)*(b*c)$ by the group law in the second coordinate. Thus $T$ is a rack and $p$ a rack morphism.
 
-To verify that $T$ is the free rack on $S$, given a map $f:S\to C$ into a rack, let the free group $H$ act on the right of $C$ by the translations $R_{f(s)}$. Every map of this action is a rack automorphism. The identity
+To verify that $T$ is the free rack on $S$, given a map $f:S\to C$ into a rack, let the free group $H$ act on the right of $C$ by the translations $R_{f(s)}$. We write this action as $z\cdot g$, with $(z\cdot g)\cdot h=z\cdot(gh)$ and $z\cdot s=R_{f(s)}(z)$. Every map of this action is a rack automorphism. The free-rack model is the classical construction in \cite[p.~351]{FR}; for clarity we verify its universal property. The identity
 \[
  x*(f(t)\cdot h)=\bigl((x\cdot h^{-1})*f(t)\bigr)\cdot h=x\cdot(h^{-1}th)
 \]
@@ -412,7 +422,7 @@ For every set $X$, the group $(A_X,+)$ is free abelian. In particular Question 8
 \begin{proof}
 First take $X$ finite. The rational functions in $A_X$ expand at the origin as integral formal power series, since $(1+g)^{-1}=\sum_{n\geq 0}(-g)^n$ is well defined in the degree filtration. The expansion map is injective: multiplying a zero expansion by the invertible denominator forces the numerator to be zero. Thus $A_X$ is a countable subgroup of a countable product of copies of $\Z$, indexed by monomials. By Specker's theorem it is free abelian \cite{Specker}. For completeness, here is the argument for the countable subgroup case. Enumerate the elements of this subgroup $C$ (with repetitions if necessary), set $V_0=0$ and let $V_n$ be the rational linear span of its first $n$ elements in the rational vector space $\mathbb Q^{\mathbb N}$. The group $C\cap V_n$ injects by finitely many coordinate projections into $\Z^d$: the coordinate functionals separate points of the finite-dimensional $V_n$, so finitely many suffice. It is therefore finitely generated free abelian. The inclusion $C\cap V_n\subseteq C\cap V_{n+1}$ has torsion-free quotient, since $V_n$ is a rational subspace. This quotient is finitely generated free abelian, and the inclusion splits. Choosing a free basis of a complement at each split inclusion expresses $C$ as the direct sum of these complements, since $C=\bigcup_{n\geq 0}(C\cap V_n)$. Hence $C$ is free abelian.
 
-Now allow arbitrary $X$. Every element belongs to $A_F$ for a finite $F\subseteq X$. Evaluation of variables at zero defines commuting additive idempotents $e_x$ on $A_X$, with $e_x$ setting $x=0$ and fixing all other variables. Denominators still have constant term $1$, so evaluation is well defined. For finite $F$ set
+Now allow arbitrary $X$. For each subset $F\subseteq X$, inclusion of variables induces a ring homomorphism $A_F\to A_X$, and setting every variable outside $F$ equal to zero gives a retraction $A_X\to A_F$, since all denominators retain constant term $1$. Thus we identify $A_F$ with its natural embedded copy in $A_X$. Every element belongs to $A_F$ for some finite $F\subseteq X$. Evaluation of variables at zero defines commuting additive idempotents $e_x$ on $A_X$, with $e_x$ setting $x=0$ and fixing all other variables. Denominators still have constant term $1$, so evaluation is well defined. For finite $F$ set
 \[
 C_F=\{a\in A_F:e_x(a)=0\text{ for every }x\in F\}.
 \]
@@ -423,16 +433,23 @@ a=\sum_{F\subseteq E}\left(\prod_{x\in F}(\mathrm{id}-e_x)\prod_{x\in E\setminus
 The summand belongs to $C_F$. On the groups $C_F$ with $F\subseteq E$ these same projection operators act as the identity on the matching summand and as zero on all others. Consequently the sum is direct, and this holds for every finite $E$. Hence $A_X=\bigoplus_{F\subseteq X,\ F\ \mathrm{finite}}C_F$ is free abelian.
 \end{proof}
 
+For nonempty $X$ this also determines the additive rank. Put $\kappa=\max(\aleph_0,|X|)$. There are at most $\kappa$ polynomials in $\mathbb Z[X]$, and therefore at most $\kappa$ fractions defining $A_X$. On the other hand, the nonconstant monomials embed in $A_X$ and are linearly independent over $\mathbb Z$, since the polynomial ring embeds in its localization. There are exactly $\kappa$ such monomials (including all positive powers of any chosen variable). As the additive group is free, its rank is at least $\kappa$ and at most $\kappa$. Consequently $(A_X,+)\cong\mathbb Z^{(\kappa)}$. For $X=\varnothing$ the ring is zero.
+
 \section*{Declaration of AI assistance}
 OpenAI's ChatGPT was used extensively during the research and preparation of this manuscript. Its assistance included exploring mathematical approaches, developing and checking proof arguments, formulating results, searching and reviewing literature, and drafting and editing the manuscript. This assistance was substantive and was not limited to language editing. The manuscript has not undergone independent peer review.
 
 \begin{thebibliography}{99}
 \bibitem{JLP} E. Jespers, T. Letourmy, S. Properzi, M. Trombetti and A. Van Antwerpen, \emph{Free skew braces and free solutions of the Yang--Baxter equation}, \href{https://arxiv.org/abs/2606.27056v2}{arXiv:2606.27056v2} (2026).
-\bibitem{post} M. J. H. Al-Kaabi, K. Ebrahimi-Fard and D. Manchon, \emph{Free post-groups, post-groups from group actions, and post-Lie algebras}, \href{https://arxiv.org/abs/2306.08284v4}{arXiv:2306.08284v4} (2024).
+\bibitem{post} M. J. H. Al-Kaabi, K. Ebrahimi-Fard and D. Manchon, \emph{Free post-groups, post-groups from group actions, and post-Lie algebras}, J. Geom. Phys. \textbf{198} (2024), 105129. \href{https://arxiv.org/abs/2306.08284v4}{arXiv:2306.08284v4}.
+\bibitem{Orza} J. Orza, \emph{A construction of the free skew brace}, \href{https://arxiv.org/abs/2002.12131}{arXiv:2002.12131} (2020).
+\bibitem{Pompili} M. Pompili, \emph{Yang--Baxter Equation and Category of Skew Braces}, Master's thesis, Universit\`a degli Studi di Padova, 2022. \href{https://hdl.handle.net/20.500.12608/32743}{University repository}.
+\bibitem{FR} R. Fenn and C. Rourke, \emph{Racks and links in codimension two}, J. Knot Theory Ramifications \textbf{1} (1992), 343--406. \href{https://doi.org/10.1142/S0218216592000203}{DOI}.
+\bibitem{BSS} V. G. Bardakov, M. Singh and M. Singh, \emph{Free quandles and knot quandles are residually finite}, Proc. Amer. Math. Soc. \textbf{147} (2019), 3621--3633. \href{https://arxiv.org/abs/1805.07630}{arXiv:1805.07630}.
+\bibitem{Bachiller} D. Bachiller, \emph{Solutions of the Yang--Baxter equation associated to skew left braces, with applications to racks}, J. Knot Theory Ramifications \textbf{27} (2018), 1850055. \href{https://arxiv.org/abs/1611.08138}{arXiv:1611.08138}.
 \bibitem{AS} A. Albano and P. Stefanelli, \emph{Generalized digroups, di-skew braces, and solutions of the set-theoretic Yang--Baxter equation}, Semigroup Forum \textbf{112} (2026), 677--705. \href{https://doi.org/10.1007/s00233-025-10606-2}{doi:10.1007/s00233-025-10606-2}.
-\bibitem{JP} P. Jedli\v{c}ka and A. Pilitowska, \emph{Diagonals of solutions of the Yang--Baxter equation}, \href{https://arxiv.org/abs/2402.15652v3}{arXiv:2402.15652v3} (2024).
-\bibitem{GV} L. Guarnieri and L. Vendramin, \emph{Skew braces and the Yang--Baxter equation}, \href{https://arxiv.org/abs/1511.03171}{arXiv:1511.03171}.
-\bibitem{LV} V. Lebed and L. Vendramin, \emph{On structure groups of set-theoretic solutions to the Yang--Baxter equation}, \href{https://arxiv.org/abs/1707.00633}{arXiv:1707.00633}.
+\bibitem{JP} P. Jedli\v{c}ka and A. Pilitowska, \emph{Diagonals of solutions of the Yang--Baxter equation}, Forum Math. \textbf{38} (2026), 321--338. \href{https://arxiv.org/abs/2402.15652v3}{arXiv:2402.15652v3}.
+\bibitem{GV} L. Guarnieri and L. Vendramin, \emph{Skew braces and the Yang--Baxter equation}, Math. Comp. \textbf{86} (2017), 2519--2534. \href{https://arxiv.org/abs/1511.03171}{arXiv:1511.03171}.
+\bibitem{LV} V. Lebed and L. Vendramin, \emph{On structure groups of set-theoretic solutions to the Yang--Baxter equation}, Proc. Edinb. Math. Soc. (2) \textbf{62} (2019), 683--717. \href{https://arxiv.org/abs/1707.00633}{arXiv:1707.00633}.
 \bibitem{KN} T. Kepka and P. N\v{e}mec, \emph{Commutative radical rings. I}, Acta Univ. Carolin. Math. Phys. \textbf{48} (2007), no. 1, 11--41.
 \bibitem{Specker} E. Specker, \emph{Additive Gruppen von Folgen ganzer Zahlen}, Portugaliae Mathematica \textbf{9} (1950), 131--140. See also \href{https://encyclopediaofmath.org/index.php?title=Baer%E2%80%93Specker_group}{Encyclopedia of Mathematics, Baer--Specker group}.
 \bibitem{Adian} S. I. Adian, \emph{The Burnside Problem and Identities in Groups}, Ergebnisse der Mathematik und ihrer Grenzgebiete, vol. 95, Springer-Verlag, 1979. \href{https://link.springer.com/book/9783642669347}{Springer}.
