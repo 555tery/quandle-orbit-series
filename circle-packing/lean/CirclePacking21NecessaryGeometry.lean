@@ -329,6 +329,39 @@ theorem word_necessary {n : ℕ} (N : ℕ) (c : List ℕ) (p : Params n)
 
 #print axioms word_necessary
 
+/-- The replay parameters need only lower-bound the directed counts
+of the actual word. Keep the actual word predicate throughout the
+origin-replacement step. -/
+theorem necessary_of_valid_word {n : ℕ} (N : ℕ) (p : Params n)
+    (c : List ℕ) (hm : p.m = c.sum)
+    (hC : ∀ i j : Fin n, p.C i j ≤ cyclicCount c i.val j.val)
+    (ha0 : 0 ≤ p.alpha)
+    (hh : ∀ i, Table.validAngle (CoarseTable.radius N (max 0 i))
+      Table.B (CoarseTable.angle (p.H i)))
+    (hd : ∀ i j, Table.validAngle (CoarseTable.radius N (max 0 i))
+      (CoarseTable.radius N (max 0 j)) (CoarseTable.angle (p.D i j)))
+    (ha : Table.validAngle Table.B Table.B (CoarseTable.angle p.alpha))
+    (hT : (100000000:ℝ)*(2*Real.pi) ≤ (p.tau:ℝ))
+    (hs : 0 < q/N)
+    (hpair : ((p.pairMin-1:ℤ):ℝ)*(q/N) < 2)
+    (horigin : 2 ≤ (p.pairMin:ℝ)*(q/N))
+    (hmoment : ∀ k ≤ n, ((p.moment k-1:ℤ):ℝ)*(q/N)^2 <
+      (k:ℝ)*((k:ℝ)-1)/2)
+    (hprefix : ∀ k, 0 < k → k ≤ n → ∃ l : ℝ,
+      LowerBound k (1+l) ∧ ((p.radGrid k-1:ℤ):ℝ)*(q/N) < l) :
+    Necessary p (WordFeasible N c) := by
+  let C : Fin n → Fin n → ℕ := fun i j => cyclicCount c i.val j.val
+  let p' : Params n := {p with C := C}
+  have h : Necessary p' (Feasible N p') :=
+    necessary_of_valid N p' hh hd ha hT hs hpair horigin hmoment hprefix
+  have he : Feasible N p' = WordFeasible N c := by
+    funext x
+    simp only [Feasible, WordFeasible, p', C, hm]
+  rw [he] at h
+  exact necessary_weaken_counts p C _ hC ha0 h
+
+#print axioms necessary_of_valid_word
+
 /-- The initial grid box in the archived search is precisely [0,N]^n. -/
 def initialBox (n N : ℕ) : CirclePacking21.Global.Box n :=
   ⟨fun _ => 0,fun _ => (N:ℤ)⟩
