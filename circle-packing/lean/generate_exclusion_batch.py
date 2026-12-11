@@ -28,6 +28,7 @@ def main():
     p.add_argument('--group',type=int,default=8)
     p.add_argument('--group-events',type=int,default=4096)
     p.add_argument('--relax-counts',action='store_true')
+    p.add_argument('--family-budget',type=int,default=0,help='check only this many greedily selected witnesses after scanning the candidate batch')
     a=p.parse_args();m=a.walls;n=21-m;root=a.root.resolve();out=a.out.resolve()
     out.mkdir(parents=True,exist_ok=False)
     expected=[w for w in words(n,m) if canonical(w) and not (m==13 and w in SURVIVORS)]
@@ -82,6 +83,37 @@ def main():
         needs_large='theorem physical_word_exclusion (hlarge' in src
         names.append((name,needs_large));stats.append({'index':i,'word':w,'events':len(d['trace']),'large':needs_large,
             'count_support':len(req),'candidate_family_size':len(matched)})
+    scanned=len(selected)
+    if a.family_budget:
+        assert a.relax_counts and a.family_budget>0
+        # The candidate pool is an untrusted search heuristic. Maximize
+        # marginal coverage per replay event; the final list is verified
+        # against the relaxed matrices by Lean. No scanned word is
+        # counted as proved merely because it was scanned.
+        pool={name:(large,row) for (name,large),row in zip(names,stats)}
+        covered=set()
+        chosen=[]
+        while pool and len(chosen)<a.family_budget:
+            name=max(sorted(pool),key=lambda name:
+                (len(family_matches[name]-covered)/max(1,pool[name][1]['events']),
+                 len(family_matches[name]-covered)))
+            gain=family_matches[name]-covered
+            if not gain:break
+            chosen.append(name)
+            covered.update(gain)
+            del pool[name]
+        assert chosen
+        keep=set(chosen)
+        for name,_ in names:
+            if name not in keep:
+                for suffix in ('.lean','.json','.support.json'):
+                    (out/(name+suffix)).unlink(missing_ok=True)
+        stats=[row for row,(name,_) in zip(stats,names) if name in keep]
+        names=[row for row in names if row[0] in keep]
+        selected=[row['word'] for row in stats]
+        family_union=covered
+        print('greedy selection',scanned,'scanned',len(names),'witnesses',
+              len(family_union),'candidate covered words',flush=True)
     # Group small classes, sharing exactly the union of their used
     # angle rows. Heavy classes retain their own standalone module.
     # The generated geometry/theorem namespaces do not change.
@@ -148,7 +180,7 @@ def main():
     print('angle row checks',row_before,'->',row_after,'modules',len(imports),
           'shared certificates',len(common),flush=True)
     (out/'summary.json').write_text(json.dumps({'walls':m,'start':a.start,'total':len(expected),
-        'selected':len(selected),'certificates':stats,'failures':failures,
+        'selected':len(selected),'scanned':scanned,'family_budget':a.family_budget,'certificates':stats,'failures':failures,
         'candidate_family_union':len(family_union),'row_checks_before':row_before,'row_checks_after':row_after,'arithmetic_modules':len(imports)},indent=2))
     batch=f'ExclusionBatchM{m}I{a.start:05d}'
     lines=['import CirclePacking21PrefixBridge']+['import '+name for name in imports]
