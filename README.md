@@ -6,7 +6,7 @@ The repository started with quandle orbit series and has grown into a broader ma
 
 ## Where to start
 
-- [Results index](RESULTS_INDEX.md): statements by topic, with evidence labels and links to proofs or sources.
+- [Results index](RESULTS_INDEX.md): category definitions, inventory counts and navigation to separate statement files [S](RESULTS_INDEX_S.md), [A](RESULTS_INDEX_A.md), [B](RESULTS_INDEX_B.md), [C](RESULTS_INDEX_C.md), [D](RESULTS_INDEX_D.md) and [E](RESULTS_INDEX_E.md), with evidence labels and proof/source links.
 - [Research issues](https://github.com/555tery/quandle-orbit-series/issues): problem statements, proof attempts, counterexamples, experiments, and open steps.
 - [Audit ledger](RESULTS_AUDIT.md) and [dependencies between results](RESULTS_SUBSUMPTIONS.md): context for interpreting individual entries.
 - [Lean 4 specifications](lean/README.md): formal problem statements and shared definitions from the repository’s initial snapshot. These files are not proofs of the research results.
