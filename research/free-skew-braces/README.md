@@ -7,7 +7,7 @@ Research manuscript addressing questions in [Jespers et al., arXiv:2606.27056v2]
 **Free skew braces and free Yang–Baxter solutions: explicit models and residual finiteness** — Danil Pokulevskii, 12 December 2026.
 
 - [Reviewed LaTeX source](free-braces-and-YBE.tex)
-- PDF: generated from this source by the [manuscript build workflow](../../.github/workflows/build-ybe-manuscript.yml).
+- [Compiled PDF](free-braces-and-YBE.pdf), generated from this source by the [manuscript build workflow](../../.github/workflows/build-ybe-manuscript.yml).
 
 The manuscript contains self-contained proofs of residual finiteness and group freeness for unrestricted free skew braces; residual finiteness of free nondegenerate bijective solutions; the negative answer to Question 3.9; finite detection of identities in the full solution and injective-solution categories; a counterexample to the universal-subvariety interpretation of Conjecture (★); and the affirmative answer to Question 8.6. The general Nielsen–Schreier problem and its partial results are not included. No independent peer review or certified priority is claimed. Substantive AI assistance is disclosed in the manuscript.
 
