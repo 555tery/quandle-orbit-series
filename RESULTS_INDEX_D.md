@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 105 (audit pass 103). **136 entries** (136 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 106 (audit pass 104). **139 entries** (139 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -53,6 +53,8 @@ Snapshot: 2026-12-12, methodology review 105 (audit pass 103). **136 entries** (
 - [Twenty-ninth statement extraction — 2026-12-12](#twenty-ninth-statement-extraction--2026-12-12) — 1
 
 - [Thirtieth statement extraction — 2026-12-12](#thirtieth-statement-extraction--2026-12-12) — 1
+
+- [Thirty-first statement extraction — 2026-12-12](#thirty-first-statement-extraction--2026-12-12) — 3
 
 
 ## Quandles, racks and free biquandles
@@ -337,3 +339,13 @@ Selected additional statements from #112 and #107. C-283 records the restricted 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-393 | [#112](https://github.com/555tery/quandle-orbit-series/issues/112) | Let D₁₈(n,n/2) denote the best minimum distance among even-length constant-half-GC codes with 18 full RC orbits, when such codes exist, and c₁₈(n)=floor(27n/35)−D₁₈(n,n/2). Concatenating an exactly balanced half-GC equidistant 36-word RC block of length L and pair distance 27L/35 gives c₁₈(n+L)≤c₁₈(n); pairing full RC words consistently across the two blocks and placing the mirror halves in reverse order preserves RC closure. Thus the nonnegative integer defect eventually stabilizes along each admissible residue progression modulo L. | Conditional defect stabilization by balanced RC concatenation; independent audit pending | **D — Internal consequence / consolidation** — Requires an actual equidistant block with the stated properties; no verified L=70 construction or full residue table claimed. Internal defect formulation using the Plotkin identity -392. [Audit pass 103](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-393--d-pass-103). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/112#issuecomment-7349394617) |
+
+## Thirty-first statement extraction — 2026-12-12
+
+Selected exact analytical statements from #114 on Erdős 128. C-289 is a coarse historical summary of the spectral/Krylov inequality family; individual quantitative statements, compression and solver guarantees are isolated here, not claimed independent of that summary. Classical Razborov, moment, Bessel and sample-testability inputs credited. No unrestricted improved bound or exact bounded-order extremal theorem.
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-405 | [#114](https://github.com/555tery/quandle-orbit-series/issues/114) | If a binary triangle-free graphon attains the global maximum B* of β, its essential minimum degree δ satisfies δ≥4B*. For E,r,τ as in the spectral compression and any integer k≥1, the independent-neighborhood partition trace estimate gives \|Σ_(i∈E)λ_i\|≤sqrt(r)(1−δ)^k+sqrt(krτ). Combining it with K yields ρ−μ≤τ+sqrt(rV)+μ sqrt(r)(1−δ)^k+μ sqrt(krτ). | Extremal minimum-degree and independent-class trace constraint; independent audit pending | **D — Internal consequence / consolidation** — Conditional on global extremality; no bounded chromatic number assumed. Not a proof that a binary maximizer exists. Internal refinement combining -401 and -402 with independent-cell trace. [Audit pass 104](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-405--d-pass-104). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7410591870) |
+| U-20261212-408 | [#114](https://github.com/555tery/quandle-orbit-series/issues/114) | If β(W)≥3/125 for a binary triangle-free graphon then τ_(1/50)&lt;143/1000 and τ_(1/10000)&lt;31/250. With q the stated threshold, A=ρ−ρ², D=ρ²/2−(12/125)ρ−ρ⁴, the source proves positivity of (ρ³−tq)²−(A−q)D on [24/125,3/8] by exact rational Bernstein coefficients on 16 or 8 equal cells, respectively. | Explicit uniform tail thresholds via Bernstein certificates; independent audit pending | **D — Internal consequence / consolidation** — Uses Razborov density restriction and preceding moment inequality; exact Bernstein coefficients independently replayed in pass 104. Internal exact rational specialization of -407; Bernstein certificates replayed. [Audit pass 104](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-408--d-pass-104). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7411602888) |
+| U-20261212-413 | [#114](https://github.com/555tery/quandle-orbit-series/issues/114) | On a rational parameter box l≤ρ≤u and a₂≤h, set v_+=h−l²>0 and N_k=a_(k+2)−2u a_(k+1)+l²a_k. For nonnegative rational A,D and k=2,3,4, c_(2k)≥2A a_k+(2D/v_+)N_k−A²−D². This gives linear necessary flag-moment cuts inside each box, including v=0. | Rational linearized degree-Krylov branch cuts; independent audit pending | **D — Internal consequence / consolidation** — Uses tangent lower bounds and nonnegative path moments; no global convergence or improved unrestricted bound proved. Internal tangent relaxation of -412. [Audit pass 104](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-413--d-pass-104). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7413096286) |

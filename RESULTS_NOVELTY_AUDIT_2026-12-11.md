@@ -3545,3 +3545,63 @@ Source: [original research log](https://github.com/555tery/quandle-orbit-series/
 ## Outcome after pass 103
 
 7 C→B, 1 C→D, 3 C→E. 589 distinct detailed comparisons plus earlier revisits and screenings. B 395→402, C 395→384, D 135→136, E 47→50 numbered. No A/S transfers. Original evidence and source links retained; no independent full computational or Lean replay, no solution of either global target.
+
+## Pass 104 — sparse halves, spectral slack and graphon moment cuts (2026-12-12)
+
+Original #114 logs for -401–414 inspected. Razborov arXiv:2104.09406v2 PDF pp. 7 and 10 including page images inspected (Theorem 3.6 and equations (6)–(7)); targeted comparison with classical lift zonoids (Koshevoy–Mosler 1998; Lift expectations of random sets 2019) and compact-operator standard inequalities. Exact Bernstein arithmetic for -408 independently replayed. -410 remains C for a closer comparison with graph-limit ground-state energy sampling and explicit constants. No global sparse-halves solution, unrestricted bound or independent replay of archived pseudo-distribution computations.
+
+### U-20261212-401 — B (pass 104)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7410591870). Razborov, More about sparse halves in triangle-free graphs (2022), arXiv:2104.09406v2, PDF pp. 7 and 10 (page images inspected), equations (6)–(7), already gives 2β≤pq(ρ−2T³(x,y)) before replacing pq by 1/4. Here 1/(pq)=4[1+(a−a′)²/((1−2a)(1−2a′))]. Divide by pq, integrate with weight W, and use ∫WT³=tr(T⁴)=C, obtaining C+4bI≤ρ²/2−4bρ. Triangle-freeness makes c=0 on edges and ∫c=h; expanding the nonedge variance gives V=C−h²/(1−ρ). Finally h≥ρ² and b=β give the scalar bound. Complete direct deduction retaining slack, not a verbatim earlier theorem or a new unrestricted bound.
+
+### U-20261212-402 — B (pass 104)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7410591870). The kernel K equals c−μ on nonedges and zero on edges, so its squared HS norm is V. By the Eckart–Young–Mirsky rank-one approximation inequality the sum of all squared singular values of T²+μT except the largest is ≤V, since μJ is one rank-one comparison. Retain the associated eigenvector along with all |λ|≥t. On discarded modes |λ(λ+μ)|≥(μ−t)|λ|; divide the energy bound by (μ−t)². The retained count is ≤ρ/t²+1 because ∑λ²=ρ. Direct compact self-adjoint spectral calculus; the estimate can be vacuous.
+
+### U-20261212-403 — B (pass 104)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7410591870). V=0 implies T²+μT=μJ. Since μ>0, the polynomial in T has rank ≤1, so nonzero eigenvalues other than −μ occupy at most a one-dimensional eigenspace; −μ has finite multiplicity by HS summability. A rank-r binary kernel has at most 2^r row types: choose r evaluation points on which a basis of its row span evaluates invertibly, also satisfying the a.e. binary constraints by Fubini; each row is determined by its r bits. Positive-mass twin classes have zero diagonal block by triangle-freeness, and on their squares codegree equals degree. Equality forces degree μ on each. Thus h=ρ² and ρ=μ=ρ²/(1−ρ), giving ρ=1/2 for ρ>0; standard graphon Mantel equality yields balanced complete bipartite. Strictness is pointwise, not a uniform gap.
+
+### U-20261212-404 — B (pass 104)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7410591870). The projected row vectors lie in the unit ball since ||W(x,·)||₂≤1. An ε-net of size ≤(1+2/ε)^r partitions these rows; conditional mean minimizes squared error, so the one-sided error is ≤τ+ε². Symmetry and orthogonal projection P give ||T−PTP||²_HS≤2(τ+ε²). Choose independent representatives of positive-mass cells; triangle-free a.s. Let p_ij be block density. For any fractional half of the sampled graph, lifting constant fractions to cells increases edge mass by at most the positive part of block-mean minus representative kernel, uniformly over the choice of half. Its expectation is Σ_{i<j}a_i a_j p_ij(1−p_ij)+½Σ_i a_i²p_ii. By Mantel p_ii≤1/2, this is bounded by the squared HS error Σ_{ij}a_i a_j p_ij(1−p_ij). Some sample realizes that bound. Direct standard net/variance/averaging argument, not exact bounded-template extremality.
+
+### U-20261212-405 — D (pass 104)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7410591870). If a maximizing W has a positive-mass set of degrees≤4B*−η, delete a sufficiently small measurable subset A of measure m there. The normalized complement has half cost ≤B*, hence original cost≤B*(1−m)²; extend by half-weight on A at extra cost≤½∫_A d. This gives a half of strictly smaller upper bound than B*, contradiction for small m. Choose k anchor neighborhoods leaving mass m≤(1−δ)^k by averaging; disjointify to independent cells. Span restrictions of E to the k cells plus remainder to get F⊇E, dim(F\E)≤kr. Compression trace on independent blocks is zero; remainder trace ≤√r m by HS bound. Trace on F orthogonal to E is ≤√(krτ) by Bessel. Thus stated trace estimate holds. Tracing T²+μT=μJ+K on E gives μ tr_E T≤μ−ρ+τ+√(rV); combine. Conditional on an actual binary global maximizer, not its existence.
+
+### U-20261212-406 — B (pass 104)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7410591870). Fix two fractional masses and transfer s from one to the other, keeping total fixed. The objective has second derivative −2 if the vertices are adjacent and zero otherwise, so its minimum over the feasible interval is attained at an endpoint. Repeated exchange produces an optimum with at most one fractional vertex, including all-integral optima. Plug in partial mass 1/2−Σ_{i∈S}a_i to obtain the displayed polynomial; enumerate all applicable S,j. Finite polynomial inequalities and quantifier elimination give semialgebraic optimization over the simplex. Compare the fractional-half framework of Razborov (2022), arXiv:2104.09406. No bound on global template size.
+
+### U-20261212-407 — B (pass 104)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7411602888). Because T is nonnegative-kernel symmetric, its largest eigenvalue s equals its operator norm, hence s≥||T1||₂≥ρ. Since t<ρ, that eigenmode is in the head. Triangle-freeness gives tr(T³)=0; the absolute negative head cubes are at least (s³−tτ_t)_+ since the absolute tail cubes total at most tτ_t. Cauchy bounds the square of that negative head sum by the product of its square and fourth-power energies. These are bounded by ρ−s²−τ_t and U−s⁴ after removing the top positive mode. Replacing s by its lower bound ρ weakens both sides in the required directions. U follows from Razborov Proposition 1.1 or -401. Direct moment inequality; no universal new constant.
+
+### U-20261212-408 — D (pass 104)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7411602888). Random half gives β≤ρ/8; Razborov Theorem 3.6 (PDF p.7 inspected) gives β≤3/128<3/125 if independence density α≥3/8, and α≥ρ by neighborhoods. These finite-graph inequalities pass to graphons by sampling and fractional-half convergence (or the same half constructions); hence the stated closed density interval suffices. For each q, if τ≥q then A≥τ≥q and D≥0. On interval ρ³≥2tA (since ρ²≥2t(1−ρ)); derivative of (ρ³−tτ)²/(A−τ) is nonnegative for τ<A, and τ=A impossible. Thus P(ρ)>0 excludes τ≥q. Independently reran exact SymPy rational degree-5 Bernstein conversion on 16 and 8 equal cells; all 96 and 48 coefficients positive. Minima exactly 311420502472861/655360000000000000000 and 3190834994861/3200000000000000000, matching source. No unrestricted β bound claimed.
+
+### U-20261212-409 — B (pass 104)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7411602888). K is precisely the lift zonoid of z, a compact convex image of the weak-* compact interval 0≤f≤1; maximizing a linear functional chooses f=1 on its positive set. Compare Koshevoy–Mosler, Lift zonoids, random convex hulls and the variability of random vectors (1998), and Molchanov–Turin discussion of the lift-zonoid support formula (Lift expectations of random sets, 2019), https://www.sciencedirect.com/science/article/pii/S0167715218302906 . On the mass slice, the retained kernel yields the quadratic form directly. The discarded operator has norm ≤t and ||f||²₂≤1/2, giving half-energy error ≤t/4. This is a standard convex representation plus spectral truncation, not a global finite-dimensional reduction.
+
+### U-20261212-411 — B (pass 104)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7413096286). For ν=∑λ_i²δ_λi, polynomial quadratic forms of H equal ∫p²dν≥0; those of the localizing matrix equal ∫(Δ²−λ²)p²dν≥0 by the Schur operator norm bound ||T||≤Δ. On |λ|<t, |p(λ)|≥L by triangle inequality, yielding the mass estimate. If the integral vanishes, each nonzero eigenvalue is a root of p; p(0)=1 and finite HS norm imply finitely many such eigenvalues counting multiplicities. Direct truncated moment and spectral calculus; no extremizer equality.
+
+### U-20261212-412 — B (pass 104)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7413096286). The displayed u_0=1 and u_1=(T1−ρ)/√v are orthonormal. Summing ||T²u_i||² yields the first bound by HS Bessel. The entries of compression of T^k to their span are A_k,B_k,D_k by self-adjointness, and its squared HS norm is A_k²+2B_k²+D_k²≤tr(T^{2k}). When v=0 take the one-dimensional compression only. Exact direct formulas, not an unrestricted new graphon bound.
+
+### U-20261212-413 — D (pass 104)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7413096286). Since path densities are nonnegative, the box lower numerator N_k is ≤a_{k+2}−2ρa_{k+1}+ρ²a_k, and v≤v_+. If N_k>0 and v>0 then D_k≥N_k/v_+, hence D_k²≥2D N_k/v_+−D² for D≥0 by x²≥2Dx−D²; if N_k≤0 that RHS is nonpositive. If v=0 then T1=ρ1 and the numerator vanishes, so N_k≤0. Apply a_k²≥2Aa_k−A² and discard B_k². Direct internal relaxation valid also for odd k, no global convergence proof.
+
+### U-20261212-414 — B (pass 104)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7413096286). Write α_i=|⟨1,φ_i⟩|²≤1; ∑α_i≤1 (kernel component harmless). The nonnegative measure ∑λ_i²(1−α_i)δ_λi differs in tail mass from ν by at most t². On |λ|<t multiply by p²≥L². Its total p² energy is tr(F²)−||F1||², F=Tp(T). Since ||F1−q(T)1||²≥0 this is ≤tr(F²)−2⟨F1,q(T)1⟩+||q(T)1||². Expand in moments to obtain exact formula. Standard spectral calculus and Bessel; not a spectrum of the archived pseudo-distribution.
+
+## Outcome after pass 104
+
+10 C→B, 3 C→D. 602 distinct detailed comparisons plus earlier revisits and screenings. B 402→412, C 394→381, D 136→139 numbered. No A/S/E transfers. Original evidence and source links retained; no independent full proof review or unrestricted sparse-halves solution.
