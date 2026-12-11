@@ -72,9 +72,9 @@ def main():
             f'def words{m} : List (List ℕ) := '+' ++ '.join(x+'.expected' for x in names),
             f'theorem count{m} : words{m}.length = {total} ∧ words{m}.Nodup := by decide +kernel',
             f'theorem excluded{m} (w : List ℕ) (hw : w ∈ words{m}) : PhysicalExclusion {n} w := by']
-        expr='('+names[0]+'.complete PrefixAllComplete.large)'
-        for name in names[1:]:
-            expr='(combine _ _ '+expr+' ('+name+'.complete PrefixAllComplete.large))'
+        expr='('+names[-1]+'.complete PrefixAllComplete.large)'
+        for name in reversed(names[:-1]):
+            expr='(combine _ _ ('+name+'.complete PrefixAllComplete.large) '+expr+')'
         lines += ['  exact '+expr+' w hw',f'#print axioms excluded{m}',f'#print axioms count{m}']
     lines+=['end VerifiedExclusions']
     (a.out/'VerifiedExclusions.lean').write_text('\n'.join(lines)+'\n')
