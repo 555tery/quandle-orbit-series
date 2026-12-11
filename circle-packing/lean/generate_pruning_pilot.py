@@ -78,6 +78,12 @@ def generate(root,trace,out,namespace=None,chunk_nodes=0,stream_nodes=0,cover_sm
     assert n+sum(c)==21 and 8<=sum(c)<=13
     assert all(c<=v[i:]+v[:i] for v in (c,c[::-1]) for i in range(n)), 'noncanonical archived composition'
     C=[[sum(c[(i+s)%n] for s in range((j-i)%n)) for j in range(n)] for i in range(n)]
+    if 'count_matrix' in data:
+        assert relax_counts and not data.get('cover',False)
+        relaxed=data['count_matrix']
+        assert len(relaxed)==n and all(len(row)==n for row in relaxed)
+        assert all(type(relaxed[i][j]) is int and 0<=relaxed[i][j]<=C[i][j] for i in range(n) for j in range(n))
+        C=relaxed
     stats=Counter(); usedH=set(); usedD=set(); usedPrefix=set(); cache={}
     searchH=set(); searchD=set()
     count_support={}
