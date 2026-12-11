@@ -2,12 +2,19 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-11, methodology review 10 (category-file migration). **11 entries** (1 numbered, 10 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-11, methodology review 20 (audit pass 18). **12 entries** (2 numbered, 10 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
+- [Braid groups and representations](#braid-groups-and-representations) — 1
 - [Known earlier — numbered results (A/B)](#known-earlier--numbered-results-ab) — 1
 - [Results from earlier literature](#results-from-earlier-literature) — 10
+
+## Braid groups and representations
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| B-18 | [#26](https://github.com/555tery/quandle-orbit-series/issues/26) | Every Bieberbach subgroup of VB_n/VP_n′ is a retract of a full-dimensional finite-index Bieberbach subgroup of that ambient group. | Repository deduction; related virtual retract theorem of Minasyan | **A — Earlier result** — Minasyan (2019/2021), Lemma 4.2 and proof of Corollary 4.3, explicitly construct the torsion-free complementary subgroup in a general finitely generated virtually abelian group. [Audit pass 18](RESULTS_NOVELTY_AUDIT_2026-12-11.md#b-18--a-pass-18). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/26#issuecomment-7159729913) |
 
 ## Known earlier — numbered results (A/B)
 
