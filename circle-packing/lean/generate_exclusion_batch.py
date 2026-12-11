@@ -78,23 +78,49 @@ def main():
             groups.append(pending);pending=[];cost=0
         pending.append(name);cost+=row['events']
     if pending:groups.append(pending)
-    imports=[];row_before=0;row_after=0
-    for j,group in enumerate(groups):
+    # Reuse an identical sparse angle certificate across groups. Do not
+    # enlarge the tree: the event checker then sees precisely the same
+    # rows and lookup costs as before. Each group is still checked.
+    from collections import Counter
+    signatures=[]
+    for group in groups:
+        hu=frozenset().union(*(rowsets[x][0] for x in group))
+        du=frozenset().union(*(rowsets[x][1] for x in group))
+        signatures.append((tables[group[0]],hu,du))
+    frequencies=Counter(signatures)
+    imports=[];row_before=0;row_after=0;common={}
+    for j,(group,sig) in enumerate(zip(groups,signatures)):
         row_before+=sum(len(rowsets[x][0])+len(rowsets[x][1]) for x in group)
-        if len(group)==1:
+        table,hu,du=sig
+        if len(group)==1 and frequencies[sig]==1:
             imports+=group
-            row_after+=len(rowsets[group[0]][0])+len(rowsets[group[0]][1])
+            row_after+=len(hu)+len(du)
             continue
-        hu=set().union(*(rowsets[x][0] for x in group))
-        du=set().union(*(rowsets[x][1] for x in group))
-        row_after+=len(hu)+len(du)
-        tab=load_table(tables[group[0]])
         tag=f'ExcludeGroupM{m}I{a.start:05d}G{j:03d}'
-        ns='CirclePacking21.'+tag+'Angles'
-        shared=angle_source(256,tab['H'],tab['D'],hu,du)
-        bodies=['set_option maxHeartbeats 0\nset_option maxRecDepth 100000\nnamespace '+ns+'\n'+shared+
-                '\n#print axioms hsTree_valid\n#print axioms dsTree_valid\nend '+ns]
         headers=set()
+        bodies=[]
+        if frequencies[sig]>1:
+            if sig not in common:
+                module=f'ExcludeAnglesM{m}I{a.start:05d}G{j:03d}'
+                ns='CirclePacking21.'+module
+                tab=load_table(table)
+                shared=angle_source(256,tab['H'],tab['D'],hu,du)
+                (out/(module+'.lean')).write_text(
+                    'import CirclePacking21CoarseTable\n'
+                    'set_option maxHeartbeats 0\nset_option maxRecDepth 100000\nnamespace '+ns+'\n'+shared+
+                    '\n#print axioms hsTree_valid\n#print axioms dsTree_valid\nend '+ns+'\n')
+                common[sig]=(module,ns)
+                imports.append(module)
+                row_after+=len(hu)+len(du)
+            module,ns=common[sig]
+            headers.add('import '+module)
+        else:
+            row_after+=len(hu)+len(du)
+            ns='CirclePacking21.'+tag+'Angles'
+            tab=load_table(table)
+            shared=angle_source(256,tab['H'],tab['D'],hu,du)
+            bodies.append('set_option maxHeartbeats 0\nset_option maxRecDepth 100000\nnamespace '+ns+'\n'+shared+
+                          '\n#print axioms hsTree_valid\n#print axioms dsTree_valid\nend '+ns)
         for name in group:
             f=out/(name+'.lean');src=f.read_text()
             marker='namespace CirclePacking21.'+name+'\n'
@@ -106,7 +132,8 @@ def main():
             f.unlink()
         (out/(tag+'.lean')).write_text('\n'.join(sorted(headers))+'\n\n'+'\n\n'.join(bodies)+'\n')
         imports.append(tag)
-    print('angle row checks',row_before,'->',row_after,'arithmetic modules',len(imports),flush=True)
+    print('angle row checks',row_before,'->',row_after,'modules',len(imports),
+          'shared certificates',len(common),flush=True)
     (out/'summary.json').write_text(json.dumps({'walls':m,'start':a.start,'total':len(expected),
         'selected':len(selected),'certificates':stats,'failures':failures,'row_checks_before':row_before,'row_checks_after':row_after,'arithmetic_modules':len(imports)},indent=2))
     batch=f'ExclusionBatchM{m}I{a.start:05d}'
