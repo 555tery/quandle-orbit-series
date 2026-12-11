@@ -1,14 +1,23 @@
 [
   {
-    "walls": 10,
-    "start": 48,
-    "limit": 1,
-    "relax": true
+    "walls": 9,
+    "start": 104,
+    "limit": 64,
+    "relax": true,
+    "family_budget": 4
   },
   {
     "walls": 10,
-    "start": 72,
-    "limit": 1,
-    "relax": true
+    "start": 80,
+    "limit": 64,
+    "relax": true,
+    "family_budget": 4
+  },
+  {
+    "walls": 11,
+    "start": 80,
+    "limit": 64,
+    "relax": true,
+    "family_budget": 4
   }
 ]
