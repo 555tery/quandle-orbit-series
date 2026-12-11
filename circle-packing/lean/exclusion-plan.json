@@ -1,17 +1,20 @@
 [
   {
     "walls": 9,
-    "start": 80,
-    "limit": 16
+    "start": 96,
+    "limit": 8,
+    "relax": true
   },
   {
     "walls": 10,
-    "start": 48,
-    "limit": 16
+    "start": 64,
+    "limit": 8,
+    "relax": true
   },
   {
     "walls": 11,
-    "start": 48,
-    "limit": 16
+    "start": 64,
+    "limit": 8,
+    "relax": true
   }
 ]
