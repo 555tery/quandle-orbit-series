@@ -2,11 +2,11 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 97 (audit pass 95). **42 entries** (42 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 99 (audit pass 97). **43 entries** (43 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Scope of presumed novelty
 
-These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–95 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
+These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–97 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
 
 | ID | Scope of presumed novelty | Prior-art audit |
 |---|---|---|
@@ -52,6 +52,7 @@ These are provisional novelty candidates selected from the dated comparisons and
 | G-113 | Dense elementary amenable subgroup criterion and the resulting discrete flat-group nilpotence theorem; uses G-90/G-93 and the classical Chou hierarchy. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#g-113--s-pass-61) |
 | G-94 | Central-power normal-generator elimination and the reduction of the full finitely generated flat-group nilpotence conjecture to torsion-free groups; the classical splitting-automorphism bound and G-93 credited. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#g-94--s-pass-62) |
 | U-20261212-267 | Exact all-spoke Hamilton-path iff criterion in odd vertex-transitive generalized Petersen graphs under the stated arithmetic hypotheses. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-267--s-pass-95) |
+| U-20261212-300 | Exact fairness–traceability equivalence for invariant clique truncations, including simultaneous internal-orbit marginals and parallel quotient edges. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-300--s-pass-97) |
 
 ## Contents
 
@@ -63,6 +64,8 @@ These are provisional novelty candidates selected from the dated comparisons and
 - [Second statement extraction — 2026-12-11](#second-statement-extraction--2026-12-11) — 3
 
 - [Twenty-second statement extraction — 2026-12-12](#twenty-second-statement-extraction--2026-12-12) — 1
+
+- [Twenty-fourth statement extraction — 2026-12-12](#twenty-fourth-statement-extraction--2026-12-12) — 1
 
 ## Quandles, racks and free biquandles
 
@@ -140,3 +143,9 @@ These are provisional novelty candidates selected from the dated comparisons and
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-267 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For every odd m≥5 and 1≤k<m/2 with k²≡±1 mod m, let t be the odd member of {k,m−k}. The maximum number of spokes in a Hamilton path of GP(m,k) equals m iff k=1 or t²+1=2m. In the nonprism positive case the matching offset r=1 is an explicit witness, with an O(m) construction by the diagonal-step word in log 23 §4. | Exact all-spoke extremal theorem for generalized Petersen graphs; independent audit pending | **S — Presumed novel** — Log 22 conjecture proved in repository argument; lnv-louis G9 credited for prior spoke-rich cycles. Not a formula for the submaximal value or a general fairness theorem. Exact odd-order all-spoke criterion beyond ordinary Hamiltonicity and endpoint results. [Audit pass 95](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-267--s-pass-95). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315412035) |
+
+## Twenty-fourth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-300 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | Let X be finite connected simple VT with a transitive-group invariant partition into q≥2 cliques of common size h, each vertex having exactly one external neighbor. Let Y be the loopless h-regular quotient multigraph retaining parallel edges. Then X is fair iff the underlying simple graph of Y has a Hamilton path. A smaller traceable quotient thus excludes such clique partitions from minimum-order counterexamples. | Exact fairness–traceability equivalence for clique truncations; independent audit pending | **S — Presumed novel** — Mix q−1 and q external-edge lifts, using three-port detachment; no fairness or Hamilton-cycle hypothesis on Y. Ordinary truncation Hamiltonicity literature credited. Exact uniform-edge Hamilton-path fairness iff quotient traceability, beyond ordinary truncation Hamiltonicity. [Audit pass 97](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-300--s-pass-97). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7314122467) |
