@@ -2,11 +2,11 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-11, methodology review 17 (audit pass 15). **24 entries** (24 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-11, methodology review 21 (audit pass 19). **25 entries** (25 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Scope of presumed novelty
 
-These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–15 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
+These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–19 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
 
 | ID | Scope of presumed novelty | Prior-art audit |
 |---|---|---|
@@ -34,12 +34,13 @@ These are provisional novelty candidates selected from the dated comparisons and
 | Q-40 | Explicit free partial biquandle in the ordinary defined-value-preserving category, with injective universal total completion (Problem 28C); general partial-Horn existence distinguished. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#q-40--s-pass-12) |
 | G-08 | Two-generator flat 2-group exceptional case without Hypothesis A; exact width one for k≥4; G-06 is its unrestricted two-generator nilpotence corollary. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#g-08--s-pass-14) |
 | G-21 | Strict twisted-class tower with nonzero intersection in a countable locally finite metabelian flat group of exponent four; bounded-exponent strengthening of G-05. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#g-21--s-pass-15-revisit-of-pass-3) |
+| B-20 | Universal sharp cycle-lattice kernel of every same-degree extension with the prescribed classical representation; corrected higher-degree faithful model, known split group credited. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#b-20--s-pass-19) |
 
 ## Contents
 
 - [Quandles, racks and free biquandles](#quandles-racks-and-free-biquandles) — 6
 - [Groups, braces and operator series](#groups-braces-and-operator-series) — 7
-- [Braid groups and representations](#braid-groups-and-representations) — 2
+- [Braid groups and representations](#braid-groups-and-representations) — 3
 - [Combinatorics, Burnside groups, graphs and analysis](#combinatorics-burnside-groups-graphs-and-analysis) — 3
 - [Incremental mathematical results — 2026-12-11](#incremental-mathematical-results--2026-12-11) — 4
 - [Second statement extraction — 2026-12-11](#second-statement-extraction--2026-12-11) — 2
@@ -73,6 +74,7 @@ These are provisional novelty candidates selected from the dated comparisons and
 |---|---|---|---|---|---|
 | B-04 | [#30](https://github.com/555tery/quandle-orbit-series/issues/30) | For all integers k,l and n≥3, the defined representation Ψ_(k,l):UB_n→Aut(F_(n+1)) is not faithful. The common nontrivial kernel word is [[a,t],[b,t]], with a=(σ₁σ₂)³, b=σ₁², t=τ₁⁻¹σ₁τ₁; the published rank typo is explicitly noted. | Repository proof | **S — Presumed novel** — 2021 Problem 5.2 explicitly concerns this family; source rank typo confirmed; earlier universal kernel word not located. [Audit pass 2](RESULTS_NOVELTY_AUDIT_2026-12-11.md#b-04--c-pass-2). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/30#issuecomment-7161501864) |
 | B-07 | [#44](https://github.com/555tery/quandle-orbit-series/issues/44) | For the integral flat virtual braid representation Δ, ker Δ=FVP_n′∩FH_n; the pure shear block detects abelianization. | Repository proof | **S — Presumed novel** — 2020 paper asks full kernel question; 2023 automorphism-representation result does not supply Δ equality. [Audit pass 2](RESULTS_NOVELTY_AUDIT_2026-12-11.md#b-07--c-pass-2). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/44#issuecomment-7184733227) |
+| B-20 | [#28](https://github.com/555tery/quandle-orbit-series/issues/28) | For n≥3, every degree binom(n,2) representation of VB_n/VP_n′ extending the specified classical ψ_(1,t) with t²≠1 kills the antisymmetric zero-divergence lattice of rank binom(n−1,2). The equal-parameter repair achieves precisely that kernel. A faithful degree n(n−1) monomial model retains the classical model as a subrepresentation of its restriction. | Repository proof; degree and restriction essential | **S — Presumed novel** — Universal sharp cycle-lattice kernel obstruction at the prescribed classical restriction and degree, stronger than the failure of the printed matrices; independent parameters required for sharpness. [Audit pass 19](RESULTS_NOVELTY_AUDIT_2026-12-11.md#b-20--s-pass-19). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/28#issuecomment-7160500508) · [Supplement](https://github.com/555tery/quandle-orbit-series/issues/28#issuecomment-7160298069) |
 
 ## Combinatorics, Burnside groups, graphs and analysis
 
