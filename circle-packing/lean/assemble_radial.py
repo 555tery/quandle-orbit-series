@@ -47,7 +47,7 @@ theorem single_large : ∀ b ∈ [large], Covers CirclePacking21.Polar.Feasible 
   have h : b ∈ [large] ++ (CirclePacking21.GeneratedSmall0.rootBoxes ++
     CirclePacking21.GeneratedSmall1.rootBoxes ++ CirclePacking21.GeneratedSmall2.rootBoxes ++
     CirclePacking21.GeneratedSmall3.rootBoxes) := hb
-  exact combine _ _ single_large (combine _ _ (combine _ _ (combine _ _ small0 small1) small2) small3) b h
+  exact combine _ _ single_large (combine _ _ small0 (combine _ _ small1 (combine _ _ small2 small3))) b h
 ''']
     lines+=['theorem localization (x : Fin 7 → ℝ) (hx : CirclePacking21.Polar.Feasible x)\n',
       '    (hc : ∃ b ∈ roots, InBox b x) : InBox target x :=\n',
@@ -88,8 +88,8 @@ theorem covers_archive (b : Box 7) (hb : b ∈ CirclePacking21.OriginalCoverRoot
     apply small2
     rw [← List.take_append_drop 120 CirclePacking21.GeneratedSmall2.rootBoxes]
     exact List.mem_append_right _ hq
-  exact combine _ _ (combine _ _ (combine _ _ (combine _ _ (combine _ _ small0 small1)
-    htake) single_large) hdrop) small3 b hb
+  exact combine _ _ small0 (combine _ _ small1 (combine _ _ htake
+    (combine _ _ single_large (combine _ _ hdrop small3)))) b hb
 
 #print axioms archive_eq
 #print axioms target_eq
