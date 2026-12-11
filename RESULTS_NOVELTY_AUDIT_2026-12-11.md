@@ -243,3 +243,58 @@ Kao's inspected note states cubic relative-trace rigidity as a conjecture for h=
 ## Cumulative outcome after pass 2
 
 38 distinct numbered IDs compared. 9 transferred C→B, 28 remain C, one remains E. No new A assignments or independent novelty certifications. Continue the detailed comparison of exact prime-power metabelian orders (C-214), unrestricted free-object results and G-01/G-35, especially where full-text access remains a blocker. Other C entries are still unaudited by these targeted passes.
+
+
+## Pass 3 — quandle congruences, conjugacy counting, twisted classes and GVZ groups (2026-12-11)
+
+Eight additional C rows assessed. The decisions below concern novelty of the full statements, not independent proof certification.
+
+### Q-46 — B (pass 3)
+
+Comparison: [Bonatto–Stanovský, Commutator theory for racks and quandles (2021), §2](https://arxiv.org/abs/1902.08980); classical normal closure.
+
+For connected Q, the displacement group acts transitively (write a word taking the basepoint to a point as a displacement times a power of its translation); G/Dis is cyclic and transitivity makes all translations conjugate, so their differences belong to G′. Thus Dis=G′. The orbit relation of any normal subgroup of Inn(Q) is a congruence: conjugation equivariance gives preservation of the orbit relation in both arguments. Killing the action of the normal closure of prescribed translation discrepancies is precisely the universal quotient imposing these equalities; a quotient is singleton iff this subgroup acts transitively, equivalently contains Dis if it is the kernel of the induced action, or after taking the kernel saturation. **Caution:** for the raw normal subgroup N, transitivity need not imply containment of Dis (e.g. distinct transitive normal subgroups of a permutation group). The indexed claim specifically uses the unsaturated N. Therefore the proposed B transfer is NOT justified without checking this extra implication for the specified discrepancy construction. Keep Q-46 in C pending that proof. The two-generator normal-generation statement follows by making the two generators equal in the quotient of G by their translation difference. No novelty inference for the standard congruence framework.
+
+### G-18 — B (pass 3)
+
+Comparison: [Fel’shtyn–Nasybullov, J. Group Theory 19 (2016), Lemma 6.1 and Conjectures 5.1, 6.5](https://www.degruyterbrill.com/document/doi/10.1515/jgth-2016-0004/html).
+
+The published text explicitly gives the R-to-S conjecture implication and residual finiteness of the central quotient. For completeness, if g is not central choose h with [g,h] nontrivial, separate this commutator in a finite quotient F, and compose with F→F/Z(F); this kills Z(G) and detects g. Thus G/Z(G) is residually finite. The reverse conjectural implication is immediate: S(φ Inn(G))=R(φ̄)≤R(φ) by the quotient map, so S∞ implies R∞. The full equivalence is a direct consequence; move to B, not a resolution of either conjecture.
+
+### G-20 — B (pass 3)
+
+Comparison: classical commuting-pair identity |{(x,y):xy=yx}|=|G|k(G), e.g. [Gustafson's identity as discussed in The conjugacy ratio of abelian-by-cyclic groups (2025)](https://www.cambridge.org/core/journals/proceedings-of-the-edinburgh-mathematical-society/article/conjugacy-ratio-of-abelianbycyclic-groups/E1322068C5C88603AE58B3F2E568F4D2).
+
+In section coordinates (a,h), (b,j), commuting requires hj=jh and (1−j)a−(1−h)b=α(j,h)−α(h,j). The homomorphism A²→A on the left has image I=(1−h)A+(1−j)A and each nonempty fibre has size |A|²/|I|. Summing and dividing by |A||H| gives the entire formula. Move to B; not a new solution of the prescribed-prime problem.
+
+### G-34 — B (pass 3)
+
+Comparison: classical commuting-pair identity and [Schur–Zassenhaus, Aschbacher, Finite Group Theory, chapter 6](https://www.cambridge.org/core/books/abs/finite-group-theory/extensions-of-groups-and-modules/D0EDCAB015F4E9A363461AFF1D9A6689); rank count G-33.
+
+Fix commuting h,j in H and L=⟨h,j⟩. Any commuting lifts generate a finite abelian subgroup; its π(H)-part projects isomorphically to L and is a complement to K in KL. All complements are K-conjugate by Schur–Zassenhaus since L is abelian. There are |K|/|C_K(L)| such complements, each uniquely determined by the π(H)-parts of the lifts. Once normalized to L, the remaining π(K)-parts are exactly arbitrary commuting pairs in C_K(L). Thus there are |K|k(C_K(L)) commuting lifts; divide the sum by |G|. In the stated class-two model the centralizer is the fixed-coordinate model (coprime averaging gives exactness of fixed points), and counting its commuting pairs is the radical-rank formula. Move to B.
+
+### G-50 — B (pass 3)
+
+Comparison: classical permutation-module coinvariants, [Brown, Cohomology of Groups, Ch. III](https://scholar.harvard.edu/files/gerig/files/group_cohomology.pdf); also [Chai, group cohomology notes](https://www2.math.upenn.edu/~chai/notes_clc_courses/nber_thy/620_f93.pdf).
+
+T is a permutation action on N; the quotient of its permutation module by generator differences has one basis vector per orbit. The orbit of 1 is Dφ (in the stated inverse convention). Consequently dimension one iff Dφ=N. If W is a left ideal, the elements d−1 for d in Dφ lie in W, hence so do n−1 for all n in the subgroup generated by Dφ, which is N: the twisted cocycle identity shows the generated subgroup is normal. Thus W equals the augmentation ideal. Conversely the augmentation ideal is a left ideal and its quotient is one-dimensional. This is the complete elementary module implication, including finite generator differences, not an earlier verbatim assertion. Move to B.
+
+### G-51 — B (pass 3)
+
+Comparison: standard group homology exact sequence and permutation-module Shapiro lemma ([Chai, group cohomology notes](https://www2.math.upenn.edu/~chai/notes_clc_courses/nber_thy/620_f93.pdf); Brown, Cohomology of Groups, Ch. III).
+
+For 0→I→ℤ[N]→ℤ→0, homology exactness gives H₁(G,ℤ[N])→G_ab→H₀(G,I)→H₀(G,ℤ[N])→ℤ→0. The last map is the augmentation on a free abelian group on orbits. Its kernel is zero iff the action is transitive, equivalently Dφ=N. In that case ℤ[N] is the permutation module induced from the stabilizer Fix φ, so by Shapiro the first map has image exactly the image of Fix φ in G_ab. This proves both equivalent criteria and the perfect-group case. Move to B.
+
+### G-09 — S (pass 3)
+
+Comparison: [Burkett–Lewis, GVZ-groups, Flat groups, and CM-Groups, C. R. Math. 359 (2021), 355–361](https://doi.org/10.5802/crmath.185), especially the discussion of derived length and metabelian examples; [Classification of GVZ and nested GVZ p-groups up to order p⁶ (2026)](https://doi.org/10.1515/jgth-2026-0151).
+
+The 2021 article identifies finite flat groups with GVZ-groups, gives a nilpotency-class bound, and discusses the possibility of bounded derived length or metabelianity; the inspected construction examples there are metabelian. The 2026 classification is restricted to order at most p⁶. Targeted searches under both GVZ and flat terminology did not locate the full three-generator order-p⁹ exponent-p class-four derived-length-three family for all p≥5. Promote the specific family and its nonmetabelian conclusion provisionally to S. This does not certify the Lie algebra flatness or exhaust all earlier examples; the original repository proof still needs independent verification.
+
+### G-21 — C (pass 3)
+
+Comparison: [Gonçalves–Nasybullov (2017), original Problem 2 and affine counterexample mechanism](https://arxiv.org/abs/1705.06842), and G-05 comparison in pass 2. Targeted searches for locally finite exponent-four metabelian counterexamples did not identify an exact match, but the original affine example and the claimed square-zero module construction have not been compared closely enough to decide whether the entire result is a direct adaptation. Retain C; no positive novelty finding.
+
+## Outcome after pass 3
+
+Eight additional distinct IDs: five C→B (G-18, G-20, G-34, G-50, G-51), one C→S (G-09), two remain C (Q-46, G-21). Total 46 distinct detailed comparisons. Q-46 additionally requires a proof check of the raw normal-subgroup criterion; no claim of a counterexample to the specific statement is made. No proof evidence labels upgraded.
