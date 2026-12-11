@@ -15,6 +15,8 @@ def main():
     p.add_argument('shards',type=Path)
     p.add_argument('out',type=Path)
     p.add_argument('--full',action='store_true')
+    p.add_argument('--start',type=int,default=0,help='first segment of this contiguous certified interval')
+    p.add_argument('--word-tag',default='',help='unique namespace prefix for this surviving class')
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False)
     meta=[]
     for d in sorted(a.shards.iterdir()):
@@ -36,18 +38,25 @@ def main():
         meta.append(m)
     assert meta
     meta.sort(key=lambda m:m['first_segment'])
-    pos=0;total=meta[0]['segments_total']
+    pos=a.start;total=meta[0]['segments_total']
+    if a.word_tag:
+        import re
+        assert re.fullmatch(r'[A-Z][A-Za-z0-9_]*',a.word_tag)
+        assert all(m.get('word_tag')==a.word_tag for m in meta)
+        assert all(m.get('gap_word')==meta[0].get('gap_word') for m in meta)
     for m in meta:
         assert m['first_segment']==pos and m['segments_total']==total
         pos+=m['segments_generated']
     assert pos<=total
-    if a.full:assert pos==total
+    if a.full:assert a.start==0 and pos==total
+    namespace='CirclePacking21.'+a.word_tag+'JoinedActualCover'
+    module=a.word_tag+'JoinActualCover'
     names=[m['top'] for m in meta]
     lines=['import Actual'+n for n in names]
     lines+=['open CirclePacking21.Global CirclePacking21.NecessaryGeometry',
             'open CirclePacking21.Integration.ActualReplay CirclePacking21.OriginalCoverRoots',
             'set_option maxHeartbeats 0','set_option maxRecDepth 100000',
-            'namespace CirclePacking21.JoinedActualCover',
+            'namespace '+namespace,
             'def gapWord := CirclePacking21.'+names[0]+'.gapWord',
             'def firstStack := CirclePacking21.'+names[0]+'.streamStack0',
             'def lastStack := CirclePacking21.'+names[-1]+'.streamStack1',
@@ -84,10 +93,10 @@ def main():
                 '    simp at hd',
                 '  · exact hf',
                 '#print axioms cover']
-    lines+=['end CirclePacking21.JoinedActualCover']
-    (a.out/'JoinActualCover.lean').write_text('\n'.join(lines)+'\n')
-    (a.out/'build-order.txt').write_text('JoinActualCover\n')
-    (a.out/'actual-assembly.json').write_text(json.dumps({'segments':pos,'total':total,'full':a.full,'shards':len(meta)},indent=2))
-    print('Actual-radius join:',pos,'of',total,'segments; complete:',a.full)
+    lines+=['end '+namespace]
+    (a.out/(module+'.lean')).write_text('\n'.join(lines)+'\n')
+    (a.out/'build-order.txt').write_text(module+'\n')
+    (a.out/'actual-assembly.json').write_text(json.dumps({'first_segment':a.start,'segments':pos-a.start,'end_segment':pos,'total':total,'full':a.full,'shards':len(meta),'namespace':namespace,'module':module,'gap_word':meta[0].get('gap_word')},indent=2))
+    print('Actual-radius join:',a.start,'to',pos,'of',total,'segments; complete:',a.full)
 
 if __name__=='__main__':main()
