@@ -1,0 +1,141 @@
+name: Rejoin certified N14 and N21 proof artifacts
+on:
+  push:
+    branches: [circle-packing-lean-n21]
+    paths:
+      - '.github/workflows/circle-packing-proof-rejoin.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  small14:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6326c098fba3382235ab569cbb45400a53d89fb8
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48633513540
+          pattern: small14-checked-*
+          path: ${{ runner.temp }}/shards
+      - run: python assemble_small14.py "$RUNNER_TEMP/shards" "$RUNNER_TEMP/joined"
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21SmallReplay
+      - name: Check unconditional fourteen-disk lower bound
+        run: |
+          envkey=$(python cover_environment_key.py)
+          python -c 'import json,sys,pathlib; ps=list(pathlib.Path(sys.argv[2]).glob("*/verification.json")); assert len(ps)==29; assert all(json.loads(p.read_text())["environment_key"]==sys.argv[1] for p in ps)' "$envkey" "$RUNNER_TEMP/shards"
+          lake env python check_cover_modules.py "$RUNNER_TEMP/joined" --jobs 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: small14-final-proof
+          path: ${{ runner.temp }}/joined
+          retention-days: 90
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48635968642
+          pattern: actual-shard-*
+          path: ${{ runner.temp }}/shards
+      - run: python assemble_actual_cover.py "$RUNNER_TEMP/shards" "$RUNNER_TEMP/joined"
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21Integration
+      - run: lake env python check_cover_modules.py "$RUNNER_TEMP/joined" --jobs 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actual-prefix-joined
+          path: |
+            ${{ runner.temp }}/joined/JoinActualCover.*
+            ${{ runner.temp }}/joined/actual-assembly.json
+            ${{ runner.temp }}/joined/verification.json
+          retention-days: 90
+  radial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48634875308
+          pattern: n21-small-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/assembled
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48634875308
+          name: n21-original-trace
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48421023772
+          pattern: n21-608-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/assembled
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48624090731
+          name: checked-shard-0
+          path: ${{ runner.temp }}/roots
+      - run: cp "$RUNNER_TEMP/roots/CoverRoots.lean" "$RUNNER_TEMP/assembled/"
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21NecessaryGeometry CirclePacking21TablePilot
+      - name: Check archive and fine localization composition
+        run: |
+          python assemble_radial.py "$RUNNER_TEMP/trace.json" "$RUNNER_TEMP/assembled"
+          lake env bash -euo pipefail -c 'cd "$1"; export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"; lean -o CoverRoots.olean CoverRoots.lean; lean -o AssembleRadial.olean AssembleRadial.lean | tee radial.log; ! grep -E "sorryAx|ofReduceBool|native_decide" radial.log' _ "$RUNNER_TEMP/assembled"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n21-full-radial
+          path: |
+            ${{ runner.temp }}/assembled/AssembleRadial.lean
+            ${{ runner.temp }}/assembled/AssembleRadial.olean*
+            ${{ runner.temp }}/assembled/CoverRoots.lean
+            ${{ runner.temp }}/assembled/CoverRoots.olean*
+            ${{ runner.temp }}/assembled/radial.log
+          retention-days: 90
