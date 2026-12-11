@@ -2,13 +2,16 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-11, methodology review 20 (audit pass 18). **12 entries** (2 numbered, 10 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-11, methodology review 104 (audit pass 102). **13 entries** (3 numbered, 10 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
 - [Braid groups and representations](#braid-groups-and-representations) — 1
 - [Known earlier — numbered results (A/B)](#known-earlier--numbered-results-ab) — 1
 - [Results from earlier literature](#results-from-earlier-literature) — 10
+
+- [Twenty-ninth statement extraction — 2026-12-12](#twenty-ninth-statement-extraction--2026-12-12) — 1
+
 
 ## Braid groups and representations
 
@@ -40,3 +43,11 @@ These are solutions, deductions or special cases already attributed to earlier w
 | [#52](https://github.com/555tery/quandle-orbit-series/issues/52) | A finite skew brace with solvable additive group and nonsolvable multiplicative group exists (Di Matteo–Ferrara–Trombetti preprint). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/52#issuecomment-7132490936) | **A — Earlier result** |
 | [#59](https://github.com/555tery/quandle-orbit-series/issues/59) | Faithfulness of Burau on B₄ is claimed in the Bharathram–Birman–Brendle 2026 preprint; the full proof was not independently audited in the repository. | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/59#issuecomment-7132499484) | **A — Earlier result** |
 | [#70](https://github.com/555tery/quandle-orbit-series/issues/70) | Kourovka 8.8(a) has a published mathematical solution by Guba (Theorem 2 and Lemma 23); a fixed witness is checked in the linked note. The new Lean development is incomplete and not a new proof of the published diagram lemma. | [Published-witness audit](https://github.com/555tery/quandle-orbit-series/issues/70#issuecomment-7211302591) | **A — Earlier result** |
+
+## Twenty-ninth statement extraction — 2026-12-12
+
+Selected additional analytical statements from #107. C-281 records the coarse certificate method and open target; the present entries isolate precise bounds, structural gluing and geometric obstructions. Classical class field theory, Jacobian decompositions, LYW and Mestre inputs credited. Numerical class-rank certificates and residue-sieve experiments are not promoted to new rank records. Jacobian torsion and numerical quadratic class-group rank are explicitly distinguished.
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-379 | [#107](https://github.com/555tery/quandle-orbit-series/issues/107) | Let D&lt;−4 be fundamental, K=ℚ(√D), f squarefree and coprime to 3D. Set s equal to the number of primes p dividing f with 3 dividing p−(D/p). The ring-class sequence yields λ:Cl(K)[3]→𝔽₃^s, sending an ideal cube a³=(α) to local residue classes of α. Then r₃(Pic(O_f))=r₃(Cl(K))+s−rank λ. Each coordinate can be computed by the cubic character of α/conj(α) in the norm-one torus of order p−(D/p). | Exact multi-prime conductor defect rank formula; independent audit pending | **A — Earlier result / stronger prior theorem** — Classical ring-class exact sequence and snake lemma; no GRH. Mayer's earlier general rank formula. [Audit pass 102](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-379--a-pass-102). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7348940238) |

@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 47 (audit pass 45). **46 entries** (46 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 104 (audit pass 102). **47 entries** (47 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -12,6 +12,9 @@ Snapshot: 2026-12-12, methodology review 47 (audit pass 45). **46 entries** (46 
 - [External applications and acknowledgements](#external-applications-and-acknowledgements) — 1
 - [Incremental mathematical results — 2026-12-11](#incremental-mathematical-results--2026-12-11) — 4
 - [Second statement extraction — 2026-12-11](#second-statement-extraction--2026-12-11) — 1
+
+- [Thirtieth statement extraction — 2026-12-12](#thirtieth-statement-extraction--2026-12-12) — 1
+
 
 ## Quandles, racks and free biquandles
 
@@ -88,3 +91,11 @@ Snapshot: 2026-12-12, methodology review 47 (audit pass 45). **46 entries** (46 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261211-51 | [#78](https://github.com/555tery/quandle-orbit-series/issues/78) | The locally nonmaximum block B={0,1,4,6,10,15,17,18,23,25} has absolute defect set [0,50]∩ℤ minus {37,47}. Thus B∪(B+37) attains r₃(63)=20 although \|B\|=10<r₃(26)=11. | Exact reported finite witness; local cardinality optimization is insufficient | **E — Computational / auxiliary / open-proof record** — Specific finite composition witness; no new unrestricted asymptotic result. | [Source](https://github.com/555tery/quandle-orbit-series/issues/78#issuecomment-7555710924) |
+
+## Thirtieth statement extraction — 2026-12-12
+
+Selected additional statements from #112 and #107. C-283 records the restricted DNA computation; exact geometric and counting statements are isolated here. The finite-field exclusions are explicitly computer-assisted and pending independent replay, not analytical universal impossibility results. Classical Plotkin, Weil pairing and point-counting inputs credited. No solution of either target.
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-395 | [#107](https://github.com/555tery/quandle-orbit-series/issues/107) | The recorded exhaustive finite-field test finds no squarefree degree-11 polynomial G over 𝔽₅ with nonzero constant and leading coefficients for which both Jacobians of y²=G(z) and y²=zG(z) have 3-rank≥5. After normalized enumeration and Frobenius/divisibility filtering, two smooth twisted candidates remain; each has Jacobian order 3888 on the plus quotient and a reported divisor D with [48]D≠0, excluding elementary abelian 3-Sylow of order 3^5. | Computer-assisted local obstruction at 5; replay pending; independent audit pending | **E — Computational, auxiliary or open-proof record** — Only the specified smooth reduction model is excluded; not all rational models or the rank-ten class-group target. Reported finite-field computation; replay pending. [Audit pass 102](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-395--e-pass-102). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7346369185) |

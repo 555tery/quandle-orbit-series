@@ -3425,3 +3425,71 @@ Source: [original research log](https://github.com/555tery/quandle-orbit-series/
 ## Outcome after pass 101
 
 7 C→B, 5 C→D. 563 distinct detailed comparisons plus earlier revisits and screenings. C 406→394, B 376→383, D 129→134 numbered. No A/S/E transfers. Original evidence and statements preserved; mask scope clarified for -362. No full independent proof review, Lean replay or order-25 verdict.
+
+## Pass 102 — quadratic class groups, reciprocal Jacobians and cubic gluing (2026-12-12)
+
+Original #107 research logs inspected. Targeted external comparisons: Mayer (2014 and 2021; 2021 HTML proof of Theorem 4 inspected), Kani–Rosen decomposition and Hasse correspondence, standard Weil pairing and point-count theory. -371 retained C for closer prior-art comparison of its ordered-root-pair bound. -377 retained C: the discriminant-root sign test needs an odd auxiliary prime, since ± coincide in characteristic two. -394 retained C: quadratic-character counts as written require odd characteristic; its Frobenius polynomial condition itself holds at good p≠3. No finite-field exhaustive replay. The known substantive rank formula -379 is A; the other partial-certificate variants are direct deductions.
+
+### U-20261212-370 — B (pass 102)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7346260905). The ideal map sends an ideal-cube element α to the class of its unique cube-root fractional ideal, surjects onto Cl(K)[3], and has kernel O_K^*/O_K^{*3}=0. Compare Mayer, Quadratic p-ring spaces for counting dihedral fields (2014), https://arxiv.org/abs/1403.3906, and his 2021 ring-class paper. For left kernel of R, multiply relation elements with exponent lifts; their ideals are cubes and residue-character matrix is the restriction C. Its rank is rank[R|C]−rank R (rank on the kernel of R). Generating ideals give a surjection from the relation quotient, hence upper bound. Outside H, inversion acts without fixed points on V/H since characteristic 3, giving free orbits of size 2·3^h. Complete direct class-group and linear algebra deductions; no rank-10 example.
+
+### U-20261212-372 — B (pass 102)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7346263393). Standard complementary involution decomposition (Kani–Rosen; compare Decomposing Jacobians Via Galois covers, 2021, https://www.tandfonline.com/doi/full/10.1080/10586458.2021.1926008). Quotient maps are (t,y)↦(t²,y) and (t,y)↦(t²,ty); norm-pullback is [2], and pullback-norm on C is 1+σ and 1−σ because hyperelliptic involution acts as −1. Their sum is [2], and cross terms vanish. On odd torsion these projectors split the two complementary eigenspaces over Q. Ranks add. No specialization conclusion.
+
+### U-20261212-373 — B (pass 102)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7346688250). Direct reciprocal specialization of -372 and discriminant product rule. Substitute z↦1/z and rescale y by z^{−g−1}; the reciprocal equation gives precisely the other quotient. If h_i are roots of H, G=(z+1)∏(z²−h_i z+1); each quadratic contributes h_i²−4, its resultant with z+1 is h_i+2, and the resultant between two quadratics is (h_i−h_j)². Squaring all cross resultants gives H(2)H(−2)^3 disc(H)^2. No rank-g example or arithmetic specialization theorem.
+
+### U-20261212-374 — B (pass 102)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7347664448). Classical depressed-cubic discriminant identity after x↦x−A/3; recover C from Q²=4P³−27D by testing both signs and the congruence modulo 27. Fundamental polynomial discriminant implies maximal order; Hasse correspondence gives the unramified cyclic cubic extension over the quadratic resolvent (compare Ring class fields and a result of Hasse, 2024/25, https://www.sciencedirect.com/science/article/pii/S0022314X24001677). At split unramified auxiliary primes complete splitting gives character zero, irreducibility gives nonzero. A triangular evaluation matrix with nonzero diagonal has full rank independently of sign. Bounded search remains bounded.
+
+### U-20261212-375 — B (pass 102)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7348240362). Difference of squares in -374 gives (Q₂−Q₁)(Q₂+Q₁)=4N. Since Q₁,Q₂ have the same parity, halves u,v are positive integers and recover exactly Q₁=v−u,Q₂=v+u; converse follows by substitution. For p∤3P₀, dividing the quadratic factor by P₀² gives x²+x+1=0, equivalent to a nontrivial cube root of unity, hence p≡1 mod3. Direct arithmetic deduction; no unrestricted performance claim.
+
+### U-20261212-376 — D (pass 102)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7348484586). Internal generalization of -375 to index m using disc(f)=m² disc(L). Cross-multiplication yields (m₀Q−mQ₀)(m₀Q+mQ₀)=4N; integer doubled factors always work, while halves may be half-integral. Inversion gives exactly the stated recovery formulas. N=0, signed factors and maximal-order tests must be retained. No complexity claim.
+
+### U-20261212-378 — B (pass 102)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7348484586). The everywhere-unramified characters are exactly the simultaneous kernel of inertia restrictions; rank-nullity gives the claimed dimension. Kummer boundary maps are group homomorphisms, so ramification can cancel under linear combinations in their image. At inert 2 the residue field is F4, whose multiplicative group has order 3; the principal unit group is pro-2 and has no cubic character. Standard local/global class field theory; no increase of ambient rank.
+
+### U-20261212-379 — A (pass 102)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7348940238). Explicit earlier general rank formula: Mayer, Construction and classification of p-ring class fields modulo p-admissible conductors (2021), https://pisrt.org/psr-press/journals/oms/01-vol-5-2021-issue-1/construction-and-classification-of-p-ring-class-fields-modulo-p-admissible-conductors/ , proof of Theorem 4, states ρ_{p,f}=ρ+t+w−δ_p(f); see also his Quadratic p-ring spaces (2014), https://arxiv.org/abs/1403.3906. Here p=3, w=0 and t=s after ignoring conductor primes with trivial 3-quotient. The virtual-unit ring-space defect is rank λ: the ring class exact sequence and multiplication-by-3 snake sequence give the displayed formula. At each unramified conductor prime, α↦α/barα identifies the residue-unit quotient by scalars with the split or inert norm-one torus, by finite-field Hilbert 90 (or direct split calculation), so taking its cubic character computes the same defect. The substantive rank theorem is explicitly earlier, and the coordinate description is a routine equivalent realization; no assertion of verbatim wording.
+
+### U-20261212-380 — B (pass 102)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7348940238). Dualize the multiplication-by-3 exact sequence of -379; the image of global character restrictions is the annihilator of im λ, exactly ker M for full basis and contained therein for partial basis. Thus a≤r+s−rank λ≤r+s−rank M. For nonempty support J, inclusion–exclusion counts full-support vectors in ker M_J; each extends in 3^r ways, and nonzero characters up to ± identify the same cubic extension, yielding the factor 3^r/2. Compare Mayer (2014, 2021), cited in -379, for the established ring-class multiplicity framework. No lifting of arbitrary partial-kernel vectors.
+
+### U-20261212-381 — B (pass 102)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7349326058). Direct Riemann–Hurwitz and rational 3-torsion bound: pullback along degree e has at most 6e odd branch points, giving genus ≤3e−1. Over Q the rational 3-torsion is isotropic for the Weil pairing since μ3(Q)=1, so rank ten requires e≥4. At e=4, a critical value among roots of the irreducible sextic forces all six roots to be critical values. Total ramification budget 2e−2=6 forces one simple ramification over each, leaving two odd points per root, hence 12 branches and genus five. Poles of a degree-six even model contribute even valuations. No bound on individual specialized class-group ranks.
+
+### U-20261212-382 — B (pass 102)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7351364994). At an unbranched quadratic base value the valuation of the pulled-back norm-cube class is multiplied by the ramification index of the rational substitution. Nonzero residues mod3 therefore require all indices over that value divisible by 3. At most e/3 points lie above it, consuming at least 2e/3 ramification units; Riemann–Hurwitz yields m≤2. Over a quadratic extension a conjugate pair can be sent to 0,∞ and the cubic power map conjugated back; the conjugation involution interchanges 0 and ∞ and commutes with cubing, giving descent. Pullback cannot increase span dimension. Direct standard ramification argument.
+
+### U-20261212-383 — B (pass 102)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7351573361). Divisor mod3 map on the two geometric infinities has image at most one-dimensional because the norm imposes opposite residues. In its kernel div α=3D, and the map to J(Q)[3] is injective: if D is principal over Q then α=c h³ and norm forces c² a cube, hence c a cube. Principal rational divisors descend by Hilbert 90. Rational J[3] is isotropic by the Weil pairing and has dimension ≤g. Rank-nullity yields ≤g+1 and degree≥20 at rank ten. Compare Levin–Yan–Wiljanen (2019), https://arxiv.org/abs/1910.12276, for the infinity-defect construction; no general specialization claim.
+
+### U-20261212-384 — B (pass 102)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7351573361). Newton identities identify the power sums of p and g³ through degree 3m−4. If m≥4 then 2m≤3m−4. Apply to polynomial g² (including the constant term since degrees agree). Its sum at roots of g³ is zero, so sum g(x_i)²=0. Rational (indeed real) roots make each summand nonnegative, giving 3m distinct zeros of g, impossible. Direct Newton/positivity obstruction; does not exclude other Mestre constructions.
+
+### U-20261212-385 — B (pass 102)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7351573361). Matching the five highest nonleading coefficients by Newton identities gives coefficient of X² zero, of X −S₂/6 and constant −S₃/9; the fourth and fifth power-sum equations are 6S₄=S₂² and 18S₅=5S₂S₃. Conversely these five identities imply all required coefficients agree. For common-conic triples the cubics share X³−RX, and expansion of ∏(g−w_j) with Σw_j=0 yields the displayed cubic difference. Elementary coefficient comparison and polynomial multiplication; smoothness and independence remain separate.
+
+### U-20261212-395 — E (pass 102)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7346369185). The main content is an exhaustive F5 enumeration report followed by two Cantor-arithmetic nonzero-[48] witnesses. The logical terminal test is valid: a group of order 3888=16·3^5 with 3-rank five has elementary abelian 3-Sylow, hence exponent dividing 48. But the enumeration and actual divisor multiplications were not independently replayed here. Retain the exact source and limited smooth-model scope; no global rational-model exclusion or rank-ten result.
+
+## Outcome after pass 102
+
+1 C→A, 12 C→B, 1 C→D, 1 C→E. 578 distinct detailed comparisons plus earlier revisits and screenings. A 2→3, B 383→395, C 402→387, D 134→135, E 46→47 numbered. No S transfers. Original evidence and source links retained; no independent computational or Lean replay, no rank-ten verdict.
