@@ -3337,3 +3337,35 @@ Source: [original research log](https://github.com/555tery/quandle-orbit-series/
 ## Outcome after pass 99
 
 2 C→S, 7 C→B, 8 C→D. 545 distinct detailed comparisons plus earlier revisits and screenings. C 387→370, B 364→371, D 120→128, S 44→46 numbered. Original evidence, statements, limitations and proof links retained. No A/E transfers. No independent full proof review, Lean replay, or resolution of Fair Traversal or Lovász.
+
+## Pass 100 — cyclic endpoint sums, orbital component bounds and Leech tree identities (2026-12-12)
+
+Original research logs #103 logs 7–8 and #108 logs 12 and 14 inspected. Targeted external search compared weighted Wiener/Hosoya recurrences and quotient lifting; direct implications below do not require new external theorems. No full-text priority claim or independent computational/Lean replay. Compound rows -345, -347, -350–355 and -357–359 remain C, not assessed to a definitive classification in this pass.
+
+### U-20261212-343 — B (pass 100)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/103#issuecomment-7319922155). In the prescribed quotient order, a spanning path in a cycle is obtained by deleting exactly one edge; its endpoint displacement is ±s_i. The cross matching adds t_i. Hence a lift closes exactly when the total displacement is zero. For any nonempty proper subset A of Z/h and any unit s_i with h odd, A+s_i and A−s_i cannot coincide (otherwise A is invariant under the generator 2s_i). Thus taking the next two-point sumset grows cardinality by at least one until full, giving size ≥ min(h,q+1). The q≥h−1 consequence follows. Compare the standard quotient-lifting setting of Alspach, Lifting Hamilton cycles of quotient graphs (https://www.sciencedirect.com/science/article/pii/0012365X8990157X); this is a direct cyclic-coordinate deduction, not an assertion that the exact formula appeared verbatim there.
+
+### U-20261212-344 — B (pass 100)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/103#issuecomment-7320074075). Deleting any one orbit leaves a disconnected spanning graph, otherwise minimum edge count is contradicted. If i∈J\K, an i-edge crosses components of the graph with all orbits except i, hence crosses components of K but lies in one J-component. Therefore P_J cannot refine P_K. The converse follows by inclusion. All components of an invariant spanning graph have equal size by vertex transitivity. Each strict coarsening has an integral ratio >1 dividing the odd order n; along a chain of k additions the ratios multiply to n. Consequently k≤Ω(n) and 3^k≤n. No existence of a counterexample is asserted.
+
+### U-20261212-346 — B (pass 100)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/103#issuecomment-7320074075). Edges of cyclic difference ±1 have exactly two common neighbors; edges of difference ±2 have exactly one. Every automorphism therefore preserves C9, and all its dihedral automorphisms preserve C9². Every transitive subgroup has order divisible by 9, so contains the unique rotation Sylow-3 subgroup. Blocks for its regular action are cosets of subgroups, and the sole proper nontrivial subgroup of Z/9 has order 3. Its cosets have no edges of differences ±1,±2. The graph itself has the Hamilton cycle C9. This is a direct explicit construction, not a counterexample to Hamiltonicity.
+
+### U-20261212-348 — B (pass 100)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/108#issuecomment-7351966272). For each LCA v, expand P_v=1+Σ_child z^{w_c}P_c. The ordered distinct-pair contribution whose LCA is v is P_v²−1−Σ_child z^{2w_c}P_c². Summing over all vertices gives the displayed identity exactly. For n=25, D(i)=Σ_{j=1}^{300}i^j=0; 1−i^{2w} equals 2 on odd w and zero otherwise. Compare The Hosoya-Wiener Polynomial of Weighted Trees (2007), https://hrcak.srce.hr/en/12827, whose abstract explicitly describes weighted rooted-tree vertex-contribution recurrences. The implication is fully given here; no verbatim priority claim about this telescoped form.
+
+### U-20261212-349 — B (pass 100)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/108#issuecomment-7351966272). For any real or complex vertex weights x_u on an edge-weighted tree, exchange finite sums over pairs and edges: Σ_{u<v}x_ux_v d(u,v)=Σ_e w_e(Σ_{u∈A_e}x_u)(Σ_{v∈B_e}x_v). Take x_u=ε_u; ε_uε_v=(−1)^{d(u,v)}. The alternating sum of j is N/2 for even N and −(N+1)/2 for odd N. For n=25, k²=n+2Σ_{j=1}^{300}(−1)^j=25; changing the root to the majority parity fixes k=5. The right side is 150. Compare weighted Wiener index definitions and edge-cut methods in The Hosoya-Wiener Polynomial of Weighted Trees (2007), https://hrcak.srce.hr/en/12827, and Combinatorial explanation of the weighted Wiener (Kirchhoff) index of trees and unicyclic graphs (2022), https://www.sciencedirect.com/science/article/pii/S0012365X22003156. No signed-weight theorem from those sources is needed; the finite sum argument is complete.
+
+### U-20261212-356 — D (pass 100)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/108#issuecomment-7400862259). For every genuine completion its actual LCA assignment appears in the enumerated domains, satisfies the triple and ancestor constraints, and has distinct distances. On each side the ancestor set is recovered from LCA(v,z)=z, with v itself excluded when selecting a parent; its nearest strict ancestor has smallest larger deficit. This reconstructs the true tree along the enumerated branch. For the reverse direction, reject invalid parent maps and nonpositive weights and independently verify the full distance spectrum, so only genuine completions are returned. This is an exact internal algorithmic reformulation of -347, not a claim that the propagation conditions alone characterize trees, that all profiles are eliminated, or that running time is improved. The source log reports small-order tests, not replayed here.
+
+## Outcome after pass 100
+
+5 C→B, 1 C→D. 551 distinct detailed comparisons plus earlier revisits and screenings. C 400→394, B 371→376, D 128→129 numbered. No A/S/E transfers. Original evidence, statements, qualifications and source links retained; no full independent proof review, Lean replay, or resolution of odd-order Hamiltonicity or the Leech tree conjecture.

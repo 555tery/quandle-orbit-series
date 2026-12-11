@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 101 (audit pass 99). **128 entries** (128 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 102 (audit pass 100). **129 entries** (129 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -46,7 +46,7 @@ Snapshot: 2026-12-12, methodology review 101 (audit pass 99). **128 entries** (1
 
 - [Twenty-sixth statement extraction — 2026-12-12](#twenty-sixth-statement-extraction--2026-12-12) — 6
 
-- [Twenty-seventh statement extraction — 2026-12-12](#twenty-seventh-statement-extraction--2026-12-12) — 2
+- [Twenty-seventh statement extraction — 2026-12-12](#twenty-seventh-statement-extraction--2026-12-12) — 3
 
 ## Quandles, racks and free biquandles
 
@@ -301,3 +301,5 @@ Snapshot: 2026-12-12, methodology review 101 (audit pass 99). **128 entries** (1
 |---|---|---|---|---|---|
 | U-20261212-341 | [#103](https://github.com/555tery/quandle-orbit-series/issues/103) | Let a finite graph X have a spanning 2-factor invariant under a transitive group, with cycles of common length h≥3. For adjacent cycle blocks B,C let A_BC be the factor edges in B participating in a square splice with an edge of C. If the quotient subgraph retaining pairs with \|A_BC\|,\|A_CB\|≥3 is connected, X is Hamiltonian by successive square splices along a subcubic spanning tree of the quotient. | Square-capacity contraction criterion; independent audit pending | **D — Internal consequence / consolidation** — Uses Mader and Singh–Lau; quotient Hamiltonicity is not required. Internal subcubic spanning-tree relaxation -283 and iterative square gluing. [Audit pass 99](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-341--d-pass-99). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/103#issuecomment-7319922155) |
 | U-20261212-342 | [#103](https://github.com/555tery/quandle-orbit-series/issues/103) | In an invariant factor of odd h-cycles under a transitive group, the compatible factor-edge set A_BC is a union of pair-stabilizer orbits of size divisible by h/gcd(h,b_BC), where b_BC is the local subdegree. Nonempty compatibility and h not dividing b_BC imply capacity at least three. In particular an edge-transitive quotient of degree b with h not dividing b and one compatible square suffices for Hamiltonicity; for invariant triangle factors connected quotients with all local subdegrees coprime to 3 suffice. | Arithmetic square capacity; independent audit pending | **D — Internal consequence / consolidation** — Uses the coprime index identity; no general square existence claimed. Application of coprime-port index lemma -329 to factor edges and capacity theorem -341. [Audit pass 99](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-342--d-pass-99). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/103#issuecomment-7319922155) |
+| U-20261212-356 | [#108](https://github.com/555tery/quandle-orbit-series/issues/108) | For a fixed diameter-centered profile X,Y, candidate LCAs z of a same-side pair u,v have s_z≥max(s_u,s_v) and unused distance 2s_z−s_u−s_v. Every true tree satisfies triple maximum-LCA-deficit attained twice, ancestor implications LCA(u,v)=z⇒LCA(u,z)=LCA(v,z)=z, and all-different distances. Enumerating consistent assignments and reconstructing each parent as the closest strictly higher-deficit ancestor, followed by independent full-spectrum verification, is a complete exact finite fixed-profile search. | Constructive fixed-profile LCA reconstruction; independent audit pending | **D — Internal consequence / consolidation** — Propagation alone need not decide feasibility; profile enumeration remains the bottleneck. Internal exact search reformulation of the diameter-centered profile -347. [Audit pass 100](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-356--d-pass-100). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/108#issuecomment-7400862259) |
+
