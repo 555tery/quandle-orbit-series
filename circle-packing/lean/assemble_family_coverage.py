@@ -65,12 +65,12 @@ def main():
         assert len(order)==len(set(order))
         assert set(order)=={r['module'] for r in v['modules']}
         assert not s['failures'] and len(s['certificates'])==s['selected']
-        m=s['walls'];top=f"ExclusionBatchM{m}I{s['start']:05d}"
+        m=s['walls'];top=s.get('module',f"ExclusionBatchM{m}I{s['start']:05d}")
         assert top in order
         for name in order:
             copy_module(d,name)
         for row in s['certificates']:
-            name=f"ExcludeM{m}I{row['index']:05d}"
+            name=row.get('name',f"ExcludeM{m}I{row['index']:05d}")
             support=json.loads((d/(name+'.support.json')).read_text())
             assert support['word']==row['word']
             groups[m].append((top,name,row['large'],row['events'],support['requirements']))
@@ -167,7 +167,8 @@ def main():
         (a.out/(module+'.lean')).write_text('\n'.join(lines)+'\n')
         (a.out/(module+'.words.json')).write_text(json.dumps(sorted(total)))
         order.append(module)
-        report[m]={'input_witnesses':len(rs),'selected_witnesses':len(assigned),'individual_words':len(individual[m]),'distinct_words':len(total)}
+        (a.out/(module+'.residual.json')).write_text(json.dumps(sorted(set(candidates)-total)))
+        report[m]={'residual_words':len(set(candidates)-total),'input_witnesses':len(rs),'selected_witnesses':len(assigned),'individual_words':len(individual[m]),'distinct_words':len(total)}
         print('Proposed family union',m,report[m],flush=True)
     assert order
     (a.out/'build-order.txt').write_text('\n'.join(order)+'\n')
