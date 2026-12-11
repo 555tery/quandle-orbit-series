@@ -52,6 +52,9 @@ jobs:
           flags=()
           if [ "${{ matrix.relax }}" = "true" ]; then flags+=(--relax-counts); fi
           if [ -n "${{ matrix.family_budget }}" ]; then flags+=(--family-budget "${{ matrix.family_budget }}"); fi
+          if [ -n "${{ matrix.stride }}" ]; then flags+=(--stride "${{ matrix.stride }}"); fi
+          if [ -n "${{ matrix.budget }}" ]; then flags+=(--budget "${{ matrix.budget }}"); fi
+          if [ "${{ matrix.orbit_score }}" = "true" ]; then flags+=(--orbit-score); fi
           python generate_exclusion_batch.py "$RUNNER_TEMP/n21_phase" "$RUNNER_TEMP/modules" --walls ${{ matrix.walls }} --start ${{ matrix.start }} --limit ${{ matrix.limit }} "${flags[@]}"
       - name: Install elan
         run: |
