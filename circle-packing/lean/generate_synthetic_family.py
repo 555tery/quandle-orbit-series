@@ -18,6 +18,7 @@ def main():
     p.add_argument('support',type=Path)
     p.add_argument('out',type=Path)
     p.add_argument('--attempts',type=int,default=3)
+    p.add_argument('--proposals',type=int,default=24,help='number of nearest distinct deficit patterns to score')
     p.add_argument('--budget',type=int,default=3000)
     a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=False)
@@ -40,23 +41,48 @@ def main():
                     found[w]=v;break
         return found
     base=find_matches(req)
-    proposals=[]
-    # Relax a single support coordinate and maximize coverage. The
-    # common matrix uses all directed arc constraints, not only the
-    # originally recorded path support.
-    for i,j,k in req:
-        modified=[(u,v,(k-1 if (u,v)==(i,j) else h)) for u,v,h in req]
+    # A single-coordinate relaxation need not add a word: several arc
+    # lower bounds can be redundant together. For each outside orbit,
+    # use the closest orientation to construct its exact deficit vector.
+    # This proposes a joint relaxation that includes both the seed
+    # family and at least one previously unmatched canonical word.
+    patterns=set()
+    for w,vs in candidates:
+        if w in base:continue
+        deficits=[tuple(max(0,k-(ps[i+(j-i)%n]-ps[i])) for i,j,k in req)
+                  for _,ps in vs]
+        assert all(any(v) for v in deficits)
+        best=min(deficits,key=lambda v:(sum(v),sum(x>0 for x in v),v))
+        patterns.add(best)
+    # Pareto pruning: a stronger pattern that already adds a word is
+    # the better first attempt. Only the exact replay decides success.
+    ordered=sorted(patterns,key=lambda v:(sum(v),sum(x>0 for x in v),v))
+    frontier=[]
+    for v in ordered:
+        if any(all(x<=y for x,y in zip(u,v)) for u in frontier):continue
+        frontier.append(v)
+        if len(frontier)>=a.proposals:break
+    proposals=[];seen=set()
+    for deficit in frontier:
+        modified=[(i,j,k-d) for (i,j,k),d in zip(req,deficit)]
         matched=find_matches(modified)
-        if len(matched)<=len(base):continue
+        assert set(base)<=set(matched) and len(matched)>len(base)
         variants=list(matched.values())+[c]
         prefixes=[list(accumulate(v+v,initial=0)) for v in variants]
         matrix=[[min(ps[u+(v-u)%n]-ps[u] for ps in prefixes)
                  for v in range(n)] for u in range(n)]
-        proposals.append((len(matched),i,j,matrix))
-    proposals.sort(key=lambda t:(-t[0],t[1],t[2]))
-    print('seed family',len(base),'larger proposals',[(z,i,j) for z,i,j,_ in proposals],flush=True)
+        key=tuple(tuple(row) for row in matrix)
+        if key in seen:continue
+        seen.add(key)
+        proposals.append((len(matched),sum(deficit),deficit,matrix))
+    # Prioritize the gain per unit of relaxation while keeping a bounded
+    # number of searches. Each candidate family has a complete exact
+    # count matrix and is independently checked by the Lean generator.
+    proposals.sort(key=lambda t:(-(t[0]-len(base))/max(1,t[1]),-t[0],t[1],t[2]))
+    print('seed family',len(base),'larger proposals',
+          [(size,cost,sum(x>0 for x in d)) for size,cost,d,_ in proposals],flush=True)
     exporter=Path(__file__).with_name('export_pruning_pilot.py')
-    for idx,(size,i,j,matrix) in enumerate(proposals[:a.attempts]):
+    for idx,(size,cost,deficit,matrix) in enumerate(proposals[:a.attempts]):
         name=f'ExcludeSyntheticM{m}Seed{seed["row"]}Try{idx}'
         matrix_path=a.out/(name+'.matrix.json')
         trace=a.out/(name+'.json')
