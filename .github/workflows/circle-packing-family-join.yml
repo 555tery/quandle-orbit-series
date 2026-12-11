@@ -1,0 +1,56 @@
+name: Join checked N21 family exclusions
+on:
+  push:
+    branches: [circle-packing-lean-n21]
+    paths:
+      - '.github/workflows/circle-packing-family-join.yml'
+      - 'circle-packing/lean/assemble_family_coverage.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: circle-packing/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48634309825
+          name: all-prefix-proof
+          path: ${{ runner.temp }}/artifacts/prefix
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48716701184
+          pattern: exclusion-m*
+          path: ${{ runner.temp }}/artifacts/families1
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48717116409
+          pattern: exclusion-m*
+          path: ${{ runner.temp }}/artifacts/families2
+      - run: python assemble_family_coverage.py "$RUNNER_TEMP/artifacts" "$RUNNER_TEMP/joined"
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build CirclePacking21SmallPrefix CirclePacking21NecessaryGeometry CirclePacking21PrefixBridge
+      - name: Verify the distinct family union
+        run: lake env python check_cover_modules.py "$RUNNER_TEMP/joined" --jobs 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-family-union
+          path: ${{ runner.temp }}/joined
+          retention-days: 90
