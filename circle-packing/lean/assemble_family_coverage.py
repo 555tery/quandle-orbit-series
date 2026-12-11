@@ -105,8 +105,8 @@ def main():
         while remaining:
             name=max(sorted(pool),key=lambda name:
                 (len(remaining & matched[name].keys())/max(1,pool[name][2]),
-                 len(remaining & matched[name])))
-            gain=sorted(remaining & matched[name]);assert gain
+                 len(remaining & matched[name].keys())))
+            gain=sorted(remaining & matched[name].keys());assert gain
             top,large,_=pool.pop(name)
             assigned.append((top,name,large,gain))
             remaining.difference_update(gain)
