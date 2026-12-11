@@ -1,23 +1,62 @@
 [
   {
-    "walls": 9,
-    "start": 104,
-    "limit": 64,
+    "walls": 8,
+    "start": 256,
+    "limit": 48,
+    "stride": 79,
+    "budget": 10000,
     "relax": true,
-    "family_budget": 4
+    "family_budget": 6,
+    "orbit_score": true
+  },
+  {
+    "walls": 9,
+    "start": 256,
+    "limit": 48,
+    "stride": 79,
+    "budget": 10000,
+    "relax": true,
+    "family_budget": 6,
+    "orbit_score": true
   },
   {
     "walls": 10,
-    "start": 80,
-    "limit": 64,
+    "start": 256,
+    "limit": 48,
+    "stride": 79,
+    "budget": 10000,
     "relax": true,
-    "family_budget": 4
+    "family_budget": 6,
+    "orbit_score": true
   },
   {
     "walls": 11,
-    "start": 80,
-    "limit": 64,
+    "start": 256,
+    "limit": 48,
+    "stride": 79,
+    "budget": 10000,
     "relax": true,
-    "family_budget": 4
+    "family_budget": 6,
+    "orbit_score": true
+  },
+  {
+    "walls": 12,
+    "start": 256,
+    "limit": 48,
+    "stride": 79,
+    "budget": 10000,
+    "relax": true,
+    "family_budget": 6,
+    "orbit_score": true
+  },
+  {
+    "walls": 13,
+    "start": 256,
+    "limit": 48,
+    "stride": 79,
+    "budget": 10000,
+    "relax": true,
+    "family_budget": 6,
+    "orbit_score": true
   }
 ]
