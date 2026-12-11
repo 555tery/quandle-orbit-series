@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 96 (audit pass 94). **104 entries** (104 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 97 (audit pass 95). **109 entries** (109 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -34,7 +34,11 @@ Snapshot: 2026-12-12, methodology review 96 (audit pass 94). **104 entries** (10
 
 - [Nineteenth statement extraction — 2026-12-12](#nineteenth-statement-extraction--2026-12-12) — 2
 
-- [Twenty-second statement extraction — 2026-12-12](#twenty-second-statement-extraction--2026-12-12) — 1
+- [Twenty-second statement extraction — 2026-12-12](#twenty-second-statement-extraction--2026-12-12) — 4
+
+- [Twenty-first statement extraction — 2026-12-12](#twenty-first-statement-extraction--2026-12-12) — 1
+
+- [Twenty-third statement extraction — 2026-12-12](#twenty-third-statement-extraction--2026-12-12) — 1
 
 ## Quandles, racks and free biquandles
 
@@ -235,3 +239,18 @@ Snapshot: 2026-12-12, methodology review 96 (audit pass 94). **104 entries** (10
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-276 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | Let w be nonconstant centered orbit weights, ω=max_i w_i−min_i w_i, and C a maximum-weight simple 2-factor. If a Hamilton path P omits t edges of C then w(P)≥w(C)−tω−min_i w_i≥w(C)−tω. Thus t≤w(C)/ω suffices for nonnegative weight; in particular t≤(nη/(2ω))Σ_i d_i\|w_i−M_w\| suffices with the box radius and median of log 25. For super-edge-connected cubic graphs floor(n/15) is a uniform sufficient deletion budget. | Weighted factor-to-path repair margin; independent audit pending | **D — Internal consequence / consolidation** — Conditional on existence of a sufficiently close Hamilton path; no universal repair theorem. Internal repair inequality from -275 and elementary changed-edge counting. [Audit pass 94](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-276--d-pass-94). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315824220) |
+| U-20261212-265 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For odd m and gcd(m,k)=1, GP(m,k) has a Hamilton path containing all m spokes iff the union of near-perfect matchings A={(1,2),(3,4),…,(m−2,m−1)} and B_r=r+kA on ℤ/m is connected for some r≠0. Equivalently the product of the two matching involutions fixing their unmatched vertices is an m-cycle. Testing all r costs O(m²) time and O(m) space. | Exact arithmetic all-spoke test; independent audit pending | **D — Internal consequence / consolidation** — Valid beyond the roots-of-unity setting; the narrower exact arithmetic formula is proved in log 23. Two-rim specialization of -264. [Audit pass 95](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-265--d-pass-95). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7314426979) |
+| U-20261212-266 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For odd m≥5, 1≤k<m/2 and k²≡±1 mod m, let t be the odd element of {k,m−k}, j=(t−1)/2. For t>1, the offsets r=2tu for which the all-spoke matching union contains one of the specified isolated alternating rectangles are exactly a translate of {a+tb mod m:0≤a,b<j}. This set covers ℤ/m whenever t²≡1 mod m, or t²≡−1 mod m with t²+1≠2m. | Exact rectangle pruning and lattice covering obstruction; independent audit pending | **D — Internal consequence / consolidation** — Classical diagonal lattice and Gaussian ideal rounding; specific rectangle family only. Intermediate rectangle and lattice obstruction for -267. [Audit pass 95](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-266--d-pass-95). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315412035) |
+| U-20261212-272 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | A minimum-order vertex-transitive Fair Traversal counterexample has degree d≥3 and every cut with both sides of size at least two has size≥d+1. For an essential orbit of valency d_i with deletion-block order h≥2, hd_i≥d+1; the normalized single-orbit gluing reserve q(h−1)d_i/(d−d_i)−(q−1) is at least 1+q/(d−d_i). | Super-edge-connectivity and strengthened deletion reserve; independent audit pending | **D — Internal consequence / consolidation** — Uses Tindell's clique-partition theorem and log 20 clique-truncation fairness; proof dependencies retained. Internal clique-truncation fairness theorem and Tindell cut theorem. [Audit pass 95](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-272--d-pass-95). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315824220) |
+
+## Twenty-first statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-263 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For the preceding K_(m,m) port graph with q base vertices, if the internal and external edges are each one orbit of a transitive group, fairness follows from a connected spanning balanced Z with Σ_v k_v−1≤(2mq−1)/(m+1). If each base color graph is a disjoint union of K_(m+1), such a Z exists by selecting one common center per monochromatic clique via a perfect matching and retaining the stars, giving Σ_v k_v=2mq/(m+1). | Constructive fairness of clique-colored incidence-port graphs; independent audit pending | **D — Internal consequence / consolidation** — Mix low- and high-crossing Hamilton paths; sufficient condition, not a characterization of all fair port graphs. Application of -262, orbit averaging and Hall's theorem. [Audit pass 95](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-263--d-pass-95). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7569420345) |
+
+## Twenty-third statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-284 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | In a connected VT graph of degree d≥2 and order n, put p=2(n−1)/(nd). The orbit-constant box slice Σ_i d_i x_i=2−2/n and \|x_i−p\|≤η=2/(nd) belongs to the degree-2 spanning-tree LP. For d≥3 with all nontrivial cuts at least d+1, take η=2(n+d−1)/(nd(d+1)). Hence for any centered orbit weights some subcubic spanning tree has weight at least (nη/2)Σ_i d_i\|w_i−M_w\|, with weighted median M_w. | Quantitative subcubic-tree reserve; independent audit pending | **D — Internal consequence / consolidation** — Uses Singh–Lau and weighted-median box support; degree-three elimination remains open. Combination of -283 with weighted-median support -275. [Audit pass 95](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-284--d-pass-95). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7316918444) |

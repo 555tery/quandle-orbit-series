@@ -3017,3 +3017,55 @@ Source: [original research log](https://github.com/555tery/quandle-orbit-series/
 ## Outcome after pass 94
 
 Eight C→B, one C→D; 475 distinct detailed comparisons plus earlier revisits and screenings. C 339→330, B 322→330 numbered, D 103→104. Original statements, evidence, qualifications and proof links retained. No S/A/E transfers, independent proof review, Lean replay or full conjecture solution. The substantive all-spoke theorem -267 and balanced-port construction -262/-263 remain C pending their own priority review.
+
+## Pass 95 — all-spoke extremality, alternating Euler lifts and subcubic relaxation (2026-12-12)
+
+Original logs 22, 23, 25, 28, 38, 39, 40 and clique-truncation log 20 inspected; retrieved earlier literature and external G9 compared. Statement-level classification, not independent proof certification. The full 2013 paper was unavailable.
+
+### U-20261212-255 — B (pass 95)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7569132638). Each retained edge fixes all deletion coordinates; an i-edge changes precisely i. The mean-zero block-constant spaces embed in the joint space and form a direct sum: subtract a zero-sum identity along i-edges to isolate the i-summand, constant on its connected quotient and hence zero. Dimensions give the claimed bound; no product saturation.
+
+### U-20261212-259 — B (pass 95)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7569312233). D has equal indegree/outdegree rb, so weak components are strong. In weak reachability both RA and AR two-step walks are available. Simulate RR by inserting two traversals of an A-edge at the intermediate vertex (RA then AR); simulate AA symmetrically. Even-walk classes of each union component are one if nonbipartite and its two parts otherwise. Each block contains an R-edge and meets both parts. Not a one-visit lift.
+
+### U-20261212-262 — B (pass 95)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7569420345). Kotzig (1968), see Bang-Jensen–Gutin, Digraphs, Theorem 16.2.1 (https://www.math.ucdavis.edu/~saito/data/digraphs/bang-jensen-gutin_digraph-book.pdf#page=630). A spanning cycle projects to connected spanning Z; equal degree sums on the two parts of K_(m,m) force equal positive selected red/blue degrees. Conversely Kotzig gives a closed alternating Euler trail. Join all but one red-blue incidence pair by single edges and the remaining pair by a path through equal numbers of unused ports on both sides. This gives one spanning cycle and exactly sum k_v external edges. Z=Y is balanced. Direct implication, not earlier verbatim port formulation.
+
+### U-20261212-263 — D (pass 95)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7569420345). Delete one external edge from the low-crossing cycle and an internal edge from the all-external-selection cycle in -262. The target lies between the two resulting counts by hypothesis. Interpolate rationally and average over edge orbits. The (m+1)-regular bipartite incidence multigraph of clique partitions has a perfect matching selecting exactly one center per clique. Retained stars keep each clique connected and give balanced degrees m at centers, 1 elsewhere, hence sum k_v=2mq/(m+1). Internal sufficient construction.
+
+### U-20261212-264 — B (pass 95)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7314426979). Internal degree sum in each odd block is h+t_B−e_B, so t_B+e_B is odd and positive. Equality in C-45 forces one distinguished omitted incidence or endpoint per block. Omissions pair distinct blocks, leaving two endpoint blocks. The residual even path has a unique perfect matching, after forcing both incident cycle edges at each defect port (including empty residual matching for h=3). The assembled degree-constrained graph is a Hamilton path iff connected.
+
+### U-20261212-265 — D (pass 95)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7314426979). For q=2 equality means no omitted spokes and one endpoint per rim. Normalize outer endpoint to 0; forced matchings are A and B_r. Contract spokes, retaining parallel edges. At r=0 the common unmatched point is isolated. The product of matching involutions has one cycle per alternating path component and two per alternating cycle component, giving equivalence. Test each r in O(m) forced steps. Intermediate specialization used by -267.
+
+### U-20261212-266 — D (pass 95)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315412035). With r=2tu, v=t^(-1)=±t, each rectangle imposes intersection of two length-(m−1)/2 cyclic intervals separated by (m−t)/2, giving length j; successive shifts by ±t yield the square projection up to translation. For t²=1 diagonal lattice moduli gcd(m,t−1), gcd(m,t+1) have sum ≤2j with common parity constraint, yielding covering radius j/2. For t²=−1 the lattice is a Gaussian ideal of norm m and radius ≤sqrt(m/2); except t²+1=2m, the even cofactor is 2 mod 4 and not divisible by 3, hence ≥10 and j≥sqrt(2m). The square covers all residues. Preserve this exact lemma and classical lattice credit as part of the principal theorem.
+
+### U-20261212-267 — S (pass 95)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315412035). Targeted comparison 2026-12-12: Alspach 1983 (https://www.sciencedirect.com/science/article/pii/0095895683900424) treats ordinary Hamilton cycles. Hamilton paths in generalized Petersen graphs (2013, https://www.sciencedirect.com/science/article/pii/S0012365X13001064; abstract inspected) treats unrestricted endpoint pairs and finite reduction for fixed k; the Waterloo thesis (https://uwspace.uwaterloo.ca/items/9349e19e-79a4-4dd1-8249-3ccc53beb909) concerns unrestricted Hamilton-connectedness/laceability. The 2026 rose-window article (https://link.springer.com/article/10.1007/s00373-026-03016-w) treats alternating Hamilton cycles in I-graphs; for odd m an all-spoke cycle is impossible by parity. External lnv-louis G9 (https://github.com/lnv-louis/math/blob/main/programs/gillibert/RESULTS.md#G9--non-cayley-generalized-petersen-graphs-up-to-order-4000, section inspected) gives bounded spoke-rich cycles meeting the fairness threshold, not all-spoke extremality or an unbounded iff law. Unmatched contribution: exact iff for every odd m with k²=±1 mod m and constructive r=1 witness, with substantive lattice obstruction and positive diagonal word. Independent matching-walk test of 1083 eligible pairs through m=1001 returned 520 positive, 563 negative, zero discrepancies. Finite corroboration only. Full 2013 paper unavailable; historical priority and independent full proof review remain open. S is provisional; exact submaximal spoke count and Fair Traversal unresolved.
+
+### U-20261212-272 — D (pass 95)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315824220). Mader gives edge connectivity d; Tindell's nontrivial minimum-cut refinement (DeVos–Mohar, https://arxiv.org/abs/1110.4885, Theorems 1.4 and 1.7 as cited in log 25) yields invariant d-cliques with one external neighbor per vertex. Log 20 §2 (https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7314122467) excludes these by traceability of the smaller quotient and its fairness equivalence. Degrees 1 and 2 are fair. A deletion block has h d_i≥d+1, and direct algebra gives reserve 1+q(h d_i−d)/(d−d_i)≥1+q/(d−d_i).
+
+### U-20261212-283 — B (pass 95)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7316918444). Singh–Lau (STOC 2007/JACM 2015, https://www.microsoft.com/en-us/research/publication/approximating-minimum-bounded-degree-spanning-trees-within-one-optimal/) gives a tree of degree at most 3 with no worse cost than degree-2 LP optimum for every objective. Separation implies LP containment in the subcubic-tree hull. For p=2(n−1)/(nd), the d-edge-cut bound gives |E(U)|≤d(|U|−1)/2 and p(E(U))≤|U|−1, total n−1 and vertex degree sums 2−2/n. Rational decomposition gives exact common marginals.
+
+### U-20261212-284 — D (pass 95)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7316918444). The constant degree s=2−2/n converts each rank constraint to x(delta(U))≥2(1−|U|/n). For nonsingleton cuts, min edge marginal p−eta is 2(1−2/n)/d or 2(1−2/n)/(d+1). Singleton or complementary singleton cuts use degree sum. Nonnegativity and total n−1 hold, so the box is in the degree-2 LP; apply -283 and -275 for the displayed support. Not a Hamilton-path theorem.
+
+## Outcome after pass 95
+
+One C→S, five C→B, five C→D. 486 distinct detailed comparisons plus earlier revisits and screenings. C 362→351, B 330→335, D 104→109, S 41→42 numbered. Original evidence, statements, limitations and proof links retained. No A/E transfers. -260 remains C for separate prior-art comparison. No independent full proof review, Lean replay, or resolution of Fair Traversal.

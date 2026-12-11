@@ -2,11 +2,11 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 75 (audit pass 73). **41 entries** (41 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 97 (audit pass 95). **42 entries** (42 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Scope of presumed novelty
 
-These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–73 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
+These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–95 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
 
 | ID | Scope of presumed novelty | Prior-art audit |
 |---|---|---|
@@ -52,6 +52,8 @@ These are provisional novelty candidates selected from the dated comparisons and
 | G-113 | Dense elementary amenable subgroup criterion and the resulting discrete flat-group nilpotence theorem; uses G-90/G-93 and the classical Chou hierarchy. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#g-113--s-pass-61) |
 | G-94 | Central-power normal-generator elimination and the reduction of the full finitely generated flat-group nilpotence conjecture to torsion-free groups; the classical splitting-automorphism bound and G-93 credited. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#g-94--s-pass-62) |
 
+| U-20261212-267 | Exact all-spoke Hamilton-path iff criterion in odd vertex-transitive generalized Petersen graphs under the stated arithmetic hypotheses. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-267--s-pass-95) |
+
 ## Contents
 
 - [Quandles, racks and free biquandles](#quandles-racks-and-free-biquandles) — 7
@@ -60,6 +62,8 @@ These are provisional novelty candidates selected from the dated comparisons and
 - [Combinatorics, Burnside groups, graphs and analysis](#combinatorics-burnside-groups-graphs-and-analysis) — 13
 - [Incremental mathematical results — 2026-12-11](#incremental-mathematical-results--2026-12-11) — 4
 - [Second statement extraction — 2026-12-11](#second-statement-extraction--2026-12-11) — 3
+
+- [Twenty-second statement extraction — 2026-12-12](#twenty-second-statement-extraction--2026-12-12) — 1
 
 ## Quandles, racks and free biquandles
 
@@ -131,3 +135,9 @@ These are provisional novelty candidates selected from the dated comparisons and
 | U-20261211-33 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | Every realizable orbit tree of height≥3 admitting a finite medial realization has at least two ordinary nonisomorphic finite tOS realizations, by graded normalization and a displacement-exponent separator. | Repository proof; unrestricted height, medial hypothesis | **S — Presumed novel** — LNY height≤2 and later order≤15 coverage do not subsume arbitrary-height medial-realization theorem. [Audit pass 1](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-33--c). | [Source](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7469134912) |
 | U-20261211-40 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For a deep primary tOS quandle with inner p-group class c≥2 and full-profile multiplicity factorial product M, h₀=(p−1)/gcd(p−1,M)≥c implies nonrecognition. In particular distinct-profile trees with a realization of class c<p are covered. | Lazard/torus theorem; exact hypothesis h₀≥c | **S — Presumed novel** — Earlier height≤2 and finite-order scope do not imply multiplicity-sensitive class condition. [Audit pass 1](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-40--c). | [Source](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7588908073) |
 | U-20261211-48 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For VT base and fibre graphs X,Y, a bundle Z with k disjoint matching isomorphisms per base edge satisfies D(Z)≤(d_X+k d_Y)/(d_X/D(X)+k d_Y/D(Y)) for k=1, and for k>1 under the stated α/m≤β/k condition. Arbitrary monodromy is allowed. | Harmonic extension inequality; not reverse descent | **S — Presumed novel** — Arbitrary-monodromy matching bundles and the quantitative harmonic descent inequality are not covered by the inspected Cartesian-product fairness or graph-bundle Hamiltonicity results; hypotheses on multiple matchings retained. [Audit pass 50](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-48--s-pass-50). | [Source](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7587674178) |
+
+## Twenty-second statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-267 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For every odd m≥5 and 1≤k<m/2 with k²≡±1 mod m, let t be the odd member of {k,m−k}. The maximum number of spokes in a Hamilton path of GP(m,k) equals m iff k=1 or t²+1=2m. In the nonprism positive case the matching offset r=1 is an explicit witness, with an O(m) construction by the diagonal-step word in log 23 §4. | Exact all-spoke extremal theorem for generalized Petersen graphs; independent audit pending | **S — Presumed novel** — Log 22 conjecture proved in repository argument; lnv-louis G9 credited for prior spoke-rich cycles. Not a formula for the submaximal value or a general fairness theorem. Exact odd-order all-spoke criterion beyond ordinary Hamiltonicity and endpoint results. [Audit pass 95](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-267--s-pass-95). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7315412035) |
