@@ -3369,3 +3369,59 @@ Source: [original research log](https://github.com/555tery/quandle-orbit-series/
 ## Outcome after pass 100
 
 5 C→B, 1 C→D. 551 distinct detailed comparisons plus earlier revisits and screenings. C 400→394, B 371→376, D 128→129 numbered. No A/S/E transfers. Original evidence, statements, qualifications and source links retained; no full independent proof review, Lean replay, or resolution of odd-order Hamiltonicity or the Leech tree conjecture.
+
+## Pass 101 — tree magnitude, truncated-ring rank and exact gluing filters (2026-12-12)
+
+Issue #108 logs 1, 3, 5–7 and 14 inspected. Targeted searches compared Leinster, Calhoun et al., Ghodsi and Meng's public algorithm description; no full-text priority determination of the stronger structural claims. -350, -351, -355, -357 and -367–369 remain C. Exact numerical check -353 independently replayed using BigInt rational arithmetic.
+
+### U-20261212-352 — B (pass 101)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/108#issuecomment-7400862259). Direct optimization of standard magnitude identity. With x=(1+q)/(1−q)>1 and W_R remaining weight, the finite geometric series and tanh subadditivity give n²<(n−1+x)(k+1+W_R/x). Choose x=sqrt((n−1)W_R/(k+1))>1 since W_R≥n−1−k≥2. The minimum is (sqrt((n−1)(k+1))+sqrt(W_R))², giving exactly the strict bound. Compare Leinster (2013), https://ems.press/journals/dm/articles/8965346, and Calhoun et al. (2007), https://combinatorialpress.com/jcmcc-articles/volume-061/minimal-distinct-distance-trees/ (diameter bounds); no verbatim priority claim.
+
+### U-20261212-353 — D (pass 101)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/108#issuecomment-7400862259). Order-25 specialization of -352. Weights 1,2 are forced because a multi-edge path has length ≥3. The other 22 distinct weights have sum ≤408; subtract consecutive offsets 0,…,21, then balance the nondecreasing sequence by concavity of f(w)=(1−q^w)/(1+q^w). Its sum at maximum is 177=22·8+1, giving weights 8,…,28,30. Independent exact BigInt rational replay gives the product <625, truncated decimal 624.2966678378. The Wiener cut formula gives W_{a<r}≥(r(25−r)·412−45150)/(r(25−r)−24); ceilings independently recomputed 67,119,145. Necessary only.
+
+### U-20261212-354 — B (pass 101)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/108#issuecomment-7400862259). Direct ring specialization: unit-triangular parent differences diagonalize K into 1 and 1−q^{2w_e}. For odd p, q=1+t, each nonroot factor has valuation p^{v_p(w_e)} and multiplication rank r−min(r,p^{v_p(w_e)}). For n=p^a, v_p(N)=a and 2(1+t)((1+t)^N−1)/t has order n−1. For m=p^b with p^{b+1}|n this vanishes modulo (z−1)^m=z^m−1. Contract edges of weight divisible by m, retaining original remaining weights, and group pairs by component. Two nonzero sizes a,−a give 2a²(1−z^d)=0, hence d≡0 mod m by the monomial basis. No contradiction to existence.
+
+### U-20261212-358 — B (pass 101)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/108#issuecomment-7348549323). Direct unique-path deduction from the known minimum-unused-edge rule: a path realizing min R uses an added edge of at least that weight, hence is that edge. Deleting it separates h into one of two sides; the opposite path adds exactly w and the internal port distance. Conversely each local configuration is realized by adding the further bridge; disjoint masks suffice when k=3. Dictionary keyed by actual ports and shift gives at most one lookup per originating row. Compare Ghodsi (2026), https://arxiv.org/abs/2609.20492 and Meng https://github.com/lsmeng/leech-trees.
+
+### U-20261212-359 — D (pass 101)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/108#issuecomment-7348716936). Internal contraction of -358: the rooted profile at x in M splits uniquely according to old vertex sets. Compatible rows yield exactly the new raw row; prior sound pruning retains actual completions. Each orientation injects into its own originating domain, so |D_Mh|≤|D_ih|+|D_jh|; unchanged domains only shrink and D_ij disappears. Initially ≤N port pairs times ≤N shifts. Per-branch bound only.
+
+### U-20261212-360 — B (pass 101)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/108#issuecomment-7348716936). Tree median geometry: distinct exits in M force the path through M, otherwise a cycle forms. In the contracted tree the median of three nodes is one of them, giving the internal port-distance correction, or a fourth node, giving three positive integer arms and common exit in each original component. Pairwise sums of arms obey strict triangles and even total. Fourth median impossible for k=3. Necessary only.
+
+### U-20261212-361 — D (pass 101)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/108#issuecomment-7348716936). Internal combination of -360 and exact-cover consistency: selected masks contain their domain intersections and lie in their unions, so the bit rules follow from a partition. Each actual selected row assigns exactly |T_i||T_j| bits to its domain, yielding a saturating bipartite b-matching; flow failure rejects. Repeated deletion of unsupported rows is sound and terminates. Compare Ghodsi's whole-block exact cover https://arxiv.org/abs/2609.20492. Fixed point not sufficient.
+
+### U-20261212-362 — B (pass 101)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/108#issuecomment-7349175446). Elementary sumset identity: a+b=a′+b′ for distinct pairs iff equal nonzero differences occur in the two supports. When sums are distinct, l+Q⊆R iff l∈intersection(R−q). There are ≤N root pairs and ≤N shifts in Leech spectrum; arbitrary nonconsecutive targets need masks of max R+1 bits or sparse representation. Compare Meng's existing bitset shifted-profile method https://github.com/lsmeng/leech-trees. No speed claim.
+
+### U-20261212-363 — D (pass 101)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/108#issuecomment-7349175446). Internal compressed representation of -359 using -362: for x in i, distances to j are δ+P_j(b), so Q_Mh=Q_ih∪(δ+Q_jh). A shift must belong to both inherited masks with the second shifted by δ, and the raw mask rejects overlap and anchor bits. Exact for full old domains; sound restriction otherwise. Symmetric for x in j.
+
+### U-20261212-364 — B (pass 101)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/108#issuecomment-7349360626). Elementary edge-cut packing: each outside vertex supplies two unused distances differing by w, and all such pairs are disjoint. The step-w graph is a union of paths, each with matching number floor(vertex count/2). Its edge count is the popcount upper bound. Deleting A removes precisely candidate starts in A or A−w. No sufficient feasibility or novelty claim for implementation.
+
+### U-20261212-365 — B (pass 101)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/108#issuecomment-7349360626). Direct path projection: the attachment to the two-edge path occurs at one of its three vertices; subtracting the minimum yields the three listed patterns. All distances in all outside triples are distinct. Their number and union size give the claimed necessary inequalities. A repeated-entry pattern is invalid; p=q already contradicts distinct edge weights.
+
+### U-20261212-366 — D (pass 101)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/108#issuecomment-7349800152). Internal terminal specialization of -358: last edge realizes min F, and the full shifted rooted convolution is exact by cardinality and distinctness. Maximum is l+ecc_M+ecc_H; smallest positive sum is the smallest positive support value of either nontrivial profile, since both contain zero. Singleton reduces to a translated support. No independent speedup or order-25 verdict.
+
+## Outcome after pass 101
+
+7 C→B, 5 C→D. 563 distinct detailed comparisons plus earlier revisits and screenings. C 406→394, B 376→383, D 129→134 numbered. No A/S/E transfers. Original evidence and statements preserved; mask scope clarified for -362. No full independent proof review, Lean replay or order-25 verdict.
