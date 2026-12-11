@@ -2,11 +2,11 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-11, methodology review 36 (audit pass 34). **33 entries** (33 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 52 (audit pass 50). **34 entries** (34 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Scope of presumed novelty
 
-These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–34 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
+These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–50 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
 
 | ID | Scope of presumed novelty | Prior-art audit |
 |---|---|---|
@@ -43,6 +43,7 @@ These are provisional novelty candidates selected from the dated comparisons and
 | C-37 | Central-extension fair traversal by interpolation of two lifts with equal-size projection fibres, including nonsplit extensions; earlier Cartesian and index-two results credited. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#c-37--s-pass-33) |
 | C-14 | Prime-cube arbitrary-generator fairness, recorded before the later independent G17 theorem; earlier abelian and order-eight cases credited. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#c-14--s-pass-34) |
 | C-44 | Arbitrary-rank exponent-p cyclic-commutator fairness for p≥5 via prefix domination and voltage switching, predating the broader G21. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#c-44--s-pass-34) |
+| U-20261211-48 | Quantitative harmonic descent bound and preservation of fair traversal for matching graph bundles with arbitrary monodromy, beyond the known Cartesian-product closure. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-48--s-pass-50) |
 
 ## Contents
 
@@ -51,7 +52,7 @@ These are provisional novelty candidates selected from the dated comparisons and
 - [Braid groups and representations](#braid-groups-and-representations) — 3
 - [Combinatorics, Burnside groups, graphs and analysis](#combinatorics-burnside-groups-graphs-and-analysis) — 11
 - [Incremental mathematical results — 2026-12-11](#incremental-mathematical-results--2026-12-11) — 4
-- [Second statement extraction — 2026-12-11](#second-statement-extraction--2026-12-11) — 2
+- [Second statement extraction — 2026-12-11](#second-statement-extraction--2026-12-11) — 3
 
 ## Quandles, racks and free biquandles
 
@@ -115,3 +116,4 @@ These are provisional novelty candidates selected from the dated comparisons and
 |---|---|---|---|---|---|
 | U-20261211-33 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | Every realizable orbit tree of height≥3 admitting a finite medial realization has at least two ordinary nonisomorphic finite tOS realizations, by graded normalization and a displacement-exponent separator. | Repository proof; unrestricted height, medial hypothesis | **S — Presumed novel** — LNY height≤2 and later order≤15 coverage do not subsume arbitrary-height medial-realization theorem. [Audit pass 1](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-33--c). | [Source](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7469134912) |
 | U-20261211-40 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For a deep primary tOS quandle with inner p-group class c≥2 and full-profile multiplicity factorial product M, h₀=(p−1)/gcd(p−1,M)≥c implies nonrecognition. In particular distinct-profile trees with a realization of class c<p are covered. | Lazard/torus theorem; exact hypothesis h₀≥c | **S — Presumed novel** — Earlier height≤2 and finite-order scope do not imply multiplicity-sensitive class condition. [Audit pass 1](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-40--c). | [Source](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7588908073) |
+| U-20261211-48 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For VT base and fibre graphs X,Y, a bundle Z with k disjoint matching isomorphisms per base edge satisfies D(Z)≤(d_X+k d_Y)/(d_X/D(X)+k d_Y/D(Y)) for k=1, and for k>1 under the stated α/m≤β/k condition. Arbitrary monodromy is allowed. | Harmonic extension inequality; not reverse descent | **S — Presumed novel** — Arbitrary-monodromy matching bundles and the quantitative harmonic descent inequality are not covered by the inspected Cartesian-product fairness or graph-bundle Hamiltonicity results; hypotheses on multiple matchings retained. [Audit pass 50](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-48--s-pass-50). | [Source](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7587674178) |
