@@ -2,11 +2,11 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 100 (audit pass 98). **44 entries** (44 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 101 (audit pass 99). **46 entries** (46 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Scope of presumed novelty
 
-These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–98 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
+These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–99 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
 
 | ID | Scope of presumed novelty | Prior-art audit |
 |---|---|---|
@@ -54,6 +54,8 @@ These are provisional novelty candidates selected from the dated comparisons and
 | U-20261212-267 | Exact all-spoke Hamilton-path iff criterion in odd vertex-transitive generalized Petersen graphs under the stated arithmetic hypotheses. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-267--s-pass-95) |
 | U-20261212-300 | Exact fairness–traceability equivalence for invariant clique truncations, including simultaneous internal-orbit marginals and parallel quotient edges. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-300--s-pass-97) |
 | U-20261212-306 | Arbitrary-rank homocyclic relative commutator defect lift, preserving prefix profile and endpoint property E beyond the explicit G25 boundary. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-306--s-pass-98) |
+| U-20261212-319 | Lexicographic fair-path closure for arbitrary regular, possibly disconnected fibers, without transitivity. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-319--s-pass-99) |
+| U-20261212-320 | Uniform Hamilton-cycle law under explicit fiber-size conditions, without either factor being Hamiltonian or fair. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-320--s-pass-99) |
 
 ## Contents
 
@@ -68,7 +70,7 @@ These are provisional novelty candidates selected from the dated comparisons and
 
 - [Twenty-fourth statement extraction — 2026-12-12](#twenty-fourth-statement-extraction--2026-12-12) — 1
 
-- [Twenty-fifth statement extraction — 2026-12-12](#twenty-fifth-statement-extraction--2026-12-12) — 1
+- [Twenty-fifth statement extraction — 2026-12-12](#twenty-fifth-statement-extraction--2026-12-12) — 3
 
 ## Quandles, racks and free biquandles
 
@@ -158,3 +160,6 @@ These are provisional novelty candidates selected from the dated comparisons and
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-306 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | Let p be odd, K=<H,c> a finite p-group of class at most two with H<K, L≤H and relative commutator defect W=K′/(K′∩H) trivial or homocyclic (ℤ/p^a)^r. Suppose a fixed Hamilton-path profile in H/L has endpoint representative set Δ (paths starting at L) not annihilated by any nonzero homomorphism H→𝔽_p (property E). Then a prefix-preserving Hamilton-path lift to K/L replicates every inside profile [K:H] times, adds [K:H]−1 edges of the new color c, and preserves property E on K. | Arbitrary-rank homocyclic defect lift; independent audit pending | **S — Presumed novel** — Credits lnv-louis G21/G25 for signed coset coordinates, property E and rank-two drift; rank induction recorded here. Mixed-exponent defects and p=2 excluded. Arbitrary-rank and arbitrary common-exponent homocyclic drift extension beyond the explicit G21/G25 boundary. [Audit pass 98](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-306--s-pass-98). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7312108341) |
+| U-20261212-319 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For every finite connected b-regular graph B of order q≥2 admitting a fair Hamilton-path law and every finite regular graph F of order h≥1 (possibly disconnected), the lexicographic product B[F] is fair. Repeated base Hamilton paths connected by random bridges give equal visit counts; a mixture of uniform short linear forests in the fibers with mean edge count a(qh−1)/(q(a+bh)), a=deg(F), balances internal and cross edges. | Lexicographic fairness closure without fiber fairness or transitivity; independent audit pending | **S — Presumed novel** — Uses complete interblock joins and the short-forest law; no partial-join extension asserted. Uniform Hamilton-path law under lexicographic substitution with an arbitrary regular fiber. [Audit pass 99](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-319--s-pass-99). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7313016519) |
+| U-20261212-320 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | Let B be finite connected b-regular of order q≥2, F a-regular of order h≥2. If h≥b and h(h−b)≥a, then B[F] admits a uniform rational Hamilton-cycle law (hence fairness) without Hamiltonicity or fairness of either factor. In particular h≥b+1 suffices, and h=b suffices for independent fibers. The Eulerian detachment uses mean internal forest size ha/(a+bh). | Uniform Hamilton cycles in lexicographic products with large fibers; independent audit pending | **S — Presumed novel** — Euler circuits with k≥b visits per base vertex and uniform forest detachment; neither factor needs transitivity. Uniform Hamilton-cycle law for large regular lexicographic fibers without either factor being Hamiltonian. [Audit pass 99](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-320--s-pass-99). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7313016519) |
+
