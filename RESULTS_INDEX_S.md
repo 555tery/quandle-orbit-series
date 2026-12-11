@@ -2,11 +2,11 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-11, methodology review 10 (category-file migration). **19 entries** (19 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-11, methodology review 11 (audit pass 9). **20 entries** (20 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Scope of presumed novelty
 
-These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–8 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
+These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–9 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
 
 | ID | Scope of presumed novelty | Prior-art audit |
 |---|---|---|
@@ -29,10 +29,11 @@ These are provisional novelty candidates selected from the dated comparisons and
 | U-20261211-12 | Exact all-prime height≤3 two-root arithmetic and nonrecognition with all second exponents ≤2 for arbitrary primary root count. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-12--s-pass-5) |
 | U-20261211-18 | Fair Traversal at the exact Dirac path threshold for every order and both degree parities; prior large-order even-degree overlap credited. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-18--s-pass-6) |
 | G-82 | Exact integral word-width non-detection even with identical profinite and rational Malcev completions; classical ideal-class genus construction credited. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#g-82--s-pass-8-revisit-of-pass-7) |
+| Q-38 | Negative answer to the unrestricted free-solution injectivity Question 3.9 of Jespers et al.; two-element separating witness. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#q-38--s-pass-9) |
 
 ## Contents
 
-- [Quandles, racks and free biquandles](#quandles-racks-and-free-biquandles) — 3
+- [Quandles, racks and free biquandles](#quandles-racks-and-free-biquandles) — 4
 - [Groups, braces and operator series](#groups-braces-and-operator-series) — 5
 - [Braid groups and representations](#braid-groups-and-representations) — 2
 - [Combinatorics, Burnside groups, graphs and analysis](#combinatorics-burnside-groups-graphs-and-analysis) — 3
@@ -46,6 +47,7 @@ These are provisional novelty candidates selected from the dated comparisons and
 | Q-01 | [#13](https://github.com/555tery/quandle-orbit-series/issues/13) | Pointwise extension bound: for a surjective quandle homomorphism π:Q→B, d_Q(x) ≤ d_B(π(x)) + d_{π⁻¹(π(x))}(x); equality is attainable for every pair of finite nonnegative depths. Thus OS is extension-closed, whereas OS_ω is not (the negative example uses BCNW's known disjoint-sum construction). | Manuscript + repository proof | **S — Presumed novel** — BCNW already gives tOS extension closure and ingredients of negative OS_ω example; full pointwise OS bound not covered. [Audit pass 1](RESULTS_NOVELTY_AUDIT_2026-12-11.md#q-01--c). | [English manuscript](question-5-7/q57_preprint_en.pdf) · [resolution](https://github.com/555tery/quandle-orbit-series/issues/13#issuecomment-7133275330) |
 | Q-02 | [#14](https://github.com/555tery/quandle-orbit-series/issues/14) | Both proposed uniform bounds in BCNW Question 5.25 fail for finite quandles: j is unbounded at k=2, and i is unbounded at j=2. The second family realizes (k,j,i)=(2,2,m) for every m≥2. The elementary alternatives do not use NTT; priority language concerns explicit answers, not the cited classical group constructions. | Manuscript + repository proof | **S — Presumed novel** — BCNW asks the bounds; dated 3 Dec independent archive report is later than the 26 Nov repository record. [Audit pass 1](RESULTS_NOVELTY_AUDIT_2026-12-11.md#q-02--c). | [English manuscript](question-5-25/q525_preprint_en.pdf) · [elementary alternative](https://github.com/555tery/quandle-orbit-series/issues/14#issuecomment-7184606635) · [final audit](https://github.com/555tery/quandle-orbit-series/issues/14#issuecomment-7186068631) · [Attribution](https://github.com/555tery/quandle-orbit-series/issues/14#issuecomment-7351711822) |
 | Q-10 | [#14](https://github.com/555tery/quandle-orbit-series/issues/14) | For the elementary 3×3 matrix family over F₂[t₁,…,t_n]/(t_i²), let P_r be the Pell numbers. The exact trivialization depth is j=min{r≥1:2P_r>n}, with k=2 for n≥2 and \|Q\|=2^[4(2^n−1)]. With N_n(l)=Σ_{i=l}^n binom(n,i), \|S_r\|=2^[N_n(c_r)+2N_n(b_r)+N_n(d_r)], where b_r=P_(r+1), c_r=P_(r+1)+P_r, d₀=1 and d_r=2P_r for r≥1. | Repository proof | **S — Presumed novel** — Exact Pell recurrence and orbit sizes not covered by the inspected BCNW bounds. [Audit pass 1](RESULTS_NOVELTY_AUDIT_2026-12-11.md#q-10--c). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/14#issuecomment-7184606635) |
+| Q-38 | [#64](https://github.com/555tery/quandle-orbit-series/issues/64) | The free nondegenerate bijective set-theoretic YBE solution on a nonempty set need not be injective in its structure group: for y=λ_x⁻¹(x), z=ρ_y(x), the structure relation identifies y,z, while the two-element solution r(a,b)=(b,1−a) distinguishes them. This concerns solutions, not free biquandles. | Repository proof; scope caveat | **S — Presumed novel** — Direct negative answer to the unrestricted free-solution Question 3.9 of Jespers et al.; distinct terms separated by a two-element solution, despite equality in the structure group. [Audit pass 9](RESULTS_NOVELTY_AUDIT_2026-12-11.md#q-38--s-pass-9). | [Proof](https://github.com/555tery/quandle-orbit-series/issues/64#issuecomment-7164042197) |
 
 ## Groups, braces and operator series
 
