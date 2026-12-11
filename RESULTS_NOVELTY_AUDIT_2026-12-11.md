@@ -1809,3 +1809,21 @@ U-20261211-48 C→S; C-140 C→D. Cumulative 286 distinct detailed comparisons a
 ## Outcome after pass 51
 
 C-74, C-79 C→B; C-249 C→D. Cumulative 289 distinct detailed comparisons and two earlier screening records. Category C now has 223 numbered entries; 340/563 lie outside C. Original statements, evidence and links preserved. No new S assignment, independent Lean replay, exhaustive priority search, or modification of the dedicated Collatz index.
+
+## Pass 52 — 2026-12-12
+
+### C-05 — D (pass 52)
+
+[Order formula and component calculations](https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7259871972); internal C-221 and C-237. Write A_j,H_j,D_j for the binomial-basis coefficients of the polynomial parts of a,h,d. Since (b-1) binom(b,j)=(j-1) binom(b,j)+(j+1) binom(b,j+1), the polynomial coefficient of f=bk+(b-1)a+k-h+d at index j is (j-1)A_j+j A_(j-1)-H_j+D_j+k(1_(j=0)+1_(j=1)), with A_(-1)=0. For k=3 and the C-237 input vectors A=(1,6,15,25,30,26,10), H=(0,3,8,12,12,6,2,1), D=(0,0,0,17,46,60,70,76,34), direct integer arithmetic gives (2,1,19,100,224,308,274,145,34), exactly C-05. The exponential part is unchanged after multiplication by b-1. Thus the closed exponent-eight order formula is a direct internal synthesis, not an independent novelty claim. C-221 and C-237 retain their separate priority-unresolved classifications; this does not assert earlier external publication, re-prove the component formulas or resolve the general Burnside order problem.
+
+### C-06 — D (pass 52)
+
+[Order formula](https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7260275100); internal C-221, C-230 and C-257. Apply the same coefficient identity with k=2, A=(1,7,21,42,52,37,11,1), H=(0,2,8,14,18,20,17,7,1), D=(0,0,0,14,62,157,224,176,61,7). Direct integer arithmetic gives (1,1,27,147,368,545,484,252,68,7), exactly C-06; the exponential part is (b-1)(b+1)3^b. All coefficients verified. The exact all-rank formula is retained as a useful consolidation, but its mathematical novelty depends on the underlying component results, which remain C. No independent proof replay or external priority determination.
+
+### Screened but retained
+
+C-59: the original frontier counting proof (issue #84, log 2) gives the strengthened j-1 budget and the lcm bound. Elementary counting alone is not sufficient to classify this problem-specific sharpening as an earlier result or a routine established consequence; the cited finite tests for j=3 were not replayed. C-253: issue #80 log 62 uses C-225 to truncate the norm orders, but the three-operator generation in the projected Cayley module additionally requires handling the non-invariant axis-loop submodule by the power seed and transporting norm squares. This is an exact uniform generator theorem, not just a computational checkpoint; retain C pending a closer comparison with existing Nielsen-module algorithms.
+
+## Outcome after pass 52
+
+C-05 and C-06 C→D. Cumulative 291 distinct detailed comparisons and two earlier screening records (two additional preliminary screenings noted above). Category C now has 221 numbered entries; 342/563 lie outside C. Original statements, evidence and links preserved. Internal coefficient identities verified; component proofs and computational certificates not replayed. No new S assignment or external priority search, and the dedicated Collatz index is unchanged.
