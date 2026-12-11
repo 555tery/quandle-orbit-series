@@ -24,14 +24,31 @@ def main():
       'def large : Box 7 := '+box(*z['roots'][608])+'\n',
       'def roots : List (Box 7) := large :: ('+
         ' ++ '.join(f'CirclePacking21.GeneratedSmall{i}.rootBoxes' for i in range(4))+')\n',
-      'theorem covers (b : Box 7) (hb : b ∈ roots) : Covers CirclePacking21.Polar.Feasible target b := by\n',
-      '  change b ∈ large :: _ at hb\n',
-      '  rcases List.mem_cons.mp hb with he | hrest\n',
-      '  · rw [he]\n    exact CirclePacking21.Full608.localization\n',
-      '  · simp only [List.mem_append] at hrest\n    rcases hrest with h | h | h | h\n']
+      '''theorem combine (u v : List (Box 7))
+    (hu : ∀ b ∈ u, Covers CirclePacking21.Polar.Feasible target b)
+    (hv : ∀ b ∈ v, Covers CirclePacking21.Polar.Feasible target b) :
+    ∀ b ∈ u ++ v, Covers CirclePacking21.Polar.Feasible target b := by
+  intro b hb
+  rcases List.mem_append.mp hb with h | h
+  · exact hu b h
+  · exact hv b h
+
+theorem single_large : ∀ b ∈ [large], Covers CirclePacking21.Polar.Feasible target b := by
+  intro b hb
+  have he : b = large := List.mem_singleton.mp hb
+  rw [he]
+  exact CirclePacking21.Full608.localization
+
+''']
     for i in range(4):
         p=f'CirclePacking21.GeneratedSmall{i}'
-        lines.append(f'    · exact {p}.selected_checked _ (CirclePacking21.Polar.bridge {p}.alpha_cert) b h\n')
+        lines.append(f'theorem small{i} : ∀ b ∈ {p}.rootBoxes, Covers CirclePacking21.Polar.Feasible target b := {p}.selected_checked _ (CirclePacking21.Polar.bridge {p}.alpha_cert)\n')
+    lines+=['''theorem covers (b : Box 7) (hb : b ∈ roots) : Covers CirclePacking21.Polar.Feasible target b := by
+  have h : b ∈ [large] ++ (CirclePacking21.GeneratedSmall0.rootBoxes ++
+    CirclePacking21.GeneratedSmall1.rootBoxes ++ CirclePacking21.GeneratedSmall2.rootBoxes ++
+    CirclePacking21.GeneratedSmall3.rootBoxes) := hb
+  exact combine _ _ single_large (combine _ _ (combine _ _ (combine _ _ small0 small1) small2) small3) b h
+''']
     lines+=['theorem localization (x : Fin 7 → ℝ) (hx : CirclePacking21.Polar.Feasible x)\n',
       '    (hc : ∃ b ∈ roots, InBox b x) : InBox target x :=\n',
       '  all_roots _ target roots covers x hx hc\n',
@@ -56,33 +73,23 @@ theorem target_eq : target = CirclePacking21.TablePilot.target := by
 theorem covers_archive (b : Box 7) (hb : b ∈ CirclePacking21.OriginalCoverRoots.roots) :
     Covers CirclePacking21.Polar.Feasible CirclePacking21.TablePilot.target b := by
   rw [← target_eq]
-  apply covers
   rw [archive_eq] at hb
-  change b ∈ CirclePacking21.GeneratedSmall0.rootBoxes ++
-    CirclePacking21.GeneratedSmall1.rootBoxes ++
-    CirclePacking21.GeneratedSmall2.rootBoxes.take 120 ++
-    [large] ++ CirclePacking21.GeneratedSmall2.rootBoxes.drop 120 ++
-    CirclePacking21.GeneratedSmall3.rootBoxes at hb
-  have hmid (h : b ∈ CirclePacking21.GeneratedSmall2.rootBoxes.take 120 ∨
-      b ∈ CirclePacking21.GeneratedSmall2.rootBoxes.drop 120) :
-      b ∈ CirclePacking21.GeneratedSmall2.rootBoxes := by
+  -- All coverage claims below are on generic lists; no concrete
+  -- list is unfolded into a disjunction of hundreds of equalities.
+  have htake : ∀ q ∈ CirclePacking21.GeneratedSmall2.rootBoxes.take 120,
+      Covers CirclePacking21.Polar.Feasible target q := by
+    intro q hq
+    apply small2
     rw [← List.take_append_drop 120 CirclePacking21.GeneratedSmall2.rootBoxes]
-    exact List.mem_append.mpr h
-  rcases List.mem_append.mp hb with h0 | hrest
-  · exact List.mem_cons_of_mem _ (List.mem_append_left _ h0)
-  rcases List.mem_append.mp hrest with h1 | hrest
-  · exact List.mem_cons_of_mem _ (List.mem_append_right _ (List.mem_append_left _ h1))
-  rcases List.mem_append.mp hrest with h2 | hrest
-  · exact List.mem_cons_of_mem _ (List.mem_append_right _ (List.mem_append_right _
-      (List.mem_append_left _ (hmid (Or.inl h2)))))
-  rcases List.mem_append.mp hrest with hlarge | hrest
-  · have he : b = large := by simpa using hlarge
-    exact List.mem_cons.mpr (Or.inl he)
-  rcases List.mem_append.mp hrest with h2 | h3
-  · exact List.mem_cons_of_mem _ (List.mem_append_right _ (List.mem_append_right _
-      (List.mem_append_left _ (hmid (Or.inr h2)))))
-  · exact List.mem_cons_of_mem _ (List.mem_append_right _ (List.mem_append_right _
-      (List.mem_append_right _ h3)))
+    exact List.mem_append_left _ hq
+  have hdrop : ∀ q ∈ CirclePacking21.GeneratedSmall2.rootBoxes.drop 120,
+      Covers CirclePacking21.Polar.Feasible target q := by
+    intro q hq
+    apply small2
+    rw [← List.take_append_drop 120 CirclePacking21.GeneratedSmall2.rootBoxes]
+    exact List.mem_append_right _ hq
+  exact combine _ _ (combine _ _ (combine _ _ (combine _ _ (combine _ _ small0 small1)
+    htake) single_large) hdrop) small3 b hb
 
 #print axioms archive_eq
 #print axioms target_eq
