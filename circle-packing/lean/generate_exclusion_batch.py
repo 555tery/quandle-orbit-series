@@ -29,6 +29,7 @@ def main():
     p.add_argument('--group-events',type=int,default=4096)
     p.add_argument('--relax-counts',action='store_true')
     p.add_argument('--minimize-counts',action='store_true')
+    p.add_argument('--witness-only',action='store_true',help='defer family membership checks to the global union; still check all universal witness theorems')
     p.add_argument('--family-budget',type=int,default=0,help='check only this many greedily selected witnesses after scanning the candidate batch')
     p.add_argument('--stride',type=int,default=1,help='sample a spread of canonical indices rather than nearby words')
     p.add_argument('--orbit-score',action='store_true',help='score witnesses over all orientations; final transport is checked in the family join')
@@ -38,6 +39,7 @@ def main():
     out.mkdir(parents=True,exist_ok=False)
     expected=[w for w in words(n,m) if canonical(w) and not (m==13 and w in SURVIVORS)]
     assert a.stride>0 and (not a.orbit_score or a.family_budget)
+    assert not a.witness_only or a.relax_counts
     known={tuple(w) for w in json.loads(a.known.read_text())} if a.known else set()
     assert known<=set(expected), 'known list contains a different profile or survivor'
     if a.uncovered:
@@ -206,7 +208,7 @@ def main():
     batch=f'ExclusionBatch{"Residual" if a.uncovered else ""}M{m}I{a.start:05d}'
     (out/'summary.json').write_text(json.dumps({'walls':m,'start':a.start,'total':len(expected),
         'selected':len(selected),'scanned':scanned,'family_budget':a.family_budget,'certificates':stats,'failures':failures,
-        'scan_failures':scan_failures,'stride':a.stride,'orbit_score':a.orbit_score,'module':batch,'known_count':len(known),
+        'scan_failures':scan_failures,'stride':a.stride,'orbit_score':a.orbit_score,'module':batch,'known_count':len(known),'witness_only':a.witness_only,
         'candidate_family_union':len(family_union),'row_checks_before':row_before,'row_checks_after':row_after,'arithmetic_modules':len(imports)},indent=2))
     lines=['import CirclePacking21PrefixBridge']+['import '+name for name in imports]
     lines+=['open CirclePacking21.Composition CirclePacking21.NecessaryGeometry CirclePacking21.PrefixBounds',
@@ -221,7 +223,7 @@ def main():
                   f'theorem manifest (h : LargePrefixBounds) : certifiedWords (PhysicalExclusion {n}) (cases h) = expected := by rfl',
                   f'theorem complete (h : LargePrefixBounds) (w : List ℕ) (hw : w ∈ expected) : PhysicalExclusion {n} w := by',
                   '  rw [← manifest h] at hw','  exact excluded h w hw','#print axioms complete',f'end {batch}']
-    if a.relax_counts:
+    if a.relax_counts and not a.witness_only:
         # Assign each candidate to only one witness. Python proposes
         # the assignment, but every membership test is independently
         # recomputed by Lean against the actual relaxed parameters.
