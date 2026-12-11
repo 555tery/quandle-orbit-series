@@ -6,16 +6,16 @@ This is the root navigation index of recorded statements, **not** a collection o
 
 **Active index:** 563 numbered entries (503 historical + 60 selected incremental entries); 13 retired IDs are preserved with complete original statements, proof links and reasons in [RESULTS_SUBSUMPTIONS.md](RESULTS_SUBSUMPTIONS.md). IDs are never reused. The historical audit still tracks all 516 earlier result IDs; the new incremental source ledger is linked below. This is a conservative statement-level implication pass, not a certified minimal independent axiom system.
 
-## Current novelty classification — methodology review 14 (2026-12-11)
+## Current novelty classification — methodology review 15 (2026-12-11)
 
 Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX.md) with category S (presumed novel). Classification is attached to each full statement ID, not to an issue, proof technique, evidence label, or prefix (e.g. original E-01 is not automatically category E). The 22 previously unnumbered literature entries are also classified, but counted separately so that the stable numbered inventory remains 563. Retired IDs remain in RESULTS_SUBSUMPTIONS.md and are excluded from these totals.
 
 | Category | Numbered IDs | Earlier unnumbered literature entries | Total classified entries | Meaning |
 |---|---:|---:|---:|---|
 | [A — Earlier result / stronger prior theorem](RESULTS_INDEX_A.md) | 1 | 10 | 11 | Earlier result covers the recorded statement; alternative proof and external evidence qualifications retained. |
-| [B — Direct established consequence](RESULTS_INDEX_B.md) | 62 | 12 | 74 | Direct specialization or routine implication, not necessarily earlier verbatim publication. |
+| [B — Direct established consequence](RESULTS_INDEX_B.md) | 68 | 12 | 80 | Direct specialization or routine implication, not necessarily earlier verbatim publication. |
 | **[S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)** | 22 | 0 | 22 | Substantive research statements whose recorded targeted literature comparison found no earlier explicit equivalent or complete established implication. Provisional, not certified priority. |
-| [C — Research result, priority unresolved](RESULTS_INDEX_C.md) | 412 | 0 | 412 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
+| [C — Research result, priority unresolved](RESULTS_INDEX_C.md) | 406 | 0 | 406 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
 | [D — Internal consequence / consolidation](RESULTS_INDEX_D.md) | 30 | 0 | 30 | Internal dependency, intermediate/superseded route, repeated report, or cross-index navigation; not independent discovery or evidence of earlier external publication. |
 | [E — Computational, auxiliary or open-proof record](RESULTS_INDEX_E.md) | 36 | 0 | 36 | Finite checks, certificates, proof candidates and formalization checkpoints; proof limitations preserved. |
 | **Total** | **563** | **22** | **585** | Classified inventory entries, not a count of theorems, original contributions or independent discoveries. |
@@ -24,7 +24,7 @@ Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX
 
 **Scope of review 1.** Editorial classification of the existing full index rows and recorded attributions, including selected explicit dependency explanations. No new literature search, re-proving, certificate replay, or external priority verification was performed. C is a conservative default rather than a positive novelty finding; S is the separate provisional positive classification. Future changes require a dated source, precise statement and complete implication for A/B; a substantive new part of a mixed row should be kept or split under a new ID rather than discarded. Existing evidence labels and proof links are unchanged.
 
-**Principal-result novelty audit, passes 1–12:** [104 distinct detailed comparisons and two screening records](RESULTS_NOVELTY_AUDIT_2026-12-11.md). Nine full statements moved from C to B, 28 C entries were initially retained with comparison notes, and one E retained. Methodology review 4 promotes 14 of those 28 to S using the recorded comparisons; the other 14 remain C. No new literature search or proof verification was performed in review 4. Pass 2 added 24 comparisons and seven C-to-B transfers. Pass 3 assesses eight further IDs: five C→B, one C→S, two retained C (including a proof concern for Q-46). Pass 4 assesses eight further IDs: four C→B, two C→E, two retained C. Pass 5 assesses six fresh C rows (three C→B, one C→S, two retained C, including one screening only) and revises U-20261211-10 E→S after checking its full internal reaudit. Pass 6 assesses six fresh C rows (four C→B, one C→S, one retained C) and revisits U-20261211-20 C→B. Pass 7 assesses eight fresh C rows (seven C→B, one retained C). Pass 8 assesses six fresh C rows (five C→B, one C→D) and revisits G-82 C→S after comparing the full construction with genus and ideal-class literature. Pass 9 assesses seven fresh C rows (one C→S, four C→B, two C→D), including Q-38 on the unrestricted free YBE solution's noninjectivity. Pass 10 assesses seven fresh C rows (five C→B, one C→D, one retained C with scope concern) and revisits Q-46 C→B after resolving the pass-3 objection. Pass 11 assesses five fresh C rows and three revisits: one C→S (Q-21), two C→B, three C→D, two retained C. Pass 12 assesses seven fresh C rows and one revisit: one C→S (Q-40), two C→B, three C→D, two retained C (one screening only); the Q-54 relative commutator objection is resolved. This is a targeted audit, not a proof review or complete priority determination.
+**Principal-result novelty audit, passes 1–13:** [110 distinct detailed comparisons and two screening records](RESULTS_NOVELTY_AUDIT_2026-12-11.md). Nine full statements moved from C to B, 28 C entries were initially retained with comparison notes, and one E retained. Methodology review 4 promotes 14 of those 28 to S using the recorded comparisons; the other 14 remain C. No new literature search or proof verification was performed in review 4. Pass 2 added 24 comparisons and seven C-to-B transfers. Pass 3 assesses eight further IDs: five C→B, one C→S, two retained C (including a proof concern for Q-46). Pass 4 assesses eight further IDs: four C→B, two C→E, two retained C. Pass 5 assesses six fresh C rows (three C→B, one C→S, two retained C, including one screening only) and revises U-20261211-10 E→S after checking its full internal reaudit. Pass 6 assesses six fresh C rows (four C→B, one C→S, one retained C) and revisits U-20261211-20 C→B. Pass 7 assesses eight fresh C rows (seven C→B, one retained C). Pass 8 assesses six fresh C rows (five C→B, one C→D) and revisits G-82 C→S after comparing the full construction with genus and ideal-class literature. Pass 9 assesses seven fresh C rows (one C→S, four C→B, two C→D), including Q-38 on the unrestricted free YBE solution's noninjectivity. Pass 10 assesses seven fresh C rows (five C→B, one C→D, one retained C with scope concern) and revisits Q-46 C→B after resolving the pass-3 objection. Pass 11 assesses five fresh C rows and three revisits: one C→S (Q-21), two C→B, three C→D, two retained C. Pass 12 assesses seven fresh C rows and one revisit: one C→S (Q-40), two C→B, three C→D, two retained C (one screening only); the Q-54 relative commutator objection is resolved. Pass 13 moves six fresh group-theory C rows to B and revisits G-06, retained C pending the finite two-generator lemma audit. This is a targeted audit, not a proof review or complete priority determination.
 
 ## Working with the split index
 
@@ -42,7 +42,7 @@ Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX
 - [Category C — Research result, priority unresolved](RESULTS_INDEX_C.md)
 - [Category D — Internal consequence / consolidation](RESULTS_INDEX_D.md)
 - [Category E — Computational, auxiliary or open-proof record](RESULTS_INDEX_E.md)
-- [Principal-result novelty audit — passes 1–12](RESULTS_NOVELTY_AUDIT_2026-12-11.md)
+- [Principal-result novelty audit — passes 1–13](RESULTS_NOVELTY_AUDIT_2026-12-11.md)
 - [Incremental source ledger (440 comments)](RESULTS_INCREMENT_2026-12-11.md)
 - [Detailed Collatz results index](COLLATZ_RESULTS_INDEX.md)
 - [Historical audit ledger and comment links](RESULTS_AUDIT.md)
@@ -62,7 +62,7 @@ For compatibility with earlier section links, each topic below points to the cat
 
 ## Groups, braces and operator series
 
-[S (5)](RESULTS_INDEX_S.md#groups-braces-and-operator-series) · [B (12)](RESULTS_INDEX_B.md#groups-braces-and-operator-series) · [C (103)](RESULTS_INDEX_C.md#groups-braces-and-operator-series) · [D (3)](RESULTS_INDEX_D.md#groups-braces-and-operator-series) · [E (3)](RESULTS_INDEX_E.md#groups-braces-and-operator-series)
+[S (5)](RESULTS_INDEX_S.md#groups-braces-and-operator-series) · [B (18)](RESULTS_INDEX_B.md#groups-braces-and-operator-series) · [C (97)](RESULTS_INDEX_C.md#groups-braces-and-operator-series) · [D (3)](RESULTS_INDEX_D.md#groups-braces-and-operator-series) · [E (3)](RESULTS_INDEX_E.md#groups-braces-and-operator-series)
 
 ## Braid groups and representations
 
