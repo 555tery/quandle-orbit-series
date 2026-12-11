@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 85 (audit pass 83). **70 entries** (70 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 86 (audit pass 84). **73 entries** (73 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -17,6 +17,8 @@ Snapshot: 2026-12-12, methodology review 85 (audit pass 83). **70 entries** (70 
 - [Sixth statement extraction — 2026-12-12](#sixth-statement-extraction--2026-12-12) — 3
 
 - [Eleventh statement extraction — 2026-12-12](#eleventh-statement-extraction--2026-12-12) — 1
+
+- [Twelfth statement extraction — 2026-12-12](#twelfth-statement-extraction--2026-12-12) — 3
 
 ## Quandles, racks and free biquandles
 
@@ -137,3 +139,11 @@ Snapshot: 2026-12-12, methodology review 85 (audit pass 83). **70 entries** (70 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-142 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For the joint mark–stabilizer incidence theorem, stratify feasible labelled tuples by patterns s=((v_i,U_i)), with complete local pool sizes m_i(s). The stabilizer of a pattern in Aut(G) is a p-group since the v_i span G/Φ(G). Hence the ordinary count is at least ceil((Σ_G Σ_[s] ∏_i s_p(m_i(s)))/M), where [s] runs over distinct automorphism orbits of feasible patterns, and M is the profile permutation group order. | Joint digit-sum lower bound; independent audit pending | **D — Internal consequence / consolidation** — Complete local pool counts required; no assertion that every feasible pattern gives multiple classes. [Audit pass 83](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-142--d-pass-83). Internal refinement of -141 using the Frattini automorphism kernel and base-p digit sums of local orbit counts. | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7556446204) |
+
+## Twelfth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-145 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For a finite tOS quandle Q, G=Inn(Q), D=G′, and U the complement of a single global root, let N be the normal closure of the translations sourced in U and K the kernel of the action on U. Then D≤N and K centralizes N. If the derived group of G restricted to U is cyclic, D/Z(D) is cyclic, hence D is abelian and G is metabelian. In particular this holds for a primary 2-group when U consists of one size-four root and any number of roots of sizes at most two. | Complement cyclic-derived criterion; independent audit pending | **D — Internal consequence / consolidation** — No bound on depth or order of the omitted root; the nilpotent inner-group hypothesis is essential to the cyclic normal-generation step. Internal consequence of -150 with cyclic normal generation in a finite nilpotent quotient. [Audit pass 84](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-145--d-pass-84). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7541251802) |
+| U-20261212-151 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For a primary p-group tOS realization and global root X of first branching p^a, some coalition U of at most a other roots has a normal source-action product M transitive on X and containing Dis(X). Moreover M/Z(M) is a quotient of Inn(U). If all selected helpers are internally trivial, cl(M)≤a. | Small transitive helper-coalition theorem; independent audit pending | **D — Internal consequence / consolidation** — No assumption that all helper actions commute; coalition size is bounded by the first branching exponent. Internal application of -149 and -150 to growing products of normal source groups. [Audit pass 84](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-151--d-pass-84). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7542169517) |
+| U-20261212-152 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For any such normal transitive M on X of profile b=(b₁,…,b_d), X/M′ is affine and its profile c has c_i dividing gcd(b₁,…,b_i). Define Δ(b)=∏_i b_i/gcd(b₁,…,b_i). Then Δ(b) divides size(M′x), which divides size(M′). If size(M/Z(M))=p^k, v_p Δ(b)≤binomial(k,2). For the selected helper coalition one may replace k by log_p size(Inn(U)). | Affine-defect divisibility and helper-complexity bound; independent audit pending | **D — Internal consequence / consolidation** — The Schur-type group bound is classical in substance; equality or attainment of the maximal descending divisor profile is not guaranteed. Internal consequence of -149 and -151, profile divisibility and the classical Schur–Wiegold bound. [Audit pass 84](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-152--d-pass-84). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7542169517) |
