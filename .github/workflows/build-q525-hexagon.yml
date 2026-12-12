@@ -1,0 +1,64 @@
+name: Build Q5.25 Hexagon manuscript
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - question-5-25/hexagon/main.tex
+      - .github/workflows/build-q525-hexagon.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: q525-hexagon-main
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern zip unzip poppler-utils
+      - name: Build and verify
+        working-directory: question-5-25/hexagon
+        run: |
+          mkdir -p "$RUNNER_TEMP/q525-hexagon-build"
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$RUNNER_TEMP/q525-hexagon-build" main.tex
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$RUNNER_TEMP/q525-hexagon-build" main.tex
+          if grep -Eq 'LaTeX Warning:|Undefined control sequence|Overfull ' "$RUNNER_TEMP/q525-hexagon-build/main.log"; then
+            echo "Compilation diagnostics require review."
+            exit 1
+          fi
+          pdfinfo "$RUNNER_TEMP/q525-hexagon-build/main.pdf"
+          zip -X -q "$RUNNER_TEMP/q525-hexagon-build/submission.zip" main.tex
+          unzip -t "$RUNNER_TEMP/q525-hexagon-build/submission.zip"
+          unzip -p "$RUNNER_TEMP/q525-hexagon-build/submission.zip" main.tex | cmp - main.tex
+          git hash-object main.tex > "$RUNNER_TEMP/q525-hexagon-source-sha"
+      - name: Commit PDF and submission archive to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            if [ "$(git hash-object question-5-25/hexagon/main.tex)" != "$(cat "$RUNNER_TEMP/q525-hexagon-source-sha")" ]; then
+              echo "Source changed during build; a newer run will build it."
+              exit 0
+            fi
+            cp "$RUNNER_TEMP/q525-hexagon-build/main.pdf" question-5-25/hexagon/paper.pdf
+            cp "$RUNNER_TEMP/q525-hexagon-build/submission.zip" question-5-25/hexagon/submission.zip
+            git add -- question-5-25/hexagon/paper.pdf question-5-25/hexagon/submission.zip
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Build Q5.25 PDF and Hexagon ZIP"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1

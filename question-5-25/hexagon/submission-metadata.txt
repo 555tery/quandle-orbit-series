@@ -1,0 +1,39 @@
+HEXAGON SUBMISSION PACKAGE — BCNW QUESTION 5.25
+Draft prepared 12 December 2026
+
+Title: Unbounded Orbit-Series and Reductivity Indices of Finite Quandles
+Contributor: Danil Pokulevskii
+Affiliation: Novosibirsk State Technical University, Novosibirsk, Russia
+ORCID: 0009-0005-9873-1294 (confirm contributor identity)
+Primary subject: math.GR
+Suggested cross-list: math.RA
+MSC 2020: 20N02, 20D15, 20F45
+Tags: quandles, orbit series, local reductivity, Pell numbers, conjugation quandles, wreath products
+
+Abstract:
+Let $k(Q)$, $j(Q)$ and $i(Q)$ be the least positive local reductivity, singleton orbit-series termination and reductivity indices of a finite reductive quandle $Q$, respectively. We answer both parts of Question 5.25 of Bonatto, Crans, Nasybullov and Whitney in the negative: $j(Q)$ is unbounded even at $k(Q)=2$, and $i(Q)$ is unbounded even at $k(Q)=j(Q)=2$. For the first assertion we construct finite conjugation quandles of involutions in $3\times3$ matrix groups over square-free polynomial algebras in characteristic two. Their exact singleton depth is $\min\{r\geq1:2P_r>n\}$, where $n$ is the number of variables and $P_r$ is the $r$th Pell number. We determine every principal orbit term and its cardinality. For the second assertion an elementary abelian wreath product gives a quandle with $(k,j,i)=(2,2,m)$ for every $m\geq2$. The group constructions and the passage to quandles are explicit. The first construction also gives an infinite locally finite involutory quandle in $\mathcal{LR}_2$ with a principal orbit series that never stabilizes.
+
+Author comments:
+First Hexagon version. Presents elementary proofs of both negative answers to BCNW Question 5.25, including exact Pell-number orbit depths and cardinalities. The earlier manuscript and the related literature are discussed. Research and manuscript preparation involved substantial AI assistance.
+
+Provenance:
+Large language models were used extensively to develop, check and write the arguments. OpenAI ChatGPT (GPT-6.2) was used to prepare the present manuscript. The earlier manuscript and dated research arguments are available in https://github.com/555tery/quandle-orbit-series/issues/14. The proofs are symbolic; finite enumerations reported in the earlier audit concern only n=1,2. The results have not undergone independent specialist review or complete formal verification. The literature comparison is not exhaustive.
+
+Text provenance: primarily AI-generated, subject to confirmation of actual contribution.
+Human understanding: select the truthful level at submission.
+Tools: OpenAI GPT-6.2; add the actual additional models used during the original research.
+Formalization: no complete formalization of this manuscript is claimed.
+Suggested license: CC BY 4.0, subject to author confirmation.
+arXiv identifier: leave empty unless independently assigned to this work.
+
+Source revision: 0b46dd53aa370e179c53340bc6ad863f5e6fcf21
+Source Git blob: a4cb99f37202388a13b45122c8e88df49eb66612
+Source: https://github.com/555tery/quandle-orbit-series/blob/0b46dd53aa370e179c53340bc6ad863f5e6fcf21/question-5-25/hexagon/main.tex
+Submission archive: submission.zip (main.tex only; inline bibliography).
+Preview: paper.pdf
+Build verification: pending for this revision.
+The manuscript has not been submitted to Hexagon.
+
+Attribution:
+BCNW question numbering follows arXiv:2004.10227v3 (18 August 2020).
+Classical group-theoretic ingredients credited. Donahue's 3 December 2026 report overlaps with the negative answer to the second part; no exclusive priority or independent verification of his Lean claims is asserted.
