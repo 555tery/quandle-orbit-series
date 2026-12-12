@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 111 (audit pass 109). **148 entries** (148 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 112 (audit pass 110). **150 entries** (150 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -63,6 +63,8 @@ Snapshot: 2026-12-12, methodology review 111 (audit pass 109). **148 entries** (
 - [Thirty-fifth statement extraction — 2026-12-12](#thirty-fifth-statement-extraction--2026-12-12) — 3
 
 - [Thirty-sixth statement extraction — 2026-12-12](#thirty-sixth-statement-extraction--2026-12-12) — 1
+
+- [Thirty-seventh statement extraction — 2026-12-12](#thirty-seventh-statement-extraction--2026-12-12) — 2
 
 ## Quandles, racks and free biquandles
 
@@ -387,3 +389,10 @@ Selected previously unindexed structural statements from the early #115 logs. Cl
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-466 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For connected chordal graph H of clique number at most four, let r_H(a) be mean binary Laplacian rank of a uniform edge subset with prescribed even-cardinality odd-degree set a. Then r_H(a)>r_H(0) for a≠0. Parallel classes may be collapsed by parity and loops ignored. This yields strict fixed-signature comparison for plane cubic graphs with such simplified dual. | Strict fixed-boundary Laplacian rank theorem; independent audit pending | **D — Internal consequence / consolidation** — Simplicial-vertex pivots; larger clique numbers not covered by this argument. Internal dependency recorded. [Audit pass 109](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-466--d-pass-109). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7292057019) |
+
+## Thirty-seventh statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-472 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For nonzero polar form P of rank 2h in dimension b=2h+t and every quadratic refinement q, sign(ν̂_alt(P)−ν̂_sym(q))=(−1)^(h−1). More precisely (−1)^(h−1)(ν̂_alt(P)−ν̂_sym(q))≥abs(α_(2h))2^(−h(t+1))/12, where α_(2h)=(−1)^(h−1)2^(1−h(2h−1))∏_(j=1)^(h−1)(4^j−1). | Universal strict Fourier sign theorem; independent audit pending | **D — Internal consequence / consolidation** — Follows from closed products and residual nullity estimates. Alternating rank-sector signs do not establish nonnegative graph sum. Internal dependency recorded. [Audit pass 110](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-472--d-pass-110). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7291761371) |
+| U-20261212-480 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For connected cubic G of cycle rank b and fixed signature s, ν_s=F_s−1, k(X) the number of circuit components of a binary cycle X and j_s(X) the number with odd s-parity, the loop evaluations are E2^ν_s=2^(−b)Σ_X3^(k(X)−j_s(X)) and E(−2)^ν_s=(−1)^b2^(−b)Σ_X(−1)^j_s(X)3^k(X). For unbalanced s, Δ_s≥1/2−T_e if b even, or ≥1/4−T_o if b odd, with T_e=E[(2/3)(2^ν_0−1)−ν_0], T_o=E[(2^ν_0+1)/3−ν_0]. Thus strict fixed-sign domination holds with respective gaps at least 1/2 and 1/4 whenever every orientable embedding has at most three faces for even b or four for odd b. | Two-loop-evaluation fixed-sign first-moment theorem; independent audit pending | **D — Internal consequence / consolidation** — Parity-adapted majorants; orientable tail terms cannot be ignored in general. Internal dependency recorded. [Audit pass 110](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-480--d-pass-110). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7304549666) |

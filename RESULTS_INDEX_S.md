@@ -2,11 +2,11 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 111 (audit pass 109). **48 entries** (48 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 112 (audit pass 110). **49 entries** (49 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Scope of presumed novelty
 
-These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–109 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
+These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–110 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
 
 | ID | Scope of presumed novelty | Prior-art audit |
 |---|---|---|
@@ -58,6 +58,7 @@ These are provisional novelty candidates selected from the dated comparisons and
 | U-20261212-320 | Uniform Hamilton-cycle law under explicit fiber-size conditions, without either factor being Hamiltonian or fair. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-320--s-pass-99) |
 | U-20261212-467 | Strict affine diagonal-fiber mean rank comparison for tree sums of full symmetric spaces, with local-generation hypotheses. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-467--s-pass-109) |
 | U-20261212-468 | Strict fixed-signature comparison for every subcubic K4-minor-free multigraph, not just orientable genus enumeration. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-468--s-pass-109) |
+| U-20261212-477 | Sharp parity-sensitive componentwise expected diagonal-rank bound with equality exactly for disjoint unions of cliques; not the known diagonal-rank polynomial. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-477--s-pass-110) |
 
 ## Contents
 
@@ -75,6 +76,8 @@ These are provisional novelty candidates selected from the dated comparisons and
 - [Twenty-fifth statement extraction — 2026-12-12](#twenty-fifth-statement-extraction--2026-12-12) — 3
 
 - [Thirty-sixth statement extraction — 2026-12-12](#thirty-sixth-statement-extraction--2026-12-12) — 2
+
+- [Thirty-seventh statement extraction — 2026-12-12](#thirty-seventh-statement-extraction--2026-12-12) — 1
 
 ## Quandles, racks and free biquandles
 
@@ -173,3 +176,9 @@ These are provisional novelty candidates selected from the dated comparisons and
 |---|---|---|---|---|---|
 | U-20261212-467 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | Let subspaces U_i span a finite F₂-space V and be indexed by a tree such that across each edge ij the two side spans intersect exactly in U_i∩U_j. Put M=Σ Sym(U_i), Sym(U)=span{xxᵀ:x∈U}, with diagonal map d:M→V. For Q=Σ(Q∩U_i), let r_M(a+Q) be mean rank conditional on d(B)∈a+Q. Then r_M(a+Q)≥r_M(Q), strictly unless a∈Q. | Affine diagonal-coset domination for tree sums; independent audit pending | **S — Presumed novel / no explicit prior match located** — Local generation and tree intersection hypotheses retained; arbitrary rank-one spaces not settled. Substantive unmatched contribution; provisional priority. [Audit pass 109](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-467--s-pass-109). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7292193321) |
 | U-20261212-468 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | Every finite subcubic K₄-minor-free multigraph satisfies E F_s≤E F_+ for every fixed edge signature s, with equality iff every component has balanced signature. Proof uses bridge and degree-two reductions, theta base case, and exact fixed-sign double-edge matching identities. The accompanying triangle reduction implies a smallest cubic counterexample to the strengthened fixed-class statement is simple, bridgeless and triangle-free. | Strict fixed-class theorem for subcubic series-parallel graphs; independent audit pending | **S — Presumed novel / no explicit prior match located** — No extension to arbitrary-degree series-parallel graphs assumed. Substantive unmatched contribution; provisional priority. [Audit pass 109](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-468--s-pass-109). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7292268527) |
+
+## Thirty-seventh statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-477 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For alternating binary n×n adjacency matrix A with underlying simple graph components H_i of sizes n_i, let ε_i=1 when H_i has an odd-degree vertex, and 2 otherwise. Independent fair diagonal D satisfies E rank(A+D)≥n/2+Σ_i(1−ε_i2^(−n_i)), with equality iff every component is complete, including isolated vertices. | Sharp componentwise diagonal-perturbation bound; independent audit pending | **S — Presumed novel / no explicit prior match located** — Uses complementary diagonal identity and equality analysis of cut ranks; not a full graph embedding comparison. Substantive unmatched extremal bound and equality classification; provisional priority. [Audit pass 110](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-477--s-pass-110). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7304682047) |
