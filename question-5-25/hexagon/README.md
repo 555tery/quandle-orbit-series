@@ -27,3 +27,5 @@ Post-review revision: Theorem 4.1 characterizes the unique extremal coefficient 
 Final post-review build: [run 49004671023](https://github.com/555tery/quandle-orbit-series/actions/runs/49004671023) succeeded; both scripts passed, 17-page PDF and source ZIP matched the repository blobs and all page renders were visually scanned. Use the current publication package, not the historical pre-review PDF.
 
 Second minor-review revision: elementary exact M(2)=3, Pell threshold table, exact restricted-minimum logarithmic identity/asymptotic, two historical references and corrected bibliographic links. The title and main theorems remain unchanged. The source and checks are pinned to the current source revision above; prior build descriptions are historical. The final build status is recorded in submission-metadata.txt.
+
+Final second minor-review build: [run 49011214345](https://github.com/555tery/quandle-orbit-series/actions/runs/49011214345) succeeded; both scripts passed, 18-page PDF and source ZIP matched the repository blobs and all page renders were visually scanned. Bibliography contains 20 entries. Use this package instead of the earlier 17-page revision.
