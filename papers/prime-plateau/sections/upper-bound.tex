@@ -23,11 +23,11 @@ The usual Chebyshev estimates for $\pi(y)$ and $\theta(y)$ give $\log Q=O(y)$, s
 \]
 Give each of these exceptional integers its own label $d$.
 
-For the other integers write $d=tu$, where $t\mid Q$ and every prime factor of $u$ exceeds $y$. If $u=1$, assign $d$ the label $Q$. Otherwise let $k=\Omega(u)$, counting multiplicities. In each dyadic interval $[2^h,2^{h+1})$ partition the primes between $y$ and $p$ into successive groups of at most
+For the other integers write $d=tu$, where $t\mid Q$ and every prime factor of $u$ exceeds $y$. If $u=1$, assign $d$ the label $Q$. Otherwise let $k=\Omega(u)$, counting multiplicities. In each dyadic interval $[2^h,2^{h+1})$ partition the primes strictly between $y$ and $p$ into successive full groups of size
 \[
  K_{k,h}=\max\{1,\lfloor\delta L/(k(h+1)\log 2)\rfloor\}
 \]
-members. For each group let $B$ be the product of its primes and $r$ its smallest prime. Replace each prime factor of $u$ by the product of its group, with repetitions retained, and take $g(d)$ to be $Q$ times all these products. This label is divisible by $d$ and prime to $p$. For each replacement $\ell\mapsto B$, the inequality
+members, allowing one final group of smaller size in each bin. For each group let $B$ be the product of its primes and $r$ its smallest prime. Replace each prime factor of $u$ by the product of its group, with repetitions retained, and take $g(d)$ to be $Q$ times all these products. This label is divisible by $d$ and prime to $p$. For each replacement $\ell\mapsto B$, the inequality
 \[
  \log(B/\ell)\leq (K_{k,h}-1)(h+1)\log 2
  \leq \delta L/k
@@ -65,7 +65,7 @@ Let $X,Y,Z\subseteq\F_p$. Suppose no $x\in X$, $y\in Y$ and $u,v\in Z$ satisfy $
 \]
 \end{lemma}
 \begin{proof}
-The points $Y\times Z$ have no incidence with the distinct lines $t=xs-v$ indexed by $(x,v)\in X\times Z$. If there are $M=|X||Z|$ such lines and $f$ denotes the number passing through a point, then
+This is the zero-incidence case of the finite-field point-line estimate of Vinh \cite{Vinh}; we give the elementary second-moment proof. The points $Y\times Z$ have no incidence with the distinct lines $t=xs-v$ indexed by $(x,v)\in X\times Z$. If there are $M=|X||Z|$ such lines and $f$ denotes the number passing through a point, then
 \[
  \sum f=pM,\qquad \sum f^2\leq pM+M^2.
 \]
@@ -92,13 +92,13 @@ For each unmatched label $s$, the distinct differences $d$ assigned to it give d
 \[
  O(p^{8\delta}\log p)=o(p/\log p).
 \]
-This quotient count avoids the need for a divisor-function bound.
+This quotient count, suggested in the finite transfer developed by Silva \cite{SilvaTransfer}, avoids the need for a divisor-function bound.
 
 We now construct the transversal in $[w+j]$. Retain as holes the $p-2$ old points $p,2p,\ldots,(p-2)p$, restoring $w$ to the progression-free set. Reserve columns $1$ and $2$ for the holes $w+1$ and $w-(p-2)$, respectively. For every matched label $s$ with multiplier $a$, place a hole at $w-as$ in the matched column. For each difference $d\geq2$ assigned to that label,
 \[
  as/d\leq 2h p^{2\delta}\leq p/4.
 \]
-Thus this hole is positive and can be reached from $w$ in at most $p/4$ backward steps of size $d$.
+The same stretch bound holds for every difference assigned to $s$, including $d=1$ if necessary, so $as\leq (p/4)(p-1)<w$. Thus this hole is positive and, for $d\geq2$, can be reached from $w$ in at most $p/4$ backward steps of size $d$.
 
 For each remaining difference $2\leq d<p$, choose a fresh column $c\in\{3,\ldots,j\}$ and an integer $t$ satisfying
 \[
