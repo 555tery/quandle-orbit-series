@@ -1,9 +1,19 @@
-\section{Introduction}
-The main object is the first increase in the extremal function for prime-length arithmetic progressions after the interval of length $p(p-1)$.
-\begin{theorem}[Main result; statement for joint review]\label{thm:main}
-There are absolute constants $c,C>0$ and $p_0$ such that for every prime $p\ge p_0$,
+\section{Introduction and main result}
+Mixed van der Waerden numbers ask for the first interval on which every coloring forces either a long monochromatic progression in a distinguished color or a repeated occurrence of some other color. In the case where all other forbidden progressions have length two, the corresponding extremal question is equivalent to studying subsets without a long arithmetic progression. The prime-length case has been investigated in \cite{Maran,upstream}; here we study the scale on which a particular plateau of the extremal function ends.
+
+For a prime $p\geq3$, put $w=p(p-1)$ and $b=(p-1)^2$, and write
 \[
-c\frac{p}{\log p}\le D(p)\le C\frac{p}{\log p}.
+ D(p)=\min\{j\geq1:r_p(w+j)>b\}.
+\]
+As shown in Section~\ref{sec:prelim}, $r_p(w)=b$. Thus $D(p)$ measures the length of the initial interval of offsets before the extremal size first increases.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $c,C>0$ such that, for every sufficiently large prime $p$,
+\[
+ c\frac{p}{\log p}\leq D(p)\leq C\frac{p}{\log p}.
 \]
 \end{theorem}
-The upper and lower arguments originate in \cite{log9,log11}, building on the structural and matching framework in \cite{upstream}. The final introduction should situate the theorem in the literature on mixed van der Waerden numbers and distinguish it from fixed-offset results.
+
+The upper bound is constructive. Starting with the multiples of $p$ as a transversal, we restore the last multiple and replace it by holes assigned to the possible common differences. The main counting step is to compress these differences into $O(p/\log p)$ divisibility labels. The lower bound must apply to arbitrary transversals, not only to this particular construction. It follows by controlling both affine and nonaffine sequences of singleton rows in the grid of width $p$.
+
+The row and matching framework was developed in the public research discussion \cite{upstream}. The adaptive grouping and polynomial-continuation arguments originate in \cite{log9,log11}. Theorem~\ref{thm:main} is an order estimate; it neither asserts a limiting constant nor resolves the general problem of determining mixed van der Waerden numbers.
