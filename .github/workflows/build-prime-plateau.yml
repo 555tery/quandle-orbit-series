@@ -1,0 +1,63 @@
+name: Build prime plateau manuscript
+
+on:
+  push:
+    branches: [prime-plateau-paper]
+    paths:
+      - 'papers/prime-plateau/**/*.tex'
+      - '.github/workflows/build-prime-plateau.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prime-plateau-paper-pdf
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/prime-plateau-paper'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern zip unzip poppler-utils
+      - name: Compile manuscript
+        working-directory: papers/prime-plateau
+        run: |
+          mkdir -p "$RUNNER_TEMP/prime-plateau-build"
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$RUNNER_TEMP/prime-plateau-build" main.tex
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$RUNNER_TEMP/prime-plateau-build" main.tex
+          if grep -Eq 'There were undefined references|Citation .* undefined|Reference .* undefined|Undefined control sequence' "$RUNNER_TEMP/prime-plateau-build/main.log"; then exit 1; fi
+          pdfinfo "$RUNNER_TEMP/prime-plateau-build/main.pdf"
+          pdffonts "$RUNNER_TEMP/prime-plateau-build/main.pdf"
+          pdftotext -layout "$RUNNER_TEMP/prime-plateau-build/main.pdf" "$RUNNER_TEMP/prime-plateau-build/main.txt"
+          zip -X -q "$RUNNER_TEMP/prime-plateau-build/submission.zip" main.tex sections/*.tex
+          unzip -t "$RUNNER_TEMP/prime-plateau-build/submission.zip"
+          cp "$RUNNER_TEMP/prime-plateau-build/main.pdf" "$RUNNER_TEMP/prime-plateau-build/paper.pdf"
+          mkdir -p "$RUNNER_TEMP/prime-plateau-build/renders"
+          pdftoppm -r 100 -png "$RUNNER_TEMP/prime-plateau-build/paper.pdf" "$RUNNER_TEMP/prime-plateau-build/renders/page"
+      - name: Upload PDF and review bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: prime-plateau-review
+          path: |
+            ${{ runner.temp }}/prime-plateau-build/paper.pdf
+            ${{ runner.temp }}/prime-plateau-build/submission.zip
+            ${{ runner.temp }}/prime-plateau-build/main.log
+            ${{ runner.temp }}/prime-plateau-build/main.txt
+            ${{ runner.temp }}/prime-plateau-build/renders/*.png
+      - name: Publish PDF and source archive on manuscript branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "$RUNNER_TEMP/prime-plateau-build/paper.pdf" papers/prime-plateau/paper.pdf
+          cp "$RUNNER_TEMP/prime-plateau-build/submission.zip" papers/prime-plateau/submission.zip
+          git add -- papers/prime-plateau/paper.pdf papers/prime-plateau/submission.zip
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Build prime plateau PDF and Hexagon source archive"
+          git push origin HEAD:prime-plateau-paper
