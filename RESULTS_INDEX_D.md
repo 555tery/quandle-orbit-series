@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 109 (audit pass 107). **144 entries** (144 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 110 (audit pass 108). **147 entries** (147 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -59,6 +59,8 @@ Snapshot: 2026-12-12, methodology review 109 (audit pass 107). **144 entries** (
 - [Thirty-second statement extraction — 2026-12-12](#thirty-second-statement-extraction--2026-12-12) — 4
 
 - [Thirty-fourth statement extraction — 2026-12-12](#thirty-fourth-statement-extraction--2026-12-12) — 1
+
+- [Thirty-fifth statement extraction — 2026-12-12](#thirty-fifth-statement-extraction--2026-12-12) — 3
 
 ## Quandles, racks and free biquandles
 
@@ -369,3 +371,11 @@ Selected previously unindexed structural statements from the early #115 logs. Cl
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-443 | [#115](https://github.com/555tery/quandle-orbit-series/issues/115) | For positive integer blocks [X,X+D),[Y,Y+D), put W=D−1, t=N−XY, α=Y/X, β=t/X, γ=1/X. For each offset pair u,v satisfying the chosen modular congruence, its McCormick feasible β interval is [αu+v+γ max(0,W(u+v−W)), αu+v+γ min(Wu,Wv)]. For a fixed residue key modulo M the offset set is invariant. If (L,R) is an empty raw-t gap at anchor (X₀,Y₀), set d=YX₀−Y₀X, g=X₀−X, E₋=min(0,Wd)+min(0,W²g), E₊=max(0,Wd)+max(0,W²g). The same gap transfers safely whenever LX+E₊ &lt; tX₀ &lt; RX+E₋ (omit missing endpoints). | Exact normalized parameter gap transfer; independent audit pending | **D — Internal consequence / consolidation** — Sufficient reusable exclusion certificate; no polylogarithmic arrangement index or unrestricted speedup. Internal dependency recorded. [Audit pass 107](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-443--d-pass-107). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7436462332) |
+
+## Thirty-fifth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-453 | [#113](https://github.com/555tery/quandle-orbit-series/issues/113) | For lifted angular variables θ_i, integer prefix counts p_i and exact positive lower gap a, introduce residual variables s_i=θ_i−a p_i. Let W,T be lower bounds on θ_j−θ_i,s_j−s_i and C upper bounds on p_j−p_i. Sound coupled updates are T_ij=max(T_ij,W_ij−a C_ij), C_ij=min(C_ij,floor((−W_ji−T_ij)/a)), W_ij=max(W_ij,T_ij−a C_ji). A forward arc with positive count supplies residual lower bound h_i+h_j−a, minus an upper full-turn slack τ−ma for wrap. | Exact triple-graph propagation identities; independent audit pending | **D — Internal consequence / consolidation** — Necessary only; C-284 records the broader mixed system, not these explicit transfer rules. Internal dependency recorded. [Audit pass 108](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-453--d-pass-108). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/113#issuecomment-7393615953) |
+| U-20261212-457 | [#113](https://github.com/555tery/quandle-orbit-series/issues/113) | Fix a parent radial box B and coordinate i. For a raw directed core cycle, recompute its two incident edge lower bounds on J×B_(-i) for a closed subinterval J⊆B_i and keep other valid parent bounds. A strictly positive certified cycle sum excludes that entire cylinder. Taking the union over cycles for the same i and same parent B, one may reject B if the intervals cover B_i or shave covered boundary components with conservative closed endpoints. Convexifying an arbitrary union of such intervals is not justified. | Exact conflict-cylinder union and shaving rule; independent audit pending | **D — Internal consequence / consolidation** — Related to U-20261212-105; quantified projection rule, not completeness of conflict discovery. Internal dependency recorded. [Audit pass 108](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-457--d-pass-108). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/113#issuecomment-7401001732) |
+| U-20261212-458 | [#113](https://github.com/555tery/quandle-orbit-series/issues/113) | For quadratic constraints F with F(x*)=0, F(x)−F(x*)=J_F((x+x*)/2)(x−x*). A certified positive radius row of J_F⁻¹ throughout norm_inf(z−x₀)≤ε implies strict local optimality for all feasible x with norm_inf(x−x₀)≤2ε−η, if norm_inf(x*−x₀)≤η and η≤ε. Positivity and invertibility imply equality only at x* in the fixed gauge. | Exact midpoint neighborhood expansion; independent audit pending | **D — Internal consequence / consolidation** — Direct consequence of the quadratic secant identity; local only, no global exclusion or speedup. Internal dependency recorded. [Audit pass 108](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-458--d-pass-108). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/113#issuecomment-7415303290) |
