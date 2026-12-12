@@ -58,6 +58,23 @@ For large $p$ all representatives exceed $4$. Using $-\log(1-2/r)\leq4/r$ and \e
 The sum over $k\geq1$ converges after division by $p/L$. Adding the exceptional labels and the possible label $Q$ proves the assertion. Identical labels can be identified, and unused labels discarded.
 \end{proof}
 
+\begin{corollary}[Bounded-stretch divisibility covers]\label{cor:cover}
+For a fixed real $\varepsilon>0$ and integer $N\geq2$, let $M_\varepsilon(N)$ be the minimum cardinality of a finite set $S\subseteq\mathbb Z_{>0}$ such that for every $d\in[N]$ there is $s\in S$ with $d\mid s$ and $s/d\leq N^\varepsilon$. Then
+\[
+ M_\varepsilon(N)=\Theta_\varepsilon(N/\log N).
+\]
+Moreover, if $0<\varepsilon<1$, then
+\[
+ \liminf_{N\to\infty}\frac{M_\varepsilon(N)\log N}{N}\geq1.
+\]
+\end{corollary}
+\begin{proof}
+Choose a prime $P$ with $N<P<2N$ by Bertrand's postulate. Apply Lemma~\ref{lem:labels} with $\delta=\varepsilon/4$ and restrict the assignment to $[N]$. The number of labels is $O_\varepsilon(N/\log N)$ and the stretch is at most $P^{\varepsilon/2}\leq N^\varepsilon$ for $N\geq2$.
+
+For the converse, discard unused labels; each remaining label is at most $N^{1+\varepsilon}$. Any such label is divisible by at most $O_\varepsilon(1)$ distinct primes in $(N/2,N]$, since their product divides the label. The prime number theorem therefore gives the lower bound of order $N/\log N$. When $\varepsilon<1$, two distinct primes greater than $N^{(1+\varepsilon)/2}$ cannot divide the same label. The number of primes in $(N^{(1+\varepsilon)/2},N]$ is $(1-o(1))N/\log N$, giving the sharper assertion.
+\end{proof}
+This consequence is independent of arithmetic-progression transversals. It concerns a simultaneous cover of all integers in an initial interval, rather than a count of integers possessing divisors in a prescribed range.
+
 \begin{lemma}[Finite-field incidence obstruction]\label{lem:incidence}
 Let $X,Y,Z\subseteq\F_p$. Suppose no $x\in X$, $y\in Y$ and $u,v\in Z$ satisfy $xy=u+v$. Then
 \[
