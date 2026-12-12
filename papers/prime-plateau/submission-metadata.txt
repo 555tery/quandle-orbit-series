@@ -7,7 +7,9 @@ The asymptotic order of the prime plateau in mixed van der Waerden numbers
 Contributors (confirm final order, spelling and affiliations jointly):
 Danil Pokulevskii — Novosibirsk State Technical University
 ORCID: 0009-0005-9873-1294
-Igor Silva — affiliation and ORCID to be supplied by the coauthor
+Igor Silva
+ORCID: 0009-0000-0660-5236
+Affiliation: omitted, consistent with his Hexagon publication (https://hexagonmath.org/2612.00512v1); confirm with coauthor before submission.
 
 Suggested primary category: math.CO (Combinatorics)
 Suggested secondary category: math.NT (Number Theory)
