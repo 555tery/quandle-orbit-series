@@ -1,6 +1,6 @@
 # Result-by-result novelty audit — revised 13 December 2026
 
-Audited source: [post-review source revision](https://github.com/555tery/quandle-orbit-series/blob/2b11615ba805fe0fd665bf640e376631bc452d45/question-5-25/hexagon/main.tex), blob `47ac23d611b5a1d66492a778f1c231c7e4d311c4`. Earlier audit observations were made against the 16-page revision 61af040b04491c365770acb0896be604b5aa438f and subsequently checked against the revised source. This is a literature comparison, not a certificate of absolute priority or independent peer review.
+Audited source: [post-review source revision](https://github.com/555tery/quandle-orbit-series/blob/cc93a371137a41654a0728a4d2c6e7aa4110ceb1/question-5-25/hexagon/main.tex), blob `e881d8896ac242116ed492e9812601f57d4c4053`. Earlier audit observations were made against the 16-page revision 61af040b04491c365770acb0896be604b5aa438f and subsequently checked against the revised source. This is a literature comparison, not a certificate of absolute priority or independent peer review.
 
 ## Principal results and dependencies
 
@@ -52,3 +52,7 @@ The subsequent typesetting-only correction displays the quotient-algebra formula
 ## Second supplied review — 13 December 2026
 
 The revised source proves the elementary global minimum M(2)=3 by the three-point quandle, states the first eight Pell depth intervals, and records the exact logarithmic identity and triple-logarithmic asymptotic for the restricted minimum. These are elementary examples or deductions, not new independent priority claims. Added historical citations Habegger–Lin (1990) and Inoue (2013); completed DMN (J. Algebra 374, 132–140), linked both Darné versions and the direct archived Donahue PDF. Bibliography now has 20 entries. The same main novelty candidates and limitations remain. No independent professional human review or exhaustive priority check is certified by the supplied review.
+
+## Bibliography and layout pass — 13 December 2026
+
+The mathematical text, title, contributor and 20 cited works are unchanged. Bibliography entries are alphabetized by author list; DOI strings are kept intact and clickable. The source now uses a separate 10pt bibliography page with 3pt item spacing and ragged-right alignment; the main 11pt A4 layout is unchanged. The source citation-key check found 20 distinct keys, all cited and defined. Local pdfLaTeX compilation twice produced 17 pages with no warnings, underfull or overfull boxes. The rendered pages were visually scanned, and all 32 distinct external URL targets matched the source after normalizing escaped hash signs. Bibliographic metadata was compared with accessible publisher, arXiv and author/institutional records; direct access to some publisher pages and the Hexagon record was unavailable. The older PDF from the conversation had identical extracted text to the prior CI artifact but different bytes; the CI bundle is authoritative for prior build hashes. No priority reassessment or human peer review is claimed.
