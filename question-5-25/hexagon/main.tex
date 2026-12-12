@@ -27,15 +27,15 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $k(Q)$, $j(Q)$ and $i(Q)$ be the least positive local reductivity, singleton orbit-series termination and reductivity indices of a finite reductive quandle $Q$, respectively. We answer both parts of Question~5.25 of Bonatto, Crans, Nasybullov and Whitney in the negative: $j(Q)$ is unbounded even at $k(Q)=2$, and $i(Q)$ is unbounded even at $k(Q)=j(Q)=2$. For the first assertion we construct finite conjugation quandles of involutions in $3\times3$ matrix groups over square-free polynomial algebras in characteristic two. Their exact singleton depth is $\min\{r\geq1:2P_r>n\}$, where $n$ is the number of variables and $P_r$ is the $r$th Pell number. We determine every principal orbit term and its cardinality. For the second assertion an elementary abelian wreath product gives a quandle with $(k,j,i)=(2,2,m)$ for every $m\geq2$. The group constructions and the passage to quandles are explicit. The first construction also gives an infinite locally finite involutory quandle in $\LR_2$ with a principal orbit series that never stabilizes.
+Let $k(Q)$, $j(Q)$ and $i(Q)$ be the least positive local reductivity, singleton orbit-series termination and reductivity indices of a finite reductive quandle $Q$, respectively. We answer both parts of Question~5.25 of Bonatto, Crans, Nasybullov and Whitney in the negative: $j(Q)$ is unbounded even at $k(Q)=2$, and $i(Q)$ is unbounded even at $k(Q)=j(Q)=2$. For the first assertion we construct finite conjugation quandles of involutions in $3\times3$ matrix groups over square-free polynomial algebras in characteristic two. Their exact singleton depth is $\min\{r\geq1:2P_r>n\}$, where $n$ is the number of variables and $P_r$ is the $r$th Pell number. We determine every principal orbit term, its cardinality and the resulting orbit tree. The calculation extends to all full matrix models over finite commutative $\F_2$-algebras with residue field $\F_2$ and square-zero-element augmentation ideal, giving an exact minimum order at prescribed depth within that model. For the second assertion an elementary abelian wreath product and a unitriangular construction give quandles with $(k,j,i)=(2,2,m)$ for every $m\geq2$, the latter of order $mp^{m-1}$ for any prime $p$. The group constructions and the passage to quandles are explicit. The first construction also gives an infinite locally finite involutory quandle in $\LR_2$ with a principal orbit series that never stabilizes.
 \end{abstract}
 \noindent\textbf{Keywords:} finite quandles, orbit series, local reductivity, Pell numbers, conjugation quandles, wreath products.\\
 \textbf{MSC 2020:} 20N02, 20D15, 20F45.
 
 \section{Introduction}
-Bonatto, Crans, Nasybullov and Whitney \cite{BCNW} compared several finiteness conditions on quandles. For finite locally reductive quandles the relevant indices satisfy $k\leq j\leq i$; their Question~5.25 (numbering of arXiv version~3) asks whether $j$ can be bounded in terms of $k$, and whether $i$ can be bounded in terms of $j$. We give elementary constructions disproving both bounds.
+Bonatto, Crans, Nasybullov and Whitney \cite{BCNW} compared several finiteness conditions on quandles. By \cite[Proposition~5.13 and Corollary~5.19]{BCNW}, for finite locally reductive quandles the relevant indices exist and satisfy $k\leq j\leq i$; their Question~5.25 (numbering of arXiv version~3) asks whether $j$ can be bounded in terms of $k$, and whether $i$ can be bounded in terms of $j$. We give elementary constructions disproving both bounds. Example~5.15 of \cite{BCNW} already exhibits $k=2$, $j=3$, $i=5$ on sixteen elements, but does not establish unboundedness. Their Corollary~5.24 bounds $i$ by three when the \emph{whole} conjugation quandle of a group belongs to $\tOS_2$. Our second construction instead uses a proper union of conjugacy classes, so it does not contradict that corollary.
 
-The first construction is inspired by the group-theoretic examples of Noce, Tracey and Traustason \cite{NTT} and their generalizations by Hadjievangelou and Traustason \cite{HT}. Instead of invoking a presentation or an Engel-element theorem, we work directly with rank-one perturbations of the identity over a finite commutative algebra. The useful extra feature of this model is an exact description of the descending principal orbit terms by four independent parameters in powers of the augmentation ideal. The recurrence for the ideal powers is governed by Pell numbers.
+The first construction is inspired by the group-theoretic examples of Noce, Tracey and Traustason \cite{NTT} and their generalizations by Hadjievangelou and Traustason \cite{HT}. Instead of invoking a presentation or an Engel-element theorem, we work directly with rank-one perturbations of the identity over a finite commutative algebra. The useful extra feature of this model is an exact description of the descending principal orbit terms by four independent parameters in powers of the augmentation ideal. The recurrence for the ideal powers is governed by Pell numbers. We also extend the calculation to arbitrary finite commutative coefficient algebras with square-zero-element augmentation ideal and determine the least possible order at a prescribed depth within this full matrix model. The resulting orbit trees can be described explicitly.
 
 The second construction uses a classical finite wreath product. A union of generating conjugacy classes has trivial orbits as subquandles although its inner group has arbitrarily large nilpotency class. A later public report by Donahue \cite{Donahue} also addresses the second part of Question~5.25 using unitriangular groups. The group-theoretic ingredients of the second construction are elementary; we do not claim priority for wreath products, unitriangular constructions or the general correspondence between inner-group nilpotency and reductivity. The quantitative orbit calculation in the first construction is the main additional result.
 
@@ -43,17 +43,17 @@ The second construction uses a classical finite wreath product. A union of gener
 We use left quandles: $x\op x=x$, the left translations $L_x(y)=x\op y$ are bijective, and $L_x(y\op z)=L_x(y)\op L_x(z)$. The group $\Inn(Q)$ generated by all $L_x$ acts by automorphisms. A conjugation-stable subset of a group is a quandle under $x\op y=xyx^{-1}$.
 
 For $s\geq1$, a quandle is $s$-reductive when the left-associated expression $((x\op y_1)\op y_2)\cdots\op y_s$ is independent of $x$ for every $y_1,\ldots,y_s$; it is $s$-locally reductive when the same expression with all $y_l=y$ equals $y$. Denote these classes by $\R_s$ and $\LR_s$. An orbit series starts at $S_0=Q$ and chooses $S_{r+1}$ to be an inner orbit in $S_r$. For a fixed $x$, the principal orbit series at $x$ chooses the orbit of $x$ at every step. Write $\tOS_s$ for the class in which every orbit series reaches a singleton by step $s$, and $\OS$ for the class in which every orbit series stabilizes in finite time. As in \cite{BCNW}, define
-\[
- k(Q)=\min\{s\geq1:Q\in\LR_s\},\quad
- j(Q)=\min\{s\geq1:Q\in\tOS_s\},\quad
- i(Q)=\min\{s\geq1:Q\in\R_s\}
-\]
+\begin{align*}
+ k(Q)&=\min\{s\geq1:Q\in\LR_s\},\\
+ j(Q)&=\min\{s\geq1:Q\in\tOS_s\},\\
+ i(Q)&=\min\{s\geq1:Q\in\R_s\}
+\end{align*}
 when the respective sets are nonempty. The equivalence of reductivity and nilpotency of the inner group, with the shift
 \[
  Q\in\R_s\quad\Longleftrightarrow\quad
  \Inn(Q)\text{ is nilpotent of class at most }s-1,
 \]
-is \cite[Proposition~3.2]{BCNW}. The trivial group has class zero.
+is \cite[Proposition~3.2]{BCNW}. The trivial group has class zero. We use the BCNW indexing, which is shifted by one from the nilpotency convention of Darn\'e \cite{Darne}.
 
 \begin{lemma}\label{lem:orbits}
 Let $S$ be a subquandle of a conjugation quandle in a group $G$. Then $\Orb(x,S)=\{hxh^{-1}:h\in\langle S\rangle\}$ for $x\in S$. If $Q$ is a single $G$-conjugacy class, all orbit series in $Q$ have the same term cardinalities as the principal series at any fixed $a\in Q$.
@@ -62,6 +62,14 @@ Let $S$ be a subquandle of a conjugation quandle in a group $G$. Then $\Orb(x,S)
 The translations of $S$ are the restrictions of conjugation by its elements, proving the first assertion. For any finite prefix $S_0,\ldots,S_r$ of an orbit series, choose $x\in S_r$. At every earlier step $x$ belongs to the chosen orbit, so this prefix agrees with the principal series at $x$. Conjugation by an element of $G$ sending $x$ to $a$ preserves $Q$ and carries principal series to principal series. Thus each finite prefix has the claimed cardinalities. This argument does not require the entire infinite series to have a common point.
 \end{proof}
 For a conjugation-stable generating subset $Q$ of $G$, the action of $G$ by conjugation on $Q$ has image $\Inn(Q)$ and kernel $C_G(Q)=Z(G)$. In particular, $\Inn(Q)\cong G/Z(G)$.
+
+\begin{lemma}[Subnormal defect]\label{lem:defect}
+Suppose $Q=a^G$ is a nonsingleton conjugacy class of an involution, and let $K_0=\langle Q\rangle$, $K_{r+1}=\langle a^{K_r}\rangle$. Then the first singleton index of $Q$ equals the subnormal defect of $\langle a\rangle$ in $K_0$, allowing infinity when there is no finite subnormal chain.
+\end{lemma}
+\begin{proof}
+For the principal terms $S_r$ at $a$, Lemma~\ref{lem:orbits} gives $K_r=\langle S_r\rangle$ by induction. Since all elements of $S_r$ have order two, $S_r=\{a\}$ if and only if $K_r=\langle a\rangle$. The sequence $(K_r)$ is the lower normal closure tower of $\langle a\rangle$ in $K_0$, each step normal in the preceding one. Any subnormal chain from $\langle a\rangle$ to $K_0$ of length $d$ contains the successive terms of this tower in reverse order, by induction using normality and containment of $\langle a\rangle$. Thus the first index at which the tower reaches $\langle a\rangle$ equals the least such $d$. Homogeneity gives the same singleton index for all orbit series.
+\end{proof}
+The connection with normal closure towers is also discussed in \cite{Pokulevskii}. In the finite case the defect is finite precisely when $K_0$ is a $2$-group: a subnormal $2$-subgroup of a finite group lies in its largest normal $2$-subgroup (induct along the subnormal chain using characteristicity of $O_2$), and $K_0$ is generated by conjugates of $\langle a\rangle$ in $G$. Indeed $K_0$ is normal in $G$ and $O_2(K_0)$ is characteristic in $K_0$, hence normal in $G$. Conversely, every subgroup of a finite $2$-group is subnormal. This observation concerns the \emph{defect}, not merely the nilpotency class of the normal closure.
 
 \section{A matrix family with exact Pell-number depth}
 Fix $n\geq1$, and let
@@ -202,6 +210,8 @@ For example, the formulas give $16,1$ as the successive term sizes for $n=1$, an
 \]
 Since $\log_2 |Q_n|=4(2^n-1)$, the depth as a function of the quandle size grows on a triple-logarithmic scale in this family. No optimality among all finite locally $2$-reductive quandles is asserted.
 
+In the terminology of Li, Nasybullov and Yan \cite{LNY}, the orbit-series tree of $Q_n$ is level-regular. More explicitly, put $e_r=N_n(c_r)+2N_n(b_r)+N_n(d_r)$ and $j=j(Q_n)$. Every vertex at level $r<j$ has $2^{e_r-e_{r+1}}$ children. This follows because every principal series has the same cardinalities, and the children of a vertex partition its quandle into equal-sized orbits. For $r<j$ these sizes strictly decrease. Thus our formulas determine the whole rooted tree, not only its height. The general level-regularity result for a single orbit is already \cite[Lemmas~5--6]{LNY}; the contribution here is the explicit branching sequence of this family.
+
 Each $Q_n$ is reductive because its inner group is an image of the finite $2$-group $H_1$. Thus the first part of Question~5.25 has a negative answer even among finite involutory reductive quandles.
 
 \begin{corollary}\label{cor:infinite}
@@ -210,6 +220,38 @@ There is a locally finite involutory quandle in $\LR_2\setminus\OS$.
 \begin{proof}
 Embed the coefficient algebra for $n$ variables into that for $n+1$ variables, keeping $a$ fixed. The resulting group and quandle embeddings are compatible, and $Q=\bigcup_{n\geq2}Q_n$ is locally finite (every finitely generated subquandle lies in one finite member), involutory and locally $2$-reductive. Its principal terms at $a$ contain the corresponding terms in every $Q_n$ by monotonicity of orbit formation. For each fixed $r$, choose $n$ with $2P_r\leq n$ (or any $n\geq2$ for $r=0$); thus its $r$th term is not a singleton. On the other hand, orbit formation commutes with this increasing union, since a translation word uses only finitely many elements. Inductively the $r$th term is $\bigcup_n S_r(Q_n)$. An element $y$ in this term which differs from $a$ belongs to some finite matrix algebra. If $y$ belonged to every term, its unique normalized parameters from Theorem~\ref{thm:pell} would belong to arbitrarily high ideal powers in the infinite square-free polynomial algebra, forcing $p=q=s=0$ and $D=1$. Indeed each coefficient has finite degree and the intersection of those ideal powers is zero. Therefore the intersection of the principal terms is $\{a\}$, but no finite term is a singleton. The series cannot stabilize.
 \end{proof}
+
+\section{Exact size bounds within the matrix model}
+Let $R$ now be any finite commutative unital $\F_2$-algebra with an ideal $J$ such that $R/J\cong\F_2$ and $z^2=0$ for every $z\in J$. The ideal is nilpotent: a basis of $J$ over $\F_2$ is finite, and every sufficiently long product of basis elements repeats a factor. Define $G_R=\langle a,I+M_3(J)\rangle$ and $Q_R=a^{G_R}$ as before. Let $n=\max\{h\geq0:J^h\ne0\}$, with $J^0=R$.
+
+\begin{theorem}\label{thm:general}
+The parameter description of Theorem~\ref{thm:pell} remains valid for $Q_R$ with this ideal $J$. In particular, if $A_h=\dim_{\F_2}J^h$ for $h\geq1$, then
+\[
+ |S_r|=2^{A_{c_r}+2A_{b_r}+A_{d_r}},\quad
+ |Q_R|=2^{4\dim_{\F_2}J},\quad
+ j(Q_R)=\min\{r\geq1:2P_r>n\}.
+\]
+If $n\geq2$, then $k(Q_R)=2$. For every $j_0\geq2$, the minimum order of a quandle $Q_R$ in this full matrix model with $j(Q_R)\geq j_0$ is
+\begin{equation}\label{eq:min}
+ 2^{\,4(2^{\,2P_{j_0-1}}-1)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The upper entry restrictions and the local reductivity calculation use only ideal multiplication, reduction modulo $J$, and the identity $z^2=0$ in $J$. Therefore they hold unchanged.
+
+For the converse, replace the monomials $t_A$ in the elementary-matrix argument by products of elements of $J$. A product of at least $c_r+b_r$ factors splits into products of at least $c_r$ and $b_r$ factors, and a product of at least $c_r+2b_r$ factors splits into three such blocks. Every nonempty block has square zero. The same commutator identities apply, with the coefficient of the resulting matrix unit or diagonal factor equal to the product of the blocks; the identities do not require distinct factors. Since $J^h$ is the additive span of products of $h$ elements of $J$, multiplying the resulting elementary matrices realizes every coefficient in the required ideals. For the diagonal factors, products $1+z$ with $z$ a product of at least $d$ elements of $J$ generate $1+J^d$: express a member of $J^h$ as a sum of $h$-fold products and multiply the corresponding units; the difference from the desired unit belongs to $J^{h+1}$ because $2h\geq h+1$ for $h\geq1$. Repeat with $h=d,d+1,\ldots$ until the nilpotent ideal vanishes. The realizing matrix and uniqueness argument from the preceding proof now apply verbatim.
+
+Since $J^h\ne0$ for $h\leq n$ and vanishes thereafter, the formula for the first singleton index follows. When $n\geq2$ it is at least two, so $k=2$ by local reductivity. The case $J=0$ is the singleton quandle and has least positive index one.
+
+For the minimum, choose $x_1,\ldots,x_n\in J$ with $x_1\cdots x_n\ne0$. All $2^n$ square-free products in these elements, including the empty product, are linearly independent. Otherwise choose a subset $A$ of minimum cardinality having nonzero coefficient in a relation and multiply the relation by $\prod_{i\notin A}x_i$. Every term indexed by a set not contained in $A$ vanishes because $x_i^2=0$, and no proper subset of $A$ has a nonzero coefficient. The surviving full product is nonzero, a contradiction. Thus $\dim_{\F_2}J\geq 2^n-1$. The condition $j(Q_R)\geq j_0$ implies $n\geq2P_{j_0-1}$. These two inequalities and the order formula give the lower bound in \eqref{eq:min}. The square-free polynomial algebra on exactly $2P_{j_0-1}$ variables realizes equality, proving the claimed restricted minimum.
+\end{proof}
+
+For comparison, let $M(j)$ denote the least order among \emph{all} finite quandles with $k=2$ and singleton depth at least $j$, for $j\geq2$. Such a quandle has an orbit series with at least $j$ strict steps before reaching a singleton. From step one onward each term is homogeneous under automorphisms induced by the preceding term's translations. Its inner orbits therefore have equal size, and each strict step divides the size by at least two. The first step is also strict, but need not divide the size of the whole quandle. Consequently
+\[
+ 2^{j-1}+1\leq M(j)\leq
+ 2^{\,4(2^{\,2P_{j-1}}-1)}.
+\]
+If the whole quandle is homogeneous, the lower bound improves to $2^j$. The bounds are far apart. Theorem~\ref{thm:general} does not prove a global minimum, nor does it cover arbitrary subgroups of the full matrix group, quotients or higher-dimensional matrix models.
 
 \section{A wreath-product family with unbounded reductivity}
 Use the same coefficient algebra $R$ with $l\geq1$ variables and write $R^+$ for its additive group. Let
@@ -242,21 +284,31 @@ For every $m\geq2$ there is a finite involutory quandle $Q$ with
  (k(Q),j(Q),i(Q))=(2,2,m).
 \]
 \end{theorem}
-Take $l=m-1$ in the construction. This answers the second part of Question~5.25 negatively. The construction uses only classical wreath-product algebra and does not rely on the reduced free group or residual finiteness.
+Take $l=m-1$ in the construction. This answers the second part of Question~5.25 negatively. The construction uses only classical wreath-product algebra and does not rely on the reduced free group or residual finiteness. Its order is $2^l+l\,2^{2^{l-1}}$: the translation class has $2^l$ elements and each of the $l$ scalar classes has $2^{2^{l-1}}$ elements.
+
+\subsection{A smaller unitriangular construction}
+There is a second, more economical classical construction for the same profile. For a prime $p$ and $m\geq2$ let $G=\operatorname{UT}_{m+1}(\F_p)$ be the group of upper unitriangular matrices, and $a_h=I+E_{h,h+1}$ for $1\leq h\leq m$. The $a_h$ generate $G$: powers realize every coefficient over the prime field and elementary commutators produce higher superdiagonal matrix units. Set $Q=\bigcup_{h=1}^m a_h^G$.
+
+For fixed $h$, conjugation by $g\in G$ yields a rank-one perturbation $I+uv^{\mathsf T}$ with $u=ge_h$ supported in rows at most $h$, $u_h=1$, and $v^{\mathsf T}=e_{h+1}^{\mathsf T}g^{-1}$ supported in columns at least $h+1$, $v_{h+1}=1$. Conversely, all the other entries of $u$ and $v$ can be chosen independently: take $g$ block diagonal with respect to the split after row $h$, prescribing column $h$ in the first block and row one of the inverse second block. The parameters are unique because the row at $h$ and the column at $h+1$ recover them. Thus each conjugacy class has $p^{m-1}$ elements. Two rank-one perturbations from the same class commute because the row support of either is disjoint from the column support of the other, making their products zero. The classes are distinct since the first superdiagonal of a unitriangular matrix is invariant under conjugation. Hence they are precisely the inner orbits of $Q$, each trivial as a subquandle.
+
+The group $G$ has nilpotency class $m$ (the successive lower central terms are the matrices whose nonzero off-diagonal entries have distance at least the index from the diagonal, as follows from elementary matrix commutators). Thus $G/Z(G)$ has class $m-1$. Since $Q$ generates $G$, this gives $i(Q)=m$; the commuting-orbit property and noncommutation of adjacent generators give $j(Q)=k(Q)=2$ as before. We obtain the profile $(2,2,m)$ on exactly $mp^{m-1}$ elements, and it is involutory for $p=2$. This also yields the orbit tree with $m$ first-level vertices and $p^{m-1}$ singleton children of each. We include the calculation for clarity and comparison, not as a claim of novelty for the unitriangular method; see the related public report \cite{Donahue}.
 
 \section{Related work and scope}
-Recursive decomposition into inner orbits was studied earlier by Nelson and Wong \cite{NW}; in the finite reductive examples here, the terminal connected pieces are singletons. Our first theorem uses ideas from the construction of locally finite groups with Engel involutions \cite{NTT,HT}, but the explicit matrix calculation does not invoke their commutator presentations. In particular, the four-parameter orbit description and Pell recurrence are proved directly, rather than inferred from the nilpotency class of an ambient group.
+Recursive decomposition into inner orbits was studied earlier by Nelson and Wong \cite{NW}; in the finite reductive examples here, the terminal connected pieces are singletons. Li, Nasybullov and Yan \cite{LNY} develop the invariant of the full rooted orbit-series tree for finite quandles in $t\OS$, including necessary conditions on branching and recognition questions. Our explicit branch sequences are instances of their general theory; we do not claim a solution of their recognition conjecture. Darn\'e \cite[Section~7]{Darne} studies reduced (quasi-trivial) quandles, whose individual inner orbits are trivial as subquandles. The second family lies in this classical class. The first family has a different purpose: the internal orbits can have arbitrarily large singleton depth despite local $2$-reductivity. Our first theorem uses ideas from the construction of locally finite groups with Engel involutions \cite{NTT,HT}, but the explicit matrix calculation does not invoke their commutator presentations. In particular, the four-parameter orbit description and Pell recurrence are proved directly, rather than inferred from the nilpotency class of an ambient group.
 
-Earlier versions of this investigation used indexed Engel groups and reduced free groups to produce the two qualitative counterexamples. The elementary matrix and wreath-product alternatives were recorded in the research thread on 26 November 2026. A report in Donahue's public archive dated 3 December 2026 \cite{Donahue} states a negative solution of the second part via unitriangular groups. We acknowledge this overlapping conclusion and do not claim exclusivity or independent verification of its reported formalization. The wreath-product proof given here is self-contained. Our literature comparison is not exhaustive; in particular, the exact Pell-number formula is not claimed to be a globally optimal size--depth estimate.
+Earlier versions of this investigation used indexed Engel groups and reduced free groups to produce the two counterexamples. In particular the \href{https://github.com/555tery/quandle-orbit-series/blob/main/question-5-25/q525_preprint_en.tex}{earlier draft} computes an alternative orbit filtration for the finite-label NTT construction, with singleton depth $\lfloor\log_3 n\rfloor+1$ and principal term sizes $2^{N_n(3^r)}$. We retain that calculation separately: the present proof uses neither its normal-form theorem nor its operator representation, and no new verification of that older calculation is needed here. The elementary matrix and wreath-product alternatives were recorded in the research thread on 26 November 2026. A report in Donahue's public archive dated 3 December 2026 \cite{Donahue} states a negative solution of the second part via unitriangular groups. We acknowledge this overlapping conclusion and do not claim exclusivity or independent verification of its reported formalization. The wreath-product proof given here is self-contained. Our literature comparison is not exhaustive. We have not located the exact Pell-number parameter description or the restricted minimum in Theorem~\ref{thm:general} in the compared sources; these are the focus of the quantitative contribution, not claims of absolute priority. The general minimum-size problem remains open in this work.
 
 \section*{Research provenance and availability}
 Large language models were used extensively to develop, check and write the arguments. OpenAI ChatGPT (GPT-6.2) was used to prepare the present manuscript. The earlier manuscript and the dated proofs are available in the \href{https://github.com/555tery/quandle-orbit-series/issues/14}{research record}, including the \href{https://github.com/555tery/quandle-orbit-series/issues/14\#issuecomment-7184606635}{matrix and wreath-product constructions} and the \href{https://github.com/555tery/quandle-orbit-series/issues/14\#issuecomment-7186068631}{subsequent audit}. That audit reports finite enumerations for $n=1,2$; the present proofs are symbolic and do not depend on these computations. The results have not undergone independent specialist review or complete formal verification.
 
 \begin{thebibliography}{9}
 \bibitem{BCNW} M. Bonatto, A. S. Crans, T. Nasybullov and G. T. Whitney, \emph{Quandles with orbit series conditions}, Journal of Algebra \textbf{567} (2021), 284--309. \href{https://doi.org/10.1016/j.jalgebra.2020.09.026}{doi:10.1016/j.jalgebra.2020.09.026}. Numbering: \href{https://arxiv.org/abs/2004.10227v3}{arXiv:2004.10227v3}.
+\bibitem{Darne} J. Darn\'e, \emph{Nilpotent quandles}, Advances in Mathematics \textbf{495} (2026), 110977. \href{https://doi.org/10.1016/j.aim.2026.110977}{doi:10.1016/j.aim.2026.110977}.
 \bibitem{Donahue} A. S. Donahue, \emph{Unbounded reductivity in quasi-trivial quandles, orbit-series tree recognizability, and the QOSC-4 non-circular quadirectional conduit architecture}, public research archive, entry 0TH-2026-032, v1.0.0 (3 December 2026). \href{https://github.com/0thernes/0thernes-research-archive}{Archive record}.
 \bibitem{HT} A. Hadjievangelou and G. Traustason, \emph{Left $3$-Engel elements in locally finite $2$-groups}, Communications in Algebra \textbf{49} (2021), 4869--4882. \href{https://doi.org/10.1080/00927872.2021.1931265}{doi:10.1080/00927872.2021.1931265}.
+\bibitem{LNY} B. Li, T. Nasybullov and X. Yan, \emph{The orbit series tree as an invariant of quandles}, preprint (2 December 2026), \href{https://arxiv.org/abs/2612.03141v1}{arXiv:2612.03141v1}.
 \bibitem{NW} S. Nelson and C.-Y. Wong, \emph{On the orbit decomposition of finite quandles}, Journal of Knot Theory and Its Ramifications \textbf{15} (2006), 761--772. \href{https://doi.org/10.1142/S0218216506004701}{doi:10.1142/S0218216506004701}.
 \bibitem{NTT} M. Noce, G. Tracey and G. Traustason, \emph{A left $3$-Engel element whose normal closure is not nilpotent}, Journal of Pure and Applied Algebra \textbf{224} (2020), 1092--1101. \href{https://doi.org/10.1016/j.jpaa.2019.07.004}{doi:10.1016/j.jpaa.2019.07.004}.
+\bibitem{Pokulevskii} D. Pokulevskii, \emph{Additive Stabilization Bounds for Quandle Orbit Series and Group Towers}, Hexagon preprint (12 December 2026), \href{https://hexagonmath.org/2612.01373v1}{hexagon:2612.01373v1}.
 \end{thebibliography}
 \end{document}
