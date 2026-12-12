@@ -1,5 +1,5 @@
 \section{Preliminaries}\label{sec:prelim}
-Write $[n]=\{1,\ldots,n\}$. For integers $p\geq3$ and $n\geq1$, let $r_p(n)$ be the maximum cardinality of a subset of $[n]$ containing no $p$-term arithmetic progression with positive common difference. Throughout the paper $p$ is prime and all logarithms are natural. We use $w=p(p-1)$ and $b=(p-1)^2$.
+Write $[n]=\{1,\ldots,n\}$. For integers $p\geq3$ and $n\geq1$, let $r_p(n)$ be the maximum cardinality of a subset of $[n]$ containing no $p$-term arithmetic progression with positive common difference. Throughout the paper $p$ is prime and all logarithms are natural. We use $w=p(p-1)$ and $b=(p-1)^2$. Write $\pi(x)$ for the number of primes at most $x$ and $\theta(x)=\sum_{\ell\leq x,\ \ell\ {\rm prime}}\log\ell$. We use the prime number theorem in the forms $\theta(x)\sim x$, $\pi(x)\sim x/\log x$ and $\log\operatorname{lcm}(1,\ldots,\lfloor x\rfloor)\sim x$. The last form follows from $\log\operatorname{lcm}(1,\ldots,\lfloor x\rfloor)=\sum_{\ell^a\leq x}\log\ell$, whose prime-power terms with $a\geq2$ are $O(\sqrt{x}\log^2 x)$. The notation $A\ll B$ means $A=O(B)$.
 
 \begin{lemma}\label{lem:baseline}
 One has $r_p(w)=b$, and $D(p)$ is finite.
@@ -15,7 +15,7 @@ A transversal is a set meeting every $p$-term progression in the ambient interva
 \end{equation}
 We call a transversal satisfying this inequality affordable.
 
-For $1\leq j<p$, arrange $[w+j]$ in $p-1$ full rows of length $p$, followed by a partial row of length $j$. A point $ip+c$ has column $c$ for $1\leq c\leq p$. Every full row meets an affordable transversal. The first $j$ columns also meet it, since each is itself a $p$-term progression of common difference $p$. A window of $d$ consecutive full rows contains $d$ disjoint progressions of common difference $d$, one in each residue class modulo $d$. Consequently the holes of any such window meet every residue class modulo $d$.
+For $1\leq j<p$, arrange $[w+j]$ in $p-1$ full rows of length $p$, followed by a partial row of length $j$. A point $ip+c$ has column $c$ for $1\leq c\leq p$. Every full row meets an affordable transversal (a singleton row contains exactly one point of the transversal, called a hole). The first $j$ columns also meet it, since each is itself a $p$-term progression of common difference $p$. A window of $d$ consecutive full rows contains $d$ disjoint progressions of common difference $d$, one in each residue class modulo $d$. Consequently the holes of any such window meet every residue class modulo $d$.
 
 For a full row $i$, let $E_i$ be the number of holes minus one, and let $E_{\rm tail}$ be the number of holes in the partial row. Then
 \begin{equation}\label{eq:surplus}
@@ -27,4 +27,16 @@ For the mixed number $w_2(p;r)$, where there are $r$ colors and a pair of sites 
 \[
  w_2(p;r)=\min\{n\geq1:n-r_p(n)\geq r\}.
 \]
-This explains the connection between the plateau of $r_p$ and the mixed van der Waerden numbers.
+Put $T(n)=n-r_p(n)$ and $T(0)=0$. Both $r_p(n)$ and $T(n)$ are nondecreasing with successive increments zero or one, by restriction to the preceding interval and by adding at most one point. In particular $T(w)=p-1$.
+
+\begin{proposition}[Exact mixed-number interpretation]\label{prop:plateau}
+For every prime $p\geq3$ and every integer $r\geq p$,
+\[
+ w_2(p;r)\geq (p-1)^2+r,
+\]
+with equality if and only if $r\leq p+D(p)-2$. Thus the number of consecutive values of $r\geq p$ attaining the lower bound is $D(p)-1$.
+\end{proposition}
+\begin{proof}
+Set $n=b+r=w+(r-p+1)$. Since $n-1\geq w$ and $r_p(n-1)\geq b$, one has $T(n-1)\leq r-1$, giving the lower bound. At $n$ we have $T(n)\geq r$ exactly when $r_p(n)=b$, since $r_p(n)\geq b$. By monotonicity and the definition of $D(p)$, this is equivalent to $r-p+1<D(p)$, proving the assertion.
+\end{proof}
+Theorem~\ref{thm:main} therefore determines the order of the length of the initial equality range of the classical lower bound in \cite[Theorem~2.1]{Maran}, as the prime $p$ grows.
