@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 112 (audit pass 110). **150 entries** (150 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 113 (audit pass 111). **152 entries** (152 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -65,6 +65,10 @@ Snapshot: 2026-12-12, methodology review 112 (audit pass 110). **150 entries** (
 - [Thirty-sixth statement extraction — 2026-12-12](#thirty-sixth-statement-extraction--2026-12-12) — 1
 
 - [Thirty-seventh statement extraction — 2026-12-12](#thirty-seventh-statement-extraction--2026-12-12) — 2
+
+- [Thirty-eighth statement extraction — 2026-12-12](#thirty-eighth-statement-extraction--2026-12-12) — 1
+
+- [Thirty-ninth statement extraction — 2026-12-12](#thirty-ninth-statement-extraction--2026-12-12) — 1
 
 ## Quandles, racks and free biquandles
 
@@ -396,3 +400,15 @@ Selected previously unindexed structural statements from the early #115 logs. Cl
 |---|---|---|---|---|---|
 | U-20261212-472 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For nonzero polar form P of rank 2h in dimension b=2h+t and every quadratic refinement q, sign(ν̂_alt(P)−ν̂_sym(q))=(−1)^(h−1). More precisely (−1)^(h−1)(ν̂_alt(P)−ν̂_sym(q))≥abs(α_(2h))2^(−h(t+1))/12, where α_(2h)=(−1)^(h−1)2^(1−h(2h−1))∏_(j=1)^(h−1)(4^j−1). | Universal strict Fourier sign theorem; independent audit pending | **D — Internal consequence / consolidation** — Follows from closed products and residual nullity estimates. Alternating rank-sector signs do not establish nonnegative graph sum. Internal dependency recorded. [Audit pass 110](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-472--d-pass-110). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7291761371) |
 | U-20261212-480 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For connected cubic G of cycle rank b and fixed signature s, ν_s=F_s−1, k(X) the number of circuit components of a binary cycle X and j_s(X) the number with odd s-parity, the loop evaluations are E2^ν_s=2^(−b)Σ_X3^(k(X)−j_s(X)) and E(−2)^ν_s=(−1)^b2^(−b)Σ_X(−1)^j_s(X)3^k(X). For unbalanced s, Δ_s≥1/2−T_e if b even, or ≥1/4−T_o if b odd, with T_e=E[(2/3)(2^ν_0−1)−ν_0], T_o=E[(2^ν_0+1)/3−ν_0]. Thus strict fixed-sign domination holds with respective gaps at least 1/2 and 1/4 whenever every orientable embedding has at most three faces for even b or four for odd b. | Two-loop-evaluation fixed-sign first-moment theorem; independent audit pending | **D — Internal consequence / consolidation** — Parity-adapted majorants; orientable tail terms cannot be ignored in general. Internal dependency recorded. [Audit pass 110](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-480--d-pass-110). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7304549666) |
+
+## Thirty-eighth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-483 | [#125](https://github.com/555tery/quandle-orbit-series/issues/125) | For finite nonabelian simple G let T be the simultaneous G-conjugacy classes of pairs (H,z) with H≤G, z∈Z(H) and C_{N_G(H)}(z)=H. Then G occurs as full automorphism group of a finite quandle iff some subset S⊆T has trivial setwise stabilizer under Out(G) and contains a pair with z≠1. A realizing quandle is the union of decorated coset orbits G/H; simplicity forces its inner group to be G. | Decorated-orbit regular-subset criterion; repository argument; independent audit pending | **D — Internal consequence / consolidation** — Full affirmative answer to Militaru Q3 announced externally by Jung; criterion not a new full solution. Internal dependency recorded. [Audit pass 111](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-483--d-pass-111). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/125) |
+
+## Thirty-ninth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-487 | [#123](https://github.com/555tery/quandle-orbit-series/issues/123) | For finite G choose a nonempty subset S of simultaneous G-conjugacy types (H,z), H≤G, z∈C_G(H) (z∈Z(H) for quandles), with intersection of cores trivial. Put N equal to the normal closure of the labels in G. For each representative g of N\G/H insert into a multiset M the N-conjugacy type (K,w)=(N∩gHg⁻¹,gzg⁻¹). Let m_t be the multiplicities, a_t=\|N_N(K)∩C_N(w)\|/\|K\|, and B the stabilizer of M in Aut(N). Then G is realizable as the full automorphism group iff some S satisfies \|G\|=\|B\|∏_t a_t^(m_t)m_t!. | Exact subgroup/double-coset recognition formula; repository argument; independent audit pending | **D — Internal consequence / consolidation** — Strengthens U-20261212-481–482 by replacing the permutation-group test with an order formula. Not a short intrinsic list of abstract group families; overlap with Saki unresolved. Internal dependency recorded. [Audit pass 111](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-487--d-pass-111). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/123#issuecomment-7639679477) |
