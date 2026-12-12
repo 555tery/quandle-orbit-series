@@ -1,0 +1,38 @@
+\section{Problem 52: the curvature of rack spaces}\label{sec:problem52}
+
+Problem 52 of \cite[p.~36 of the arXiv version]{FIKM} asks whether \(\Gamma X\) is a CAT(0) space for a free rack \(X\). We use exactly the unnormalized cubical realization defined in Section 6.2 of that survey: there is one vertex, an edge for every element, a square for every ordered pair, and in general an \(n\)-cube for every ordered \(n\)-tuple, with the negative faces given by deletion. Give the cubes their standard Euclidean unit-cube metrics and use the intrinsic quotient metric (infimum of lengths of finite chains of straight segments in cubes). We do not collapse squares indexed by repeated elements.
+
+\begin{theorem}\label{thm:rack-curvature}
+For every nonempty rack \(X\), the standard cubical rack space \(\Gamma X\) is not CAT(0). More strongly, with its unit-cube intrinsic metric it is not locally CAT(0) at its vertex. The same local obstruction occurs at every vertex of any cubically lifted covering, in particular the universal cover. This also applies to the unnormalized birack complex with the same negative face maps.
+\end{theorem}
+\begin{proof}
+First, for the rack space, its fundamental group is the associated group
+\[
+ \operatorname{As}(X)=
+ \langle e_a\ (a\in X)\mid e_a e_b=e_b e_{a*b}\rangle,
+\]
+as recalled in \cite[Proposition~5.1 of the arXiv version]{FRSspace}. Sending all \(e_a\) to \(1\in\mathbb Z\) defines a surjective homomorphism when \(X\ne\varnothing\). Hence the space is not simply connected in its CW topology and cannot carry a CAT(0) metric inducing that topology. To exclude the possibility that the intended question concerns local curvature or the natural metric on the universal cover, we give a separate metric argument.
+
+Fix \(x\in X\) and denote the characteristic map of the square \((x,x)\) by \(\chi:[0,1]^2\to\Gamma X\). The two negative faces are the same oriented edge \(x\), with the same parameterization, so
+\[
+ \chi(t,0)=\chi(0,t)\qquad(0\le t\le1).
+\]
+Choose \(0<t<1/2\), put \(p=\chi(t,0)=\chi(0,t)\), and \(q=\chi(t,t)\). The two straight segments from \((t,0)\) and \((0,t)\) to \((t,t)\) have length \(t\), and their images are distinct because their interiors lie in the open square, whose characteristic map is injective there.
+
+Here is a lower bound excluding shortcuts through any other cells, including higher-dimensional cells. On a unit \(n\)-cube with coordinates \(s_1,\ldots,s_n\), \(n\ge1\), put
+\[
+ \delta_j=\min(s_j,1-s_j),\qquad
+ h(s)=\left(\sum_{j=1}^n\delta_j^2-\max_j\delta_j^2\right)^{1/2}.
+\]
+On a vertex put \(h=0\). This is the Euclidean distance to the union of the cube's edges and vertices: to find the nearest edge, leave one coordinate free and put all others at their nearest endpoints. It is consequently 1-Lipschitz on the cube. Its restriction to any face is exactly the same function for that face, since a coordinate fixed to \(0\) or \(1\) contributes zero. It is also invariant under coordinate permutations and reversals. Hence it descends to a well-defined real function on the realization, compatible with every face identification. Applying the Lipschitz bound along each segment of a finite cubical chain and then taking the infimum of chain lengths proves \(|h(u)-h(v)|\le d(u,v)\) for the intrinsic metric. The same argument applies to the cubes in a covering. No finite-dimensional assumption is involved.
+
+In the square above \(h(p)=0\), \(h(q)=t\). Therefore \(d(p,q)\ge t\). Both of the exhibited paths have length at most \(t\) in the quotient metric, so they realize the distance and are distinct minimizing geodesics. They lie within distance \(\sqrt2\,t\) of the common corner, by the straight paths in the square. For arbitrarily small \(t\), this contradicts uniqueness of geodesics in any CAT(0) neighborhood of the vertex, even if the neighborhood is given its intrinsic length metric: both paths remain in that neighborhood and the lower bound is still valid. The argument does not require the metric topology of an infinite-dimensional realization to equal its weak CW topology.
+
+In a covering, lift \(\chi\) with any chosen lift of its initial corner. Its two negative faces agree as lifted paths by uniqueness of path lifting from that corner. The two segments again lie in the open lifted square and remain distinct, and the same function \(h\) gives the same distance bound. This proves the asserted local obstruction in every covering. Finally, the metric argument used only the negative face identifications and the fact that \((x,x)\) is a genuine square, so applies to the unnormalized birack complex as well.
+\end{proof}
+
+\paragraph{Relation to the known homotopy type.}
+This is an obstruction to the particular cubical metric, not to asphericity. In fact Fenn--Rourke--Sanderson \cite[Theorem~5.13 and the following remark of the arXiv version]{FRSspace} already proved that the rack space of a free rack on \(n\) generators has the homotopy type of a wedge of \(n\) circles, with an extension to arbitrary free racks. Consequently all its higher homotopy groups vanish and its universal cover is contractible. The homotopical conclusion motivating Problem 52 was thus already known before the survey. Our metric result distinguishes this from the strictly stronger CAT(0) assertion, and excludes local CAT(0) even on the contractible universal cover with the specified cubical metric. It does not assert nonexistence of another metric or another cubical model on that cover. The empty rack, if allowed, has a one-point rack space and is the degenerate exception. The argument also does not apply without modification to a normalized realization in which the square \((x,x)\) is removed. The elementary fundamental-group obstruction is standard; the local metric argument is included as a direct proof, with its precise priority not established.
+
+\paragraph{Problem 39: an earlier answer.}
+The heptagonal free knot asked about in Problem 39 of \cite[p.~33 of the arXiv version]{FIKM} was already shown to be nontrivial in Kauffman--Manturov \cite[Corollary~3.4 and the example following Corollary~3.5, p.~535]{KMsl3}: for every \(n>6\) the polygonal free knot with chord intersection graph \(C_n\) satisfies their irreducible graphical \(sl(3)\) criterion and is minimal. In particular its seven-crossing instance has minimal crossing number seven. This is an existing solution, not a result of the present paper.
