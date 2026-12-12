@@ -1,18 +1,32 @@
-\documentclass[11pt]{amsart}
-\usepackage{amsmath,amssymb,hyperref}
-\newtheorem{theorem}{Theorem}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[hmargin=27mm,vmargin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The asymptotic order of the prime plateau in mixed van der Waerden numbers},pdfauthor={Danil Pokulevskii and Igor Silva}}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
 \title{The asymptotic order of the prime plateau in mixed van der Waerden numbers}
-\author{Danil Pokulevskii}
-\author{Igor (igor9silva; publication name to be confirmed)}
-\date{Working draft --- not for submission}
+\author{Danil Pokulevskii\\[3pt]\small Novosibirsk State Technical University, Novosibirsk, Russia\\\small ORCID: \href{https://orcid.org/0009-0005-9873-1294}{0009-0005-9873-1294}\and Igor Silva}
+\date{December 12, 2026 --- working draft}
 \begin{document}
-\begin{abstract}
-We investigate the first offset at which the extremal size of a prime-length arithmetic-progression-free set increases beyond its value at the end of the basic prime rectangle. The target result is an unconditional two-sided bound of order $p/\log p$ along the primes. The manuscript will present the upper construction, the unrestricted lower bound and their formal verification status. The existence and value of a leading constant are separate open questions.
-\end{abstract}
 \maketitle
+\begin{abstract}
+Let $r_p(n)$ be the largest size of a subset of $\{1,\ldots,n\}$ containing no $p$-term arithmetic progression, where $p$ is prime. At $n=p(p-1)$ one has $r_p(n)=(p-1)^2$. We study the first offset $D(p)$ at which this value increases. The main result is the unconditional order bound $D(p)=\Theta(p/\log p)$ as $p$ tends to infinity through the primes. The upper bound is obtained by grouping prime factors of the possible common differences and placing the resulting divisibility labels in distinct columns by a finite-field incidence argument. The lower bound uses congruence-preserving polynomial interpolation, a finite-field value-set estimate, and a continuation argument controlled by the surplus of a transversal. The existence and value of a leading asymptotic constant remain open.
+\end{abstract}
+\noindent\textbf{Keywords:} mixed van der Waerden numbers, arithmetic progressions, transversals, finite fields, congruence-preserving polynomials.\\
+\textbf{MSC 2020:} 05D10, 11B25, 11T06.
+
 \input{sections/introduction}
 \input{sections/preliminaries}
 \input{sections/upper-bound}
@@ -20,9 +34,15 @@ We investigate the first offset at which the extremal size of a prime-length ari
 \input{sections/explicit-bounds}
 \input{sections/formalization}
 \input{sections/open-problems}
-\begin{thebibliography}{9}
-\bibitem{log9} D. Pokulevskii, Research log 9, \url{https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7263675649}.
-\bibitem{log11} D. Pokulevskii, Research log 11, \url{https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7264138925}.
-\bibitem{upstream} Igor (igor9silva), \url{https://github.com/lefttosolve2/open-math-agents/pull/116939}.
+\section*{Research provenance and availability}
+The research developed through the public discussion \cite{upstream} and the successive research notes \cite{log9,log11}. Large language models were used extensively in mathematical exploration and proof development. OpenAI ChatGPT (GPT-6.2) was used to prepare this working draft. The precise contribution and AI-use statements, author metadata, license and scope of formal verification are to be agreed by both authors before submission. The \href{https://github.com/555tery/quandle-orbit-series/tree/prime-plateau-paper/papers/prime-plateau}{manuscript sources} are publicly available. No claim of exhaustive priority checking or independent expert review is made.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{Maran} Maran, Reddy, Sharma and Tripathi, work on mixed van der Waerden numbers, Rocky Mountain Journal of Mathematics \textbf{48} (2018), \href{https://doi.org/10.1216/RMJ-2018-48-3-885}{doi:10.1216/RMJ-2018-48-3-885}. [Full bibliographic details to be checked.]
+\bibitem{WSC} D. Wan, P. J.-S. Shiue and C. S. Chen, \emph{Value sets of polynomials over finite fields}, Proceedings of the American Mathematical Society \textbf{119} (1993), \href{https://doi.org/10.1090/S0002-9939-1993-1155603-2}{doi:10.1090/S0002-9939-1993-1155603-2}.
+\bibitem{log9} D. Pokulevskii, Research log 9, \href{https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7263675649}{public research note} (29 November 2026).
+\bibitem{log11} D. Pokulevskii, Research log 11, \href{https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7264138925}{public research note} (29 November 2026).
+\bibitem{upstream} I. Silva and contributors, \href{https://github.com/lefttosolve2/open-math-agents/pull/116939}{public research discussion and formal proofs} (2026).
 \end{thebibliography}
 \end{document}
