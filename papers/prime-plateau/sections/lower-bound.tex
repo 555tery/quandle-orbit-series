@@ -19,7 +19,7 @@ be the Newton interpolant of this trace. Here $\Delta$ is the forward difference
 The polynomial $f$ is integer-valued and congruence-preserving on nonnegative integers. Its degree $m$ satisfies $m\leq32\log p$. For every prime $\ell\leq L$ its induced map modulo $\ell$ is a permutation.
 \end{lemma}
 \begin{proof}
-Put $M_r=\operatorname{lcm}(1,\ldots,r)$ for $r\geq1$ and $M_0=1$. The function $M_r\binom{T}{r}$ preserves congruences: for a positive increment $d$, Vandermonde's identity expresses its difference as a sum of terms involving $M_r\binom{d}{s}$, and $d\mid M_r\binom{d}{s}$ follows from $s\binom{d}{s}=d\binom{d-1}{s-1}$ and $s\mid M_r$. Inductively subtract the Newton terms already determined. The residual is congruence-preserving on the original trace and vanishes at $0,\ldots,r-1$; its value $a_r$ at $r$ is therefore divisible by $1,\ldots,r$. This proves $M_r\mid a_r$ and hence global congruence preservation.
+The divisibility criterion for congruence-preserving Newton polynomials is classical (see \cite{CGG}); the following finite-trace argument includes its proof. Put $M_r=\operatorname{lcm}(1,\ldots,r)$ for $r\geq1$ and $M_0=1$. The function $M_r\binom{T}{r}$ preserves congruences: for a positive increment $d$, Vandermonde's identity expresses its difference as a sum of terms involving $M_r\binom{d}{s}$, and $d\mid M_r\binom{d}{s}$ follows from $s\binom{d}{s}=d\binom{d-1}{s-1}$ and $s\mid M_r$. Inductively subtract the Newton terms already determined. The residual is congruence-preserving on the original trace and vanishes at $0,\ldots,r-1$; its value $a_r$ at $r$ is therefore divisible by $1,\ldots,r$. This proves $M_r\mid a_r$ and hence global congruence preservation.
 
 Since all original hole positions lie in $[1,w]$, the elementary difference bound gives $|a_r|\leq2^rw$. The prime number theorem implies $\log M_r\sim r$ as $r\to\infty$. For all sufficiently large $r$ with $a_r\neq0$, this gives
 \[
@@ -101,7 +101,7 @@ If $q>0$, the interval $[1,pb']\subseteq[1,w]$ has a $p$-term progression in eve
 \]
 respectively. Otherwise $N<(B+1)b'+2qB$, impossible since the right side is at most $(1/4+o(1))p^2$. The qualifying point is inside the ambient interval and retained by maximality.
 
-Reflect the ambient interval if necessary and write the anchors as $x+b',\ldots,x+Bb'$ with $x$ retained. In either case the interval
+For this local argument, reflect the ambient interval if necessary (the original row partition will be used again after mapping back) and write the anchors as $x+b',\ldots,x+Bb'$ with $x$ retained. In either case the interval
 \[
  J=[x-qB,x+b'B]
 \]
