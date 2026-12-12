@@ -1,8 +1,19 @@
-\section{Explicit quantitative bounds}
-The proof of Theorem~\ref{thm:lower} gives the asymptotic lower coefficient $1/1100$ without evaluating the threshold for $p$. A separate explicit argument is reported in the formalization record \cite{SilvaLower}; with $\lambda=\lfloor\log_2 p\rfloor+1$ and $T=\max(2^{40},66\lambda)$, it gives a plateau at every integer offset $j\geq1$ satisfying
-\[
- [2(T+195\lambda)+4]j\leq p
-\]
-for prime $p\geq2^{192}$. The reported lower bound is $p<800D(p)\log p$ under the additional condition $66\lambda\geq2^{40}$.
+\section{Small exact examples}\label{sec:examples}
+For illustration, Table~\ref{tab:examples} gives the first increase for three small odd primes. These values were obtained by exhaustive finite search, not by extrapolation from Theorem~\ref{thm:main}. The last column lists an affordable transversal at the stated offset.
 
-These stronger bounds are reported from the pinned external Lean development, not claimed as consequences of the self-contained analytical argument in this paper. The complete quantitative statement, hypotheses and comparison with the analytic proof are reserved for joint review with the formalization author. The stronger coefficient $1/800$ is for the unrestricted problem and comes from the explicit Lean argument, not from Theorem~\ref{thm:lower} as presented here. In particular these bounds should not be confused with proposed improvements for restricted classes of transversals, or with a determination of the leading asymptotic constant.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrrl}
+\hline
+$p$ & $w$ & $D(p)$ & $w+D(p)$ & Holes\\
+\hline
+$3$ & $6$ & $3$ & $9$ & $3,4,5,7$\\
+$5$ & $20$ & $4$ & $24$ & $3,4,6,11,16,17,21$\\
+$7$ & $42$ & $4$ & $46$ & $7,14,21,28,30,32,35,38,43$\\
+\hline
+\end{tabular}
+\caption{Exact first increases for small primes.}
+\label{tab:examples}
+\end{table}
+
+The enumeration is an exact decision procedure for \eqref{eq:affordable}. Generate every progression $A=\{a,a+d,\ldots,a+(p-1)d\}\subseteq[N]$ with $d\geq1$. Starting from $H=\varnothing$, discard all progressions already meeting $H$. If none remain, return $H$; otherwise, if the budget $p+j-2$ is exhausted, reject this branch. Choose an uncovered progression $A$ and recursively test $H\cup\{x\}$ for every $x\in A$. Reject a branch early if a pairwise disjoint family of uncovered progressions is larger than the remaining budget. This pruning is valid because each member needs a distinct additional hole. The procedure is exhaustive, since any extension to a transversal must meet the chosen progression. For each of the listed primes all offsets below the reported value were rejected and the displayed witness was found at that value. By direct inspection (or the same enumeration) each witness meets every progression at its endpoint. The implementation and reproduction instructions are available alongside the \href{https://github.com/555tery/quandle-orbit-series/tree/prime-plateau-paper/papers/prime-plateau}{manuscript sources}. No computational input is used in the asymptotic proof.
