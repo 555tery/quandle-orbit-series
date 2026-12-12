@@ -4101,3 +4101,47 @@ Eight #122 statements, all from the fifty-first extraction. This is a direct imp
 ## Outcome after pass 115
 
 7 C→B, 1 C→D. 704 distinct detailed comparisons plus earlier revisits and screenings. Numbered category counts before: C=410, B=472, D=158; after: C=402, B=479, D=159. Other categories unchanged. No external issue update or Lean verification.
+
+## Audit pass 116 — 2026-12-12
+
+Nine #122 statements, from the fiftieth, fifty-second and fifty-third extractions. Direct implications and internal consequences; external Row B/Lau, thin-routing and nonperiodic-gap inputs remain assumptions of the corresponding deductions. No independent priority claim.
+
+### U-20261212-562 — D (pass 116)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7640610543). The -557 favorable antichain at height T=X^θ has at least c_x T elements, each at most b_x T, hence H≥c_x/b_x>0. All ratios X/t tend uniformly to infinity. Apply -561 with fixed h=min(1,c_x/b_x), giving a linear count. For a concatenated path to the fixed anchor the total odd count lies in an interval of length O(√(ln X ln ln X)) by adding the two central deviations. The new offset contribution is multiplied by at most anchor/t, so the total offset stays below one by the fixed slack in the first-passage construction. The affine relation bounds total L to O(1) options per D on the fixed multiplicative source window; pigeonhole once, then append the fixed anchor route. Internal consequence; no pointwise or short-window lower bound.
+
+### U-20261212-563 — D (pass 116)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7640610543). For a finite favorable antichain put h=min(1,H), let X=N/4 and apply -561 for all sufficiently large N. The union of predecessor sets in [1,N] has size at least c N H h^(14/11). This proves the lower-density bound. Take the supremum over finite subsets for an infinite antichain; the upper bound d≤1 first bounds H. If d is small enough H<1, invert d≥cH^(25/11). For arbitrary odd-unit roots route each to a favorable nonperiodic predecessor of height ≤C_B times the root using the fixed conductor, as in the source; these chosen predecessors are incomparable because comparable predecessors would force comparable roots. Their harmonic mass is ≥H/C_B and predecessor union is contained in the original union. No independent verification of the routing or census; COL-119c's stronger earlier conditional small-density bound remains credited.
+
+### U-20261212-574 — B (pass 116)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7639813589). Weaver's earlier joint-support construction (paper 19 §9.1, B7–B13, https://rstation.ai/problems/collatz/papers/19) is explicitly reused. Four consecutive inverse valuations give two candidates of the required parity mod 3; their multipliers differ by 4 modulo 9, so at least one avoids a nonunit inverse. The initial long valuation and subsequent valuations ≥2 bound the outer intercept by a geometric series <4·2^−E; the outer slope is at most one. After the ternary digits are fixed, real inverse odd steps bring the residual target into [0,1] with bounded total composed multiplier; greedy inverse choices in [0,1] have no consecutive odd steps and yield interval diameter ≤√3(√3/2)^n times that multiplier. Sixteen inner zeros allow tail real intercept ≤2^16. The exact conditional probability of each forced bit is ≥.44 and ≥1/2−(|r−A/2|+ℓ)/(A−ℓ); multiply, using ln(1−2d)≥−4d in the stated range. The remaining one fraction lies in [.44/.95,.51/.95]⊂[.46,.54]; the factorial moment estimate of -571 gives E√B_tail <71 because the worst half-moment multiplier is below .99. Markov leaves probability >1/2 of the allowed tail. The forced prefix length is O_(a,b)(k+ln(1/ε)+1). These are direct finite sampling and contraction estimates applied to the credited construction; no new stationary support or full integer-admissibility theorem. The exact Weaver text has not been independently rechecked in this pass.
+
+### U-20261212-575 — D (pass 116)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7639813589). Choose the actual root x as the representative in -574; the first k inverse Syracuse steps are then genuine integral unit steps. The external nonperiodic fibre bound of Weaver (paper 19, B4, §9.2, with Leen credited) rules out any fully legal unit inverse word with offset above (1−c_*)x: a finite such word can be extended indefinitely by legal unit inverses and its nonnegative partial intercept cannot exceed the full intercept. For t=x and ε≤c_*x/2 all selected words have B_W>(1−c_*)x. Multiply the -574 lower probability by the binomial word count. Internal conditional consequence, applicable also to terminating nonperiodic roots; no independent gap reconstruction.
+
+### U-20261212-577 — B (pass 116)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7640068471). Solve 2^b≡2^13 z−3 mod 9 using the order-six generator 2; in b=1,...,12 there are exactly two solutions differing by six. Their powers are distinct mod 27 because 2^6≡10, so at least one avoids the forbidden mod-27 equality. This guarantees both inverse steps are integral and the final numerator divided by nine is a unit. Positivity and oddness follow from positive valuations. At total 12 and residue 22 the unique mod-9 candidate b=6 fails mod 27; validity for every unit at a smaller total would propagate to the next total by replacing the residue by 2z and retaining b, hence 13 is sharp. Independently enumerated all 18 unit residues and admissible b: total 12 has 1,12,5 residues with 0,1,2 valid choices (only failure 22); total 13 has 12,6 residues with 1,2 choices. Normalized offset <.501 per stage sums to <.502 at α=2^13/9. Elementary explicit construction; no priority claim for the optimized clock.
+
+### U-20261212-579 — D (pass 116)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7640068471). In the conditional scale-transport proof of -578 replace the use of an upper growth bound on consecutive continued-fraction denominators by restricting to convergent denominators m themselves. The first m multiples of irrational θ=2 log₂3 differ from the permuted grid with mesh 1/m by less than 1/m, so maximum circular gap ≤3/m. Set ln X_m=(m/300)^(1/b₀); then η=300/m, and m=o(ln X_m) for b₀<1. The growing CRT cost q²=o(ln X_m) for a₀<1/2. Hence the same conditional transport count DX/(RK), with ln R=O(q²+d+1+m), ln K=O(ln m), yields X_m^(1−o(1)) and logarithmic clock, preserving the fixed prefix and tolerance. No uniform all-X result at these exponents, no independent rebuild of the conditional transport or Row B inputs.
+
+### U-20261212-583 — B (pass 116)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7640383876). Each lift is a permutation modulo M=3^Q. For a residue at most H/M+1 distinct integers in the source interval map into it. Multiply by t/Y and sum Φ over M residues, giving (t/Y)(H+M)avg Φ. The cap term is bounded by U₀Σω_s. If the source progression has modulus P, only the M/g₀ compatible residues occur and each has at most H/lcm(P,M)+1 source integers; multiply by M/g₀ to obtain H/P+M/g₀. Sum 4^−i=4/3 and take the supremum of the conditional mean. Standard counting refinement of the credited Banthia census, no lower bound for localized mass.
+
+### U-20261212-584 — B (pass 116)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7640383876). The identity s=α(t−offset) gives X/t≤α≤2X/(t−B). For fixed D the admissible real L interval has width log₂(2t/(t−B))<2 when t≥4B, hence at most three integer clocks (a safe bound). There are at most floor(C ln X)+1 values of D, so the union of source intervals, each of length ≤2BX/(t−B), has the displayed total measure bound. If that measure is o(X), its complement in [X,2X] has length asymptotic to X and at most O(ln X) components, giving the gap by averaging. Restricting to the already derived central-clock count replaces ln X by O(√(U ln(U+2))); union bound over seeds gives the multi-seed bound. This uses only necessary affine conditions, not sufficiency or general inverse-orbit distribution.
+
+### U-20261212-586 — D (pass 116)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7640774542). On each path in the conditional -557 terminal family take the first reverse state ≥V. Such a first crossing must be a doubling since the odd inverse strictly decreases a positive integer. Its value lies in [V,2V) and is even. A multiple of three on a reverse path could thereafter only double and so could not end at an odd source; thus the cutpoint is a unit. The first-crossing prefixes are pairwise prefix-incomparable after identifying duplicate states; deterministic forward evolution to a nonperiodic anchor makes the distinct cutpoints orbit-incomparable. Factor-two-separated thresholds force distinct, ordered crossings; geometric thresholds provide Ω(ln X) such cutsets on every original path without losing any sources. Internal consequence of the terminal family, not a result about favorable odd layers or harmonic mass.
+
+## Outcome after pass 116
+
+4 C→B, 5 C→D. 713 distinct detailed comparisons plus earlier revisits and screenings. Numbered category counts before: C=414, B=479, D=159; after: C=405, B=483, D=164. Other categories unchanged. No external issue update or Lean verification.
