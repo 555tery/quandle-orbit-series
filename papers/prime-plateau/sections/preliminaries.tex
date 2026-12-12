@@ -1,0 +1,19 @@
+\section{Preliminaries}
+For integers $p\ge 3$ and $n\ge 1$, let $r_p(n)$ be the maximum size of a subset of $[n]=\{1,\ldots,n\}$ containing no $p$-term arithmetic progression with positive common difference. Throughout, $p$ is prime and logarithms are natural. Put
+\[
+w=p(p-1),\qquad b=(p-1)^2,\qquad
+D(p)=\min\{j\ge 1:r_p(w+j)>b\}.
+\]
+The definition is finite: the powers of two contain no three-term arithmetic progression and give arbitrarily large progression-free sets as $n$ increases.
+\begin{lemma}
+$r_p(w)=b$.
+\end{lemma}
+\begin{proof}
+Partition $[w]$ into $p-1$ consecutive blocks of length $p$. Each block must omit at least one point, giving the upper bound $w-(p-1)=b$. Conversely, delete all multiples of $p$ from $[w]$. Every $p$-term progression in $[w]$ has common difference at most $p-1$, so by primality its terms represent every residue modulo $p$. Thus the remaining $b$ points are progression-free.
+\end{proof}
+For $j\ge 1$, a transversal is a set $H\subseteq [w+j]$ meeting every $p$-term arithmetic progression. Taking complements gives
+\[
+r_p(w+j)>b\quad\Longleftrightarrow\quad
+\exists H\text{ transversal with }|H|\le p+j-2.
+\]
+We call such a transversal affordable. The unrestricted lower bound must apply to every affordable transversal, not just those obtained by restoring one multiple of $p$.
