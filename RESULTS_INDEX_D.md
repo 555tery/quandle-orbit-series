@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 123 (audit pass 121). **184 entries** (184 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 124 (audit pass 122). **187 entries** (187 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -90,7 +90,9 @@ Snapshot: 2026-12-12, methodology review 123 (audit pass 121). **184 entries** (
 
 - [Fifty-fifth statement extraction — 2026-12-12](#fifty-fifth-statement-extraction--2026-12-12) — 2
 
-- [Fifty-sixth statement extraction — 2026-12-12](#fifty-sixth-statement-extraction--2026-12-12) — 1
+- [Fifty-sixth statement extraction — 2026-12-12](#fifty-sixth-statement-extraction--2026-12-12) — 2
+
+- [Fourth statement extraction — 2026-12-12](#fourth-statement-extraction--2026-12-12) — 2
 
 ## Quandles, racks and free biquandles
 
@@ -521,3 +523,11 @@ Selected previously unindexed structural statements from the early #115 logs. Cl
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-602 | [#126](https://github.com/555tery/quandle-orbit-series/issues/126) | In the unique full-deck identity-mark case t=[(H,1)], H∩Z=1 and N_G(H)=HZ. The outer stabilizer B of the nonsingleton witness acts well-definedly on Z(H) by adjusting representatives to normalize H, because HZ acts trivially there. Replacing t by [(H,w)] for w∈Z(H) preserves the full deck and gives nonsingleton stabilizer exactly B_w. If B_w admits a regular subset on Z, G is quandle-realizable with Inn=Aut=G. In particular a nontrivial B-action on Z(H) suffices in the two rank-two cases and for the bad rank-three parabolics; for full GL(3,2) an orbit of size other than 1 or 7 suffices, and for rank four a stabilizer with at most 20 transvections suffices. | Identity-mark replacement and exact stabilizer reduction; repository argument | **D — Internal consequence / consolidation** — Replace the identity mark without changing the deck, then use -600 and -601; exact stabilizer argument verified. [Audit pass 119](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-602--d-pass-119). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/126#issuecomment-7641155147) |
+| U-20261212-607 | [#122](https://github.com/555tery/quandle-orbit-series/issues/122) | Assume the actual Row B favorable source antichain census, central clock refinement and summable ternary mixing input. For each fixed positive odd unit x and all large X there exist Ω_x(X) favorable odd-unit starts in [a_xX,b_xX] forming an antichain and reaching x via one nonperiodic favorable anchor, and Ω_x(ln X/ln ln X) ordered favorable antichain cutsets in disjoint height bands [V_j,(ln X)^C V_j] visited by every retained path. Each cutset has H(A_j)≥h_x>0 uniformly in X and j; indeed a fixed-width sub-band [V_j,C_x V_j] already carries this mass. The fixed-width lower bound is obtained separately per threshold by a finite-bit first-passage stopping argument and a supermartingale downcrossing estimate, then the harmonic cutset lemma. One final clock/count selection retains Ω_x(X/√(ln X ln ln X)) same-phase starts visiting all original cutsets. | Uniform positive harmonic mass of height-separated favorable cutsets; source-dependent deduction | **D — Internal consequence / consolidation** — Combine -593, -605 and -606 with a finite-word stopping-time and exponential supermartingale argument. [Audit pass 122](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-607--d-pass-122). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7641073902) |
+
+## Fourth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-39 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For any rational one-path-plus-cycles cover law of mean defect t and normalized mean orbit profile y, write u_i=d_i/d, λ=min_(y_i>0) u_i/y_i. If a pure-colour cover of colour i has defect b_i, mixing λ of the given law and u_i−λy_i of each pure-colour cover gives uniform profile and defect R=λt+Σ_i(u_i−λy_i)b_i. Thus R<1/[D₀(n−1)^{ℓ−1}] certifies Fair Traversal. | Exact correction certificate; pure-colour covers exist via Hall's theorem | **D — Internal consequence / consolidation** — Explicit convex correction using the arithmetic gap -38 and Hall's theorem; no general zero-defect bound. [Audit pass 122](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-39--d-pass-122). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7584572937) |
+| U-20261212-41 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For the centered optimal dual of the Fair Traversal cycle-penalty LP with positive defect K, maximum orbit weight M, and graph girth g>3, one has M<4/(g−3); when the maximum-tier graph has degree at least two the sharper M<1/g holds. In the invariant-matching case with even deletion-component order, M<2(d−1)/[(d−2)g]. | Analytical dual-scale bounds; does not force zero defect | **D — Internal consequence / consolidation** — Apply -40 to the prior averaged bridge inequality and centered dual weights; elementary girth estimates. [Audit pass 122](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-41--d-pass-122). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7585960296) |
