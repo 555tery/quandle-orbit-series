@@ -31,7 +31,7 @@ Source Git blob: 7fa1be9ec0e961d4886a1f5fc44fa11c430bd123
 Source: https://github.com/555tery/quandle-orbit-series/blob/287cca3c9c39876022e31ce3dfc19a709bcd84d3/question-5-25/hexagon/main.tex
 Submission archive: submission.zip (main.tex only; inline bibliography).
 Preview: paper.pdf
-Build verification: pending for this revision.
+Build verification: passed, GitHub Actions run 48953438592 (https://github.com/555tery/quandle-orbit-series/actions/runs/48953438592). Two pdfLaTeX passes; final log passed the workflow diagnostics; PDF 10 pages, 369585 bytes; ZIP 13240 bytes; archived source checked byte-for-byte against compiled main.tex. Build commit: 2d1476b.
 Literature comparison includes BCNW, NTT, HT, Darné, Li–Nasybullov–Yan, Donahue, and the published Hexagon preprint on Question 5.7. The earlier NTT-based calculation is retained separately and is not an input theorem. Absolute priority and independent specialist verification remain outstanding.
 The manuscript has not been submitted to Hexagon.
 
