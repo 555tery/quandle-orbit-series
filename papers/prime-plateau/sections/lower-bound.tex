@@ -53,7 +53,7 @@ Every long nonaffine singleton run is contained in a row interval $I$ satisfying
 \]
 \end{lemma}
 \begin{proof}
-Orient the full rectangle, reflecting if necessary, so that from the beginning of the run there are $K\geq(p-1)/2$ full rows available. Number these rows $0,\ldots,K-1$, and write $E(k)$ for the surplus of the first $k$ rows. Let $L$ be the length of the initial run and $f$ its Newton polynomial, of degree $2\leq m\leq32\log p$.
+Orient the full rectangle, reflecting if necessary, so that from the beginning of the run there are $K\geq(p-1)/2$ full rows available. Reflecting reverses the trace and sends $f(T)$ to $w+1-f(L-1-T)$, preserving its degree. Number these rows $0,\ldots,K-1$, and write $E(k)$ for the surplus of the first $k$ rows. Here $L$ is the length of the initial run and $f$ is its Newton polynomial in the chosen orientation, of degree $2\leq m\leq32\log p$.
 
 We maintain the following properties for a prefix of length $k\geq L$:
 \begin{enumerate}
