@@ -1,0 +1,29 @@
+HEXAGON SUBMISSION PACKAGE — WORK IN PROGRESS
+Not approved for deposit by either coauthor yet.
+
+Title:
+The asymptotic order of the prime plateau in mixed van der Waerden numbers
+
+Contributors (confirm final order, spelling and affiliations jointly):
+Danil Pokulevskii — Novosibirsk State Technical University
+ORCID: 0009-0005-9873-1294
+Igor Silva — affiliation and ORCID to be supplied by the coauthor
+
+Suggested primary category: math.CO (Combinatorics)
+Suggested secondary category: math.NT (Number Theory)
+MSC 2020: 05D10, 11B25, 11T06
+Keywords: mixed van der Waerden numbers; arithmetic progressions; transversals; finite fields; congruence-preserving polynomials
+
+Text provenance: primarily AI-generated text for the present working draft; confirm actual editing history with both authors before deposit.
+AI tools: OpenAI ChatGPT (GPT-6.2) for the current draft. Both authors should confirm their other tools and research workflows.
+Human understanding: both authors must confirm the truthful level before deposit. No level is asserted here.
+License: undecided; agree jointly.
+Submission rules: https://hexagonmath.org/about
+
+Core theorem: D(p) = Theta(p/log p) along the primes, unconditionally.
+Leading constant: existence and value not established.
+Formal proof endpoint: https://github.com/igor9silva/open-math-agents/blob/d3c3f1575f61fd8672ee5406b770d80e53fa118b/research/erdos142/prime-row-rigidity/lean/OrdemDaEsperaNosPrimos.lean
+No independent replay of the Lean proof or final literature audit has been performed for this draft.
+
+Upload only pdfLaTeX source files (main.tex and sections/*.tex); no Lean, credentials, PDF-only archive, or unrelated repository files.
+Compile the source with pdflatex at least twice and inspect the resulting PDF and diagnostics before submission. Obtain both authors' explicit approval.
