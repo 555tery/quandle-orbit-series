@@ -20,7 +20,9 @@ Human understanding: both authors must confirm the truthful level before deposit
 License: undecided; agree jointly.
 Submission rules: https://hexagonmath.org/about
 
-Core theorem: D(p) = Theta(p/log p) along the primes, unconditionally.
+Core theorem: D(p) = Theta(p/log p) along the odd primes, unconditionally.
+Additional analytical corollary: bounded-stretch divisibility covers of [N] have order N/log N for any fixed positive stretch exponent.
+Finite illustrations: D(3)=3, D(5)=4, D(7)=4, independently checked by exhaustive finite search. The code is external to the TeX-only submission archive.
 Leading constant: existence and value not established.
 Formal proof endpoint: https://github.com/igor9silva/open-math-agents/blob/d3c3f1575f61fd8672ee5406b770d80e53fa118b/research/erdos142/prime-row-rigidity/lean/OrdemDaEsperaNosPrimos.lean
 No independent replay of the Lean proof or final literature audit has been performed for this draft.
