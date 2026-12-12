@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[hmargin=27mm,vmargin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Additive Stabilization Bounds for Quandle Orbit Series and Group Towers},pdfauthor={Danil Pokulevskii}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OS}{\mathcal{OS}}
+\newcommand{\tOS}{t\mathcal{OS}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\op}{\triangleright}
+\title{Additive Stabilization Bounds for Quandle Orbit Series and Group Towers}
+\author{Danil Pokulevskii\\[3pt]\small Novosibirsk State Technical University, Novosibirsk, Russia\\\small ORCID: \href{https://orcid.org/0009-0005-9873-1294}{0009-0005-9873-1294}}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\pi:Q\twoheadrightarrow B$ be a surjective quandle homomorphism, and write $d_Q(x)$ for the first stabilization index of the principal orbit series at $x$. We prove that $d_Q(x)\leq d_B(\pi(x))+d_{\pi^{-1}(\pi(x))}(x)$ and that this bound is sharp. In particular, $\OS$ is closed under extensions, answering the first part of Question~5.7 of Bonatto, Crans, Nasybullov and Whitney. Their disjoint sum of dihedral quandles gives a negative answer for $\OS_\omega$. We also prove two group-theoretic extension bounds: one for the lower normal closure series of a subgroup, and one for the series obtained by iterating the subgroup of differences associated with a monoid of endomorphisms. Both estimates are sharp. The proofs use a finite subnormal chain to turn normal generation into generation in a suitable quotient; no finiteness assumption on the groups or quandles is needed.
+\end{abstract}
+\noindent\textbf{Keywords:} quandles, orbit series, lower normal closure, contranormal subgroups, group endomorphisms, repeated commutators.\\
+\textbf{MSC 2020:} 20N02, 20E15, 20F12.
+
+\section{Introduction and main results}
+Bonatto, Crans, Nasybullov and Whitney \cite{BCNW} introduced classes of quandles defined by stabilization conditions on descending orbit series. In $\OS$, every orbit series stabilizes after finitely many steps; in $\OS_\omega$, a common finite bound is required for all orbit series of a given quandle. Question~5.7 of \cite{BCNW} (using the numbering of arXiv version~3) asks whether these classes are closed under extensions. Their Lemma~5.5 gives an additive bound for series terminating at singletons, provided the fibre depths are bounded uniformly. For ordinary stabilization, however, the terminal term in the base may be a connected quandle with more than one element. Its inverse image need not lie in a single fibre. Theorem~\ref{main} treats this case.
+
+There are related stabilization problems in group theory. The lower normal closure series of a subgroup is classical in the theory of subnormal and contranormal subgroups \cite{KKS,DKS,LS}. Repeated commutators arising from group actions have also been studied \cite{IM}. In both settings, a series may stabilize before reaching its smallest possible term. Theorems~\ref{towerbound} and \ref{operatormain} give additive bounds under extensions without requiring the terminal terms to be trivial. In the repeated-difference setting we allow arbitrary endomorphism monoids. All three proofs use the same elementary observation: a subnormal subgroup of finite defect that normally generates a group must be the group itself.
+
+The negative answer for $\OS_\omega$ uses the disjoint sum in \cite[Example~4.2]{BCNW}. The contribution in the quandle setting is the positive answer for $\OS$ and the sharp pointwise estimate, rather than a new construction of the counterexample. Section~\ref{sec:context} discusses the related literature for the group-theoretic results.
+
+\begin{theorem}\label{main}
+Let $\pi:Q\twoheadrightarrow B$ be a surjective quandle homomorphism, $x\in Q$, $b=\pi(x)$ and $F_b=\pi^{-1}(b)$. With $d$ denoting the principal orbit-series depth defined below,
+\begin{equation}\label{bound}
+ d_Q(x)\leq d_B(b)+d_{F_b}(x).
+\end{equation}
+For every $r,m\in\Z_{\geq0}$ there is such an extension with $d_Q(x)=r+m$, $d_B(b)=r$ and $d_{F_b}(x)=m$.
+\end{theorem}
+\begin{corollary}\label{closure}
+The class $\OS$ is closed under extensions. More precisely, if $\pi:Q\twoheadrightarrow B$ is a surjective quandle homomorphism, $B\in\OS_n$ and $\pi^{-1}(b)\in\OS_m$ for every $b\in B$, with fixed nonnegative integers $n,m$, then $Q\in\OS_{n+m}$.
+\end{corollary}
+\begin{proposition}\label{negative}
+The class $\OS_\omega$ is not closed under extensions, even when the base is trivial and all full fibres are finite.
+\end{proposition}
+
+\section{Quandle orbit series and the extension bound}\label{sec:quandles}
+All quandles are nonempty, and we use left translations. Thus $x\op x=x$, each $L_x:y\mapsto x\op y$ is a bijection, and $L_x(y\op z)=L_x(y)\op L_x(z)$. A subquandle is closed under $L_y$ and $L_y^{-1}$ for its own elements $y$. The group $\Inn(Q)=\langle L_y:y\in Q\rangle$ acts by automorphisms. A quandle is connected if this action is transitive, and trivial if $x\op y=y$ for all $x,y$.
+
+For a subquandle $S\subseteq Q$ and $x\in S$, the subgroup of $\Inn(Q)$ generated by translations from $S$ preserves $S$ and restricts onto $\Inn(S)$. In particular,
+\begin{equation}\label{ambient}
+ \Orb(x,S)=\langle L_y:y\in S\rangle\cdot x.
+\end{equation}
+The orbit is a subquandle: if $y$ belongs to the orbit, both $L_y$ and $L_y^{-1}$ preserve it. For subquandles $S\subseteq S'$ containing $x$, the translation group generated by $S$ is contained in the one generated by $S'$, so $\Orb(x,S)\subseteq\Orb(x,S')$. For any automorphism $g$ of $Q$ we have
+\begin{equation}\label{equiv}
+ gL_yg^{-1}=L_{g(y)}.
+\end{equation}
+
+An orbit series is a sequence $Q_0=Q$, $Q_{i+1}=\Orb(x_i,Q_i)$ with $x_i\in Q_i$. If two consecutive terms coincide, that term is connected and all subsequent terms coincide with it. For a fixed $x\in Q$ we define
+\[
+ P_0^Q(x)=Q,\qquad P_{i+1}^Q(x)=\Orb(x,P_i^Q(x)),
+\]
+\[
+ d_Q(x)=\min\{i\geq0:P_i^Q(x)=P_{i+1}^Q(x)\},
+\]
+with $\min\varnothing=\infty$ and the usual extended nonnegative addition.
+
+\begin{lemma}\label{principal}
+For any orbit series $(Q_i)_{i\geq0}$ and any $x\in Q_1$, its first stabilization index equals $d_Q(x)$, including the case of infinite depth.
+\end{lemma}
+\begin{proof}
+Automorphisms preserve principal depths and carry principal series to principal series. Fix $i\geq0$ and choose $y\in Q_{i+1}$. For $0\leq j\leq i$, the point $y$ belongs to $Q_{j+1}=\Orb(x_j,Q_j)$, so $\Orb(y,Q_j)=Q_{j+1}$. Induction identifies $Q_0,\ldots,Q_{i+1}$ with the corresponding principal terms at $y$. Both $y$ and $x$ belong to the same $\Inn(Q)$-orbit $Q_1$. An automorphism sending one to the other carries their principal series to each other. Hence $Q_i=Q_{i+1}$ if and only if $P_i^Q(x)=P_{i+1}^Q(x)$. This holds for every $i$.
+\end{proof}
+
+Thus $Q\in\OS$ if and only if all principal depths are finite, and $Q\in\OS_n$ if and only if all depths are at most $n$. We allow $n=0$, so $\OS_0$ consists of connected quandles. This convention does not change $\OS_\omega=\bigcup_{n\geq1}\OS_n$. The corresponding classes $\tOS$ and $\tOS_n$ require termination at a singleton, with a bound of $n$ in the latter case; $\tOS_\omega=\bigcup_{n\geq1}\tOS_n$.
+
+\begin{lemma}[{cf. \cite[Lemma~5.1]{BCNW}}]\label{images}
+A surjective quandle homomorphism $\pi:Q\twoheadrightarrow B$ induces a surjective group homomorphism $\sigma:\Inn(Q)\twoheadrightarrow\Inn(B)$ sending $L_y$ to $L_{\pi(y)}$, with $\pi(gz)=\sigma(g)\pi(z)$. For every subquandle $S\subseteq Q$ and $x\in S$,
+\[
+ \pi(\Orb(x,S))=\Orb(\pi(x),\pi(S)).
+\]
+In particular $\pi(P_i^Q(x))=P_i^B(\pi(x))$ for every $i$.
+\end{lemma}
+\begin{proof}
+The homomorphism identity gives $\pi L_y^{\pm1}=L_{\pi(y)}^{\pm1}\pi$. Surjectivity ensures that any word in translations acting trivially on $Q$ induces the identity on $B$; all generators of $\Inn(B)$ have lifts. Applying the same argument to the restriction $S\to\pi(S)$ proves the orbit identity. Iteration proves the last assertion.
+\end{proof}
+By an extension we mean a surjective homomorphism $\pi:Q\twoheadrightarrow B$. A class is closed under extensions if membership of $B$ and of every full fibre in the class implies membership of $Q$. Every full fibre $F_b=\pi^{-1}(b)$ is a subquandle: if $y\in F_b$, then $\pi L_y^{\pm1}=L_b^{\pm1}\pi$, and $L_b^{\pm1}(b)=b$.
+
+\subsection{The additive bound}
+\begin{lemma}\label{group}
+A subgroup $V\leq H$ is subnormal of finite defect if there is a finite chain $V=V_0\trianglelefteq V_1\trianglelefteq\cdots\trianglelefteq V_k=H$. The following properties hold:
+\begin{enumerate}
+\item If $V\leq J\leq H$, then $V$ is subnormal of finite defect in $J$.
+\item The image of $V$ under a surjective group homomorphism from $H$ is subnormal of finite defect in the target.
+\item If the normal closure of $V$ in $H$ is $H$, then $V=H$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1), intersect every term of a finite subnormal chain with $J$; normality is preserved because conjugation by an element of $V_{i+1}\cap J$ preserves $V_i\cap J$. For (2), take images of the same chain, using that the image of a normal subgroup is normal in the image of its ambient group. For (3), if $V$ were proper, a finite subnormal chain from $V$ to $H$ would have a last proper term. This is a proper normal subgroup of $H$ containing $V$, contrary to the normal-generation hypothesis.
+\end{proof}
+
+\begin{proof}[Proof of the inequality in Theorem~\ref{main}]
+First suppose $B$ is connected. Let $\sigma$ be the homomorphism of Lemma~\ref{images}, and write $P_i=P_i^Q(x)$ and $F_i=P_i^{F_b}(x)$. All the following groups act on the original quandle $Q$:
+\[
+ G_i=\langle L_y:y\in P_i\rangle,\qquad
+ U_i=\langle L_y:y\in F_i\rangle,\qquad
+ K=\sigma^{-1}(\Stab_{\Inn(B)}(b)).
+\]
+From $F_0\subseteq P_0$ and monotonicity of orbit formation we obtain $F_i\subseteq P_i$ by induction, hence $U_i\leq G_i$. For every $y\in F_i$, $\sigma(L_y)=L_b$ fixes $b$; thus $U_i\leq K$. By \eqref{ambient}, $P_{i+1}=G_i\cdot x$ and $F_{i+1}=U_i\cdot x$. Invariance of these orbits and \eqref{equiv} show that
+\[
+ G_{i+1}\trianglelefteq G_i,\qquad U_{i+1}\trianglelefteq U_i.
+\]
+For $k\in K$ and $y\in F_b$, Lemma~\ref{images} gives $\pi(k(y))=\sigma(k)(b)=b$. Thus $K$ preserves $F_b$, and \eqref{equiv} gives $U_0\trianglelefteq K$. Since $B$ is connected, its principal terms are all $B$. Lemma~\ref{images} gives $\pi(P_i)=B$, and the images of the generators of $G_i$ therefore generate $\Inn(B)$.
+
+We establish by induction the identity
+\begin{equation}\label{induction}
+ P_i=G_i\cdot F_i.
+\end{equation}
+At $i=0$, every point of $Q$ can be sent into $F_b$ by a lift of a suitable element of $\Inn(B)$, using connectedness and surjectivity of $\sigma$. This proves the initial case.
+
+Suppose \eqref{induction} holds at $i$. Every generator $L_y$ of $G_i$ is conjugate in $G_i$ to an element of $U_i$, by \eqref{equiv}. Hence $U_i$ normally generates $G_i$, and its image normally generates $G_i/G_{i+1}$.
+
+The quotient map $G_i\to G_i/G_{i+1}$ restricts to a surjection on $G_i\cap K$: for $g\in G_i$, choose $h\in G_{i+1}$ with $\sigma(h)=\sigma(g)$. Then $gh^{-1}\in G_i\cap\ker\sigma\subseteq G_i\cap K$ represents the coset of $g$. Intersecting the finite chain
+\[
+ U_i\trianglelefteq U_{i-1}\trianglelefteq\cdots\trianglelefteq U_0\trianglelefteq K
+\]
+(with the evident interpretation for $i=0$) with $G_i\cap K$ proves that $U_i$ is subnormal of finite defect in $G_i\cap K$. Its image in $G_i/G_{i+1}$ is therefore also subnormal of finite defect. Lemma~\ref{group} now yields
+\[
+ G_i=G_{i+1}U_i.
+\]
+Consequently
+\[
+ P_{i+1}=G_i\cdot x=(G_{i+1}U_i)\cdot x
+ =G_{i+1}\cdot (U_i\cdot x)=G_{i+1}\cdot F_{i+1}.
+\]
+This completes the induction. If $m=d_{F_b}(x)$ is finite, then $F_m=F_{m+1}=U_m\cdot x$. Using $U_m\leq G_m$, we obtain
+\[
+ P_m=G_m\cdot F_m=G_m\cdot(U_m\cdot x)=G_m\cdot x=P_{m+1}.
+\]
+This proves $d_Q(x)\leq m$ over a connected base. The groups $U_i$ need not act faithfully on $F_i$; equation~\eqref{ambient} is sufficient.
+
+For a general base, the inequality is automatic if either depth on the right is infinite. Otherwise let $r=d_B(b)$ and $m=d_{F_b}(x)$. Lemma~\ref{images} gives a surjection
+\[
+ P_r^Q(x)\twoheadrightarrow P_r^B(b)
+\]
+with connected base and full fibre $E=P_r^Q(x)\cap F_b$ over $b$. Since $F_r\subseteq P_r^Q(x)$ and $F_r\subseteq F_b$, we have $F_r\subseteq E\subseteq F_b$. Applying orbit formation at $x$ repeatedly to these inclusions gives, for all $i\geq0$,
+\[
+ F_{r+i}\subseteq P_i^E(x)\subseteq F_i.
+\]
+At $i=m$ and $i=m+1$ both outer terms equal $F_m$, so $P_m^E(x)=F_m=P_{m+1}^E(x)$ and $d_E(x)\leq m$. The connected-base case applies to the restricted surjection, giving $d_{P_r^Q(x)}(x)\leq m$. Its principal series is the tail of the original principal series beginning at step $r$, which proves \eqref{bound}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{closure}]
+Apply Theorem~\ref{main} pointwise and use Lemma~\ref{principal}. If the base and each full fibre have finite principal depths, so does the source. If their bounds are $n$ and a common $m$, respectively, every source depth is at most $n+m$.
+\end{proof}
+
+\subsection{Sharpness and failure of uniform extension closure}
+For $k\geq0$ write $A_k=\Z/2^k\Z$ and let $D_{2^k}$ be the dihedral quandle on $A_k$ with $a\op b=2a-b$. Idempotency and $L_a^2=1$ are immediate. For self-distributivity, both $a\op(b\op c)$ and $(a\op b)\op(a\op c)$ equal $2a-2b+c$. For $k=0$ the quandle is a singleton. For any $x\in A_k$ the principal terms are
+\begin{equation}\label{dihedral}
+ P_i^{D_{2^k}}(x)=x+2^iA_k\qquad(i\geq0).
+\end{equation}
+Indeed, the translations with anchors $y=x+2^iu$ send $x$ to $x+2^{i+1}u$, filling the next coset. For $z=x+2^{i+1}v$, the image under $L_y$ is $2y-z=x+2^{i+1}(u-v)$. Hence the next coset is invariant under all the translations in question and their inverses. This proves \eqref{dihedral} by induction, so the depth is exactly $k$; these depths also appear in \cite[Example~4.1]{BCNW}.
+
+\begin{proof}[Proof of sharpness in Theorem~\ref{main}]
+Reduction modulo $2^r$ gives a surjective homomorphism $D_{2^{r+m}}\to D_{2^r}$. Its full fibre over zero is $2^r A_{r+m}$, isomorphic to $D_{2^m}$ by multiplication by $2^r$. At zero the depths are $r+m$, $r$ and $m$, including when either is zero. This family of extensions is already used in \cite[after Corollary~5.20]{BCNW} for a sharpness result about local reductivity.
+\end{proof}
+
+\begin{remark}[Sharpness with a nonsingleton terminal term]
+For any finite abelian group $A$, the dihedral operation $a\op b=2a-b$ has principal terms $x+2^iA$ by the same calculation as \eqref{dihedral}. Taking $A=\Z/(3\cdot2^{r+m})\Z$ and reducing modulo $2^r$ gives depths $r+m$ in the source and $r$ in the base. The full fibre at zero is isomorphic to the dihedral quandle on $\Z/(3\cdot2^m)\Z$, so its depth is $m$. The terminal terms of the source and of this fibre have order three and are connected. Thus sharpness is not restricted to trivializing orbit series.
+\end{remark}
+
+\begin{proof}[Proof of Proposition~\ref{negative}]
+Take the disjoint sum $Q=\bigsqcup_{k\geq1}D_{2^k}$ from \cite[Example~4.2]{BCNW}. Use the original operations within the summands, and set $u\op v=v$ if $u,v$ lie in different summands. Every left translation is bijective and preserves each summand. It acts on each summand by an automorphism, and for points in different summands it preserves the rule $u\op v=v$. Hence it preserves the operation on the whole disjoint sum. Idempotency follows from idempotency in each summand. This is a quandle.
+
+Map each summand to $k$ in the trivial quandle $B=\Z_{\geq1}$. The resulting map is a surjective homomorphism with full fibres $D_{2^k}$. The base belongs to $\OS_1$ and the $k$th fibre belongs to $\OS_k$. For $x\in D_{2^k}$, translations from other summands fix $x$ and its entire summand. Consequently the principal terms in $Q$ from step one onward agree with those in $D_{2^k}$. The depth in $Q$ is $k$, including $k=1$ since $Q$ is not a singleton. These depths are unbounded, so $Q\notin\OS_\omega$.
+\end{proof}
+
+\begin{remark}
+The same extension has base in $\tOS_1$, fibres in $\tOS_k$, and source in $\tOS\setminus\tOS_\omega$. Thus, under the definition of extension closure in \cite[Section~2.2]{BCNW}, the $\tOS_\omega$ assertion in Corollary~5.6 of that paper fails without a uniform bound on the depths of the fibres. This observation is a direct consequence of their disjoint-sum construction, rather than a new family of quandles.
+\end{remark}
+
+\section{Lower normal closure towers}\label{sec:towers}
+
+Let $H\leq G$ be a subgroup of an arbitrary group. For a subgroup $X$ containing $H$, write $H^X=\langle xhx^{-1}:h\in H,\ x\in X\rangle$ for its normal closure in $X$. Define
+\[
+ T_0(G,H)=G,\qquad T_{i+1}(G,H)=H^{T_i(G,H)}.
+\]
+All terms contain $H$, and $T_{i+1}\trianglelefteq T_i$. Set
+\[
+ \delta(G,H)=\min\{i\geq0:T_i(G,H)=T_{i+1}(G,H)\}.
+\]
+As before, the value is $\infty$ when no finite index exists. This is the finite stabilization index of the classical lower normal closure series \cite{Rose,KOS,KKS,DKS}. A subgroup is called \emph{contranormal} in an ambient group if its normal closure is the entire ambient group. Thus $H$ is contranormal in a stable term, which need not equal $H$. If $H$ is subnormal of finite defect, the tower reaches $H$ and its first stabilization index equals that defect: for a chain of length $k$, induction puts $T_k$ inside $H$, and conversely the tower reaching $H$ supplies such a chain. A finite stable term is itself the least finite-defect subnormal subgroup of $G$ containing $H$, by the same comparison with any finite subnormal chain.
+
+\begin{theorem}\label{towerbound}
+Let $N\trianglelefteq G$ and $H\leq G$. In particular, $NH$ is a subgroup of $G$. Then
+\begin{equation}\label{towerineq}
+ \delta(G,H)\leq \delta(G/N,HN/N)+\delta(NH,H).
+\end{equation}
+The bound is attained for every pair of finite nonnegative indices on the right, even when the stable term of the source strictly contains $H$.
+\end{theorem}
+
+Two elementary properties of the tower will be useful. First, it is monotone in the ambient subgroup for a fixed $H$: if $H\leq X\leq Y$, then $T_i(X,H)\leq T_i(Y,H)$, by induction on $i$. Furthermore, for a surjection $p:X\to Y$, the image of each normal closure $H^X$ is $p(H)^Y$, since its generators map onto the generators of the latter. Consequently $p(T_i(X,H))=T_i(Y,p(H))$ for every $i$.
+
+\begin{lemma}[Absorption for normally generating quotients]\label{towerabs}
+In the notation of Theorem~\ref{towerbound}, assume that $HN/N$ is contranormal in $G/N$. Put $T_i=T_i(G,H)$ and $U_i=T_i(NH,H)$. Then, for all $j\geq i\geq0$,
+\begin{equation}\label{towerabsidentity}
+ T_i=U_iT_{i+1}=U_iT_j,\qquad U_i^{T_i}=T_i.
+\end{equation}
+The products $U_iT_j$ denote set products; the equality asserts in particular that each is a subgroup.
+\end{lemma}
+\begin{proof}
+Write $p:G\to G/N$ for the quotient map. By the assumption and the image property, $p(T_i)=G/N$ for every $i$. Also $U_i\leq T_i\cap NH$, by monotonicity. For $i=0$, the normal closure $U_0^G$ contains $N$ and $H^G$. Since $p(H^G)=G/N$, we have $NH^G=G$, so $U_0^G=G=T_0$.
+
+Suppose $U_i^{T_i}=T_i$. The quotient map $T_i\to T_i/T_{i+1}$ restricts to a surjection from $T_i\cap NH$: given $g\in T_i$, choose $h\in T_{i+1}$ with $p(h)=p(g)$. Then $gh^{-1}\in T_i\cap N$ represents the coset of $g$. Intersect the subnormal chain $U_i\trianglelefteq\cdots\trianglelefteq U_0$ with $T_i\cap NH$. The endpoints remain $U_i$ and $T_i\cap NH$, since $U_i\leq T_i\cap NH$. By parts (1) and (2) of Lemma~\ref{group}, the image of $U_i$ in $T_i/T_{i+1}$ is finite-defect subnormal, and it normally generates that quotient by the induction hypothesis. It is therefore the whole quotient. We obtain $T_i=U_iT_{i+1}$.
+
+Since $T_{i+1}\trianglelefteq T_i$, we have $T_i=T_{i+1}U_i$. Write an element of $T_i$ as $vu$ with $v\in T_{i+1}$ and $u\in U_i$. For $h\in H$ its conjugate is $v(uhu^{-1})v^{-1}$. These elements generate both sides of the following equality:
+\[
+ T_{i+1}=H^{T_i}=(H^{U_i})^{T_{i+1}}=U_{i+1}^{T_{i+1}}.
+\]
+This completes the induction. Iterating $T_i=U_iT_{i+1}$ and using $U_{i+1}\leq U_i$ gives $T_i=U_iT_j$ whenever $j\geq i$.
+\end{proof}
+
+\begin{proof}[Proof of the inequality in Theorem~\ref{towerbound}]
+It is enough to consider $r=\delta(G/N,HN/N)$ and $s=\delta(NH,H)$ finite. First, if $r=0$, Lemma~\ref{towerabs} applies. Since $U_s=U_{s+1}\leq T_{s+1}$, we obtain $T_s=U_sT_{s+1}=T_{s+1}$.
+
+For arbitrary $r$, apply the preceding case to the group $T_r$, marked subgroup $H$, and normal subgroup $N'=N\cap T_r$. The quotient $T_r/N'$ identifies with $p(T_r)$, where the image of $H$ is contranormal by the definition of $r$ and the image property. The subgroup $N'H=T_r\cap NH$ lies between $U_r$ and $U_0$: the equality follows by writing each element of $T_r\cap NH$ as $nh$ with $h\in H\leq T_r$, and the inclusions follow from $U_r\leq T_r\cap NH\leq NH$. Put $V_i=T_i(N'H,H)$. Monotonicity then gives
+\[
+ U_{r+i}\leq V_i\leq U_i\qquad(i\geq0).
+\]
+At $i=s,s+1$ both bounds are $U_s$, so $V_s=V_{s+1}=U_s$ and $\delta(N'H,H)\leq s$. The normally generating quotient case now gives $\delta(T_r,H)\leq s$. Since the tower starting at $T_r$ is the tail of the original tower, $\delta(G,H)\leq r+s$.
+\end{proof}
+
+\begin{proof}[Sharpness in Theorem~\ref{towerbound}]
+Let $r,s\geq0$ and let $A=\Z/(3\cdot2^{r+s})\Z$ be written additively. Form the semidirect product $G=A\rtimes\langle t\rangle$, where $t^2=1$ and conjugation by $t$ inverts $A$. Take $H=\langle t\rangle$ and $N=2^rA$ (viewed as a subgroup of $A$). Since $A$ is abelian and $N$ is invariant under inversion, $N\trianglelefteq G$. For every subgroup $C\leq A$ the normal closure of $H$ in $C\rtimes H$ is $2C\rtimes H$: conjugates by elements $c\in C$ have the form $(2c)t$, and together with $t$ they generate $2C\rtimes H$. This subgroup is normal: the map $C\rtimes H\to C/2C$ sending $(c,t^e)$ to $c+2C$ is a homomorphism because inversion acts trivially on $C/2C$, and its kernel is $2C\rtimes H$.
+
+It follows that the towers in $G$ and $NH$ have terms $2^iA\rtimes H$ and $2^{r+i}A\rtimes H$, respectively. The quotient map on $A$ induces a surjection $A\rtimes H\to (A/2^rA)\rtimes H$ with kernel $N$. The quotient is therefore the corresponding semidirect product on $A/2^rA\cong\Z/2^r\Z$. Hence the three stabilization indices are $r+s$, $s$, and $r$, respectively. The stable term in $G$ is $2^{r+s}A\rtimes H$, of order six, strictly larger than $H$. This includes the boundary cases $r=0$ and $s=0$.
+\end{proof}
+
+\begin{remark}
+When $H$ is subnormal of finite defect in $G$, all three indices are subnormal defects. In that case the inequality follows by lifting a subnormal chain from the quotient to $NH$ and adjoining a chain from $NH$ to $H$. The additional content of Theorem~\ref{towerbound} is finite stabilization at an arbitrary terminal subgroup, in particular when $H$ is not subnormal. The sharpness construction has a proper contranormal subgroup $H$ of its terminal group of order six, so $H$ is not subnormal there or in $G$ (intersection with an intermediate subgroup preserves subnormality). The free normal closure towers for homomorphisms studied by Farjoun and Segev \cite{FS1,FS2} are a related but distinct categorical construction; we make no assertion about their stabilization lengths.
+\end{remark}
+\section{Repeated differences for endomorphism monoids}\label{sec:operators}
+
+Let $G$ be a group and let $\mathcal A\subseteq\operatorname{End}(G)$ be a monoid under composition, with $b\circ a$ acting by $x\mapsto b(a(x))$. A subgroup $X$ is $\mathcal A$-invariant if $a(X)\subseteq X$ for all $a\in\mathcal A$. For such a subgroup put
+\[
+ \Delta(X)=[X,\mathcal A]=\langle x^{-1}a(x):x\in X,\ a\in\mathcal A\rangle.
+\]
+Define $D_i=\Delta^i(G)$, where $\Delta^0(G)=G$, and let $d_{\mathcal A}(G)=\min\{i\geq0:D_i=D_{i+1}\}$, with value $\infty$ if the set is empty. We use the same notation on invariant subgroups and quotients, with the restricted or induced monoid of operators. For actions by automorphisms, the construction is the familiar repeated-commutator series (compare \cite{IM}); the monoid formulation does not require the operators to be invertible.
+
+\begin{lemma}\label{operatorbasics}
+For every $\mathcal A$-invariant subgroup $X$, $\Delta(X)$ is normal in $X$ and is $\mathcal A$-invariant. The operator $\Delta$ is monotone. If a surjective homomorphism $p:X\to Y$ intertwines the operators on $X$ and their induced operators on $Y$, then $p(\Delta(X))=\Delta(Y)$.
+\end{lemma}
+\begin{proof}
+For $a,b\in\mathcal A$ and $x,y\in X$, write $c_a(x)=x^{-1}a(x)$. Direct multiplication gives
+\begin{align*}
+ c_a(xy)&=y^{-1}c_a(x)y\,c_a(y),\\
+ b(c_a(x))&=c_b(x)^{-1}c_{b\circ a}(x).
+\end{align*}
+The first identity gives $y^{-1}c_a(x)y=c_a(xy)c_a(y)^{-1}$, so conjugation by any $y\in X$ preserves the generated subgroup. The second identity shows that $b$ maps each generator into $\Delta(X)$, since $b\circ a\in\mathcal A$; thus $\Delta(X)$ is invariant even when $b$ is not invertible. All generators lie in $X$, because $X$ is invariant. Monotonicity follows by inclusion of generating sets. Finally $p(c_a(x))=p(x)^{-1}\bar a(p(x))$, where $\bar a$ is the induced operator; surjectivity makes these exactly the generating differences in $Y$.
+\end{proof}
+
+\begin{theorem}[Operator absorption and additive stabilization]\label{operatormain}
+Let $N\trianglelefteq G$ be $\mathcal A$-invariant and put $R_i=\Delta^i(N)$. Then the following hold.
+\begin{enumerate}
+ \item If $\Delta(G/N)=G/N$, then
+ \begin{equation}\label{opabs}
+ D_i=R_iD_j\qquad(j\geq i\geq0).
+ \end{equation}
+ \item If $r=d_{\mathcal A}(G/N)<\infty$, set $K=D_r\cap N$ and $E_i=\Delta^i(K)$. Then
+ \begin{equation}\label{opstruct}
+ D_{r+i}=E_iD_{r+j}\qquad(j\geq i\geq0).
+ \end{equation}
+ \item In extended nonnegative integers,
+ \begin{equation}\label{opbound}
+ d_{\mathcal A}(G)\leq d_{\mathcal A}(G/N)+d_{\mathcal A}(N).
+ \end{equation}
+ This is sharp for every finite pair of indices on the right, including for a noninvertible endomorphism and a nontrivial stable term.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of parts (1)--(3), except sharpness]
+Write $p:G\to G/N$ for the quotient. For part (1), the assumption and Lemma~\ref{operatorbasics} give $p(D_1)=G/N$, hence $G=ND_1$. We prove by induction that $D_i=R_iD_{i+1}$, starting with this equality for $i=0$.
+
+Suppose $D_i=R_iD_{i+1}$. Each generator $c_a(x)$ of $D_{i+1}$ has $x=uv$ with $u\in R_i$, $v\in D_{i+1}$. The first identity of Lemma~\ref{operatorbasics} gives
+\[
+ c_a(uv)=v^{-1}c_a(u)v\,c_a(v).
+\]
+Here $c_a(u)\in R_{i+1}$ and $c_a(v)\in D_{i+2}$. By Lemma~\ref{operatorbasics}, $D_{i+2}\trianglelefteq D_{i+1}$. Modulo $D_{i+2}$ the second factor $c_a(v)$ disappears. Each generator of the quotient is therefore conjugate to the image of an element of $R_{i+1}$. This proves that the image of $R_{i+1}$ normally generates the quotient. The chain
+\[
+ R_{i+1}\trianglelefteq R_i\trianglelefteq\cdots
+ \trianglelefteq R_0=N\trianglelefteq G
+\]
+is finite. Moreover, $R_{i+1}\leq D_{i+1}$ by monotonicity. Intersecting this chain with $D_{i+1}$ and then taking its image in the quotient gives a finite subnormal chain from the image of $R_{i+1}$ to $D_{i+1}/D_{i+2}$. Lemma~\ref{group} forces it to equal the quotient, so $D_{i+1}=R_{i+1}D_{i+2}$. Induction and the descending property of $R_i$ now give \eqref{opabs}.
+
+For part (2), $K=D_r\cap N$ is normal in $D_r$ because $N\trianglelefteq G$, and it is invariant because both $D_r$ and $N$ are invariant. By Lemma~\ref{operatorbasics}, $p(D_r)$ is the $r$th term of the quotient series. Hence $\Delta(p(D_r))=p(D_{r+1})=p(D_r)$. The isomorphism $D_r/K\cong p(D_r)$ intertwines the induced operators, giving $\Delta(D_r/K)=D_r/K$. The operator series starting at $D_r$ is the tail $(D_{r+i})_{i\geq0}$. Part (1) applied to this invariant subgroup and its normal subgroup $K$ yields \eqref{opstruct}.
+
+For part (3), the only nonvacuous case is when both $r$ and $s=d_{\mathcal A}(N)$ are finite. The inclusions $R_r\leq K\leq N$ imply
+\[
+ R_{r+i}\leq E_i\leq R_i\qquad(i\geq0).
+\]
+Thus $E_s=R_s$, because $R_{r+s}=R_s$. Moreover $R_s=R_{r+s+1}\leq D_{r+s+1}$ by monotonicity. Substitution into \eqref{opstruct} gives
+\[
+ D_{r+s}=E_sD_{r+s+1}=D_{r+s+1}.
+\]
+This is \eqref{opbound}. None of these steps uses injectivity or surjectivity of an operator.
+\end{proof}
+
+\begin{proof}[Sharpness in Theorem~\ref{operatormain}]
+For $r,s\geq0$, take the abelian group
+\[
+ M=\Z/3\Z\oplus\Z/2^{r+s}\Z,
+ \quad N=\Z/3\Z\oplus 2^r(\Z/2^{r+s}\Z).
+\]
+Let $a$ act by multiplication by $3$, and let $\mathcal A$ be the monoid of powers of $a$ including the identity. On any $a$-invariant subgroup $X$, all differences $a^k(x)-x$ belong to $2X$, and the operator $a$ itself gives all of $2X$. Hence $\Delta(X)=2X$. Indeed $3^k-1$ is even for every $k\geq0$. The source series is $2^iM$, the kernel series is $2^iN$, and the quotient series is $2^i(M/N)$. Multiplication by $2$ is bijective on $\Z/3\Z$, while on a cyclic group of order $2^k$ its successive images stabilize exactly at step $k$. Therefore the three depths are $r+s$, $s$, and $r$, respectively. The endomorphism $a$ annihilates the nonzero first summand and so is not invertible; the stable source term is that first summand. In the case $r+s=0$ the cyclic $2$-primary summand is understood to be zero.
+\end{proof}
+
+\begin{remark}
+On an abelian group the difference operator is the action of the additive subgroup of the endomorphism ring generated by $a-1$ for $a\in\mathcal A$, and the absorption argument reduces to distributing sums under endomorphisms. In particular the abelian case of the additive bound is elementary. The proof above addresses the nonabelian obstruction: conjugated differences can a priori generate a larger subgroup, and finite subnormality eliminates that obstruction in the relevant quotient. The case of a single automorphism $a$ is included by taking the monoid of its nonnegative powers. Indeed $x^{-1}a^k(x)$ is the product of $(a^j(x))^{-1}a^{j+1}(x)$ for $0\leq j<k$, so the generated difference subgroups are unchanged. This is not a claim about commutator width, the normality of a terminal term in $G$, or transfinite ordinal addition.
+\end{remark}
+\section{Context, scope and further questions}\label{sec:context}
+
+\paragraph{Orbit series.} Bonatto et al. \cite[Sections~4--5]{BCNW} study orbit-series conditions in relation to reductivity and local reductivity. The distinction between stabilization and singleton termination is essential here. The proof of Lemma~5.5 of \cite{BCNW} uses the fact that a principal term lies in a single full fibre once its image is a singleton; Theorem~\ref{main} does not require that condition. Example~4.2 of their paper already gives the disjoint sum used in Proposition~\ref{negative}. The orbit-tree results of Li, Nasybullov and Yan \cite{LNY} concern finite quandles in the singleton-termination class. The work of Imamura and Yoshida \cite{IYrel,IYnil} concerns relative inner and transvection groups and nilpotent or hypocentral homomorphisms; those conditions differ from finite principal orbit depth.
+
+\paragraph{Group towers.} The theory of contranormal subgroups goes back at least to Rose \cite{Rose}; see also Kurdachenko, Otal and Subbotin \cite{KOS} for applications to infinite groups. The lower normal closure series, including its transfinite continuation, is described by Kirichenko, Kurdachenko and Subbotin \cite{KKS} and Dixon, Kurdachenko and Subbotin \cite[Introduction]{DKS}. The elementary subnormality facts used in Lemma~\ref{group} are standard (see \cite{LS}). The estimate in Theorem~\ref{towerbound} concerns finite stabilization even for a nonsubnormal marked subgroup. Farjoun and Segev \cite{FS1,FS2} study a different tower: the free normal closures of a group homomorphism, defined through crossed modules. The present theorem concerns ordinary subgroup normal closures, not those free normal closures.
+
+\paragraph{Operator series.} Isaacs and Meierfrankenfeld \cite{IM} study repeated and final commutators in group actions. Here the operators form a monoid of endomorphisms, and the conclusion is a factorization between terms of the series and an additive estimate for its stabilization index. Our comparison with \cite{IM} is limited to its accessible bibliographic descriptions; we have not examined the full text. The proof of Theorem~\ref{operatormain} is independent of that reference. For abelian groups the absorption identity follows from additivity, so the interest of the argument lies in the absence of a commutativity assumption.
+
+The bounds in this paper concern finite stabilization. The convention $\infty$ makes the inequalities vacuous when a depth on the right is infinite; it does not assert an ordinal-valued bound for transfinite series. In particular, the finite-subnormality argument used in the proofs does not extend directly to an arbitrary transfinite chain.
+
+\section*{Research provenance and availability}
+Large language models were used extensively in exploring the mathematics and drafting and checking the proofs. OpenAI ChatGPT (GPT-6.2) was used to prepare and revise this manuscript. The earlier quandle manuscript and research records are publicly available in the \href{https://github.com/555tery/quandle-orbit-series/tree/main/question-5-7}{research repository}, including \href{https://github.com/555tery/quandle-orbit-series/issues/13}{issue 13} (quandle extensions), \href{https://github.com/555tery/quandle-orbit-series/issues/2#issuecomment-7129936689}{issue 2} (normal closure towers) and \href{https://github.com/555tery/quandle-orbit-series/issues/6#issuecomment-7129939304}{issue 6} (operator series). The results have not undergone independent specialist review or complete formal verification. The literature comparison is not exhaustive.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{BCNW} M. Bonatto, A. S. Crans, T. Nasybullov, and G. T. Whitney, \emph{Quandles with orbit series conditions}, Journal of Algebra \textbf{567} (2021), 284--309. \href{https://doi.org/10.1016/j.jalgebra.2020.09.026}{doi:10.1016/j.jalgebra.2020.09.026}. Preprint: \href{https://arxiv.org/abs/2004.10227v3}{arXiv:2004.10227v3}.
+\bibitem{DKS} M. R. Dixon, L. A. Kurdachenko, and I. Ya. Subbotin, \emph{On the structure of some contranormal-free groups}, Communications in Algebra \textbf{49} (2021), no.~11, 4940--4946. \href{https://doi.org/10.1080/00927872.2021.1933509}{doi:10.1080/00927872.2021.1933509}. \href{https://arxiv.org/abs/2104.05811}{arXiv:2104.05811}.
+\bibitem{FS1} E. D. Farjoun and Y. Segev, \emph{Normal closure and injective normalizer of a group homomorphism}, Journal of Algebra \textbf{423} (2015), 1010--1043. \href{https://doi.org/10.1016/j.jalgebra.2014.10.019}{doi:10.1016/j.jalgebra.2014.10.019}. \href{https://arxiv.org/abs/1403.3501}{arXiv:1403.3501}.
+\bibitem{FS2} E. D. Farjoun and Y. Segev, \emph{Subnormal closure of a homomorphism}, Journal of Homotopy and Related Structures \textbf{11} (2016), no.~1, 129--142. \href{https://doi.org/10.1007/s40062-014-0098-z}{doi:10.1007/s40062-014-0098-z}. \href{https://arxiv.org/abs/1405.0090}{arXiv:1405.0090}.
+\bibitem{IYrel} Y. Imamura and T. Yoshida, \emph{Relativization of symmetries on quandles}, preprint (2026), \href{https://arxiv.org/abs/2607.02204v3}{arXiv:2607.02204v3} (5 December 2026).
+\bibitem{IYnil} Y. Imamura and T. Yoshida, \emph{On Nilpotent and Hypocentral Quandle Homomorphisms}, preprint (2026), \href{https://arxiv.org/abs/2609.14270}{arXiv:2609.14270}.
+\bibitem{IM} I. M. Isaacs and U. Meierfrankenfeld, \emph{Repeated and final commutators in group actions}, Proceedings of the American Mathematical Society \textbf{140} (2012), no.~11, 3777--3783. \href{https://doi.org/10.1090/S0002-9939-2012-11228-6}{doi:10.1090/S0002-9939-2012-11228-6}.
+\bibitem{KKS} V. V. Kirichenko, L. A. Kurdachenko, and I. Ya. Subbotin, \emph{Some related to pronormality subgroup families and the properties of a group}, Algebra and Discrete Mathematics \textbf{11} (2011), no.~1, 75--108. \href{https://admjournal.luguniv.edu.ua/index.php/adm/article/view/661}{journal record}.
+\bibitem{KOS} L. A. Kurdachenko, J. Otal, and I. Ya. Subbotin, \emph{Criteria of nilpotency and influence of contranormal subgroups on the structure of infinite groups}, Turkish Journal of Mathematics \textbf{33} (2009), no.~3, 227--237. \href{https://doi.org/10.3906/mat-0805-20}{doi:10.3906/mat-0805-20}.
+\bibitem{LS} J. C. Lennox and S. E. Stonehewer, \emph{Subnormal Subgroups of Groups}, Oxford Mathematical Monographs, Clarendon Press, Oxford, 1987. ISBN 0-19-853552-X.
+\bibitem{LNY} B. Li, T. Nasybullov, and X. Yan, \emph{The orbit series tree as an invariant of quandles}, preprint (2 December 2026), \href{https://arxiv.org/abs/2612.03141v1}{arXiv:2612.03141v1}.
+\bibitem{Rose} J. S. Rose, \emph{Nilpotent subgroups of finite soluble groups}, Mathematische Zeitschrift \textbf{106} (1968), 97--112. \href{https://doi.org/10.1007/BF01110717}{doi:10.1007/BF01110717}.
+\end{thebibliography}
+\end{document}

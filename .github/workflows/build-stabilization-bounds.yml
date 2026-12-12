@@ -1,0 +1,64 @@
+name: Build stabilization bounds manuscript
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - stabilization-bounds/main.tex
+      - .github/workflows/build-stabilization-bounds.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stabilization-bounds-main
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern zip unzip poppler-utils
+      - name: Build and verify
+        working-directory: stabilization-bounds
+        run: |
+          mkdir -p "$RUNNER_TEMP/stabilization-build"
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$RUNNER_TEMP/stabilization-build" main.tex
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$RUNNER_TEMP/stabilization-build" main.tex
+          if grep -Eq 'LaTeX Warning:|Undefined control sequence|Overfull ' "$RUNNER_TEMP/stabilization-build/main.log"; then
+            echo "Compilation diagnostics require review."
+            exit 1
+          fi
+          pdfinfo "$RUNNER_TEMP/stabilization-build/main.pdf"
+          zip -X -q "$RUNNER_TEMP/stabilization-build/submission.zip" main.tex
+          unzip -t "$RUNNER_TEMP/stabilization-build/submission.zip"
+          unzip -p "$RUNNER_TEMP/stabilization-build/submission.zip" main.tex | cmp - main.tex
+          git hash-object main.tex > "$RUNNER_TEMP/stabilization-source-sha"
+      - name: Commit PDF and submission archive to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            if [ "$(git hash-object stabilization-bounds/main.tex)" != "$(cat "$RUNNER_TEMP/stabilization-source-sha")" ]; then
+              echo "Source changed during build; a newer run will build it."
+              exit 0
+            fi
+            cp "$RUNNER_TEMP/stabilization-build/main.pdf" stabilization-bounds/paper.pdf
+            cp "$RUNNER_TEMP/stabilization-build/submission.zip" stabilization-bounds/submission.zip
+            git add -- stabilization-bounds/paper.pdf stabilization-bounds/submission.zip
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Build stabilization bounds PDF and Hexagon ZIP"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1

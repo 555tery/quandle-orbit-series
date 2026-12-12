@@ -1,0 +1,61 @@
+HEXAGON SUBMISSION PACKAGE
+Revised and proofread 12 December 2026
+
+Upload: Stabilization_Bounds_Hexagon_reviewed.zip (main.tex only)
+Preview: Stabilization_Bounds_Hexagon_reviewed.pdf
+Submit: https://hexagonmath.org/submit
+Official requirements: https://hexagonmath.org/about
+Public API overview: https://hexagonmath.org/api/v1
+Authenticated submission form and OpenAPI schema were not accessible for verification; use the live form to confirm its exact field labels.
+
+Title:
+Additive Stabilization Bounds for Quandle Orbit Series and Group Towers
+
+Contributor (confirm spelling and affiliation before deposit):
+Danil Pokulevskii
+ORCID: 0009-0005-9873-1294
+Novosibirsk State Technical University, Novosibirsk, Russia
+
+Abstract:
+Let $\pi:Q\twoheadrightarrow B$ be a surjective quandle homomorphism, and write $d_Q(x)$ for the first stabilization index of the principal orbit series at $x$. We prove that $d_Q(x)\leq d_B(\pi(x))+d_{\pi^{-1}(\pi(x))}(x)$ and that this bound is sharp. In particular, $\mathcal{OS}$ is closed under extensions, answering the first part of Question 5.7 of Bonatto, Crans, Nasybullov and Whitney. Their disjoint sum of dihedral quandles gives a negative answer for $\mathcal{OS}_\omega$. We also prove two group-theoretic extension bounds: one for the lower normal closure series of a subgroup, and one for the series obtained by iterating the subgroup of differences associated with a monoid of endomorphisms. Both estimates are sharp. The proofs use a finite subnormal chain to turn normal generation into generation in a suitable quotient; no finiteness assumption on the groups or quandles is needed.
+
+Suggested primary category: math.GR (Group Theory)
+MSC 2020: 20N02, 20E15, 20F12
+Keywords: quandles; orbit series; lower normal closure; contranormal subgroups; group endomorphisms; repeated commutators
+
+Text provenance: primarily AI-generated text (suggested conservative description; confirm actual editing history).
+Human understanding: select the truthful level yourself. Select 'all parts' only after personally checking and understanding the complete manuscript; otherwise choose the appropriate lower level.
+AI tools: OpenAI ChatGPT (GPT-6.2) for preparation of this version; add the actual additional models used during the original research.
+Suggested license: CC BY 4.0, subject to your explicit agreement and authority to license the material. No license selection has been made on the platform.
+
+Suggested provenance statement:
+Large language models were used extensively in exploring the mathematics and drafting and checking the proofs. OpenAI ChatGPT (GPT-6.2) was used to prepare and revise this manuscript. The results have not undergone independent specialist review or complete formal verification. The literature comparison is not exhaustive. Confirm the full history of model use and the actual human-understanding declaration before submission.
+
+Research record and proof locations:
+Q-01: https://github.com/555tery/quandle-orbit-series/tree/main/question-5-7
+https://github.com/555tery/quandle-orbit-series/issues/13
+G-35: https://github.com/555tery/quandle-orbit-series/issues/2#issuecomment-7129936689
+G-01 and G-03 (unified and extended in this manuscript):
+https://github.com/555tery/quandle-orbit-series/issues/6#issuecomment-7129939304
+https://github.com/555tery/quandle-orbit-series/issues/13#issuecomment-7133275330
+
+Scope and attribution:
+- The central quandle bound is Theorem 1.1; the negative OS_omega example is a direct use of BCNW Example 4.2, not a new quandle construction.
+- The lower normal closure tower bound is Theorem 3.1. The tower itself, contranormality and finite subnormal defect are classical.
+- The monoid operator absorption and extension theorem is Theorem 4.2. The single-automorphism case is included. The abelian case is elementary; the main argument is nonabelian.
+- Twelve bibliography entries are included, with DOI, arXiv, journal links or ISBN as appropriate; Section 5 describes how each relevant research area relates to the results.
+- Full text of Isaacs–Meierfrankenfeld (2012) was not available. The comparison with this paper is explicitly qualified in Section 5; the mathematical proofs do not rely on it.
+- No Lean verification, independent expert review or exhaustive priority check is claimed.
+- Submission credentials are intentionally excluded. The manuscript has not been submitted to Hexagon.
+
+Preflight:
+- Standalone pdfLaTeX source with inline bibliography. No external figures, custom fonts, scripts, or network dependencies.
+- All proofs and sharpness examples are included; no dependence on reading repository issues.
+- The source archive contains only main.tex.
+- The contributor name, actual AI model inventory, level of human understanding, and license require contributor confirmation before deposit.
+
+Revised preflight (local checks):
+- Public Hexagon rules checked on 12 December 2026: pdfLaTeX sources only; AI systems are not contributors; ZIP limit 100 MiB, total expanded-plus-archive limit 250 MiB.
+- Archive contains only main.tex (37,693 bytes); ZIP is 13,084 bytes.
+- Fresh extraction and two successful pdfLaTeX passes; final log contains no errors, warnings, overfull or underfull boxes. PDF: 10 pages.
+- The submission is not a request for the platform to certify correctness or novelty. The contributor must reasonably believe the work is correct and relevant and have made a good-faith effort to cite prior work. Confirm rights and chosen license before submitting.
