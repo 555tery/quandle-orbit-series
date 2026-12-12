@@ -4,21 +4,21 @@ Snapshot: 2026-12-12 (incremental update; historical audit dated 2026-12-04) · 
 
 This is the root navigation index of recorded statements, **not** a collection of proofs or an independent certification of correctness or priority. The complete statements are stored in the separate category files below. Each stable ID identifies a result, not a claim of novelty. Follow the linked proof for exact definitions, hypotheses, conventions, dependencies and limitations. "Repository proof" means a proof is recorded in the repository; it does not imply independent expert review. "External proof report" means the external author reports a proof or formal verification; it does not imply a local kernel replay. Earlier literature and direct established consequences are separated from research candidates; the category does not certify originality. Partial theorems do not close the parent question.
 
-**Active index:** 1162 numbered entries (503 historical + 659 selected incremental entries); 13 retired IDs are preserved with complete original statements, proof links and reasons in [RESULTS_SUBSUMPTIONS.md](RESULTS_SUBSUMPTIONS.md). IDs are never reused. The historical audit still tracks all 516 earlier result IDs; the new incremental source ledger is linked below. This is a conservative statement-level implication pass, not a certified minimal independent axiom system.
+**Active index:** 1170 numbered entries (503 historical + 667 selected incremental entries); 13 retired IDs are preserved with complete original statements, proof links and reasons in [RESULTS_SUBSUMPTIONS.md](RESULTS_SUBSUMPTIONS.md). IDs are never reused. The historical audit still tracks all 516 earlier result IDs; the new incremental source ledger is linked below. This is a conservative statement-level implication pass, not a certified minimal independent axiom system.
 
 ## Current novelty classification — methodology review 119 (2026-12-12)
 
-Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX.md) with category S (presumed novel). Classification is attached to each full statement ID, not to an issue, proof technique, evidence label, or prefix (e.g. original E-01 is not automatically category E). The 22 previously unnumbered literature entries are also classified, but counted separately so that the stable numbered inventory is 1162. Retired IDs remain in RESULTS_SUBSUMPTIONS.md and are excluded from these totals.
+Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX.md) with category S (presumed novel). Classification is attached to each full statement ID, not to an issue, proof technique, evidence label, or prefix (e.g. original E-01 is not automatically category E). The 22 previously unnumbered literature entries are also classified, but counted separately so that the stable numbered inventory is 1170. Retired IDs remain in RESULTS_SUBSUMPTIONS.md and are excluded from these totals.
 
 | Category | Numbered IDs | Earlier unnumbered literature entries | Total classified entries | Meaning |
 |---|---:|---:|---:|---|
 | [A — Earlier result / stronger prior theorem](RESULTS_INDEX_A.md) | 3 | 10 | 13 | Earlier result covers the recorded statement; alternative proof and external evidence qualifications retained. |
 | [B — Direct established consequence](RESULTS_INDEX_B.md) | 484 | 12 | 496 | Direct specialization or routine implication, not necessarily earlier verbatim publication. |
 | **[S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)** | 49 | 0 | 49 | Substantive research statements whose recorded targeted literature comparison found no earlier explicit equivalent or complete established implication. Provisional, not certified priority. |
-| [C — Research result, priority unresolved](RESULTS_INDEX_C.md) | 403 | 0 | 403 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
+| [C — Research result, priority unresolved](RESULTS_INDEX_C.md) | 411 | 0 | 411 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
 | [D — Internal consequence / consolidation](RESULTS_INDEX_D.md) | 171 | 0 | 171 | Internal dependency, intermediate/superseded route, repeated report, or cross-index navigation; not independent discovery or evidence of earlier external publication. |
 | [E — Computational, auxiliary or open-proof record](RESULTS_INDEX_E.md) | 52 | 0 | 52 | Finite checks, certificates, proof candidates and formalization checkpoints; proof limitations preserved. |
-| **Total** | **1162** | **22** | **1184** | Classified inventory entries, not a count of theorems, original contributions or independent discoveries. |
+| **Total** | **1170** | **22** | **1192** | Classified inventory entries, not a count of theorems, original contributions or independent discoveries. |
 
 **12 December intake.** The 28 newly extracted statement IDs U-20261212-01–28 were initially assigned to category C (priority unresolved), following the owner's corrected instruction. Passes 78 and 80 have since reclassified eight of them. Prior-art qualifications remain attached to their statements. Existing historical classifications are unchanged by this transfer. The batch covers selected recent external-problem manuscripts and linked research checkpoints, not every issue comment.
 
@@ -417,6 +417,12 @@ Permanent IDs U-20261212-587–U-20261212-593. Seven selected statements: odd-fi
 [C (6)](RESULTS_INDEX_C.md#fifty-fifth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-594–U-20261212-599. Six selected statements: cubic norm-one rigidity, cyclotomic transfer obstruction, cyclic fixed-part generation, finite cubic polarization and fixed-algebra radical criterion (#79); derived-kernel character separator (#117). Classical inputs and limitations retained; no independent proof replay, priority verification, Burnside finiteness or unrestricted height-three recognition theorem asserted.
+
+## Fifty-sixth statement extraction — 2026-12-12
+
+[C (8)](RESULTS_INDEX_C.md#fifty-sixth-statement-extraction--2026-12-12)
+
+Permanent IDs U-20261212-600–U-20261212-607. Eight selected statements: small residual linear subgroups, rank-four transvection bound, identity-mark replacement, unbalanced kernel-orbit coding and simultaneous regular subsets (#126); a.e. stationary positivity/finite-level retention, harmonic cutset lemma and uniform positive harmonic mass on separated favorable layers (#122). External estimates and finite certificate limitations retained. No independent proof replay, priority verification, unrestricted Q4 solution or Collatz proof asserted.
 
 ## External formalization resources
 
