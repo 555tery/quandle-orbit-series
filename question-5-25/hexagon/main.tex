@@ -260,6 +260,38 @@ For comparison, let $M(j)$ denote the least order among \emph{all} finite quandl
 \]
 If the whole quandle is homogeneous, the lower bound improves to $2^j$. The bounds are far apart. Theorem~\ref{thm:general} does not prove a global minimum, nor does it cover arbitrary subgroups of the full matrix group, quotients or higher-dimensional matrix models.
 
+\begin{remark}[The corresponding group-theoretic defect]
+Suppose $J\ne0$, and retain $G_R$, $a$ and $Q_R$ from Theorem~\ref{thm:general}. The element $a$ is a left $3$-Engel involution in $G_R$: for every $g\in G_R$, the commutator $c=gag^{-1}a$ is a product of two conjugate involutions and satisfies $c^4=1$ by the local reductivity calculation. Conjugation by $a$ inverts $c$, so with the commutator convention used above, $[c,a]=c^2$ and $[c,a,a]=c^4=1$.
+Write $\operatorname{def}_G(H)$ for the least length of a subnormal chain from $H$ to $G$. Then
+\[
+ \operatorname{def}_{\langle Q_R\rangle}(\langle a\rangle)=j(Q_R),
+ \qquad
+ \operatorname{def}_{G_R}(\langle a\rangle)=j(Q_R)+1.
+\]
+The first equality is Lemma~\ref{lem:defect}; the second follows because the lower normal closure tower in $G_R$ has first term after $G_R$ equal to $\langle Q_R\rangle$, and each later term is determined by the same recursion. Moreover $G_R\ne\langle a\rangle$ since $J\ne0$. In particular the defect of $C_{G_R}(a)$ in $G_R$ is at least $j(Q_R)$: append the normal inclusion $\langle a\rangle\trianglelefteq C_{G_R}(a)$ to any subnormal chain for that centralizer. These are consequences of the exact filtration, not separate priority claims.
+\end{remark}
+
+\begin{lemma}[The two-dimensional full matrix model]\label{lem:ranktwo}
+For the same coefficient algebra $R$ and ideal $J$, put
+\[
+ G^{(2)}=\langle I_2+E_{12}, I_2+M_2(J)\rangle,\qquad
+ Q^{(2)}=(I_2+E_{12})^{G^{(2)}}.
+\]
+Then $Q^{(2)}$ is a trivial quandle of order $2^{2\dim_{\F_2}J}$.
+\end{lemma}
+\begin{proof}
+For $h\in G^{(2)}$, the first entry $h_{11}$ of its first column is a unit and $h_{21}\in J$. The same rank-one normalization as in Theorem~\ref{thm:pell} expresses every conjugate as $I_2+uv^{\mathsf T}$ with $u=(1,p)^{\mathsf T}$, $p\in J$, and $v=(pD,D)^{\mathsf T}$, $D\in1+J$; the first coordinate of $v$ follows from $v^{\mathsf T}u=0$. Conversely every such pair occurs by conjugating by
+\[
+ h=\begin{pmatrix}1&0\\p&D\end{pmatrix}\in I_2+M_2(J).
+\]
+Here $D^{-1}=D$ and $p^2=0$. Thus the conjugates have precisely the form
+\[
+ \begin{pmatrix}1+pD&D\\0&1+pD\end{pmatrix}.
+\]
+All these matrices commute. The two parameters are uniquely recovered from the upper-right and diagonal entries, giving the stated order.
+\end{proof}
+In particular, dimension three is the first matrix dimension at least two in this specific full-matrix, marked-transvection construction in which unbounded singleton depth can occur. This does not assert a minimal faithful representation dimension for arbitrary locally $2$-reductive quandles.
+
 \section{A wreath-product family with unbounded reductivity}
 Use the same coefficient algebra $R$ with $l\geq1$ variables and write $R^+$ for its additive group. Let
 \[
@@ -325,7 +357,7 @@ In particular, its marked conjugacy quandle $X^{G'_n}$ is a subquandle of $Q_n$,
 \]
 Distinct $T$ give distinct $z$. Direct enumeration of these conjugates and their successive principal orbit sets for $n=1,2,3$ gives cardinality sequences $(2,1)$, $(8,1)$ and $(128,2,1)$, respectively. These small-case computations are checks, not inputs to the proof. Consequently $|X^{G'_n}|=2^{2^n-1}$, whereas $|Q_n|=2^{4(2^n-1)}$. Thus the full matrix family is strictly larger for $n\geq1$. Its independent parameters and their Pell filtration are not obtained merely by rewriting the old conjugacy class. The qualitative first negative answer also follows from the earlier NTT commutator table after computing the successive normal closures, as in the alternative calculation described below. Accordingly, the principal contribution claimed here is the quantitative analysis of the enlarged family, rather than invention of the underlying Engel mechanism.
 
-The broader context of left $3$-Engel involutions and sandwich groups is surveyed in \cite{Survey}; see also \cite{Strong} on strong left $3$-Engel elements. These results concern local nilpotence and related properties, not the particular orbit-depth filtration computed here. Results on uniformly subnormal subgroups in the non-torsion setting, such as \cite{KT}, have different hypotheses from our finite $2$-group examples.
+The broader context of left $3$-Engel involutions and sandwich groups is surveyed in \cite{Survey}; see also \cite{Strong} on strong left $3$-Engel elements. These results concern local nilpotence and related properties, not the particular orbit-depth filtration computed here. Results on uniformly subnormal subgroups in the non-torsion setting, such as \cite{KT}, have different hypotheses from our finite $2$-group examples. Delizia, Moravec and Nicotera \cite[Theorem~1.1 and Propositions~2.2--2.3]{DMN} relate bounds on centralizer defects to Engel conditions on entire groups; their equivalence for $3$-Engel groups assumes absence of involutions. In our examples the marked element, rather than the whole group, satisfies the left $3$-Engel identity. The Pell formula gives its exact cyclic subnormal defect and a lower bound for its centralizer defect. The analogous constructions for odd primes of Hadjievangelou, Noce and Traustason \cite{HNTodd} also concern nonnilpotence of a normal closure, rather than this exact filtration.
 
 \subsection{Scope and attribution}
 Earlier versions of this investigation used indexed Engel groups and reduced free groups to produce the two counterexamples. In particular the \href{https://github.com/555tery/quandle-orbit-series/blob/main/question-5-25/q525_preprint_en.tex}{earlier draft} computes an alternative orbit filtration for the finite-label NTT construction, with singleton depth $\lfloor\log_3 n\rfloor+1$ and principal term sizes $2^{N_n(3^r)}$. We retain that earlier calculation separately; none of the proofs in the present paper relies on its normal-form theorem or operator representation. The earlier NTT-based calculation is documented in the \href{https://github.com/555tery/quandle-orbit-series/issues/14\#issuecomment-7131949393}{research record of 24 November 2026}. The elementary matrix and wreath-product alternatives were recorded on 26 November 2026; these dates document the development of this investigation, not priority over all previous literature. A report in Donahue's public archive dated 3 December 2026 \cite{Donahue} states a negative solution of the second part via unitriangular groups. We acknowledge this overlapping conclusion and do not claim exclusivity or independent verification of its reported formalization. The wreath-product proof given here is self-contained. Our literature comparison is not exhaustive. We have not located the exact Pell-number parameter description or the restricted minimum in Theorem~\ref{thm:general} in the compared sources; these are the focus of the quantitative contribution, not claims of absolute priority. The general minimum-size problem remains open in this work.
@@ -337,7 +369,9 @@ Large language models were used extensively to develop, check and write the argu
 \bibitem{BCNW} M. Bonatto, A. S. Crans, T. Nasybullov and G. T. Whitney, \emph{Quandles with orbit series conditions}, Journal of Algebra \textbf{567} (2021), 284--309. \href{https://doi.org/10.1016/j.jalgebra.2020.09.026}{doi:10.1016/j.jalgebra.2020.09.026}. Numbering: \href{https://arxiv.org/abs/2004.10227v3}{arXiv:2004.10227v3}.
 \bibitem{CMW} F. R. Cohen, R. Mikhailov and J. Wu, \emph{A combinatorial approach to the exponents of Moore spaces}, Mathematische Zeitschrift \textbf{290} (2018), 289--305. \href{https://doi.org/10.1007/s00209-017-2018-5}{doi:10.1007/s00209-017-2018-5}.
 \bibitem{Darne} J. Darn\'e, \emph{Nilpotent quandles}, Advances in Mathematics \textbf{495} (2026), 110977. \href{https://doi.org/10.1016/j.aim.2026.110977}{doi:10.1016/j.aim.2026.110977}.
+\bibitem{DMN} C. Delizia, P. Moravec and C. Nicotera, \emph{Groups with all centralizers subnormal of defect at most two}, Journal of Algebra (2013). \href{https://doi.org/10.1016/j.jalgebra.2012.10.026}{doi:10.1016/j.jalgebra.2012.10.026}.
 \bibitem{Donahue} A. S. Donahue, \emph{Unbounded reductivity in quasi-trivial quandles, orbit-series tree recognizability, and the QOSC-4 non-circular quadirectional conduit architecture}, public research archive, entry 0TH-2026-032, v1.0.0 (3 December 2026). \href{https://github.com/0thernes/0thernes-research-archive}{Archive record}.
+\bibitem{HNTodd} A. Hadjievangelou, M. Noce and G. Traustason, \emph{Locally finite $p$-groups with a left $3$-Engel element whose normal closure is not nilpotent}, International Journal of Algebra and Computation \textbf{31} (2021), 135--160. \href{https://doi.org/10.1142/S0218196721500077}{doi:10.1142/S0218196721500077}.
 \bibitem{HT} A. Hadjievangelou and G. Traustason, \emph{Left $3$-Engel elements in locally finite $2$-groups}, Communications in Algebra \textbf{49} (2021), 4869--4882. \href{https://doi.org/10.1080/00927872.2021.1931265}{doi:10.1080/00927872.2021.1931265}.
 \bibitem{KT} L.-C. Kappe and G. Traustason, \emph{Subnormality conditions in non-torsion groups}, Bulletin of the Australian Mathematical Society \textbf{59} (1999), 459--465. \href{https://doi.org/10.1017/S0004972700033141}{doi:10.1017/S0004972700033141}.
 \bibitem{LNY} B. Li, T. Nasybullov and X. Yan, \emph{The orbit series tree as an invariant of quandles}, preprint (2 December 2026), \href{https://arxiv.org/abs/2612.03141v1}{arXiv:2612.03141v1}.
