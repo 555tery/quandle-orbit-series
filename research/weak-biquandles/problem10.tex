@@ -118,3 +118,44 @@ If \(c^m=1\) with \(m>1\) minimal, \(N^m\) commutes with \(x,B\) and their inver
 \end{proof}
 
 Theorem~\ref{thm:scalar-reps} does not classify representations in which \(q\) is nonscalar. It uses standard finite-orbit reasoning for skew Laurent extensions, and no separate priority is asserted for that method. Budden--Fenn \cite{BF} classify quaternionic solutions and Fenn \cite{FennQ} extends the study to generalized quaternions. The exact universal skew Laurent presentation above is a candidate contribution to the open-ended request; a complete literature comparison remains outstanding.
+
+\subsection{Simple representations with simple spectrum of \(B\)}
+
+The scalar-parameter restriction can be removed on the open matrix stratum where \(B\) has distinct eigenvalues. Continue to work over an algebraically closed field \(k\) of characteristic zero.
+
+\begin{theorem}\label{thm:simple-spectrum}
+Let \(d\geq2\). The isomorphism classes of \(d\)-dimensional simple representations of \(\mathcal F_k\) in which \(B\) has \(d\) distinct eigenvalues are parametrized by a cyclically ordered tuple \((b_0,\dots,b_{d-1})\) of distinct elements of \(k^\times\), up to cyclic rotation, and a scalar \(w\in k^\times\), subject to
+\[
+ w\ne (-1)^d\prod_{i=0}^{d-1}\frac{1}{1-b_i/b_{i-1}} .
+\]
+Indices are taken modulo \(d\). In a suitable basis \(v_i\), the representation has the form
+\[
+ Bv_i=b_i v_i,\qquad qv_i=(b_i/b_{i-1})v_i,\qquad
+ xv_i=u_i v_i+w_i v_{i+1},
+ \qquad u_i=(1-b_i/b_{i-1})^{-1},
+\]
+where each \(w_i\ne0\) and \(\prod_i w_i=w\). In particular there exist noncommuting simple representations in every dimension \(d\geq2\), with nonscalar \(q\) for generic parameters.
+\end{theorem}
+\begin{proof}
+Because \(q\) commutes with the simple-spectrum operator \(B\), both are diagonal in an eigenbasis of \(B\). Write \(qv_i=c_i v_i\), where \(c_i\ne0\), and \(xv_j=\sum_i x_{ij}v_i\). The equation \(BxB^{-1}=1+qx\) becomes
+\[
+ (b_i/b_j-c_i)x_{ij}=\delta_{ij}.
+\]
+Consequently \(c_i\ne1\), \(x_{ii}=(1-c_i)^{-1}\), and for each row \(i\) at most one off-diagonal entry can be nonzero, since the eigenvalues \(b_j\) are distinct.
+
+Give the indices a directed graph with an arrow \(j\to i\) for every nonzero off-diagonal entry \(x_{ij}\). Every subspace invariant under \(B\) is a sum of eigenlines (by polynomial spectral projections); such a subspace is invariant under \(x\) precisely when its index set is closed under outgoing arrows. It is then invariant under \(q\) and all required inverses as well, since these operators are invertible and the subspace is finite-dimensional. Hence simplicity is equivalent to strong connectivity of this directed graph. For \(d\geq2\), a strongly connected graph with at most one incoming edge at every vertex is one directed cycle: each vertex must have at least one incoming and one outgoing edge, and the total number of edges is at most \(d\). Thus after cyclic indexing the nonzero off-diagonal entries are exactly \(x_{i+1,i}=w_i\), forcing \(c_i=b_i/b_{i-1}\).
+
+For such a cycle matrix, the only determinant terms are the diagonal and the full cycle, so
+\[
+ \det x=\prod_i u_i+(-1)^{d-1}\prod_i w_i .
+\]
+Moreover \(1-u_i=-c_i u_i\) and \(\prod_i c_i=1\), giving
+\[
+ \det(1-x)=(-1)^d\det x.
+\]
+The two required units exist exactly under the stated exclusion of \(w\). Conversely, these parameters give invertible \(B,q,x,1-x\) with the required conjugation equations, so yield a representation. The directed cycle guarantees simplicity.
+
+Finally an isomorphism must match eigenlines of \(B\) with the same eigenvalue, preserve the directed cycle and preserve its diagonal coefficients. Rescaling the eigenvectors changes the individual cycle weights by successive ratios, preserving their product; conversely any two nonzero weight lists with the same product can be matched by successive rescalings around the cycle. This proves the claimed parametrization. The excluded value and zero leave available choices of \(w\) over \(k\). Distinct eigenvalues and nonzero off-diagonal entries ensure that \(A=x^{-1}\) and \(B\) do not commute. Generic distinct \(b_i\) do not have all consecutive ratios equal, so \(q\) need not be scalar.
+\end{proof}
+
+This theorem concerns the simple-spectrum stratum only; it does not assert a classification when \(B\) has repeated eigenvalues or nontrivial Jordan blocks. The proof is an elementary matrix argument. Its priority relative to the literature on representations of the fundamental algebra needs separate checking.
