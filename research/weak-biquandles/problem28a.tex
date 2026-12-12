@@ -1,7 +1,7 @@
 \section{Problem 28A: an explicit free biquandle}
 The first question of Problem 28 in \cite{FIKM} asks for a descriptive representation of the free biquandle. By the collapse theorem, it suffices to construct the free object in the strong switch convention: the very same universal property then holds in the original weak category. We give the construction and proof in full, rather than invoking an abstract term quotient. For every nonempty generator set \(X\) it produces a freely completed permutation table \(S_X\) and a biquandle on the conjugates of the basis of \(F(S_X)\). The notation \(\FB(X)\) refers to the free biquandle and \(\FQ(S)\) to the free right quandle.
 
-\section{Conventions and a characterization of biquandles}
+\subsection{Conventions and a characterization of biquandles}
 A \emph{right quandle} is a set with an operation $a*b$ such that $a*a=a$, every $R_b:a\mapsto a*b$ is a bijection, and $(a*b)*c=(a*c)*(b*c)$. We write $a*^{-1}b=R_b^{-1}(a)$. Composition of maps is right to left.
 
 In the notation of Fenn, Jordan-Santana and Kauffman, a strong biquandle has a bijective switch $r(a,b)=(b_a,a^b)$ satisfying the braid equation $r_{12}r_{23}r_{12}=r_{23}r_{12}r_{23}$ on triples. The down map $b\mapsto b_a$ for fixed $a$ and the up map $a\mapsto a^b$ for fixed $b$ are bijections. The type-I condition is that the fixed pairs of $r$ have both coordinate projections bijective: for each value of either coordinate there is exactly one fixed pair with that coordinate. These are the strong birack and biquandle conditions of \cite[\S4]{FJK}. Morphisms are functions commuting with $r$ (and hence with its inverse and all uniquely determined division and type-I operations). Here $r_{ij}$ acts on adjacent coordinates and leaves the remaining coordinate unchanged.
@@ -47,7 +47,7 @@ Conversely, for these $u,a$, the second output of $P$ is $v$; if the first outpu
 \emph{Morphisms and conventions.} The formulas $L_a(b)=b_a$ and $a*u=L_u(v)$ with $r(a,L_a^{-1}(u))=(u,v)$ recover the quandle and structure maps from $r$. Their inverses and $D^{-1}$ are preserved by any morphism by uniqueness of preimages. Conversely, a quandle morphism $q$ with $qL_a=L_{q(a)}q$ preserves the switch by \eqref{free:switch}. Explicitly, $r(a,\beta_a(u))=(u,\beta_u(a*u))$. Thus the BNS upper operation on $(u,a)$ is the second input $\beta_a(u)$ in this identity, and the lower operation on $(a,u)$ is the second output $\beta_u(a*u)$. The same morphisms preserve these operations and their inverses.
 \end{proof}
 
-\section{A freely completed permutation table}
+\subsection{A freely completed permutation table}
 A table is a set $S$ with bijections $L_s:S\to S$ for all $s\in S$ such that $D(s)=L_s^{-1}(s)$ is bijective. Morphisms preserve the operations $L_s(t),L_s^{-1}(t),D^{-1}(t)$.
 \begin{lemma}\label{free:table}
 Every nonempty set $X$ admits an explicit free table $S=S_X$. If $X$ is finite, the symbols of $S$ and its three operations can be effectively enumerated or evaluated.
@@ -70,7 +70,7 @@ Thus $D(x)=b$ and $D^{-1}(x)=c$. In the switch notation the latter two symbols c
 Any map $X\to C$ to a table extends uniquely, since the image of each new symbol is forced, respectively, by $L_s(t)$, $L_s^{-1}(u)$ or $D^{-1}(t)$ in $C$. Induction on the stage and phase proves preservation of every entry. No injectivity of the map into $C$ is required. For finite $X$, each stage is finite; a fixed ordering gives an effective numbering, and searching successive stages evaluates all three operations.
 \end{proof}
 
-\section{The free quandle as conjugates}
+\subsection{The free quandle as conjugates}
 \begin{lemma}\label{free:freeq}
 For any nonempty set $S$, the conjugates $w^{-1}sw$ of its free generators in $H=F(S)$ form the free right quandle on $S$, under $a*b=b^{-1}ab$.
 \end{lemma}
@@ -96,7 +96,7 @@ q(a*b)&=f(s)\cdot(wv^{-1}tv)\\
 All conjugates are obtained by successive right translations or their inverses by elements of $S$. This forces uniqueness of $q$, proving the claim.
 \end{proof}
 
-\section{A bijective cocycle and the model}
+\subsection{A bijective cocycle and the model}
 The construction uses free groups and a second group law. We keep the two group multiplications distinct: juxtaposition denotes multiplication in $H$, and $\circ$ denotes a second group law defined below. Let $H=F(S)$ and let $G$ be a second copy of the free group on $S$. Define $\Lambda:G\to\Aut(H)$ by extending each basis permutation $L_s$ to $H$. The homomorphism $G\to H\rtimes_\Lambda G$ given by $s\mapsto(s,s)$ has first component $\pi$, the unique cocycle with
 \[
 \pi(s)=s,\qquad \pi(gh)=\pi(g)\Lambda_g(\pi(h)).
@@ -133,7 +133,7 @@ b\circ\beta_b(a*b)=ab=a\circ\beta_a(b).
 Applying $\lambda$ and taking inverses gives \eqref{free:bns}. In the ambient set $H$ the diagonal $a\mapsto\lambda_a^{-1}(a)$ equals $(a^{\circ-1})^{-1}$, where the unmarked inverse is taken in $H$. This follows from $a\circ a^{\circ-1}=a\lambda_a(a^{\circ-1})=1$. Its inverse is $a\mapsto(a^{-1})^{\circ-1}$. If $c=(a^{-1})^{\circ-1}$, then $c\circ a^{-1}=1$, so $\lambda_c(a)=c$, so $c\in B$ whenever $a\in B$. Thus both the diagonal and its inverse preserve $B$, and \eqref{free:bns} holds on $B$. \cref{free:characterization} then gives a strong biquandle in the original switch convention, with its explicit switch given by \eqref{free:switch}. Moreover the restrictions of $L_s=\lambda_s$ to $S$ recover the original table, including the diagonal and its inverse.
 \end{proof}
 
-\section{Universal property}
+\subsection{Universal property}
 \begin{proof}[Completion of the proof of \cref{free:main}]
 Let $C$ be an arbitrary strong biquandle with associated quandle $Q(C)$, and let $f:X\to C$ be any map. Its underlying table $(C,L,D)$ satisfies the hypotheses of \cref{free:table} by \eqref{free:bns}. Extend $f$ to a table morphism on $S$, then to a quandle morphism $q:B=\FQ(S)\to Q(C)$. We must show
 \begin{equation}\label{free:eqv}
@@ -177,7 +177,7 @@ This completes the induction.
 Consequently $q$ preserves $\beta_b=L_b^{-1}$ as well as the quandle operation, so it preserves both biquandle operations. Any strong biquandle morphism extending $f$ must agree with the table extension on $S$. Since $S$ generates $B$ as a quandle, the morphism must then agree with $q$ on all of $B$. Thus the extension exists and is unique. This proves the universal property for every strong target, without assuming its injectivity into a brace or structure group.
 \end{proof}
 
-\section{Consequences and relation to prior work}
+\subsection{Consequences and relation to prior work}
 \begin{corollary}
 The associated quandle of $\FB(X)$ is free on $S_X$. For finite nonempty $X$, $S_X$ is countably infinite and equality of strong biquandle terms is decidable.
 \end{corollary}
