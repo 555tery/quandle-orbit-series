@@ -1,6 +1,6 @@
-# Result-by-result novelty audit — 12 December 2026
+# Result-by-result novelty audit — revised 13 December 2026
 
-Audited source: [16-page revision](https://github.com/555tery/quandle-orbit-series/blob/61af040b04491c365770acb0896be604b5aa438f/question-5-25/hexagon/main.tex), blob `ec8f797579c5c8465d56e32623586d2d0a67e7f0`. This is a literature comparison, not a certificate of absolute priority or independent peer review.
+Audited source: [post-review source revision](https://github.com/555tery/quandle-orbit-series/blob/a97123e531cd48840745edc6928416d8b9787063/question-5-25/hexagon/main.tex), blob `97e8da40b62d6fb28dd5419f6b729537ee035899`. Earlier audit observations were made against the 16-page revision 61af040b04491c365770acb0896be604b5aa438f and subsequently checked against the revised source. This is a literature comparison, not a certificate of absolute priority or independent peer review.
 
 ## Principal results and dependencies
 
@@ -16,7 +16,7 @@ Audited source: [16-page revision](https://github.com/555tery/quandle-orbit-seri
 | Orbit tree of full family | Explicit consequence | LNY 2026 Lemmas 5–6 give general regularity; specific branching counts follow from Pell theorem. |
 | Infinite locally finite involutory LR2 quandle not in OS | Derived construction | Direct union of full matrix families, intersection singleton; BCNW already has other nonterminating examples (e.g. 5.17, with a different local index/connectedness). NTT mechanism known. No independent novelty claim. |
 | Arbitrary finite coefficient algebra with square-zero-element ideal | Extension of Pell theorem | No matching four-parameter theorem found; the ideal-power and square-free linear independence arguments are elementary. |
-| Exact restricted minimum and global bounds | Consequences | Restricted to full 3x3 model, not global. BCNW's 16-point example gives a much better small-depth witness. |
+| Exact restricted minimum, equality characterization and global bounds | Consequences of the Pell theorem | Restricted to full 3x3 model, not global. BCNW's 16-point example gives a much better small-depth witness. |
 | Subnormal defect j+1 in ambient matrix group, centralizer lower bound | Consequences | Classical towers; compare Gruenberg, Kappe–Traustason and Delizia–Moravec–Nicotera. |
 | Dimension-two model trivial, cardinality 2^(2 dim J) | Elementary calculation | No independent priority claim; restricted model only. |
 | Wreath-product construction and exact profile | Alternative proof from classical ingredients | Finite Cohen groups (2018), reduced free groups and Darné already imply qualitative negative answer; wreath product lower central series classical. |
@@ -42,3 +42,7 @@ Searches covered variants of "Engel involution / subnormal defect / derived leng
 ## Final pre-review pass — 13 December 2026
 
 Reopened BCNW arXiv:2004.10227v3, pp.16–17 (Cor. 5.20, Prop. 5.21, Prop. 5.23 and Question 5.25), and NTT arXiv:1811.12074, pp.6–7 (Lemma 2.3 and Prop. 2.4, including collected form). Rechecked the abstract records of Darné v3, Imamura–Yoshida v2, Jabłonowski v1 and Li–Nasybullov–Yan v1. The NTT comparison now explicitly uses the inverse collected form, so that the factors centralizing X are on the correct side for hXh^{-1}. The strict initial inclusion in the ambient normal closure tower follows from the determinant. No new priority claims; the 20-row audit above remains applicable. Peng's 1976 paper A note on subnormality (Bull. Austral. Math. Soc. 15, 59–64) is an additional related subnormality criterion, not a match for the exact Pell or retraction formulas. Some source page screenshots were unavailable; the corresponding text and other screenshots were accessible. The final status remains provisional pending specialist review.
+
+## Response to supplied review — 13 December 2026
+
+The title now highlights Pell-number filtrations and unbounded reductivity indices. Theorem 4.1 proves that the coefficient algebra attaining the restricted minimum at depth at least j0 is uniquely the square-free polynomial algebra on N=2P_(j0-1) variables, up to unital F2-algebra isomorphism; this also identifies the minimizer quandle up to isomorphism within the stated model. The equality argument uses the already proved independent square-free products and equality of dimensions, not an external classification. The general parameter theorem now follows by descent from the universal square-free polynomial algebra on a basis of J; the surjection lifts each allowable parameter and maps each principal orbit term onto its image. These are mathematical refinements prompted by the supplied review, not independent priority claims. Both executable checks are maintained under checks/ and the workflow runs them before pdfLaTeX. The reviewer’s identity and independence are not established by the supplied text; no human expert peer review or formal verification is asserted. The previous submitted Hexagon paper and master result categories are unchanged.
