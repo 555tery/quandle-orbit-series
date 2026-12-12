@@ -1,0 +1,40 @@
+# Result-by-result novelty audit — 12 December 2026
+
+Audited source: [16-page revision](https://github.com/555tery/quandle-orbit-series/blob/61af040b04491c365770acb0896be604b5aa438f/question-5-25/hexagon/main.tex), blob `ec8f797579c5c8465d56e32623586d2d0a67e7f0`. This is a literature comparison, not a certificate of absolute priority or independent peer review.
+
+## Principal results and dependencies
+
+| Statement | Status | Closest source / qualification |
+|---|---|---|
+| Reductivity iff nilpotency of Inn with shift 1 | Known | BCNW Prop. 3.2; Darné Cor. 2.10. |
+| Conjugation orbits and homogeneity | Standard | Basic group actions; LNY Lemmas 5–6 give general orbit-tree regularity. |
+| Singleton depth equals cyclic subnormal defect for a single conjugacy class of involutions | Elementary bridge | Classical lower normal closure tower; compare our previous Hexagon 2612.01373v1. No standalone priority claim. Finite 2-group criterion follows from standard subnormal p-subgroup theory. |
+| Left s-Engel element in soluble group, defect <= s(d-1) | Elementary quantitative refinement | Gruenberg 1959, Lemma 12, p. 162 already gives sd; proof explicitly adds k+(t-1)k. First derived factor gives the refinement; no optimality claim. |
+| Quandle j <= 3(d-1) | Consequence; not best general bound | BCNW Prop. 5.21 and Cor. 5.20 / extension argument give j <= 2d-1 for the present conjugacy-subset setting. |
+| Full 3x3 group and local 2-reductivity | Enlargement of old mechanism | NTT 2018/2020, HT 2021; BCNW Prop. 3.7. No novelty claim for group construction alone. |
+| Exact Pell parameter sets, orbit sizes and depth | Main candidate for novel theorem | No explicit matching filtration found. NTT's restricted group has a different cubic filtration. |
+| Orbit tree of full family | Explicit consequence | LNY 2026 Lemmas 5–6 give general regularity; specific branching counts follow from Pell theorem. |
+| Infinite locally finite involutory LR2 quandle not in OS | Derived construction | Direct union of full matrix families, intersection singleton; BCNW already has other nonterminating examples (e.g. 5.17, with a different local index/connectedness). NTT mechanism known. No independent novelty claim. |
+| Arbitrary finite coefficient algebra with square-zero-element ideal | Extension of Pell theorem | No matching four-parameter theorem found; the ideal-power and square-free linear independence arguments are elementary. |
+| Exact restricted minimum and global bounds | Consequences | Restricted to full 3x3 model, not global. BCNW's 16-point example gives a much better small-depth witness. |
+| Subnormal defect j+1 in ambient matrix group, centralizer lower bound | Consequences | Classical towers; compare Gruenberg, Kappe–Traustason and Delizia–Moravec–Nicotera. |
+| Dimension-two model trivial, cardinality 2^(2 dim J) | Elementary calculation | No independent priority claim; restricted model only. |
+| Wreath-product construction and exact profile | Alternative proof from classical ingredients | Finite Cohen groups (2018), reduced free groups and Darné already imply qualitative negative answer; wreath product lower central series classical. |
+| Unitriangular family, size mp^(m-1) | Classical construction / external overlap | Donahue 3 Dec 2026 report; Jabłonowski 9 Dec 2026 §10.4, Rem.10.14 uses same adjacent transvections and computes binary class size. Our comment 7129937306 created and last edited 24 Nov 2026. |
+| Orbit-count bound i <= m | Known | Darné v1 Prop.6.4, v3 Prop.7.13 (p.39); direct finite proof is included. Equality by explicit finite examples. |
+| Retraction = image in G/Z_r(G) | Standard mechanism | Translation-image iteration, Darné Theorem 2.13 and Appendix A; upper central series of UT is classical. |
+| Full unitriangular retraction-size formula | Secondary candidate for novel explicit calculation | No matching formula found. Jabłonowski full HTML contains no 'retraction'; Donahue's qualitative conclusion is credited; no exclusive priority. |
+| Embedding finite-label NTT group into full model, strict inclusion | Comparison calculation | NTT §2 and Prop.2.4 give normal form; restriction to 3-dimensional ideal gives displayed matrices. |
+| Cubic NTT filtration, sizes and depth | Secondary quantitative calculation | NTT Lemma 2.3 and Prop.2.4 supply all group relations. No explicit successive orbit formula located in original paper; elementary threshold analysis, not new group. |
+
+## Newly inspected sources
+
+- Gruenberg, [The Engel elements of a soluble group](https://doi.org/10.1215/ijm/1255455117) (1959), Lemmas 11–12, pp.161–162. The accessible PDF text includes the proof; screenshot request failed.
+- [BCNW v3](https://arxiv.org/html/2004.10227v3), Prop. 3.2, 5.13, Cor. 5.19–5.20, Prop. 5.21, 5.23 and Q5.25. In particular 5.21 already establishes a solvability-length bound.
+- [Darné v3](https://arxiv.org/pdf/2205.02480v3), visual page 39 confirms Prop.7.13 and Cor.7.11; older v1 numbering retained for cross-reference.
+- [Imamura–Yoshida v2](https://arxiv.org/html/2609.14270v2), 5 Dec 2026, §4 and Theorem 4.16. Relative nilpotency ascent; not an exact retraction enumeration.
+- [Jabłonowski v1](https://arxiv.org/html/2612.15233v1), 9 Dec 2026, §10.4, Remark 10.14. Exact binary adjacent-transvection class size; the larger link-invariant target is not identical to our quandle.
+- [NTT v1](https://arxiv.org/html/1811.12074), 29 Nov 2018, §2, normal forms and commutators.
+- [LNY v1](https://arxiv.org/html/2612.03141v1), 2 Dec 2026, Lemmas 5–6.
+
+Searches covered variants of "Engel involution / subnormal defect / derived length", "unitriangular / quasi-trivial / reduced quandle / retraction / multipermutation", and "Pell / orbit series / normal closure tower". Absence of results in this search is not proof of priority. No category changes in the master indexes. The first 13-page published work is not modified.
