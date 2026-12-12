@@ -64,4 +64,76 @@ Start with the round unknot and add \(n\) disjoint Reidemeister-I curls of the t
 \]
 Its lowest degree is \(n-4j\). This is strictly larger than \(-3n\) for every \(j<n\). The unique all-\(B\) state contributes the term \((-1)^n A^{-3n}\), which cannot cancel. Indeed the full bracket is \((A+A^{-1}(-A^2-A^{-2}))^n=(-A^{-3})^n\). The minimal crossing number of the unknot is zero, whereas this diagram has \(n\) crossings. This proves the claimed negative answer.
 \end{proof}
-The argument addresses only the literal one-sided Kauffman-bracket optimality question. It does not answer the stronger variant restricted to reduced two-sided adequate diagrams, the Khovanov-optimality question, the classification of optimality-preserving moves, or the other questions of Problem 13. This is an elementary application of the standard curl identity and is included as a clarification of the stated definition, not as a priority claim.
+The argument addresses only the literal one-sided Kauffman-bracket optimality question. It does not answer the stronger variant restricted to reduced two-sided adequate diagrams, the classification of optimality-preserving moves, or the other questions of Problem 13. This is an elementary application of the standard curl identity and is included as a clarification of the stated definition, not as a priority claim. The same diagrams are one-sided Khovanov-optimal: the all-\(B\) state with all circles labelled \(v_+\) is the only generator in the top possible quantum grading, since every change from \(B\) merges instead of splitting at that curl. The generator survives, with no possible differential in that grading. This does not classify Kho-full knots.
+
+
+\subsection{Torsion in the genuine all-\texorpdfstring{\(B\)}{B} extreme}
+\label{sec:virtual-extreme-torsion}
+
+\begin{proposition}
+There is a virtual knot with an orientable atom whose genuine greatest quantum
+grading in integral Khovanov homology contains \(\mathbb Z/2\).
+\end{proposition}
+\begin{proof}
+Use the nineteen-chord diagram of Bolognini--Sentinelli
+\cite[Example~6.2]{BologniniSentinelli}. Its endpoint order is \(0,1,\ldots,37\), and its pairs are
+\[
+\begin{gathered}
+(0,31),(1,9),(2,26),(3,34),(4,13),(5,36),(6,19),(7,33),(8,16),(10,18),\\
+(11,30),(12,27),(14,21),(15,37),(17,23),(20,32),(22,25),(24,29),(28,35).
+\end{gathered}
+\]
+They compute that the independence complex \(I\) has
+\(\widetilde H_2(I;\mathbb Z)=\mathbb Z/2\) and vanishing other reduced
+homology. Add a second state circle with cyclic order \(42,43,44,45\).
+On the first circle insert \(38,39,40,41\) immediately after \(0,2,3,5\),
+respectively. Add the four pairs \((38,42),(39,43),(40,44),(41,45)\).
+
+Realize these marked circles as an all-\(B\) state. Orient both state
+circles for the construction. At the two sites \(p,q\) of each pair
+use half-edge cyclic order \(p^-,p^+,q^-,q^+\), where a minus indicates
+an incoming end. The \(B\)-smoothing joins the two ends of each site;
+the other smoothing joins \(p^-\) to \(q^+\) and \(q^-\) to \(p^+\).
+Choose the crossing information accordingly. Connect successive sites
+on each circle and declare unintended planar intersections virtual.
+The underlying link follows opposite half-edges at each crossing.
+The orientations of the connecting arcs give a source--sink structure
+(two incoming opposite ends and two outgoing opposite ends), so the atom
+is orientable \cite[Proposition~2]{MantKhOrientable}. The resulting link
+has one component: without the four added crossings the first circle's
+reconstructed link has four components, and the intervals after \(0,2,3,5\)
+belong to distinct components. This can be checked by alternating the
+arc edges \(p^+\leftrightarrow q^-\) for consecutive sites with the crossing
+edges \(p^\pm\leftrightarrow q^\pm\) for each pair. The four added crossings
+join those components to the auxiliary component one at a time.
+
+Write \(r\) for the number of smoothings changed from \(B\) to \(A\).
+There are at most \(2+r\) circles: one change can increase the circle
+count by at most one. Since the cube grading decreases by one for each
+change from \(B\) to \(A\), the largest possible quantum degree is the
+degree with every circle labelled \(v_+\) and exactly \(2+r\) circles.
+If any added crossing is changed, it can be changed first: it then merges
+the two initial circles, so the bound is strict. If two interleaving
+old chords are changed, changing them first splits a circle and then
+merges its children; the bound is again strict. Conversely a pairwise
+noninterleaving set of old chords splits a circle at every step. This
+follows by cutting at one chord and applying the same argument to the
+noninterleaving chords on the resulting two circles. Hence the generators
+in the highest possible quantum degree are exactly the independent
+subsets of the nineteen old chords, including the empty subset.
+
+The Khovanov differential in this grading reverts one change, merging
+two \(v_+\)-labelled circles with coefficient \(+1\) or \(-1\)
+\cite[Equation~(3)]{MantKhOrientable}. The signs can be identified with the
+simplicial incidence signs by changing signs of individual generators:
+fix the sign on the empty subset and propagate along its face edges.
+Anticommutativity of square faces ensures that interchanging the order
+of any two removals gives the same sign adjustment. The resulting complex
+is the augmented simplicial chain complex of \(I\), with grading shifted.
+Its \(\mathbb Z/2\) is nonzero, so this is the genuine highest quantum
+degree, not a degree in which the complex dies in homology. The orientable
+atom construction is the one cited in Problem~13 itself.
+\end{proof}
+The torsion in the independence complex is the prior result of
+Bolognini--Sentinelli; the argument above supplies the passage to a
+one-component virtual knot with the required extremal grading.

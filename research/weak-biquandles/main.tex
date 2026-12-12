@@ -21,7 +21,7 @@
 \maketitle
 \begin{abstract}
 An injective set-theoretic braid solution with surjective translations is non-degenerate and bijective provided its fixed pairs project onto the underlying set in at least one coordinate. We give an explicit inverse formula. In particular weak and strong biquandles coincide in the sense of Fenn, Jordan-Santana and Kauffman, answering their 2004 question and the corresponding subquestion of Problem 10 in the 2014 survey. The purported counterexample in the publicly available author manuscript of Stanovsk\'y (2006) fails the injectivity requirement for a switch. We also address the three questions of Problem 28: an explicit free biquandle built from a free permutation table and a free group cocycle; a marked relative-path model in the exterior of a lifted link, with the marking presented directly from diagram semiarcs; and the free partial biquandle on \(X\times\mathbb Z\) with its universal total completion. For the last question we distinguish defined-value-preserving morphisms from domain-reflecting ones, which give opposite existence answers. The historical weak--strong collapse removes the restriction to strong total targets in the first two constructions. For the other parts of Problem 10 we give a split classical-link counterexample to completeness (a direct consequence of known results) and an exact skew Laurent presentation of the fundamental switch algebra, including the classification of finite-dimensional simple representations in scalar-parameter quotients and on the simple-spectrum stratum of the generator \(B\). Over any field this algebra is a residually finite-dimensional domain with center exactly the base field, is neither left nor right Noetherian, and has decidable equality of terms over a computable base field. Over algebraically closed fields, finite-dimensional simple representations already separate its elements. For Problem 8 we construct a noncommutative linear virtual pair with nontrivial virtual switch and an explicit coloring-count effect. For Problem 9 we establish decidability of the common kernel of the biquandle actions on virtual braids and exhibit a faithful two-strand action; general faithfulness is not claimed. For the third question of Section 8.3, we use Chterental's kernel braid to construct infinitely many pairwise inequivalent virtual links with identical welded images under the Bardakov--Manturov representation. We also give an elementary negative answer to the literal one-sided bracket-optimality question in Problem 13.
- For Problem 40 we show that a single Reidemeister-I curl can make any one-circle all-A state chord complex contractible without changing the link, precluding the requested homology-preserving calculus on the full stated class. For Problem 50 we construct a canonical parity of the sections of a fixed singular cobordism, of arbitrary genus, using the relative first homology of the normalization mapping cylinder, with a finite presentation and a boundary extension criterion. Finally, we answer Problem 52 negatively: the standard unnormalized cubical rack space of every nonempty rack, and every cubical covering of it, fails local CAT(0) at its vertices, despite the known asphericity in the free-rack case.
+ For Problem 13 we also give a virtual knot with torsion in its genuine all-\(B\) extreme, using an earlier circle graph of Bolognini--Sentinelli. For Problem 40 we show that a single Reidemeister-I curl can make any one-circle all-A state chord complex contractible without changing the link, precluding the requested homology-preserving calculus on the full stated class. For Problem 50 we construct a canonical parity of the sections of a fixed singular cobordism, of arbitrary genus, using the relative first homology of the normalization mapping cylinder, with a finite presentation and a boundary extension criterion. Finally, we answer Problem 52 negatively: the standard unnormalized cubical rack space of every nonempty rack, and every cubical covering of it, fails local CAT(0) at its vertices, despite the known asphericity in the free-rack case.
 \end{abstract}
 \noindent\textbf{Keywords:} biquandle, weak birack, Yang--Baxter equation, non-degeneracy, free biquandle, virtual knot, partial algebra.
 
@@ -154,12 +154,20 @@ exhausting it.
 
 \item[Problem 28.] In (A), distinguish existence, which follows from earlier
 adjunction or term-model constructions, from the requested explicit model.
-The post-group mechanism is prior work \cite{post24}; the model here describes
+Free dibiquandles are explicitly constructed in \cite[Section~4]{kls25};
+identifying the two structures gives an ordinary free object by its universal
+property, not the associated-quandle normal form below. The post-group
+mechanism is prior work \cite{post24}; the model here describes
 the associated free quandle and supplies an equality algorithm. In (B),
 Ishikawa's reconstruction theorem for classical and surface links already gives
 the fundamental biquandle by applying a functor to the fundamental quandle;
 combined with a geometric quandle model this gives an indirect topological
-description. Horvat's direct path construction is instead a quotient, which
+description. Nikonov's topological biquandloid represents colourings by invariant maps
+\cite[Section~10.3, Theorem~22]{Nikonov}. For ordinary biquandle targets,
+its universal completion after identifying deck-orbit elements therefore
+represents the same colouring functor as the fundamental biquandle. This is
+another earlier route to a topological explanation. Horvat's direct path
+construction is instead a quotient, which
 need not be an isomorphism even for the unknot \cite[Appendix~A]{IT}.
 Our description is specifically of the marked lifted exterior, not of the
 unmarked original complement. In (C), the explicit free object and the
@@ -176,8 +184,10 @@ kernel test do not settle faithfulness from a birack in general. The suggestion
 to use the free switch already appears in the 2004 discussion \cite[Section~5]{FJK};
 the test here makes that reduction effective in the biquandle class. For Problem~13,
 Manturov's projection already gives the classical-crossing comparison
-\cite{MantProj}; the elementary curl example only answers the literal one-sided
-bracket question, not the other Khovanov or move-calculus questions.
+\cite{MantProj}; the curl example answers the literal one-sided bracket and Khovanov
+minimality question, and the construction from Bolognini--Sentinelli answers
+the extreme-torsion question. Classification of optimal diagrams and
+optimality-preserving moves is not claimed.
 
 \item[Section 8.3(3).] The kernel word is due to Chterental \cite{Chterental}.
 A proof that its closures are distinct is needed in addition to the braid
@@ -185,9 +195,7 @@ kernel computation. The argument here concerns the particular
 Bardakov--Manturov image, not just the ordinary welded quotient.
 
 \item[Problems 39, 40, 42 and 52.] The heptagonal free knot is already covered by
-Kauffman--Manturov \cite{KMsl3}. The first part of Problem~40 is answered by
-Bolognini--Sentinelli's circle graph with a torus independence complex
-\cite[Section~5.3]{BologniniSentinelli}. The second part is a separate question:
+Kauffman--Manturov \cite{KMsl3}. For Problem~40(i), Bakshi et al. already give disjoint unions of bouquets, such as two circles, which give an affirmative answer to the literal survey question with fixed-basepoint wedges \cite[Section~4]{BakshiCircle}. Bolognini--Sentinelli's torus independence complex \cite[Section~5.3]{BologniniSentinelli} also rules out the broader disjoint-union-of-bouquets formulation. The second part is a separate question:
 the obstruction given here concerns the raw chord complexes of all permitted
 one-circle diagrams. The related Lando-graph interpretation and the join
 formula for a disjoint union are already in the literature \cite[Remark~2.4
@@ -204,7 +212,7 @@ including the universal cover.
 \item[Problem 50.] Manturov's cobordism parity and Nikonov's general
 universal-parity constructions are prior work
 \cite{MantCob,NikParity2,NikParityFunctors}. Manturov's earlier construction
-already covers disc cobordisms and the higher-genus cases in his Section~7
+already covers disc cobordisms (his Lemma~2) and the higher-genus cases in his Section~7
 where the required intersection parity is well defined. In particular the idea of taking
 crossing generators modulo the parity relations is not new
 \cite[Theorem~1]{NikParityFunctors}. Here the stated result is the relative
@@ -310,6 +318,10 @@ J. Knot Theory Ramifications \textbf{22} (2013), 1350044.
 \href{https://doi.org/10.1090/S0002-9947-06-03912-2}{DOI}; \href{https://arxiv.org/abs/math/0304228v2}{arXiv:math/0304228v2}.
 \bibitem{KMsl3} L. H. Kauffman, V. O. Manturov, \emph{A graphical construction of the sl(3) invariant for virtual knots}, Quantum Topol. \textbf{5} (2014), 523--539.
 \href{https://doi.org/10.4171/QT/57}{DOI}.
+\bibitem{BakshiCircle}
+R. P. Bakshi, A. Guo, D. Ibarra, G. Montoya-Vega, S. Mukherjee, M. Silvero and J. Spreer,
+\emph{Independence complexes of circle graphs},
+\href{https://arxiv.org/abs/2412.01125}{arXiv:2412.01125}.
 \bibitem{BologniniSentinelli} D. Bolognini, P. Sentinelli,
 \emph{On the cohomology of the moment-angle manifold of the associahedron},
 \href{https://arxiv.org/abs/2611.40239}{arXiv:2611.40239} (30 November 2026), preprint.
@@ -318,6 +330,10 @@ J. Knot Theory Ramifications \textbf{22} (2013), 1350044.
 Zenodo (4 October 2026), \href{https://doi.org/10.5281/zenodo.23131001}{doi:10.5281/zenodo.23131001}, preprint. \href{https://aleckriebel.com/research/even-strand-markov-calculus-classical-virtual-links/}{Author's copy}.
 \bibitem{MantCob} V. O. Manturov, \emph{Parity and cobordism of free knots}, Sb. Math. \textbf{203} (2012), 196--223.
 \href{https://arxiv.org/abs/1001.2827}{arXiv:1001.2827}.
+\bibitem{MantKhOrientable}
+V. O. Manturov, \emph{The Khovanov complex for virtual links},
+Fundam. Prikl. Mat. \textbf{11} (2005), no.~4, 127--152,
+\href{https://arxiv.org/abs/math/0501317}{arXiv:math/0501317}.
 \bibitem{LandoComplexity}
 J. H. Przytycki, M. Silvero, \emph{Khovanov homology, wedges of spheres and complexity},
 \href{https://doi.org/10.1007/s13398-024-01594-z}{doi:10.1007/s13398-024-01594-z}.
