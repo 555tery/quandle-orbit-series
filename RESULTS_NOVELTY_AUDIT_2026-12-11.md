@@ -3665,3 +3665,59 @@ Source: [original research log](https://github.com/555tery/quandle-orbit-series/
 ## Outcome after pass 105
 
 9 C→B, 4 C→D. 615 distinct detailed comparisons plus earlier revisits and screenings. B 412→421, C 393→380, D 139→143 numbered. No A/S/E transfers. Original evidence and source links retained; no full independent proof review or factoring complexity improvement.
+
+## Pass 106 — 2026-12-12: arithmetic and modular factoring statements (#115)
+
+Twelve direct deductions. No external novelty claim, no new factoring complexity result, no full proof review. Source-linked qualifications and stable IDs retained. Other nearby results, notably -439 (sharp affine-coset barrier) and -442 (optimal truncation), remain C pending separate scope and prior-art review.
+
+### U-20261212-428 — B (pass 106)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7419971100). For prime r, L_r(pq)−(p+q)=(r−p)(r−q)/r, so precisely primes strictly between p and q lie below their intersection. Strictly increasing prime sequence gives both interlacing inequalities by multiplying positive factors. As r increases, π(floor(N/r)) is nonincreasing and π(r) strictly increases at candidate primes, proving uniqueness. This is elementary line geometry and rank monotonicity, conditional on knowing d.
+
+### U-20261212-429 — B (pass 106)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7420064799). The increment at N of a_i counts exactly the new larger primes paired with P_i. Unique factorization of N=P_iP_j with i<j means only a_i increases, from d−1 to d. The triangular-number jump is d; the truncated jump is 1 iff d≤D. Monotonicity in D gives the binary search, and -428 recovers the smaller factor conditional on d. No efficient jump oracle is furnished.
+
+### U-20261212-430 — B (pass 106)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7420150214). On F_ℓ^×, equality of r+N/r and s+N/s is equivalent to (r−s)(rs−N)=0. Thus the fibers are exactly orbits of the involution r↦N/r. Burnside counting gives (ℓ−1+1+(N/ℓ))/2. CRT gives the product image, and reduction from a larger modulus gives the nested implication.
+
+### U-20261212-436 — B (pass 106)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7421135131). For gcd(N,m)=1 each modular pair has unit first coordinate and uniquely prescribed second coordinate. The residue cosets are disjoint. Clipping a coset to a box separates the coordinate intervals, yielding product counts; positive coordinate products are monotone in each coordinate so corner extrema are exact. Partitioning integer boxes preserves disjointness. An aligned D×D block contains D/m representatives per coordinate for each coset.
+
+### U-20261212-437 — B (pass 106)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7421281149). Normalize x,y to a+Uu,b+Vv with 0≤u,v≤1 and subtract the affine terms of the lifted product. The McCormick bounds for normalized product w are max(0,u+v−1)≤w≤min(u,v). The upper error min(u,v)−uv≤1/4 (e.g. u≤v gives u(1−v)≤v(1−v)); the lower error is uv or (1−u)(1−v)≤1/4 on the respective triangle. Thus |xy−N|≤UV/4, also trivially when either width is zero. An integer difference divisible by 2^K and strictly smaller in magnitude must vanish. Classical McCormick (1976), https://doi.org/10.1007/BF01580665.
+
+### U-20261212-438 — B (pass 106)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7421281149). In ℤ/2^K the odd a is a unit. The finite geometric expansion of (1+2^h A u)^−1 terminates at degree floor((K−1)/h) because the next term is divisible by 2^K. Every odd x has exactly one odd residue a mod 2^h and a unique offset u mod 2^(K−h). There are 2^(h−1) branches. The advertised trade-off is immediate; no efficient polynomial-strip oracle follows.
+
+### U-20261212-444 — B (pass 106)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7437052841). Distinct primes in [X,2X) for X≥3 are odd, so two distinct products sharing one factor differ by at least 2X. Each adjacent gap appears in at most k lag-k differences, giving the telescoping bound. The products span O(X²); the PNT gives s=binom(π(2X)−π(X),2)=Θ(X²/log²X). Divide the number of shared-factor lag pairs (≤k(N_s−N_1)/(2X)) by s−k for fixed k. This is the classical PNT and direct counting, not a general recurrence bound.
+
+### U-20261212-445 — B (pass 106)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7437052841). Expanding (Σ p^j)^2 and subtracting diagonal terms yields twice the unordered pair sum. For disjoint A,B partition unordered pairs into within-A, within-B, and cross pairs; the cross term factors. This is the elementary symmetric polynomial identity e₂=(p₁²−p₂)/2 and a direct disjoint-union identity.
+
+### U-20261212-446 — B (pass 106)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7444896949). If every nonzero divisor polynomial used by the Euclidean algorithm has a unit leading coefficient, division and degree reduction commute with both CRT projections, whose leading coefficients remain nonzero. The same final monic gcd must then have the same degree in both fields. Contraposition gives a nonunit coefficient; its gcd with N is a proper factor when it is nonzero mod N. Binary exponentiation in the cyclic polynomial quotient uses O(log N) multiplications of O(m²) ring operations each. This is a standard CRT factor-revealing Euclidean-algorithm argument, not a guarantee of differing degrees.
+
+### U-20261212-448 — B (pass 106)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7445351931). CRT decomposes the vector module and its transvections into the two field components. Choosing vectors supported on only one component gives elementary upper/lower unipotents with square parameters; additive powers of parameter ±1 give all parameters in the prime fields. They generate SL₂ in each component, transitive on nonzero vectors and fixing zero. Over a field of odd characteristic equality of nonzero rank-one transvection matrices forces identical image lines, hence v′=λv and λ²=1; the zero matrix has only v=0. Multiplying the two independent fibre sizes gives 2^k. Elementary SL₂ action and CRT; not a new independent primitive-stratum theorem.
+
+### U-20261212-449 — B (pass 106)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7445405173). The equality of transvections in each CRT field implies We=λe with λ²=1 by the rank-one calculation of -448 (e is nonzero in both fields). Over the fraction field of an integral domain, (λ−1)(λ+1)=0 implies a single sign; rational-function identity with unit denominators specializes to the same equality wherever defined. No claim for characteristic-dependent word relations or zero-divisor coefficient rings.
+
+### U-20261212-450 — B (pass 106)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7445405173). The matrix has determinant one and trace 2+t, hence the Cayley–Hamilton identity and induction give the recurrence formula. Its upper right entry is S_m, so scalar iff S_m=0. For distinct eigenvalues, S_m=(λ^m−λ^(−m))/(λ−λ^−1); λ is in F_r^× in the split case and satisfies λ^r=λ^−1 in the nonsplit case, giving orders dividing r−1 or r+1. Repeated eigenvalue gives S_m=m ε^(m−1) by the recurrence. Classical Lucas/Chebyshev identity, the same finite-field order mechanism as p−1/p+1 methods.
+
+## Outcome after pass 106
+
+12 C→B; 627 distinct detailed comparisons plus earlier revisits and screenings. Numbered B 421→433, C 380→368. S/A/D/E unchanged; total 1043. No new proof certification or factoring speedup.
