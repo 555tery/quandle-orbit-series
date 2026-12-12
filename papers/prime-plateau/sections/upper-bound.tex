@@ -1,8 +1,112 @@
-\section{Upper bound: adaptive grouping and finite-field matching}
-Outline based on \cite{log9}; full proof to be written.
-\begin{enumerate}
-\item Construct a set of $O(p/\log p)$ labels covering all common differences $1\le d<p$ by divisibility and controlled stretch.
-\item Prove the label count by grouping small prime powers and dyadic groups of large prime factors, including multiplicities.
-\item Place labels in distinct columns using finite-field incidence estimates, accounting for residue collisions and unmatched steps.
-\item Treat the step-one, step-$p$ and endpoint cases; count holes in the resulting transversal.
-\end{enumerate}
+\section{The upper bound}\label{sec:upper}
+We establish the upper half of Theorem~\ref{thm:main} using the adaptive grouping construction of \cite{log9}. All implicit constants in this section are absolute once the parameter $\delta=1/20$ is fixed.
+
+\begin{lemma}[Adaptive divisibility labels]\label{lem:labels}
+Fix $\delta>0$. For every sufficiently large prime $p$ there is a finite set $S$ of positive integers, all coprime to $p$, and a map $g:[p-1]\to S$ such that
+\[
+ |S|\ll_\delta p/\log p,\qquad d\mid g(d),\qquad
+ g(d)/d\leq p^{2\delta}.
+\]
+In particular every used label is at most $p^{1+2\delta}$.
+\end{lemma}
+\begin{proof}
+Put $L=\log p$ and $y=c_\delta L$ with $c_\delta>0$ sufficiently small. Set
+\[
+ Q=\prod_{\substack{\ell\leq y\\\ell\ {\rm prime}}}
+ \ell^{\lceil2\log y/\log\ell\rceil}.
+\]
+The usual Chebyshev estimates for $\pi(y)$ and $\theta(y)$ give $\log Q=O(y)$, so we can arrange $Q\leq p^\delta$. The number of integers $d<p$ whose exponent at a prime $\ell\leq y$ exceeds that in $Q$ is at most
+\[
+ p\sum_{\ell\leq y,\ \ell\ {\rm prime}}
+ \ell^{-1-\lceil2\log y/\log\ell\rceil}
+ \leq p\pi(y)/y^2=o(p/L).
+\]
+Give each of these exceptional integers its own label $d$.
+
+For the other integers write $d=tu$, where $t\mid Q$ and every prime factor of $u$ exceeds $y$. If $u=1$, assign $d$ the label $Q$. Otherwise let $k=\Omega(u)$, counting multiplicities. In each dyadic interval $[2^h,2^{h+1})$ partition the primes between $y$ and $p$ into successive groups of at most
+\[
+ K_{k,h}=\max\{1,\lfloor\delta L/(k(h+1)\log 2)\rfloor\}
+\]
+members. For each group let $B$ be the product of its primes and $r$ its smallest prime. Replace each prime factor of $u$ by the product of its group, with repetitions retained, and take $g(d)$ to be $Q$ times all these products. This label is divisible by $d$ and prime to $p$. For each replacement $\ell\mapsto B$, the inequality
+\[
+ \log(B/\ell)\leq (K_{k,h}-1)(h+1)\log 2
+ \leq \delta L/k
+\]
+holds (if $K_{k,h}=1$, the left side is zero). Hence $g(d)/d\leq p^{2\delta}$.
+
+It remains to count labels, rather than the original integers. Let $P_k$ be the set of group representatives. Chebyshev's bound in each dyadic interval, together with the rounding of the number of groups, gives
+\[
+ |P_k\cap[2^h,2^{h+1})|
+ \ll_\delta 2^h\min\{1/(h+1),k/L\}.
+\]
+Indeed the reciprocal group size is bounded by the minimum of $1$ and $2k(h+1)\log 2/(\delta L)$, and the final incomplete group contributes at most one. For a nonempty bin, $2^h>y/2$ and $h+1=O(L)$, so this extra unit is absorbed in the displayed bound. Summing geometrically, and then summing reciprocal weights over bins, respectively gives
+\begin{equation}\label{eq:representatives}
+ \#\{r\in P_k:r\leq X\}\ll_\delta kX/L,\qquad
+ \sum_{r\in P_k}\frac1r\ll_\delta 1+\log(k+1).
+\end{equation}
+For the second inequality, split the dyadic indices at a constant multiple of $L/k$; the initial part contributes $O_\delta(1)$ and the remaining harmonic sum is $O_\delta(1+\log(k+1))$.
+
+The representatives of an assigned multiset have product at most $u<p$. Remove one largest representative and denote the product of the other $k-1$ by $v$. By \eqref{eq:representatives} there are at most $O_\delta(kp/(Lv))$ possible last representatives. The sum of $1/v$ over all multisets of size $k-1$ is
+\[
+ [z^{k-1}]\prod_{r\in P_k}(1-z/r)^{-1}
+ \leq 2^{-(k-1)}\prod_{r\in P_k}(1-2/r)^{-1}.
+\]
+For large $p$ all representatives exceed $4$. Using $-\log(1-2/r)\leq4/r$ and \eqref{eq:representatives}, the last product is $O_\delta((k+1)^{A_\delta})$ for some constant $A_\delta$. The number of possible labels with this $k$ is therefore bounded by
+\[
+ O_\delta\!\left(\frac{p}{L}\,k(k+1)^{A_\delta}2^{-k}\right).
+\]
+The sum over $k\geq1$ converges after division by $p/L$. Adding the exceptional labels and the possible label $Q$ proves the assertion. Identical labels can be identified, and unused labels discarded.
+\end{proof}
+
+\begin{lemma}[Finite-field incidence obstruction]\label{lem:incidence}
+Let $X,Y,Z\subseteq\F_p$. Suppose no $x\in X$, $y\in Y$ and $u,v\in Z$ satisfy $xy=u+v$. Then
+\[
+ |X||Y||Z|^2\leq p^3.
+\]
+\end{lemma}
+\begin{proof}
+The points $Y\times Z$ have no incidence with the distinct lines $t=xs-v$ indexed by $(x,v)\in X\times Z$. If there are $M=|X||Z|$ such lines and $f$ denotes the number passing through a point, then
+\[
+ \sum f=pM,\qquad \sum f^2\leq pM+M^2.
+\]
+The second inequality follows by counting ordered pairs of distinct lines, each intersecting in at most one point. Thus $\sum(f-M/p)^2\leq pM$ on $\F_p^2$. The points in $Y\times Z$ have $f=0$, so $|Y||Z|(M/p)^2\leq pM$. The result follows, with the case $M=0$ immediate.
+\end{proof}
+
+\begin{theorem}\label{thm:upper}
+For every sufficiently large prime $p$, $D(p)\ll p/\log p$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:labels} with $\delta=1/20$. Take $j=\lceil Cp/\log p\rceil$, with $C$ sufficiently large that $|S|\leq j/8$, and $h=\lfloor p^{1-2\delta}/8\rfloor$. For large $p$ we have $3\leq j<p/2$. We first match labels to columns in $\{3,\ldots,j\}$: join a label $s$ to column $c$ if $c\equiv-as\pmod p$ for some $1\leq a\leq2h$.
+
+Choose a maximal matching, with unmatched labels $S_0$ and unmatched columns $B_0$. Then $|B_0|\geq j-2-|S|\geq j/2$. In Lemma~\ref{lem:incidence} take
+\[
+ X=\{-s^{-1}\bmod p:s\in S_0\},\quad
+ Y=B_0,\quad Z=[h].
+\]
+An equation $xy=u+v$ would give an edge between two unmatched vertices, so it is impossible. Labels need not be distinct modulo $p$; however, each residue has at most $1+\lfloor p^{2\delta}\rfloor$ representatives among the labels. Hence
+\[
+ |S_0|\leq (1+\lfloor p^{2\delta}\rfloor)
+ \frac{p^3}{|B_0|h^2}=O(p^{6\delta}\log p).
+\]
+For each unmatched label $s$, the distinct differences $d$ assigned to it give distinct positive integer quotients $s/d\leq p^{2\delta}$. Consequently the total number of unmatched differences is
+\[
+ O(p^{8\delta}\log p)=o(p/\log p).
+\]
+This quotient count avoids the need for a divisor-function bound.
+
+We now construct the transversal in $[w+j]$. Retain as holes the $p-2$ old points $p,2p,\ldots,(p-2)p$, restoring $w$ to the progression-free set. Reserve columns $1$ and $2$ for the holes $w+1$ and $w-(p-2)$, respectively. For every matched label $s$ with multiplier $a$, place a hole at $w-as$ in the matched column. For each difference $d\geq2$ assigned to that label,
+\[
+ as/d\leq 2h p^{2\delta}\leq p/4.
+\]
+Thus this hole is positive and can be reached from $w$ in at most $p/4$ backward steps of size $d$.
+
+For each remaining difference $2\leq d<p$, choose a fresh column $c\in\{3,\ldots,j\}$ and an integer $t$ satisfying
+\[
+ c\equiv-td\pmod p,\qquad 1\leq t\leq p-1-\lfloor j/d\rfloor.
+\]
+Such a column exists: multiplication by $-d$ permutes the nonzero residues, and at most $\lfloor j/d\rfloor\leq j/2$ columns are forbidden by the upper bound on $t$. More than $j/2$ columns remain free at every step because at most $j/8$ labels were matched and there are $o(j)$ unmatched differences. Place the hole $w-td>0$. Finally put a hole at $w+c$ in each unused column $c\leq j$.
+
+There is exactly one new hole in each of columns $1,\ldots,j$. Every $p$-term progression in $[w+j]$ has common difference $d\leq p$. If $d=p$, it lies in one of those columns and meets a hole. If $d<p$, its terms meet each residue class modulo $p$ exactly once, so it either hits an old multiple of $p$ or passes through $w$. For $d=1$, a progression through $w$ which extends rightward contains $w+1$; otherwise it ends at $w$ and contains $w-(p-2)$. For $2\leq d<p$, a progression through $w$ has at least $p-1-\lfloor j/d\rfloor$ terms to its left. It therefore contains its assigned hole, whether matched or placed in the subsequent repair.
+
+The transversal has exactly $p-2+j$ holes. By \eqref{eq:affordable}, $D(p)\leq j$, completing the proof.
+\end{proof}
