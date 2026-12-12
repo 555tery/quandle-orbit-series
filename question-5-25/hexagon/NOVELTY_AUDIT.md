@@ -1,6 +1,6 @@
 # Result-by-result novelty audit — revised 13 December 2026
 
-Audited source: [post-review source revision](https://github.com/555tery/quandle-orbit-series/blob/a97123e531cd48840745edc6928416d8b9787063/question-5-25/hexagon/main.tex), blob `97e8da40b62d6fb28dd5419f6b729537ee035899`. Earlier audit observations were made against the 16-page revision 61af040b04491c365770acb0896be604b5aa438f and subsequently checked against the revised source. This is a literature comparison, not a certificate of absolute priority or independent peer review.
+Audited source: [post-review source revision](https://github.com/555tery/quandle-orbit-series/blob/76735aa99050ab49b46a3f8feb18ebd46396bcae/question-5-25/hexagon/main.tex), blob `b3f80e2e9d63448c3e3f5ba90f072885857fc041`. Earlier audit observations were made against the 16-page revision 61af040b04491c365770acb0896be604b5aa438f and subsequently checked against the revised source. This is a literature comparison, not a certificate of absolute priority or independent peer review.
 
 ## Principal results and dependencies
 
@@ -46,3 +46,5 @@ Reopened BCNW arXiv:2004.10227v3, pp.16–17 (Cor. 5.20, Prop. 5.21, Prop. 5.23 
 ## Response to supplied review — 13 December 2026
 
 The title now highlights Pell-number filtrations and unbounded reductivity indices. Theorem 4.1 proves that the coefficient algebra attaining the restricted minimum at depth at least j0 is uniquely the square-free polynomial algebra on N=2P_(j0-1) variables, up to unital F2-algebra isomorphism; this also identifies the minimizer quandle up to isomorphism within the stated model. The equality argument uses the already proved independent square-free products and equality of dimensions, not an external classification. The general parameter theorem now follows by descent from the universal square-free polynomial algebra on a basis of J; the surjection lifts each allowable parameter and maps each principal orbit term onto its image. These are mathematical refinements prompted by the supplied review, not independent priority claims. Both executable checks are maintained under checks/ and the workflow runs them before pdfLaTeX. The reviewer’s identity and independence are not established by the supplied text; no human expert peer review or formal verification is asserted. The previous submitted Hexagon paper and master result categories are unchanged.
+
+The subsequent typesetting-only correction displays the quotient-algebra formula separately; it does not change any statement or argument. Both mathematical scripts passed in workflow run 49004486289.

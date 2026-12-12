@@ -36,12 +36,12 @@ Formalization: no complete formalization of this manuscript is claimed.
 Suggested license: CC BY 4.0, subject to author confirmation and rights authorization.
 arXiv identifier: leave empty unless independently assigned to this work.
 
-Source revision: a97123e531cd48840745edc6928416d8b9787063
-Source Git blob: 97e8da40b62d6fb28dd5419f6b729537ee035899
-Source: https://github.com/555tery/quandle-orbit-series/blob/a97123e531cd48840745edc6928416d8b9787063/question-5-25/hexagon/main.tex
+Source revision: 76735aa99050ab49b46a3f8feb18ebd46396bcae
+Source Git blob: b3f80e2e9d63448c3e3f5ba90f072885857fc041
+Source: https://github.com/555tery/quandle-orbit-series/blob/76735aa99050ab49b46a3f8feb18ebd46396bcae/question-5-25/hexagon/main.tex
 Submission archive: submission.zip (main.tex only; inline bibliography).
 Preview: paper.pdf
-Build verification: pending for the post-review revision.
+Build verification: previous attempt 49004486289 passed both mathematical checks; PDF layout check rejected one overfull line. Corrected source revision above; final build pending.
 Literature comparison includes BCNW, NTT, HT, Cohen–Mikhailov–Wu, Darné, Li–Nasybullov–Yan, Donahue, and the published Hexagon preprint on Question 5.7. Both qualitative answers follow from older group constructions (NTT and Cohen groups); the paper gives explicit proofs. The finite-label NTT groups embed in the full matrix model via the adjoint action on the three-dimensional ideal. The old conjugacy class is strictly smaller. Fresh exact enumeration of the NTT principal orbit sets for n=1,2,3 gives sizes (2,1), (8,1), (128,2,1); the full model was independently checked for n=1,2. The principal candidate for novelty is the exact Pell-number orbit parametrization of the enlarged family and its extension to the full coefficient-algebra model. Additional references: Traustason (1993), Kappe–Traustason (1999), the 2023 Engel survey, and Hadjievangelou–Traustason (2024). The earlier NTT-based calculation is reproduced for comparison and is not an input to the Pell theorem. The orbit-count bound is credited to Darné (arXiv:2205.02480v1, Prop. 6.4); the derived-length bound is given as an elementary supporting result without a priority claim. Full retraction tables were independently computed for ten prime-field parameter pairs: p=2,3 and 2<=m<=5, p=5 and 2<=m<=3. Absolute priority and independent specialist verification remain outstanding.
 Hexagon requirements checked against https://hexagonmath.org/about on 12 December 2026: pdfLaTeX source only; ZIP <= 100 MiB, expanded total <= 250 MiB; no Lean code in source ZIP; ORCID-linked human contributor, accurate provenance, license and submission declarations. Platform acceptance is not a validation of novelty or correctness. Account-specific submission quota and final screening require the authenticated form. PDF preview is not the uploaded source.
 Reproducible checks: checks/check_orbits.py, checks/check_retractions.py and checks/README.md (separate from submission ZIP).
