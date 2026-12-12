@@ -26,13 +26,13 @@ Formalization: no complete formalization of this manuscript is claimed.
 Suggested license: CC BY 4.0, subject to author confirmation.
 arXiv identifier: leave empty unless independently assigned to this work.
 
-Source revision: 8490b8a7e29be76e8f63fa32fb67e15e6912bb45
-Source Git blob: d4ebff65ebe07dc50a98a4c4053730469b68ce68
-Source: https://github.com/555tery/quandle-orbit-series/blob/8490b8a7e29be76e8f63fa32fb67e15e6912bb45/question-5-25/hexagon/main.tex
+Source revision: fd33bbc0c2d7eff760ee51a0b7dbbe23ca2e0c22
+Source Git blob: 50d42ec5ba13197cde6228f1bb4b6af3fe0d90e1
+Source: https://github.com/555tery/quandle-orbit-series/blob/fd33bbc0c2d7eff760ee51a0b7dbbe23ca2e0c22/question-5-25/hexagon/main.tex
 Submission archive: submission.zip (main.tex only; inline bibliography).
 Preview: paper.pdf
-Build verification: pending for the audited source revision.
-Literature comparison includes BCNW, NTT, HT, Darné, Li–Nasybullov–Yan, Donahue, and the published Hexagon preprint on Question 5.7. The earlier NTT-based calculation is retained separately and is not an input theorem. Absolute priority and independent specialist verification remain outstanding.
+Build verification: pending for the novelty-audited source revision.
+Literature comparison includes BCNW, NTT, HT, Cohen–Mikhailov–Wu, Darné, Li–Nasybullov–Yan, Donahue, and the published Hexagon preprint on Question 5.7. The second qualitative negative answer follows from classical Cohen groups of exact class m; the main candidate for novelty is the exact Pell-number orbit parametrization and its extension to the full coefficient-algebra model. The earlier NTT-based calculation is retained separately and is not an input theorem. Absolute priority and independent specialist verification remain outstanding.
 The manuscript has not been submitted to Hexagon.
 
 Attribution:
