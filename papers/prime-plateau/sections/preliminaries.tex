@@ -1,19 +1,30 @@
-\section{Preliminaries}
-For integers $p\ge 3$ and $n\ge 1$, let $r_p(n)$ be the maximum size of a subset of $[n]=\{1,\ldots,n\}$ containing no $p$-term arithmetic progression with positive common difference. Throughout, $p$ is prime and logarithms are natural. Put
-\[
-w=p(p-1),\qquad b=(p-1)^2,\qquad
-D(p)=\min\{j\ge 1:r_p(w+j)>b\}.
-\]
-The definition is finite: the powers of two contain no three-term arithmetic progression and give arbitrarily large progression-free sets as $n$ increases.
-\begin{lemma}
-$r_p(w)=b$.
+\section{Preliminaries}\label{sec:prelim}
+Write $[n]=\{1,\ldots,n\}$. For integers $p\geq3$ and $n\geq1$, let $r_p(n)$ be the maximum cardinality of a subset of $[n]$ containing no $p$-term arithmetic progression with positive common difference. Throughout the paper $p$ is prime and all logarithms are natural. We use $w=p(p-1)$ and $b=(p-1)^2$.
+
+\begin{lemma}\label{lem:baseline}
+One has $r_p(w)=b$, and $D(p)$ is finite.
 \end{lemma}
 \begin{proof}
-Partition $[w]$ into $p-1$ consecutive blocks of length $p$. Each block must omit at least one point, giving the upper bound $w-(p-1)=b$. Conversely, delete all multiples of $p$ from $[w]$. Every $p$-term progression in $[w]$ has common difference at most $p-1$, so by primality its terms represent every residue modulo $p$. Thus the remaining $b$ points are progression-free.
+The $p-1$ disjoint consecutive intervals of length $p$ in $[w]$ must each omit at least one point, giving $r_p(w)\leq b$. Conversely, delete all multiples of $p$ from $[w]$. A $p$-term progression in this interval has common difference at most $p-1$; by primality its terms represent every residue modulo $p$. Hence it meets a deleted point. The remaining set has size $b$. Finally, the powers of two contain no three-term arithmetic progression and give arbitrarily large progression-free sets as the interval grows.
 \end{proof}
-For $j\ge 1$, a transversal is a set $H\subseteq [w+j]$ meeting every $p$-term arithmetic progression. Taking complements gives
+
+A transversal is a set meeting every $p$-term progression in the ambient interval. Taking complements gives
+\begin{equation}\label{eq:affordable}
+ r_p(w+j)>b\quad\Longleftrightarrow\quad
+ \exists H\subseteq[w+j]\text{ transversal},\quad |H|\leq p+j-2.
+\end{equation}
+We call a transversal satisfying this inequality affordable.
+
+For $1\leq j<p$, arrange $[w+j]$ in $p-1$ full rows of length $p$, followed by a partial row of length $j$. A point $ip+c$ has column $c$ for $1\leq c\leq p$. Every full row meets an affordable transversal. The first $j$ columns also meet it, since each is itself a $p$-term progression of common difference $p$. A window of $d$ consecutive full rows contains $d$ disjoint progressions of common difference $d$, one in each residue class modulo $d$. Consequently the holes of any such window meet every residue class modulo $d$.
+
+For a full row $i$, let $E_i$ be the number of holes minus one, and let $E_{\rm tail}$ be the number of holes in the partial row. Then
+\begin{equation}\label{eq:surplus}
+ \sum_i E_i+E_{\rm tail}\leq j-1.
+\end{equation}
+In particular there are at most $j-1$ nonsingleton full rows and at most $j$ maximal runs of singleton full rows.
+
+For the mixed number $w_2(p;r)$, where there are $r$ colors and a pair of sites in any nondistinguished color is forbidden, an avoiding coloring of $[n]$ exists precisely when $n-r_p(n)\leq r-1$. Indeed the distinguished color must be progression-free and every other color occurs at most once; conversely a largest progression-free set can be assigned the distinguished color and its complement distinct other colors. Thus
 \[
-r_p(w+j)>b\quad\Longleftrightarrow\quad
-\exists H\text{ transversal with }|H|\le p+j-2.
+ w_2(p;r)=\min\{n\geq1:n-r_p(n)\geq r\}.
 \]
-We call such a transversal affordable. The unrestricted lower bound must apply to every affordable transversal, not just those obtained by restoring one multiple of $p$.
+This explains the connection between the plateau of $r_p$ and the mixed van der Waerden numbers.
