@@ -17,6 +17,36 @@ We call a transversal satisfying this inequality affordable.
 
 For $1\leq j<p$, arrange $[w+j]$ in $p-1$ full rows of length $p$, followed by a partial row of length $j$. A point $ip+c$ has column $c$ for $1\leq c\leq p$. Every full row meets an affordable transversal (a singleton row contains exactly one point of the transversal, called a hole). The first $j$ columns also meet it, since each is itself a $p$-term progression of common difference $p$. A window of $d$ consecutive full rows contains $d$ disjoint progressions of common difference $d$, one in each residue class modulo $d$. Consequently the holes of any such window meet every residue class modulo $d$.
 
+\begin{figure}[htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{ccc}
+\textnormal{(a) Rectangle and tail}&\textnormal{(b) Affine run}&\textnormal{(c) Prefix matching}\\[3pt]
+$\begin{array}{|ccccc|}\hline
+ \cdot&\cdot&\bullet&\cdot&\cdot\\
+ \cdot&\bullet&\cdot&\cdot&\bullet\\
+ \cdot&\cdot&\bullet&\cdot&\cdot\\
+ \cdot&\bullet&\cdot&\cdot&\cdot\\ \hline
+ \cdot&\bullet&&&\\ \cline{1-2}
+\end{array}For a full row $i$, let $E_i$
+$\begin{array}{|ccccc|}\hline
+ \cdot&\cdot&\cdot&\cdot&\bullet\\
+ \cdot&\cdot&\cdot&\bullet&\cdot\\
+ \cdot&\cdot&\bullet&\cdot&\cdot\\
+ \cdot&\bullet&\cdot&\cdot&\cdot\\ \hline
+\end{array}For a full row $i$, let $E_i$
+$\begin{array}{|ccccc|l}\cline{1-5}
+ \cdot&\cdot&\bullet&\cdot&\cdot&f(0)\\
+ \cdot&\bullet&\cdot&\cdot&\cdot&f(1)\\
+ \cdot&\bullet&\cdot&\circ&\cdot&f(2),f(3)\\
+ \cdot&\times&\cdot&\cdot&\cdot&\\ \cline{1-5}
+\end{array}$
+\end{tabular}
+\caption{Schematic local configurations, not asserted to be complete transversals. Dots denote retained sites, and the other marks denote holes. (a) Full rows and the partial row. (b) An affine singleton run with spacing $p-q$ (here $q=1$). (c) The prefix invariant of Lemma~\ref{lem:nonaffine}: the newly matched value $f(3)$ (open circle) may lie in an earlier row; the cross denotes a hole not yet used by the polynomial trace.}
+\label{fig:grid}
+\end{figure}
+
 For a full row $i$, let $E_i$ be the number of holes minus one, and let $E_{\rm tail}$ be the number of holes in the partial row. Then
 \begin{equation}\label{eq:surplus}
  \sum_i E_i+E_{\rm tail}\leq j-1.
