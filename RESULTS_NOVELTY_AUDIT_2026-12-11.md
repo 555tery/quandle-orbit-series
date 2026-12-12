@@ -4033,3 +4033,31 @@ Source: [original research log](https://github.com/555tery/quandle-orbit-series/
 ## Outcome after pass 113
 
 3 C→B, 3 C→D; 2 retained C. 691 distinct detailed comparisons plus earlier revisits and screenings. Numbered category counts before: {"C":392,"B":466,"D":153}; after: {"C":386,"B":469,"D":156}. No external issue update or Lean verification.
+
+## Audit pass 114 — 2026-12-12
+
+Targeted statement-level review of five #102 results, preserving all original hypotheses and source links. No exhaustive novelty search or independent finite census replay.
+
+### U-20261212-547 — D (pass 114)
+
+[Research log](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7291317227). Using the common gluing identity of -529, expand p₂ᵀr₁+q₁ᵀd₂. The cross terms −p₂ᵀK₊q₁ and q₁ᵀK₊p₂ cancel by symmetry; the two probability vectors sum to one. Each scalar product is bounded below by the minimum coordinate. This gives the entire elimination criterion directly, without the sharp finite LP bound of -529. No claim that all r₁ are nonnegative.
+
+### U-20261212-549 — B (pass 114)
+
+[Research log](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7291874080). Let V=F₂^S, C_S=ker X_S. Since im X_Sᵀ=C_S^⊥, rank(X_S X_Sᵀ)=dim C_S^⊥−dim(C_S∩C_S^⊥), giving the deficiency formula. See the standard hull/Gram relation in [Optimal Linear Codes and Their Hulls (2025)](https://www.mdpi.com/2227-7390/13/15/2491). Adding one column adds a rank-one matrix, increasing rank by at most one, so d is monotone. For each nonzero c, d(supp c)≥1+1_even: if the shortened code has dimension one the parity determines the hull; otherwise its dimension alone is at least two. Conversely d(S)≤Σ_{c∈C_S\{0}}(1+1_even), since every nonzero hull word is even and dimension is at most the number of nonzero vectors. Each codeword has probability 2^−k, while its support lies in a fair subset with probability 2^−wt(c). Taking expectations and using E|T|−E|supp U|=(m−a)/2 gives the full bound. If minimum distance is at least k all summands are nonnegative. No claim of an earlier verbatim theorem or general rank domination.
+
+### U-20261212-550 — D (pass 114)
+
+[Research log](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7291874080). Repetition of every coordinate an odd number of times preserves the binary dot product on the expanded code. A shortened expanded code corresponds precisely to the original shortening on coordinates whose entire block is selected. Under a fair subset the block-completion events are independent with probabilities 2^−ℓᵢ; under a balanced codeword the entire support blocks are selected. Apply the exact deficiency-gap identity from -549; the inactive-coordinate contribution increases by Σ(ℓᵢ−1)/2. Couple the block-complete subset J inside a fair T, using monotonicity of d. As all lengths grow, E d(J) tends to zero; if there is an inactive coordinate the explicit correction grows, and otherwise a nonzero code gives E d(supp U)>0. If the code is zero the inactive correction already suffices (including the empty matrix). No reverse implication.
+
+### U-20261212-551 — B (pass 114)
+
+[Research log](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7291874080). In planar cycle coordinates the zero reference intersection form is available, and cubic vertex switches generate precisely the cut space of signatures. For retained A, the shortened cut code is the cut space of the quotient by E minus A: potentials must be constant on the contracted components. Its dimension is c_A−1 and its hull dimension is β_A. The -549 identity and equal marginal edge-selection probabilities give the asserted face-gap formula (face count equals cycle rank plus one minus intersection rank). To compare components, explore a monochromatic root cluster with independent vertex colors. At the first edge from the explored cluster to an untested vertex use the fresh fair color-match bit as the bond-open bit in a coupled bond model; later edges and previously untested bonds get independent fresh bits. The discovered site cluster is contained in the bond cluster; this is a rootwise, not simultaneous coupling. Sum reciprocal cluster sizes over roots. This proves only the component inequality; no control of the bicycle term or unrestricted planar comparison.
+
+### U-20261212-555 — B (pass 114)
+
+[Research log](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7291827175). Eliminate I_k from the bordered matrix [[A,X],[Xᵀ,I_k]] to obtain rank k+rank(A+XXᵀ) in characteristic two. Instead split A into its nonsingular alternating block and radical, eliminate the nonsingular block, and pivot on the p independent radical couplings. These contribute 2p to rank, leaving exactly the restricted form I_H+B on ker R, plus unused zero radical directions. B is well-defined because Xh annihilates ker A; alternating follows from writing Xh=Az. This is direct Schur-complement rank additivity (compare [rank-additivity exposition](https://www.cfm.brown.edu/people/dobrush/am34/sage/rank.html)), not an assertion that the full formula appeared there. For a cubic graph, two selected incidences at a vertex allow a strictly decreasing vertex-cut toggle; a nonempty dependent subset of selected evaluation columns is a cut and its toggle removes that subset. Thus a minimum representative is a matching with independent evaluations. No fixed-class mean inequality follows.
+
+## Outcome after pass 114
+
+3 C→B, 2 C→D. 696 distinct detailed comparisons plus earlier revisits and screenings. Numbered category counts before: C=399, B=469, D=156; after: C=394, B=472, D=158. Other categories unchanged. No external issue update or Lean verification.
