@@ -1,5 +1,5 @@
 \section{The upper bound}\label{sec:upper}
-We establish the upper half of Theorem~\ref{thm:main} using the adaptive grouping construction of \cite{log9}. All implicit constants in this section are absolute once the parameter $\delta=1/20$ is fixed.
+We establish the upper half of Theorem~\ref{thm:main} using the adaptive grouping construction of \cite{log9}, based on the one-restoration and matching framework of \cite{SilvaSublinear}. All implicit constants in this section are absolute once the parameter $\delta=1/20$ is fixed.
 
 \begin{lemma}[Adaptive divisibility labels]\label{lem:labels}
 Fix $\delta>0$. For every sufficiently large prime $p$ there is a finite set $S$ of positive integers, all coprime to $p$, and a map $g:[p-1]\to S$ such that
@@ -23,7 +23,7 @@ The usual Chebyshev estimates for $\pi(y)$ and $\theta(y)$ give $\log Q=O(y)$, s
 \]
 Give each of these exceptional integers its own label $d$.
 
-For the other integers write $d=tu$, where $t\mid Q$ and every prime factor of $u$ exceeds $y$. If $u=1$, assign $d$ the label $Q$. Otherwise let $k=\Omega(u)$, counting multiplicities. In each dyadic interval $[2^h,2^{h+1})$ partition the primes strictly between $y$ and $p$ into successive full groups of size
+For the other integers write $d=tu$, where $t\mid Q$ and every prime factor of $u$ exceeds $y$. If $u=1$, assign $d$ the label $Q$. Otherwise let $k=\Omega(u)$, the number of prime factors counted with multiplicity. In each dyadic interval $[2^h,2^{h+1})$ partition the primes strictly between $y$ and $p$ into successive full groups of size
 \[
  K_{k,h}=\max\{1,\lfloor\delta L/(k(h+1)\log 2)\rfloor\}
 \]
@@ -110,3 +110,14 @@ There is exactly one new hole in each of columns $1,\ldots,j$. Every $p$-term pr
 
 The transversal has exactly $p-2+j$ holes. By \eqref{eq:affordable}, $D(p)\leq j$, completing the proof.
 \end{proof}
+
+
+\begin{remark}[Restricted one-restoration order]\label{rem:one}
+Let $D_1(p)$ be the least positive offset admitting an affordable transversal which contains exactly $p-2$ of the $p-1$ multiples of $p$ in $[w]$. The construction above proves $D_1(p)=O(p/\log p)$ and $D(p)\leq D_1(p)$. For completeness, the lower estimate for this restricted class in \cite{log9} has a short independent proof.
+
+Let $x$ be the missing multiple and $U$ the holes outside these $p-1$ multiples. For an affordable offset $j<p$, we have $|U|\leq j$. For every prime $\ell<p$, the residue line through $x$ modulo $\ell$ contains at least $p$ sites in $[w+j]$, since $w\geq p\ell$. It therefore contains a $p$-term progression of step $\ell$ through $x$. This progression contains no other multiple of $p$ and must meet $U$. Hence $\prod_{\ell<p,\ \ell\ {\rm prime}}\ell$ divides $\prod_{y\in U}|y-x|$, whose nonzero factors are less than $p^2$. The prime number theorem gives
+\[
+ (1-o(1))p\leq 2|U|\log p\leq2j\log p.
+\]
+The case $j\geq p$ is automatic for this lower estimate. Thus $D_1(p)\geq(1/2-o(1))p/\log p$, and $D_1(p)=\Theta(p/\log p)$. This restricted argument does not imply the lower bound on $D(p)$; the latter requires Section~\ref{sec:lower}.
+\end{remark}
