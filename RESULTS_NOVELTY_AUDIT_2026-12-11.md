@@ -4061,3 +4061,43 @@ Targeted statement-level review of five #102 results, preserving all original hy
 ## Outcome after pass 114
 
 3 C→B, 2 C→D. 696 distinct detailed comparisons plus earlier revisits and screenings. Numbered category counts before: C=399, B=469, D=156; after: C=394, B=472, D=158. Other categories unchanged. No external issue update or Lean verification.
+
+## Audit pass 115 — 2026-12-12
+
+Eight #122 statements, all from the fifty-first extraction. This is a direct implication audit rather than an exhaustive priority survey. Compare Tao's earlier 3-adic Syracuse offset framework, [Forum of Mathematics, Pi 10 (2022), e12](https://doi.org/10.1017/fmp.2022.8), and the Weaver works expressly credited in update 6. No claim that these earlier articles state the exact numerical refinements verbatim.
+
+### U-20261212-566 — B (pass 115)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7639553489). The right side of the defining congruence is a unit modulo 27 and 2 has order 18, so the 18 consecutive exponents give a unique a. Both exponent choices give numerators congruent to 9 modulo 27, hence the endpoints are integral units congruent to 1 modulo 3. Reverse each odd step using (2^v z−1)/3; the final congruence implies divisibility at the intermediate step as well, and both are positive odd integers. The normalized offsets are 2^−a+3·2^−40 and 2^−(a+18)+3·2^−40. Their difference exceeds 2^−19. For the first differing branch at level ℓ the tail difference is bounded by 0.502 α^−ℓ, which is smaller than the unused 2^−20 α^(1−ℓ), giving the exact separation. Independently checked all 18 odd-unit representatives modulo 54 and both paths by integer arithmetic, 36 actual length-40 shortcut trajectories. No density theorem.
+
+### U-20261212-567 — D (pass 115)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7639553489). Apply the conditional thin-routing lemma -564 to each distinct -566 endpoint, using identical q,p, so clocks and slopes agree. The normalized thin correction is at most α^−j 2^(−p−20q), strictly smaller than the previous separation; the unit residues distinguish endpoints within each cluster. Summing the cluster lengths gives (2/α)^j 2^(−p−20q). The infinite branching tree has a cover by 2^j cylinders of diameter at most 0.502 α^−j, giving the dimension bound via the definition of Hausdorff dimension. Internal composition, conditional on -564; that external routing input was not independently verified.
+
+### U-20261212-568 — B (pass 115)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7639663407). The affine image of the unit set comprises two classes modulo 3^(r+1), with normalized Haar mass 3^−r (r=0 gives the entire set). The inverse sends conditional Haar to unit Haar. Thus its integral multiplier is 3^−r α^−1=2^−A, and summation follows by positivity. For a positive integral target in the cylinder, reversing an odd letter gives (2x−1)/3 integral by the affine congruence; reversing an even letter doubles. Induct on the word, preserving positivity, with the final unit condition excluding a nonunit intermediate since an actual shortcut trajectory starting at a multiple of three can leave it only by an odd step and thereafter remains a unit. More precisely in the reverse direction any nonunit can only have a doubling predecessor (the odd inverse is not integral), and would force the final inverse endpoint nonunit. Integrating K_W 1_E≥1_E contradicts p_W<1; iterating the same integral identity and applying Markov at thresholds s^j for p_W<s<1 yields a summable (p_W/s)^j bound and almost-everywhere decay by Borel–Cantelli. No pointwise integer-root conclusion. Classical change of variables and positive operator arguments suffice.
+
+### U-20261212-569 — B (pass 115)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7639663407). Each allowed count contributes at most the central binomial probability; Stirling gives the order A^−1/2 bound. Exponential tilting at 5/3 gives the tail multiplier (4/3)/(5/3)^(5/8)=0.96890962..., less than 0.97. Summing over A≥128 gives 0.97^128/0.03=0.67555503... . For the prefix-free case, the exponential of the walk with increments 3 and −5 has one-step mean multiplier ((1.1)^3+(1.1)^−5)/2=0.97596066...<1. From −5 the maximal inequality bounds ever hitting nonnegative values by (10/11)^5. Global prefix-freeness makes cylinders disjoint; averaging over the first step yields 0.81046066... . Apply -568 to the resulting subcritical dictionary. No extension to state-dependent-only prefix-freeness.
+
+### U-20261212-570 — B (pass 115)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7639663407). Truncate a reverse legal word at its m-th odd step and pad by doublings, preserving its unit endpoint and total length. This proves equality of the two existence sets. The union bound over binom(A,m) cylinders of mass 3^−m gives the first estimate; tilting the weighted binomial sum by 5 bounds it by ((8/3)/5^(5/8))^A, with base 0.97524218...<0.976. Each of the two odd target classes modulo 2·3^(m+1) contributes at most L/[2·3^(m+1)]+1 points, giving the stated count, and if L≥3^(m+1) the proportion is at most binom(A,m)3^−m. This is purely spatial counting, not temporal control. Numerical multiplier independently checked; source's small-A census not rerun.
+
+### U-20261212-571 — B (pass 115)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7639737624). The hypergeometric factorial moments (r)_j/(A)_j≤p^j imply the positive exponential moment bound by expansion of the product; apply it to zero counts for the negative exponential moment. Truncate the backward series at m: the real half-moment tail is at most 2^−1/2 ρ_p^m/(1−ρ_p)<100·0.992^m, with worst ρ_p=0.99180773...; the residue error is bounded by 2^k E 2^−R_m≤[2^(1/4)(1−p/2)]^m≤0.92163552...^m. These estimates apply to the bridge and iid law alike. For the first m bits, the conditional parameter is (r−S_i)/(A−i), whose squared error has expectation i p(1−p)/[(A−1)(A−i)]. Sum the elementary Bernoulli relative-entropy upper bound over i; this gives D≤m(m−1)/[2(A−1)(A−m+1)]. Pinsker yields TV≤m/A for m≤A/2. Comparing iid biased to fair bits gives the additional sqrt(2m)|p−1/2| by the same entropy argument. The bounded-test inequality follows by the triangle inequality and m proportional to log A gives the stated central rate. Standard finite sampling and contraction estimates; Weaver's stronger earlier ternary L^q and joint-law work retained as credited in the source, not claimed independently reproduced. Numerical worst-case constants checked.
+
+### U-20261212-572 — B (pass 115)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7639737624). Modulo three the zero map interchanges 1 and 2 while the one map always maps to 2, yielding stationary mass 1/3 at 1. For t<1/2 the event forces the zero map; stationarity gives both recursions. The two conditional probabilities at t=1/8,1/4 sum to one, so one differs from 1/3 by at least 1/6. The fair affine series has half-moment at most (1/(2√2))/(1−(1+√3)/(2√2))=10.375993...<11. Markov gives P(B<4096)>1/2; fifteen leading zero maps give F(1/8)>2^−16. If a positive atom has maximal mass M, stationarity forces its doubled preimage to have mass M, impossible indefinitely; at zero stationarity bounds mass by M/2. Hence threshold probabilities converge by -571 and continuous approximation. Earlier joint nonproduct behavior explicitly credited; this is only an elementary explicit witness.
+
+### U-20261212-573 — B (pass 115)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7639737624). For every fixed word its two odd admissibility classes have modulus 2·3^(r+1). The test is constant on each because k≤r+1. The sum per word therefore differs from the interval-length main term by at most 2, before the weight α^−1. Conditional unit-Haar on the image gives equal weights to the two classes, so the main term after summing words is L b_r/3 times the joint expectation. Multiplying the absolute error 2 binom(A,r) α^−1 by 3/(L b_r) gives 6·3^r/L exactly. No result for one integer root or an exceptional component follows.
+
+## Outcome after pass 115
+
+7 C→B, 1 C→D. 704 distinct detailed comparisons plus earlier revisits and screenings. Numbered category counts before: C=410, B=472, D=158; after: C=402, B=479, D=159. Other categories unchanged. No external issue update or Lean verification.
