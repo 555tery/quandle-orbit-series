@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 101 (audit pass 99). **46 entries** (46 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 111 (audit pass 109). **94 entries** (94 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Scope of presumed novelty
 
@@ -71,6 +71,8 @@ These are provisional novelty candidates selected from the dated comparisons and
 - [Twenty-fourth statement extraction — 2026-12-12](#twenty-fourth-statement-extraction--2026-12-12) — 1
 
 - [Twenty-fifth statement extraction — 2026-12-12](#twenty-fifth-statement-extraction--2026-12-12) — 3
+
+- [Thirty-sixth statement extraction — 2026-12-12](#thirty-sixth-statement-extraction--2026-12-12) — 2
 
 ## Quandles, racks and free biquandles
 
@@ -163,3 +165,9 @@ These are provisional novelty candidates selected from the dated comparisons and
 | U-20261212-319 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For every finite connected b-regular graph B of order q≥2 admitting a fair Hamilton-path law and every finite regular graph F of order h≥1 (possibly disconnected), the lexicographic product B[F] is fair. Repeated base Hamilton paths connected by random bridges give equal visit counts; a mixture of uniform short linear forests in the fibers with mean edge count a(qh−1)/(q(a+bh)), a=deg(F), balances internal and cross edges. | Lexicographic fairness closure without fiber fairness or transitivity; independent audit pending | **S — Presumed novel** — Uses complete interblock joins and the short-forest law; no partial-join extension asserted. Uniform Hamilton-path law under lexicographic substitution with an arbitrary regular fiber. [Audit pass 99](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-319--s-pass-99). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7313016519) |
 | U-20261212-320 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | Let B be finite connected b-regular of order q≥2, F a-regular of order h≥2. If h≥b and h(h−b)≥a, then B[F] admits a uniform rational Hamilton-cycle law (hence fairness) without Hamiltonicity or fairness of either factor. In particular h≥b+1 suffices, and h=b suffices for independent fibers. The Eulerian detachment uses mean internal forest size ha/(a+bh). | Uniform Hamilton cycles in lexicographic products with large fibers; independent audit pending | **S — Presumed novel** — Euler circuits with k≥b visits per base vertex and uniform forest detachment; neither factor needs transitivity. Uniform Hamilton-cycle law for large regular lexicographic fibers without either factor being Hamiltonian. [Audit pass 99](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-320--s-pass-99). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7313016519) |
 
+## Thirty-sixth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-467 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | Let subspaces U_i span a finite F₂-space V and be indexed by a tree such that across each edge ij the two side spans intersect exactly in U_i∩U_j. Put M=Σ Sym(U_i), Sym(U)=span{xxᵀ:x∈U}, with diagonal map d:M→V. For Q=Σ(Q∩U_i), let r_M(a+Q) be mean rank conditional on d(B)∈a+Q. Then r_M(a+Q)≥r_M(Q), strictly unless a∈Q. | Affine diagonal-coset domination for tree sums; independent audit pending | **S — Presumed novel / no explicit prior match located** — Local generation and tree intersection hypotheses retained; arbitrary rank-one spaces not settled. Substantive unmatched contribution; provisional priority. [Audit pass 109](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-467--s-pass-109). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7292193321) |
+| U-20261212-468 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | Every finite subcubic K₄-minor-free multigraph satisfies E F_s≤E F_+ for every fixed edge signature s, with equality iff every component has balanced signature. Proof uses bridge and degree-two reductions, theta base case, and exact fixed-sign double-edge matching identities. The accompanying triangle reduction implies a smallest cubic counterexample to the strengthened fixed-class statement is simple, bridgeless and triangle-free. | Strict fixed-class theorem for subcubic series-parallel graphs; independent audit pending | **S — Presumed novel / no explicit prior match located** — No extension to arbitrary-degree series-parallel graphs assumed. Substantive unmatched contribution; provisional priority. [Audit pass 109](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-468--s-pass-109). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7292268527) |
