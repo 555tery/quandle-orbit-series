@@ -1,0 +1,44 @@
+\section{A construction for Problem 8: nontrivial virtual linear switches}
+\label{sec:problem8}
+
+Problem 8 of \cite[p.~25 of the arXiv version]{FIKM} asks for presentations combining noncommutative linear classical crossings with additional structure at virtual crossings. We use the virtual-pair formalism of Bartholomew--Fenn \cite{BarFenn}: two biquandle switches \(S,V\) on the same set, with \(V^2=1\) and
+\[
+ V_2 S_1 V_2=V_1 S_2 V_1
+\]
+on triples. These identities give the local virtual braid action, and the biquandle axioms allow the oriented Reidemeister moves.
+
+\begin{proposition}\label{thm:virtual-pair}
+There is a finite-dimensional linear virtual pair over \(\mathbb F_5\) with noncommuting classical matrix coefficients and a virtual switch genuinely depending on both inputs in each output. Changing the virtual switch to the ordinary flip, while keeping the classical switch fixed, changes the number of colorings of a two-component virtual link.
+\end{proposition}
+\begin{proof}
+Let \(M=k^2\), \(k=\mathbb F_5\). Set
+\[
+ x=\begin{pmatrix}2&1\\1&-1\end{pmatrix},\qquad
+ A=x^{-1},\qquad B=\operatorname{diag}(1,2),\qquad
+ q=\operatorname{diag}(1/2,2).
+\]
+Here \(x,1-x,B,q\) are units, and direct multiplication gives
+\(BxB^{-1}=1+qx\), \(BqB^{-1}=q\).
+By the standard Budden--Fenn construction \cite{BF}, the classical switch on \(M\) has matrix
+\[
+ S_M=\begin{pmatrix}A&B\\C&D\end{pmatrix},\quad
+ C=A^{-1}B^{-1}A(1-A),\quad D=1-A^{-1}B^{-1}AB.
+\]
+It is a linear biquandle, with \(AB-BA\ne0\) (its off-diagonal entries are \(1/3,-1/3\)). Take the ordinary flip \(P_M\) at virtual crossings on \(M\).
+
+For an auxiliary module \(Y=k[\epsilon]/(\epsilon^2)\), let \(P_Y\) be the ordinary flip and let \(T:Y^2\to Y^2\) be
+\[
+ T(a,b)=(\epsilon a+b,a-\epsilon b),\qquad
+ T=\begin{pmatrix}\epsilon&1\\1&-\epsilon\end{pmatrix}.
+\]
+It is an involution by \(\epsilon^2=0\). Its two translation families are bijections, and its fixed pairs are exactly \((a,(1-\epsilon)a)\), a graph of a permutation. On \(Y^3\) the entries of \(T_1T_2T_1-T_2T_1T_2\) are multiples of \(\epsilon^2\), as is seen by multiplying the two \(3\times3\) matrices. Also
+\[
+ T_2(P_Y)_1T_2-T_1(P_Y)_2T_1
+ =\operatorname{diag}(-\epsilon^2,0,\epsilon^2)=0.
+\]
+Thus \((P_Y,T)\) is a virtual pair. The product pair on \(M\oplus Y\) has classical switch \(S_M\times P_Y\) and virtual switch \(P_M\times T\), after reordering the two coordinates into their \(M\)- and \(Y\)-parts. All pair identities hold componentwise. The classical coefficients are endomorphisms of \(M\oplus Y\) and are noncommutative by their restrictions to \(M\). Unlike a flip composed with separate unary automorphisms, \(T\)'s first output also depends on the first input, and its second also on the second.
+
+To exhibit the effect on colorings, take the closure of the two-strand virtual braid \(\sigma_1\rho_1\) (one classical and one virtual crossing). Colorings by a pair are precisely the fixed vectors of its braid action. The \(M\)-factor is identical for the two choices of virtual switch, and has at least the zero coloring. The \(Y\)-factor with virtual flip has action \(P_Y^2=1\), hence \(|Y|^2=5^4\) fixed vectors. With virtual switch \(T\), the action on \(Y^2\) is \(P_YT\) or \(TP_Y\), according to the action convention. Either fixed-vector condition reduces to \(\epsilon a=\epsilon b=0\), so there are \(5^2\) fixed vectors. Thus the total counts differ by a factor of \(25\). This comparison does not require the exact number of fixed vectors on \(M\).
+\end{proof}
+
+The auxiliary construction is valid over any field, and can be combined with any noncommutative linear classical switch by direct product. These are explicit presentations of virtual pairs of the requested kind. This is a constructive response to Problem 8, not a proof of novelty or optimality of the resulting coloring invariant: the example is deliberately a product, and a comparison with existing virtual pairs, including possible equivalent presentations of the auxiliary invariant, remains necessary. In particular no claim of a stronger invariant distinguishing all virtual knots, or of an indecomposable noncommutative virtual pair, is made.
