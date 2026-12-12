@@ -1,0 +1,28 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{The asymptotic order of the prime plateau in mixed van der Waerden numbers}
+\author{Danil Pokulevskii}
+\author{Igor (igor9silva; publication name to be confirmed)}
+\date{Working draft --- not for submission}
+\begin{document}
+\begin{abstract}
+We investigate the first offset at which the extremal size of a prime-length arithmetic-progression-free set increases beyond its value at the end of the basic prime rectangle. The target result is an unconditional two-sided bound of order $p/\log p$ along the primes. The manuscript will present the upper construction, the unrestricted lower bound and their formal verification status. The existence and value of a leading constant are separate open questions.
+\end{abstract}
+\maketitle
+\input{sections/introduction}
+\input{sections/preliminaries}
+\input{sections/upper-bound}
+\input{sections/lower-bound}
+\input{sections/explicit-bounds}
+\input{sections/formalization}
+\input{sections/open-problems}
+\begin{thebibliography}{9}
+\bibitem{log9} D. Pokulevskii, Research log 9, \url{https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7263675649}.
+\bibitem{log11} D. Pokulevskii, Research log 11, \url{https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7264138925}.
+\bibitem{upstream} Igor (igor9silva), \url{https://github.com/lefttosolve2/open-math-agents/pull/116939}.
+\end{thebibliography}
+\end{document}
