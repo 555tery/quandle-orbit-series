@@ -41,9 +41,12 @@ Source Git blob: 0b9be3a47c9a028c8cf78661c3f07159a8f162fd
 Source: https://github.com/555tery/quandle-orbit-series/blob/4d4c4d0be727de4e89f5577e925eb8ae09a6c865/question-5-25/hexagon/main.tex
 Submission archive: submission.zip (main.tex only; inline bibliography).
 Preview: paper.pdf
-Build verification: pending for final style-aligned revision, run 48996290976.
+Build verification: PASSED (https://github.com/555tery/quandle-orbit-series/actions/runs/48996290976). PDF: 13 A4 pages, 396910 bytes; all fonts embedded; ZIP: 17760 bytes, main.tex only. Two pdfLaTeX passes; final log free of LaTeX warnings and overfull boxes; extracted ZIP source byte-identical to built source; all rendered pages visually checked.
 Literature comparison includes BCNW, NTT, HT, Cohen–Mikhailov–Wu, Darné, Li–Nasybullov–Yan, Donahue, and the published Hexagon preprint on Question 5.7. Both qualitative answers follow from older group constructions (NTT and Cohen groups); the paper gives explicit proofs. The finite-label NTT groups embed in the full matrix model via the adjoint action on the three-dimensional ideal. The old conjugacy class is strictly smaller. Fresh exact enumeration of the NTT principal orbit sets for n=1,2,3 gives sizes (2,1), (8,1), (128,2,1); the full model was independently checked for n=1,2. The principal candidate for novelty is the exact Pell-number orbit parametrization of the enlarged family and its extension to the full coefficient-algebra model. Additional references: Traustason (1993), Kappe–Traustason (1999), the 2023 Engel survey, and Hadjievangelou–Traustason (2024). The earlier NTT-based calculation is retained separately and is not an input theorem. Absolute priority and independent specialist verification remain outstanding.
 Hexagon requirements checked against https://hexagonmath.org/about on 12 December 2026: pdfLaTeX source only; ZIP <= 100 MiB, expanded total <= 250 MiB; no Lean code in source ZIP; ORCID-linked human contributor, accurate provenance, license and submission declarations. Platform acceptance is not a validation of novelty or correctness. Account-specific submission quota and final screening require the authenticated form. PDF preview is not the uploaded source.
+SHA-256 main.tex: 1af27d01c91f34a33dfb67392fa10be07280a209edaca259c50f1ef7294e3729
+SHA-256 paper.pdf: a902ea2bb41fbcd96b82f9ce91295b06ac0dfd721fc79d23d45914e607e15cb0
+SHA-256 submission.zip: 3c0085bbbf8f3763913c1fe0fb4da5730ff419370c3a1cdb5bfbcd77499e75a8
 The manuscript has not been submitted to Hexagon.
 
 Attribution:
