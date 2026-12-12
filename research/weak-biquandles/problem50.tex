@@ -1,0 +1,68 @@
+\section{Problem 50: relative parity from a fixed cobordism}
+\label{sec:problem50}
+
+Problem 50 of \cite[p.~36 of the arXiv version]{FIKM} asks for a parity of a free knot defined using its given cobordism and compatible with the moves inside that cobordism. We work with the finite generic abstract singular cobordisms of \cite[Definition~1 and Section~6.1]{MantCob}: a compact normalizing surface \(S\) maps onto a singular two-complex \(D\) by \(\nu\), with identifications along double curves, isolated triple points and branch (cusp) points. We use a fixed cobordism, not the equivalence class under arbitrary changes of the entire cobordism. In particular a generic movie means a family of sections of that cobordism, whose Reidemeister-I, II and III events are respectively cusps, tangencies of a section to a double curve, and triple points. The normalizing surface need not have genus zero.
+
+Manturov \cite[Sections~3,7]{MantCob} develops the homological interpretation of parity on a framed graph and discusses the path ambiguity of his intersection-count parity on cobordisms of higher genus. Nikonov \cite[Definition~6]{NikParity2} studies parities on free two-dimensional knots, with the local correspondence, triple-point and pinch conditions, and proves universality of Gaussian parity when all the allowed transformations of the entire free two-dimensional knot are imposed. Our construction uses a different, fixed-cobordism domain; its coefficient vector space is a relative homology group. It need not agree with the Gaussian parity for arbitrary cobordisms. In particular we make no claim to remove the hypotheses in the sliceness obstruction of \cite[Section~7]{MantCob}.
+
+\subsection{The coefficient space and the parity}
+All homology and chains in this section have coefficients in \(\mathbb F_2\). Let \(M_\nu\) be the mapping cylinder of \(\nu:S\to D\), with \(S\) identified with its top copy in the cylinder, and put
+\[
+ P_\nu=H_1(M_\nu,S;\mathbb F_2).
+\]
+For a point \(c\in D\) and two distinct preimages \(a,b\in S\), join \(a\) to \(c\) down its cylinder interval and \(c\) to \(b\) up the other cylinder interval. This is a relative 1-cycle; write \(p_\nu(a,b)\in P_\nu\) for its class, and put \(p_\nu(a,a)=0\). The definition is independent of ordering of the two preimages. It uses no auxiliary orientation or chosen connecting path. If \(S\) is connected, the exact sequence of the pair and the deformation retraction \(M_\nu\to D\) give the canonical identification
+\[
+ P_\nu\cong H_1(D;\mathbb F_2)/\nu_*H_1(S;\mathbb F_2).
+\]
+Under this identification \(p_\nu(a,b)\) is the class of the image of any path in \(S\) from \(a\) to \(b\): adding that path to the cylinder chain closes it, and retracting the resulting absolute cycle gives precisely the image path. The factor kills the difference between any two choices. The relative definition also works if \(S\) is disconnected.
+
+\begin{theorem}\label{thm:cobordism-parity}
+For every such fixed cobordism the label \(p_\nu\) gives a \(P_\nu\)-valued parity on its regular sections, compatible with every Reidemeister event of every generic movie in that cobordism. Every linear map \(P_\nu\to\mathbb F_2\) gives an ordinary binary parity with the same compatibility.
+\end{theorem}
+\begin{proof}
+Along a double curve, continue the two preimages \(a,b\) to \(a',b'\), possibly with their order exchanged. The cylinder intervals over the two preimage paths sweep two strips whose bottom edges cancel (both project to the same segment in \(D\)); their top edges lie in \(S\). Their relative boundary is the sum of the two endpoint cylinder chains. Hence the class is constant along each double curve, including continuation of a given pair of sheets through a triple point. This argument also applies if a double curve exchanges its sheets around a loop.
+
+At a branch point the two preimages meet. The same strip argument, with \(a'=b'\), shows that the incident double-line label is zero. At a triple point with three preimages \(a,b,c\), the three cylinder chains give
+\[
+ p_\nu(a,b)+p_\nu(b,c)+p_\nu(c,a)=0,
+\]
+because each cylinder interval occurs twice. At a tangency of a regular section to a double curve, the two crossings of the Reidemeister-II event lie on that same curve and therefore have equal labels. These observations give exactly the three parity axioms in characteristic two: zero on a disappearing or appearing Reidemeister-I crossing; equal labels on the pair of crossings of a Reidemeister-II event; correspondence of labels and zero sum of the three in a Reidemeister-III event. Persistent crossings are transported by the same double curves, and a regular Morse surgery away from the singular locus does not alter their labels. All arguments use the fixed singular surface, not a choice of its slicing. Composing with a linear functional preserves each relation.
+\end{proof}
+
+\subsection{A finite presentation and a universality statement}
+The coefficient space can be computed without enumerating paths. We explain its presentation, which also clarifies the amount of information captured by the construction. Assume the usual finite piecewise-linear model of the generic abstract cobordism, with the double curves, triple points and branch points subcomplexes. Choose a common subdivision in which each open cell of \(D\) has finitely many open-cell lifts mapped homeomorphically to it. Such a subdivision is obtained by subdividing the finitely many identified arcs compatibly, cutting at every triple and branch point, and extending the subdivision over the remaining sheets. The resulting cellular chain map is surjective in every degree. Put
+\[
+ K_*=\ker(C_*(S;\mathbb F_2)\xrightarrow{\nu_\#} C_*(D;\mathbb F_2)).
+\]
+The shifted mapping cone of the surjective chain map has homology \(H_*(K_*)\): explicitly the cone of \(\nu_\#\), with \(n\)-chains \(C_n(D)\oplus C_{n-1}(S)\), contains the subcomplex \(K_{n-1}\) in its second summand, and the quotient is the acyclic cone of the identity on \(C_*(D)\). The cone computes the relative homology of the mapping cylinder. Consequently
+\[
+ P_\nu\cong H_0(K_*)=K_0/\partial K_1.
+\]
+The class \(p_\nu(a,b)\) at a subdivided vertex is represented by \(a+b\) in \(K_0\); the cylinder chains are exactly the relative cone representatives. This identification can alternatively be read off from the connecting map of the short exact sequence of cellular chains.
+
+\begin{theorem}\label{thm:cobordism-universal}
+The vector space \(P_\nu\) is presented by one generator for each unordered pair of distinct sheets over a vertex of \(D\), with the following relations:
+\begin{enumerate}
+\item the sum of the three pair generators over a triple vertex is zero;
+\item pair generators at the ends of a double edge corresponding to its two lifts are equal, interpreting coincident preimages as zero.
+\end{enumerate}
+Equivalently it has one generator for each double line (with its pair of sheets continued through triple points), a zero relation on each line ending at a branch point, and a sum-zero relation at each triple point. In this fixed-diagram sense \(p_\nu\) is universal: every \(\mathbb F_2\)-vector-space-valued labeling of the pairs of sheets which is constant under transport along a double line, zero at a branch endpoint, and satisfies the triple relation, factors uniquely through a linear map from \(P_\nu\).
+\end{theorem}
+\begin{proof}
+The kernel \(K_0\) splits as the direct sum, over vertices \(v\) of \(D\), of the augmentation-zero spaces of the finite fibers of vertices over \(v\). In a two-point fiber this space has one basis vector, the sum of the two preimages. In a three-point fiber its dimension is two, with the three unordered pair sums having precisely their sum-zero relation. A one-point fiber contributes nothing. These exhaust the fiber types by genericity. Thus the first relation gives exactly a presentation of \(K_0\).
+
+Similarly \(K_1\) is generated by the sums of two distinct edges over the same edge, and the boundary of each such sum is the sum of the corresponding pair at the initial and terminal vertices. If two preimages coincide at a branch endpoint their sum is zero. These are precisely the second relations; there are no other generators of \(K_1\). Passing to \(K_0/\partial K_1\) proves the presentation. Contracting the transport relations gives the double-line version. The universal property follows directly: a labeling satisfying exactly these relations induces a well-defined linear map out of the presented vector space, which is unique because the pair classes generate it. This universality is only for local sheet labelings on the given singular cobordism, not for parities on all free knots or all cobordisms.
+\end{proof}
+
+\begin{corollary}\label{thm:cobordism-boundary}
+For a specified assignment of binary values \(\varepsilon_c\) to crossings of the boundary free knot, one can decide whether it extends to a local binary parity on the fixed cobordism. An extension exists if and only if every linear relation among the boundary classes \(p_\nu(c)\) in \(P_\nu\) is satisfied by the prescribed values.
+\end{corollary}
+\begin{proof}
+Necessity follows by applying a linear functional to each relation. Conversely the criterion defines a linear functional on the span of the boundary classes; extend a basis of that span to a basis of \(P_\nu\), and extend the functional by arbitrary values on the new basis vectors. The presentation of Theorem~\ref{thm:cobordism-universal} gives a finite matrix over \(\mathbb F_2\), so Gaussian elimination decides the criterion. In particular, one can test the Gaussian parity of the boundary instead of presupposing its extension to a higher-genus cobordism. If \(d=\dim P_\nu\) and the span of the boundary classes has dimension \(r\), a consistent prescription has exactly \(2^{d-r}\) extensions as local binary labelings.
+\end{proof}
+
+\paragraph{Examples and nontriviality.}
+For the product cobordism of a free-knot diagram \(\Gamma\) with \(n\) crossings, take \(D=\Gamma\times I\), \(S=S^1\times I\) and the product normalization. There are \(n\) distinct double lines and no branch or triple points, so the presentation gives \(P_\nu\cong\mathbb F_2^n\), with one independent generator per crossing. Every boundary labeling extends, as it should for the fixed product cobordism; this does not assert invariance under a Reidemeister move outside the product. For a movie cancelling an ordinary two-crossing Reidemeister-II bigon of an unknot diagram, followed by a death of the resulting crossingless circle, the normalization is a disc and the two boundary crossings are the two ends of one double arc. There are no triple or branch points. The presentation gives \(P_\nu=\mathbb F_2\), and assigning both boundary crossings \(1\) gives a nonzero binary parity compatible with the cancellation. A single Reidemeister-I curl followed by death instead has a double line ending at a cusp, and its coefficient space is zero. Thus a nonzero boundary parity need not exist for every specified cobordism; the corollary gives the exact test, including this forced-zero case.
+
+\paragraph{Scope.}
+The construction answers the fixed-cobordism request of Problem 50 with a canonical coefficient space, binary specializations and an explicit extension algorithm. It permits arbitrary genus and does not require the double-locus intersection-count cohomology class to vanish on the normalization. It does not assert an always nonzero binary parity, agreement with Gaussian parity for arbitrary higher-genus cobordisms, or compatibility with changing the singular cobordism itself by all Roseman moves. These are stronger demands than transport within one given cobordism. Homological parity, local triple and branch axioms, and the universal parity viewpoint are established antecedents in \cite{MantCob,NikParity2}; the specific relative mapping-cylinder model and its finite presentation for a fixed cobordism require a further priority audit.
