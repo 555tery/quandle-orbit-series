@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 118 (audit pass 116). **495 entries** (483 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 119 (audit pass 117). **496 entries** (484 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -90,6 +90,8 @@ Snapshot: 2026-12-12, methodology review 118 (audit pass 116). **495 entries** (
 - [Fifty-second statement extraction — 2026-12-12](#fifty-second-statement-extraction--2026-12-12) — 2
 
 - [Fifty-third statement extraction — 2026-12-12](#fifty-third-statement-extraction--2026-12-12) — 2
+
+- [Fifty-fourth statement extraction — 2026-12-12](#fifty-fourth-statement-extraction--2026-12-12) — 1
 
 ## Quandles, racks and free biquandles
 
@@ -841,3 +843,9 @@ Selected previously unindexed structural statements from the early #115 logs. Cl
 |---|---|---|---|---|---|
 | U-20261212-583 | [#122](https://github.com/555tery/quandle-orbit-series/issues/122) | Let S be distinct integers in [Y,Y+H], Y>0, with nonnegative weights ω_s≤t/Y; M=3^Q, and f≤g∘pr+Φ on Z/MZ with 0≤g≤U₀, Φ≥0. For lift_i(s)=4^i s+(4^i−1)/3, Σ_s ω_s Σ_(i≥0)4^(−i)f(lift_i(s))≤(4/3)U₀Σ_sω_s+(4/3)(t/Y)(H+M)avg_M Φ. If additionally s≡c mod P, let g₀=gcd(P,M); the last term can be replaced by (4/3)(t/Y)(H/P+M/g₀) sup_i avg_(z≡lift_i(c) mod g₀) Φ(z). The conditional average is over compatible residues; if P is coprime to 3 it is the global mean. | Exact localized and CRT-conditioned weighted census inequality; elementary argument | **B — Direct established consequence** — Residue-permutation counting, CRT and a geometric sum; no local lower terminal mass. [Audit pass 116](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-583--b-pass-116). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7640383876) |
 | U-20261212-584 | [#122](https://github.com/555tery/quandle-orbit-series/issues/122) | For a positive seed t≥4B, B>0, and actual paths with offset in [0,B], shortcut length L≤C ln X and sources in [X,2X], the affine identity confines each clock/count pair to an interval [α(t−B),αt], α=2^L/3^D. The union of all permitted intervals has total length at most 6BX(⌊C ln X⌋+1)/(t−B). Thus if t/(B ln X)→∞, the covered fraction tends to zero and there is a gap of length Ω(X/ln X). For the restricted central-clock census with U=ln(X/t)→∞, the analogous gap is Ω(X/√(U ln(U+2))) if t/(B√(U ln(U+2)))→∞. With m seeds at heights at least T the general covered fraction is O(mB ln X/T) when T≥4B. | Large-seed affine lattice coverage obstruction; analytical argument | **B — Direct established consequence** — Affine scale interval and lattice-point counting, with central-clock refinement; no exclusion of broad-offset paths. [Audit pass 116](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-584--b-pass-116). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7640383876) |
+
+## Fifty-fourth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-591 | [#122](https://github.com/555tery/quandle-orbit-series/issues/122) | For the fixed favorable Row B residue d modulo 3^q, choose an odd unit representative and q legal inverse Syracuse steps keeping odd unit endpoints, each valuation at most 4. Reverse the resulting shortcut word to a forward parity pattern v of length b≤4q with q ones. Every positive integer with parity prefix v has T^b(n)≡d mod 3^q by its affine formula; appending a required bit 1 makes T^b(n) an odd favorable unit. Thus a single deterministic binary pattern of length at most 4q+1 synchronizes the favorable odd residue independently of the incoming ternary class. | Deterministic favorable-residue synchronizing parity pattern; elementary argument | **B — Direct established consequence** — Elementary inverse congruences and affine parity formula; parity cylinder bijection yields the deterministic synchronizing word. [Audit pass 117](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-591--b-pass-117). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7640859909) |
