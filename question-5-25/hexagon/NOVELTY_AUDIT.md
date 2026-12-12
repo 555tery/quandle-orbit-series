@@ -38,3 +38,7 @@ Audited source: [16-page revision](https://github.com/555tery/quandle-orbit-seri
 - [LNY v1](https://arxiv.org/html/2612.03141v1), 2 Dec 2026, Lemmas 5–6.
 
 Searches covered variants of "Engel involution / subnormal defect / derived length", "unitriangular / quasi-trivial / reduced quandle / retraction / multipermutation", and "Pell / orbit series / normal closure tower". Absence of results in this search is not proof of priority. No category changes in the master indexes. The first 13-page published work is not modified.
+
+## Final pre-review pass — 13 December 2026
+
+Reopened BCNW arXiv:2004.10227v3, pp.16–17 (Cor. 5.20, Prop. 5.21, Prop. 5.23 and Question 5.25), and NTT arXiv:1811.12074, pp.6–7 (Lemma 2.3 and Prop. 2.4, including collected form). Rechecked the abstract records of Darné v3, Imamura–Yoshida v2, Jabłonowski v1 and Li–Nasybullov–Yan v1. The NTT comparison now explicitly uses the inverse collected form, so that the factors centralizing X are on the correct side for hXh^{-1}. The strict initial inclusion in the ambient normal closure tower follows from the determinant. No new priority claims; the 20-row audit above remains applicable. Peng's 1976 paper A note on subnormality (Bull. Austral. Math. Soc. 15, 59–64) is an additional related subnormality criterion, not a match for the exact Pell or retraction formulas. Some source page screenshots were unavailable; the corresponding text and other screenshots were accessible. The final status remains provisional pending specialist review.
