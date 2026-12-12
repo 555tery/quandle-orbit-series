@@ -1,0 +1,120 @@
+\section{Problem 10: non-completeness for virtual links}\label{sec:noncomplete}
+
+The first question of Problem 10 in \cite[pp.~25--26 of the arXiv version]{FIKM} asks whether the fundamental biquandle classifies virtual \emph{links} up to mirror images. The same paragraph recalls invariance under the orientation-reversed mirror, with the mirror perpendicular to the diagram plane. Write \(m(K)\) for this operation. The following elementary obstruction uses the literal scope of the question; it is not an assertion about the one-component or nonsplit variants.
+
+\begin{lemma}
+For a split disjoint union \(L=L_1\sqcup L_2\), represented by diagrams in disjoint disks, the fundamental biquandle is the coproduct
+\[
+ BQ(L)\cong BQ(L_1)\amalg BQ(L_2)
+\]
+in the category of biquandles.
+\end{lemma}
+\begin{proof}
+The semiarc presentation of the union consists of the two presentations with disjoint generating sets and no additional crossing relations. Thus for every target \(C\), restriction of maps gives a natural bijection
+\[
+ \operatorname{Hom}(BQ(L),C)
+ \cong
+ \operatorname{Hom}(BQ(L_1),C)\times
+ \operatorname{Hom}(BQ(L_2),C).
+\]
+This is the universal property of a coproduct. By the collapse theorem the same assertion holds in the historical weak category.
+\end{proof}
+
+\begin{theorem}\label{thm:split-counterexample}
+There exist two classical two-component links, viewed as virtual links, with isomorphic full fundamental biquandles but inequivalent even after allowing global mirror images and orientation reversals. In fact, for every \(n\geq2\), there are at least \(\lfloor n/2\rfloor+1\) such inequivalent \(n\)-component links sharing a fundamental biquandle.
+\end{theorem}
+\begin{proof}
+Let \(K\) be a right-handed trefoil. Its mirror \(m(K)\) with orientation reversed has the same fundamental biquandle, by the symmetry recalled in \cite[Problem 10]{FIKM}. Equivalently, the classical fundamental quandle has this symmetry, and the functorial reconstruction theorem of Ishikawa \cite{ish20} implies the same for \(BQ\). For \(0\leq j\leq \lfloor n/2\rfloor\) form the split union \(L_j\) of \(n-j\) copies of \(K\) and \(j\) copies of \(m(K)\). The coproduct lemma gives
+\[
+ BQ(L_j)\cong \coprod_{i=1}^{n}BQ(K).
+\]
+Deleting all components but one is compatible with generalized Reidemeister moves; hence an equivalence of virtual links induces a bijection of their multisets of component virtual-knot types. The Jones polynomial distinguishes the two trefoil handednesses: in one standard convention the two polynomials are \(t+t^3-t^4\) and \(t^{-1}+t^{-3}-t^{-4}\). Reversing the orientation of a single knot does not change this polynomial, and globally mirroring the link interchanges the handedness of every component. Thus \(L_j\) and \(L_{j'}\) can be equivalent up to these global symmetries only if \(j'=j\) or \(j'=n-j\). In the indicated range this forces \(j'=j\). In particular \(K\sqcup K\) and \(K\sqcup m(K)\) give the two-component counterexample.
+\end{proof}
+
+\paragraph{Priority and scope.}
+This is a direct consequence of known facts, rather than a claim of a new completeness obstruction. Traldi \cite[p.~5 of the preprint]{Traldi} explicitly observes that independently replacing a split portion of a classical link by its orientation-reversed mirror preserves the full fundamental quandle. The functorial reconstruction of the classical fundamental biquandle from the quandle in \cite{ish20}, also discussed in \cite{IT}, transfers that obstruction to fundamental biquandles. The coproduct argument makes the literal negative answer self-contained apart from the standard mirror symmetry already acknowledged in the question and chirality of the trefoil. It does not settle completeness for single virtual knots or nonsplit virtual links.
+
+\section{Problem 10: the linear switch algebra}\label{sec:switchalgebra}
+
+The last paragraph of Problem 10, continuing on the next page, asks for further information about the fundamental algebra of Budden and Fenn \cite{BF}. It is an open-ended request rather than a specified yes/no conjecture. We give an exact structural presentation and describe the finite-dimensional simple representations of its scalar-parameter quotients.
+
+Fix a commutative unital base ring \(k\). Let \(\mathcal F_k\) denote the universal unital \(k\)-algebra with units \(A,B,A-1\) and the relation
+\[
+ [B,(A-1)(A,B)]=0,\qquad
+ (A,B)=A^{-1}B^{-1}AB,\quad [U,V]=UV-VU.
+\]
+We include commuting specializations in the universal algebra; the condition that images of \(A,B\) do not commute is an additional condition on representations, not an algebra relation.
+
+\begin{theorem}\label{thm:skewlaurent}
+Put
+\[
+ x=A^{-1},\qquad q=-(A-1)(A,B).
+\]
+Let \(R_0=k\langle q,q^{-1},x\mid qq^{-1}=q^{-1}q=1\rangle\) and let
+\(\sigma\) be its automorphism determined by
+\[
+ \sigma(q)=q,\qquad \sigma(x)=1+qx.
+\]
+Write \(x_n=\sigma^n(x)\) for \(n\in\mathbb Z\), and let \(R\) be the universal algebra obtained from \(R_0\) by adjoining two-sided inverses of all \(x_n\). Then \(\sigma\) extends to an automorphism of \(R\), and
+\[
+ \mathcal F_k\cong R[B,B^{-1};\sigma],
+ \qquad Br=\sigma(r)B\quad(r\in R).
+\]
+In particular each element of \(\mathcal F_k\) has a unique finite Laurent expansion \(\sum_i r_i B^i\), with \(r_i\in R\).
+\end{theorem}
+\begin{proof}
+In the original algebra \(q\) is a unit commuting with \(B\).
+Its definition rewrites as
+\[
+ q=-(1-x)B^{-1}x^{-1}B,
+ \qquad q B^{-1}xB=x-1.
+\]
+Conjugating the latter equation by \(B\) gives
+\[
+ BxB^{-1}=1+qx,\qquad BqB^{-1}=q.
+\]
+Conversely suppose \(x,1-x,q,B\) are units satisfying these two conjugation equations. Conjugating the first by \(B^{-1}\) gives
+\(x=1+qB^{-1}xB\), hence
+\((1-x)B^{-1}x^{-1}B=-q\).
+The substitutions \(A=x^{-1}\), \(A-1=x^{-1}(1-x)\) recover the original relation and unit conditions. Thus these are mutually inverse changes of presentation. The element \(q\) is exactly the parameter \(Q=(1-A)(1-D)\) used by Fenn \cite[Lemma~2.2]{FennQ} in the comparison with the Burau switch, since \(D=1-(A,B)\). We do not claim priority for this parameter.
+
+The inverse of \(\sigma\) fixes \(q\) and takes \(x\) to \(q^{-1}(x-1)\). Hence it is an automorphism of \(R_0\). Its action shifts the indexed set of elements \(x_n\), so the universal property of adjoining their inverses extends \(\sigma\) and its inverse to \(R\). In particular \(1-x=-q x_{-1}\) is a unit in \(R\). No commutative or Ore localization of \(R_0\) is assumed here.
+
+In \(\mathcal F_k\), every \(x_n=B^n x B^{-n}\) is a unit. The map \(R_0\to\mathcal F_k\) therefore extends to \(R\) and intertwines \(\sigma\) with conjugation by \(B\). The universal property of the skew Laurent algebra gives a homomorphism
+\(R[B^{\pm1};\sigma]\to\mathcal F_k\).
+Conversely in this skew Laurent algebra the units \(x,1-x,q,B\) satisfy the displayed conjugation equations, so the inverse substitution gives
+\(\mathcal F_k\to R[B^{\pm1};\sigma]\).
+The maps fix the original generators in one composite and \(x,q,B\) and every specified inverse in the other. They are inverse homomorphisms. The Laurent expansion is unique by the construction of the skew Laurent algebra as the direct sum of copies \(RB^i\), with multiplication \((rB^i)(sB^j)=r\sigma^i(s)B^{i+j}\).
+\end{proof}
+
+The iterates are explicit: \(x_n=q^n x+s_n(q)\), where \(s_0=0\) and \(s_{n+1}=1+qs_n\) for all integers \(n\). This is a relative normal form with coefficients in a universal localization; it is not a decision procedure for equality of coefficient expressions.
+
+\subsection{Scalar-parameter quotients}
+
+For the following statements let \(k\) be an algebraically closed field of characteristic zero and \(c\in k^\times\). In the quotient by \(q-c\), the coefficient ring becomes the ordinary localization
+\[
+ R_c=k[x,(c^n x+s_n(c))^{-1}:n\in\mathbb Z].
+\]
+The quotient is \(R_c[B^{\pm1};\sigma_c]\), with
+\(\sigma_c(x)=1+cx\), by the same universal-property proof. A representation on a nonzero finite-dimensional vector space is precisely a pair of invertible linear maps \(x,B\) with \(1-x\) invertible and \(BxB^{-1}=1+cx\). Indeed all the remaining required inverses follow by conjugation.
+
+\begin{theorem}\label{thm:scalar-reps}
+The finite-dimensional simple representations of the scalar-parameter quotient are as follows, up to isomorphism.
+\begin{enumerate}
+\item If \(c=1\), none exist.
+\item If \(c\ne1\) is not a root of unity, they are all one-dimensional, with \(x=(1-c)^{-1}\) and \(B=b\) for arbitrary \(b\in k^\times\).
+\item If \(c\) has finite order \(m>1\), the same one-dimensional representations occur. The other simple representations have dimension \(m\). They are parametrized by a nonzero \(z\in k\) modulo multiplication by \(c\) and a scalar \(b\in k^\times\), subject to
+\[
+ (1-c)^{-1}+c^jz\notin\{0,1\}
+ \qquad (0\leq j<m).
+\]
+In these representations \(x\) has precisely the displayed \(m\) eigenvalues and \(B^m=b\,\mathrm{id}\); \(B\) cyclically permutes the corresponding eigenlines.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For \(c=1\), taking traces in \(BxB^{-1}=1+x\) contradicts positive dimension in characteristic zero. Otherwise set \(u=(1-c)^{-1}\) and \(N=x-u\,\mathrm{id}\). Then \(BNB^{-1}=cN\). If \(c\) is not a root of unity, the finite spectrum of \(N\), being invariant under multiplication by \(c\), is contained in \(\{0\}\). Thus \(N\) is nilpotent. Its nonzero kernel is invariant under \(B,B^{-1}\) and \(x\) and all required inverses. Simplicity forces \(N=0\), and then an eigenline of \(B\) is invariant under all generators and inverses. This proves the second case, including existence because \(u\ne0,1\).
+
+If \(c^m=1\) with \(m>1\) minimal, \(N^m\) commutes with \(x,B\) and their inverses. By Schur's lemma on a finite-dimensional simple module it is a scalar. If this scalar is zero the preceding nilpotent argument applies. Otherwise \(N^m=\alpha\,\mathrm{id}\) with \(\alpha\ne0\); the polynomial \(t^m-\alpha\) has distinct roots, so \(N\) is diagonalizable. An eigenvalue \(z\ne0\) has full orbit of length \(m\), with eigenspaces cycled by \(B\) (in the inverse order since \(N B=c^{-1} B N\)). Also \(B^m\) is central in the image and is a nonzero scalar \(b\). The span of \(v,Bv,\dots,B^{m-1}v\) for any nonzero eigenvector \(v\) is stable under \(B^{\pm1}\), \(x\), and the required inverses, so simplicity forces it to be the entire module. This gives one-dimensional eigenspaces and dimension \(m\). Invertibility of \(x\) and \(1-x\) is exactly the indicated exclusion. Conversely choose a basis \(v_0,\dots,v_{m-1}\) with \(Nv_j=c^{-j}zv_j\), \(Bv_j=v_{j+1}\) for \(j<m-1\), \(Bv_{m-1}=bv_0\). The relation holds, and any invariant subspace for \(N,B\) is a sum of eigenlines and must be either zero or all of them. The conjugation condition supplies the requisite inverses, so the module is simple. Its isomorphism class is determined by the orbit of \(z\) and the scalar \(b\), since a different starting eigenline only cyclically reindexes the basis. Conversely these invariants distinguish the classes.
+\end{proof}
+
+Theorem~\ref{thm:scalar-reps} does not classify representations in which \(q\) is nonscalar. It uses standard finite-orbit reasoning for skew Laurent extensions, and no separate priority is asserted for that method. Budden--Fenn \cite{BF} classify quaternionic solutions and Fenn \cite{FennQ} extends the study to generalized quaternions. The exact universal skew Laurent presentation above is a candidate contribution to the open-ended request; a complete literature comparison remains outstanding.
