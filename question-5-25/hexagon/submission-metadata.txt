@@ -17,7 +17,7 @@ Author comments:
 First Hexagon version. Presents elementary proofs of both negative answers to BCNW Question 5.25, including exact Pell-number orbit depths, cardinalities, orbit trees, and a minimum-order theorem restricted to the full 3x3 matrix model. The earlier manuscript and the related literature are discussed. Research and manuscript preparation involved substantial AI assistance.
 
 Provenance:
-Large language models were used extensively to develop, check and write the arguments. OpenAI ChatGPT (GPT-6.2) was used to prepare the present manuscript. The earlier manuscript and dated research arguments are available in https://github.com/555tery/quandle-orbit-series/issues/14. The proofs are symbolic; finite enumerations reported in the earlier audit concern only n=1,2. The results have not undergone independent specialist review or complete formal verification. The literature comparison is not exhaustive.
+Large language models were used extensively to develop, check and write the arguments. OpenAI ChatGPT (GPT-6.2) was used to prepare the present manuscript. The earlier manuscript and dated research arguments are available in https://github.com/555tery/quandle-orbit-series/issues/14. The proofs are symbolic. A fresh exact enumeration reproduced the principal term sets for the square-free rings on one and two variables and the truncated rings on two and three variables with J^2=0. The results have not undergone independent specialist review or complete formal verification. The literature comparison is not exhaustive.
 
 Text provenance: primarily AI-generated, subject to confirmation of actual contribution.
 Human understanding: select the truthful level at submission.
@@ -26,12 +26,12 @@ Formalization: no complete formalization of this manuscript is claimed.
 Suggested license: CC BY 4.0, subject to author confirmation.
 arXiv identifier: leave empty unless independently assigned to this work.
 
-Source revision: 287cca3c9c39876022e31ce3dfc19a709bcd84d3
-Source Git blob: 7fa1be9ec0e961d4886a1f5fc44fa11c430bd123
-Source: https://github.com/555tery/quandle-orbit-series/blob/287cca3c9c39876022e31ce3dfc19a709bcd84d3/question-5-25/hexagon/main.tex
+Source revision: 8490b8a7e29be76e8f63fa32fb67e15e6912bb45
+Source Git blob: d4ebff65ebe07dc50a98a4c4053730469b68ce68
+Source: https://github.com/555tery/quandle-orbit-series/blob/8490b8a7e29be76e8f63fa32fb67e15e6912bb45/question-5-25/hexagon/main.tex
 Submission archive: submission.zip (main.tex only; inline bibliography).
 Preview: paper.pdf
-Build verification: passed, GitHub Actions run 48953438592 (https://github.com/555tery/quandle-orbit-series/actions/runs/48953438592). Two pdfLaTeX passes; final log passed the workflow diagnostics; PDF 10 pages, 369585 bytes; ZIP 13240 bytes; archived source checked byte-for-byte against compiled main.tex. Build commit: 2d1476b.
+Build verification: pending for the audited source revision.
 Literature comparison includes BCNW, NTT, HT, Darné, Li–Nasybullov–Yan, Donahue, and the published Hexagon preprint on Question 5.7. The earlier NTT-based calculation is retained separately and is not an input theorem. Absolute priority and independent specialist verification remain outstanding.
 The manuscript has not been submitted to Hexagon.
 
