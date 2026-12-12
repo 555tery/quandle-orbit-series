@@ -2,6 +2,7 @@
 We now consider an arbitrary affordable transversal. The argument follows \cite{log11}, using the earlier finite interpolation and diagonal-window estimates of \cite{log5,log7}. It is enough to consider $1\leq j\leq p/4$, since larger offsets already exceed any fixed constant multiple of $p/\log p$ for sufficiently large $p$. We use the notation and surplus budget of Section~\ref{sec:prelim}. For any row interval $I$, let $E(I)$ denote the sum of its surpluses, including the partial row if present. All statements below are for sufficiently large primes.
 
 \subsection{Singleton runs and interpolation}
+A polynomial $f\in\mathbb Q[T]$ is called integer-valued and congruence-preserving on $\mathbb Z_{\geq0}$ if $f(a)\in\mathbb Z$ for every nonnegative integer $a$ and $a-b\mid f(a)-f(b)$ whenever $a>b\geq0$. Equivalently, it induces a well-defined map modulo every positive integer. Here and below the equivalence concerns integer-valued polynomials.
 Let $h_0,\ldots,h_{L-1}$ be the physical positions of the unique holes in a run of $L$ consecutive full rows, listed in row order. Every window of $d$ rows inside the run contains one hole in each residue class modulo $d$. Comparing consecutive such windows yields
 \begin{equation}\label{eq:congruence}
  d\mid h_{i+d}-h_i\qquad (0\leq i<i+d<L).
