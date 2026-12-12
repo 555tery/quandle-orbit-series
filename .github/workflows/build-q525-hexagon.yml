@@ -43,6 +43,30 @@ jobs:
           unzip -t "$RUNNER_TEMP/q525-hexagon-build/submission.zip"
           unzip -p "$RUNNER_TEMP/q525-hexagon-build/submission.zip" main.tex | cmp - main.tex
           git hash-object main.tex > "$RUNNER_TEMP/q525-hexagon-source-sha"
+      - name: PDF preflight and reproducible review bundle
+        working-directory: question-5-25/hexagon
+        run: |
+          cd "$RUNNER_TEMP/q525-hexagon-build"
+          unzip -p submission.zip main.tex > main.tex
+          pdfinfo main.pdf
+          pdffonts main.pdf
+          pdftotext -layout main.pdf main.txt
+          mkdir -p renders
+          pdftoppm -r 100 -png main.pdf renders/page
+          test "$(unzip -Z1 submission.zip)" = main.tex
+          sha256sum main.tex main.pdf submission.zip
+      - name: Upload review bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: q525-hexagon-review
+          path: |
+            ${{ runner.temp }}/q525-hexagon-build/main.tex
+            ${{ runner.temp }}/q525-hexagon-build/main.pdf
+            ${{ runner.temp }}/q525-hexagon-build/submission.zip
+            ${{ runner.temp }}/q525-hexagon-build/main.log
+            ${{ runner.temp }}/q525-hexagon-build/main.txt
+            ${{ runner.temp }}/q525-hexagon-build/renders/*.png
+          retention-days: 7
       - name: Commit PDF and submission archive to main
         run: |
           git config user.name "github-actions[bot]"
