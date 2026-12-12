@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 117 (audit pass 115). **159 entries** (159 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 118 (audit pass 116). **164 entries** (164 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -75,6 +75,12 @@ Snapshot: 2026-12-12, methodology review 117 (audit pass 115). **159 entries** (
 - [Forty-eighth statement extraction — 2026-12-12](#forty-eighth-statement-extraction--2026-12-12) — 2
 
 - [Fifty-first statement extraction — 2026-12-12](#fifty-first-statement-extraction--2026-12-12) — 1
+
+- [Fiftieth statement extraction — 2026-12-12](#fiftieth-statement-extraction--2026-12-12) — 2
+
+- [Fifty-second statement extraction — 2026-12-12](#fifty-second-statement-extraction--2026-12-12) — 2
+
+- [Fifty-third statement extraction — 2026-12-12](#fifty-third-statement-extraction--2026-12-12) — 1
 
 ## Quandles, racks and free biquandles
 
@@ -440,3 +446,23 @@ Selected previously unindexed structural statements from the early #115 logs. Cl
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-567 | [#122](https://github.com/555tery/quandle-orbit-series/issues/122) | Under the thin-routing lemma -564, append common q≥2^121 and p≥0 routing to the j-block branching dictionary above. With L=α^j 2^(A₀(q)+p)/3^(62q), one obtains at least 2^j·2·3^(q−1) distinct actual representatives of x, all at the same clock 40j+A₀(q)+p and odd count 2j+62q, in 2^j disjoint clusters each covering all unit classes modulo 3^q; all lie in (L(x−0.503),Lx). Their normalized union has total covering length at most (2/α)^j2^(−p−20q), and the limiting offset tree has Hausdorff dimension at most log 2/log α. | Source-dependent branching amplification and thin-cluster obstruction; repository deduction | **D — Internal consequence / consolidation** — Composition of -566 with the conditional thin-routing input -564; disjoint clusters and dimension bound follow by the same separation and geometric covers. [Audit pass 115](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-567--d-pass-115). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7639553489) |
+
+## Fiftieth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-562 | [#122](https://github.com/555tery/quandle-orbit-series/issues/122) | Under the aggregate census and favorable antichain construction -557, for fixed positive odd 3-unit x and 0<θ<1, at least c_(x,θ)X actual odd predecessors in [X/2,4X) pass through the constructed favorable antichain at height comparable to X^θ. At least c′_(x,θ)X/√(ln X ln ln X) of them have one common exact total shortcut length and odd count on the route to a fixed anchor, hence also to x. The antichain has uniformly positive harmonic mass and phase extraction is performed only once. | Source-dependent linear moving-layer census and exact-clock subfamily; repository deduction | **D — Internal consequence / consolidation** — Combine the positive harmonic mass of -557 with -561 and one final clock pigeonhole; external census hypotheses retained. [Audit pass 116](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-562--d-pass-116). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7640610543) |
+| U-20261212-563 | [#122](https://github.com/555tery/quandle-orbit-series/issues/122) | Under the aggregate census and favorable-residue routing inputs, for any antichain A of positive odd 3-units, writing H(A)=Σ_(t∈A)1/t and d for the lower natural density of the union of their actual predecessor sets, d≥c H(A)min(1,H(A))^(14/11) for an absolute c>0. The conclusion extends from finite to infinite antichains by monotonicity on finite subsets; arbitrary odd-unit roots are routed to favorable nonperiodic predecessors with bounded multiplicative height. In particular H(A) is uniformly bounded and is O(d^(11/25)) for small d. | Source-dependent harmonic packing consequence; repository deduction | **D — Internal consequence / consolidation** — Density and harmonic packing corollary of -561 via finite subsets and bounded-height favorable routing; stronger earlier conditional bound retained. [Audit pass 116](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-563--d-pass-116). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7640610543) |
+
+## Fifty-second statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-575 | [#122](https://github.com/555tery/quandle-orbit-series/issues/122) | For any positive odd nonperiodic unit root x, assume Weaver's uniform legal inverse-fibre gap B≤(1−c_*)x for a fixed c_*>0. For the near-diagonal test t=x, ε≤min(1,c_*x/2), c=x mod 3^k, the preceding forced-word construction produces at least (1/2)(2/5)^ℓ binom(A,r) words with k genuinely legal initial reverse odd steps and the near-diagonal real tolerance, but none is fully legal with unit endpoint. This holds for 0.49≤r/A≤0.51 and ℓ≤A/20, allowing k proportional to A and exponentially small tolerances with sufficiently small rates. | Quantified partial-admissibility false positives; deduction from external gap | **D — Internal consequence / consolidation** — Apply -574 within Weaver's externally established nonperiodic gap; partial legality is not full admissibility. [Audit pass 116](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-575--d-pass-116). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7639813589) |
+| U-20261212-579 | [#122](https://github.com/555tery/quandle-orbit-series/issues/122) | Under the same Row B census and fixed-precision transport construction, but without a quantitative logarithmic-form theorem, choose sufficiently large continued-fraction denominators m of 2 log₂3 and X_m=exp((m/300)^(1/b₀)), with any fixed 0<b₀<1 and 0<a₀<1/2. Along this unbounded sequence, every CRT class with d+k≤(ln X_m)^a₀ has X_m^(1−o(1)) actual sources in [X_m,X_m+X_m/(ln X_m)^b₀], preserving the fixed legal prefix and one-sided offset tolerance; clocks are O(ln X_m). | Source-dependent subsequential localization by elementary continued fractions | **D — Internal consequence / consolidation** — Subsequential variant of -578's conditional transport argument, using convergent denominators instead of a uniform Diophantine bound. [Audit pass 116](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-579--d-pass-116). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7640068471) |
+
+## Fifty-third statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-586 | [#122](https://github.com/555tery/quandle-orbit-series/issues/122) | Given the fixed favorable nonperiodic anchor and prefix-free actual terminal census of -557, choose any threshold V with anchor t₀<V≤X/2. Cutting each reverse path of the original Ω(X) source family in [X/2,4X) at its first state ≥V yields a unit antichain of even cutpoints in [V,2V). Each first crossing is a doubling; nonperiodicity converts prefix incomparability to orbit incomparability. Thresholds increasing by factor at least 2 give distinct ordered cutpoints on each path. In particular Ω(ln X) nested unit antichain layers can be imposed on the entire linear-count source family by thresholds increasing geometrically. | Elementary nested first-crossing unit cutset lemma using external census | **D — Internal consequence / consolidation** — First-crossing prefix cutsets of the -557 terminal family; conditional census retained, not favorable odd antichain depth. [Audit pass 116](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-586--d-pass-116). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7640774542) |
