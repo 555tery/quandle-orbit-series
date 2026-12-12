@@ -26,7 +26,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $\pi:Q\twoheadrightarrow B$ be a surjective quandle homomorphism, and write $d_Q(x)$ for the first stabilization index of the principal orbit series at $x$. We prove that $d_Q(x)\leq d_B(\pi(x))+d_{\pi^{-1}(\pi(x))}(x)$ and that this bound is sharp. In particular, $\OS$ is closed under extensions, answering the first part of Question~5.7 of Bonatto, Crans, Nasybullov and Whitney. Their disjoint sum of dihedral quandles gives a negative answer for $\OS_\omega$. We also prove two group-theoretic extension bounds: one for the lower normal closure series of a subgroup, and one for the series obtained by iterating the subgroup of differences associated with a monoid of endomorphisms. Both estimates are sharp. The proofs use a finite subnormal chain to turn normal generation into generation in a suitable quotient; no finiteness assumption on the groups or quandles is needed.
+Let $\pi:Q\twoheadrightarrow B$ be a surjective quandle homomorphism, and let $d_Q(x)$ be the first stabilization index of the principal orbit series at $x$. We prove the sharp bound $d_B(\pi(x))\leq d_Q(x)\leq d_B(\pi(x))+d_{\pi^{-1}(\pi(x))}(x)$. Consequently, the class $\OS$ of quandles in which every orbit series stabilizes after finitely many steps is closed under extensions. The disjoint sum of dihedral quandles constructed by Bonatto, Crans, Nasybullov and Whitney shows that the uniformly bounded class $\OS_\omega$ is not closed under extensions, settling both parts of their Question~5.7. The same example disproves the unrestricted extension-closure assertion for the uniformly bounded singleton-termination class $t\OS_\omega$ in their Corollary~5.6. Uniform extension closure does hold when the base has finitely many inner orbits. We also establish structural absorption identities and sharp additive stabilization bounds for lower normal closure towers and repeated-difference series associated with monoids of group endomorphisms. The common argument uses the fact that a finite-defect subnormal subgroup cannot properly normally generate its ambient group. No finiteness assumption on the underlying groups or quandles is needed.
 \end{abstract}
 \noindent\textbf{Keywords:} quandles, orbit series, lower normal closure, contranormal subgroups, group endomorphisms, repeated commutators.\\
 \textbf{MSC 2020:} 20N02, 20E15, 20F12.
@@ -36,12 +36,12 @@ Bonatto, Crans, Nasybullov and Whitney \cite{BCNW} introduced classes of quandle
 
 There are related stabilization problems in group theory. The lower normal closure series of a subgroup is classical in the theory of subnormal and contranormal subgroups \cite{KKS,DKS,LS}. Repeated commutators arising from group actions have also been studied \cite{IM}. In both settings, a series may stabilize before reaching its smallest possible term. Theorems~\ref{towerbound} and \ref{operatormain} give additive bounds under extensions without requiring the terminal terms to be trivial. The group-action case of the repeated-difference result follows from the normal closure bound through a semidirect product; arbitrary endomorphism monoids require a separate argument. All three proofs use the same elementary observation: a subnormal subgroup of finite defect that normally generates a group must be the group itself.
 
-The negative answer for $\OS_\omega$ uses the disjoint sum in \cite[Example~4.2]{BCNW}. The contribution in the quandle setting is the positive answer for $\OS$ and the sharp pointwise estimate, rather than a new construction of the counterexample. Section~\ref{sec:context} discusses the related literature for the group-theoretic results.
+The negative answer for $\OS_\omega$ uses the disjoint sum in \cite[Example~4.2]{BCNW}. The contribution in the quandle setting is the positive answer for $\OS$ and the sharp pointwise estimate, rather than a new construction of the counterexample. The same example corrects the unrestricted $t\OS_\omega$ assertion of their Corollary~5.6; Corollary~\ref{finiteorbits} explains when a finite uniform bound is restored. Section~\ref{sec:context} discusses the related literature for the group-theoretic results.
 
 \begin{theorem}\label{main}
 Let $\pi:Q\twoheadrightarrow B$ be a surjective quandle homomorphism, $x\in Q$, $b=\pi(x)$ and $F_b=\pi^{-1}(b)$. With $d$ denoting the principal orbit-series depth defined below,
 \begin{equation}\label{bound}
- d_Q(x)\leq d_B(b)+d_{F_b}(x).
+ d_B(b)\leq d_Q(x)\leq d_B(b)+d_{F_b}(x).
 \end{equation}
 For every $r,m\in\Z_{\geq0}$ there is such an extension with $d_Q(x)=r+m$, $d_B(b)=r$ and $d_{F_b}(x)=m$.
 \end{theorem}
@@ -97,8 +97,10 @@ The homomorphism identity gives $\pi L_y^{\pm1}=L_{\pi(y)}^{\pm1}\pi$. Surjectiv
 By an extension we mean a surjective homomorphism $\pi:Q\twoheadrightarrow B$. A class is closed under extensions if membership of $B$ and of every full fibre in the class implies membership of $Q$. Every full fibre $F_b=\pi^{-1}(b)$ is a subquandle: if $y\in F_b$, then $\pi L_y^{\pm1}=L_b^{\pm1}\pi$, and $L_b^{\pm1}(b)=b$.
 
 \subsection{The additive bound}
+A subgroup $V\leq H$ is subnormal of finite defect if there is a finite chain $V=V_0\trianglelefteq V_1\trianglelefteq\cdots\trianglelefteq V_k=H$.
+
 \begin{lemma}\label{group}
-A subgroup $V\leq H$ is subnormal of finite defect if there is a finite chain $V=V_0\trianglelefteq V_1\trianglelefteq\cdots\trianglelefteq V_k=H$. The following properties hold:
+Let $V$ be a subnormal subgroup of finite defect in a group $H$. Then:
 \begin{enumerate}
 \item If $V\leq J\leq H$, then $V$ is subnormal of finite defect in $J$.
 \item The image of $V$ under a surjective group homomorphism from $H$ is subnormal of finite defect in the target.
@@ -109,8 +111,8 @@ A subgroup $V\leq H$ is subnormal of finite defect if there is a finite chain $V
 For (1), intersect every term of a finite subnormal chain with $J$; normality is preserved because conjugation by an element of $V_{i+1}\cap J$ preserves $V_i\cap J$. For (2), take images of the same chain, using that the image of a normal subgroup is normal in the image of its ambient group. For (3), if $V$ were proper, a finite subnormal chain from $V$ to $H$ would have a last proper term. This is a proper normal subgroup of $H$ containing $V$, contrary to the normal-generation hypothesis.
 \end{proof}
 
-\begin{proof}[Proof of the inequality in Theorem~\ref{main}]
-First suppose $B$ is connected. Let $\sigma$ be the homomorphism of Lemma~\ref{images}, and write $P_i=P_i^Q(x)$ and $F_i=P_i^{F_b}(x)$. All the following groups act on the original quandle $Q$:
+\begin{proof}[Proof of the inequalities in Theorem~\ref{main}]
+The lower bound follows from Lemma~\ref{images}: equality of consecutive principal terms in $Q$ implies equality of their images in $B$. If $d_Q(x)=\infty$, the lower bound is automatic. For the upper bound, first suppose $B$ is connected. Let $\sigma$ be the homomorphism of Lemma~\ref{images}, and write $P_i=P_i^Q(x)$ and $F_i=P_i^{F_b}(x)$. All the following groups act on the original quandle $Q$:
 \[
  G_i=\langle L_y:y\in P_i\rangle,\qquad
  U_i=\langle L_y:y\in F_i\rangle,\qquad
@@ -164,6 +166,14 @@ At $i=m$ and $i=m+1$ both outer terms equal $F_m$, so $P_m^E(x)=F_m=P_{m+1}^E(x)
 Apply Theorem~\ref{main} pointwise and use Lemma~\ref{principal}. If the base and each full fibre have finite principal depths, so does the source. If their bounds are $n$ and a common $m$, respectively, every source depth is at most $n+m$.
 \end{proof}
 
+\begin{corollary}[Finitely many orbits in the base]\label{finiteorbits}
+Let $\pi:Q\twoheadrightarrow B$ be a surjective quandle homomorphism with $B\in\OS_\omega$ and $F_b\in\OS_\omega$ for every $b\in B$. If $\Inn(B)$ has finitely many orbits on $B$, then $Q\in\OS_\omega$. The same conclusion holds if there are only finitely many isomorphism types of full fibres.
+\end{corollary}
+\begin{proof}
+If $b,b'$ are in the same inner orbit, choose $g\in\Inn(B)$ with $g(b)=b'$. By Lemma~\ref{images}, $g$ lifts to $\widetilde g\in\Inn(Q)$, and equivariance gives $\widetilde g(F_b)=F_{b'}$ (apply equivariance also to $\widetilde g^{-1}$). Its restriction is therefore a quandle isomorphism. Under either hypothesis, the full fibres have finitely many isomorphism types. Principal depths are invariant under quandle isomorphisms. Choose one representative of each type and a finite uniform bound on its principal depths; the maximum $m$ of these finitely many bounds works for all fibres. Since $B\in\OS_n$ for some finite $n$, Corollary~\ref{closure} yields $Q\in\OS_{n+m}$.
+\end{proof}
+In particular the conclusion holds for finite bases and for connected bases, including infinite connected bases. The negative example below necessarily has infinitely many inner orbits in its base and unbounded fibre depths.
+
 \subsection{Sharpness and failure of uniform extension closure}
 For $k\geq0$ write $A_k=\Z/2^k\Z$ and let $D_{2^k}$ be the dihedral quandle on $A_k$ with $a\op b=2a-b$. Idempotency and $L_a^2=1$ are immediate. For self-distributivity, both $a\op(b\op c)$ and $(a\op b)\op(a\op c)$ equal $2a-2b+c$. For $k=0$ the quandle is a singleton. For any $x\in A_k$ the principal terms are
 \begin{equation}\label{dihedral}
@@ -175,8 +185,8 @@ Indeed, the translations with anchors $y=x+2^iu$ send $x$ to $x+2^{i+1}u$, filli
 Reduction modulo $2^r$ gives a surjective homomorphism $D_{2^{r+m}}\to D_{2^r}$. Its full fibre over zero is $2^r A_{r+m}$, isomorphic to $D_{2^m}$ by multiplication by $2^r$. At zero the depths are $r+m$, $r$ and $m$, including when either is zero. This family of extensions is already used in \cite[after Corollary~5.20]{BCNW} for a sharpness result about local reductivity.
 \end{proof}
 
-\begin{remark}[Sharpness with a nonsingleton terminal term]
-For any finite abelian group $A$, the dihedral operation $a\op b=2a-b$ has principal terms $x+2^iA$ by the same calculation as \eqref{dihedral}. Taking $A=\Z/(3\cdot2^{r+m})\Z$ and reducing modulo $2^r$ gives depths $r+m$ in the source and $r$ in the base. The full fibre at zero is isomorphic to the dihedral quandle on $\Z/(3\cdot2^m)\Z$, so its depth is $m$. The terminal terms of the source and of this fibre have order three and are connected. Thus sharpness is not restricted to trivializing orbit series.
+\begin{remark}[Sharpness with nonsingleton terminal terms]
+For any finite abelian group $A$, the dihedral operation $a\op b=2a-b$ has principal terms $x+2^iA$ by the same calculation as \eqref{dihedral}. Take $A=\Z/(9\cdot2^{r+m})\Z$ and reduce modulo $3\cdot2^r$. The full fibre over zero is the subgroup generated by $3\cdot2^r$, isomorphic as a quandle to $D_{3\cdot2^m}$ via multiplication by $3\cdot2^r$. For a cyclic group of order $u2^k$ with $u$ odd, the successive doubled subgroups have orders $u2^{\max(k-i,0)}$, so the dihedral quandle has depth $k$ and its terminal term has order $u$. Applying this to the source, base and fibre gives depths $r+m$, $r$ and $m$ and terminal orders $9$, $3$ and $3$, respectively. All three terminal terms are connected because multiplication by two is bijective on a group of odd order. Thus equality can hold even when none of the three orbit series terminates at a singleton.
 \end{remark}
 
 \begin{proof}[Proof of Proposition~\ref{negative}]
@@ -204,7 +214,10 @@ As before, the value is $\infty$ when no finite index exists. This is the finite
 \begin{theorem}\label{towerbound}
 Let $N\trianglelefteq G$ and $H\leq G$. In particular, $NH$ is a subgroup of $G$. Then
 \begin{equation}\label{towerineq}
- \delta(G,H)\leq \delta(G/N,HN/N)+\delta(NH,H).
+\begin{aligned}
+ \delta(G/N,HN/N)&\leq \delta(G,H)\\
+ &\leq \delta(G/N,HN/N)+\delta(NH,H).
+\end{aligned}
 \end{equation}
 The bound is attained for every pair of finite nonnegative indices on the right, even when the stable term of the source strictly contains $H$.
 \end{theorem}
@@ -248,8 +261,8 @@ Since $T_{i+1}\trianglelefteq T_i$, we have $T_i=T_{i+1}U_i$. Write an element o
 This completes the induction. Iterating $T_i=U_iT_{i+1}$ and using $U_{i+1}\leq U_i$ gives $T_i=U_iT_j$ whenever $j\geq i$.
 \end{proof}
 
-\begin{proof}[Proof of the inequality in Theorem~\ref{towerbound}]
-It is enough to consider $r=\delta(G/N,HN/N)$ and $s=\delta(NH,H)$ finite. First, if $r=0$, Lemma~\ref{towerabs} applies. Since $U_s=U_{s+1}\leq T_{s+1}$, we obtain $T_s=U_sT_{s+1}=T_{s+1}$.
+\begin{proof}[Proof of the inequalities in Theorem~\ref{towerbound}]
+The image property of the tower gives the lower bound, since stabilization in $G$ implies stabilization in $G/N$. For the upper bound, it is enough to consider $r=\delta(G/N,HN/N)$ and $s=\delta(NH,H)$ finite. First, if $r=0$, Lemma~\ref{towerabs} applies. Since $U_s=U_{s+1}\leq T_{s+1}$, we obtain $T_s=U_sT_{s+1}=T_{s+1}$.
 
 For arbitrary $r$, apply the preceding case to the group $T_r$, marked subgroup $H$, and normal subgroup $N'=N\cap T_r$. The quotient $T_r/N'$ identifies with $p(T_r)$, where the image of $H$ is contranormal by the definition of $r$ and the image property. The subgroup $N'H=T_r\cap NH$ lies between $U_r$ and $U_0$: the equality follows by writing each element of $T_r\cap NH$ as $nh$ with $h\in H\leq T_r$, and the inclusions follow from $U_r\leq T_r\cap NH\leq NH$. Put $V_i=T_i(N'H,H)$. Monotonicity then gives
 \[
@@ -300,7 +313,10 @@ Let $N\trianglelefteq G$ be $\mathcal A$-invariant and put $R_i=\Delta^i(N)$. Th
  \end{equation}
  \item In extended nonnegative integers,
  \begin{equation}\label{opbound}
- d_{\mathcal A}(G)\leq d_{\mathcal A}(G/N)+d_{\mathcal A}(N).
+\begin{aligned}
+ d_{\mathcal A}(G/N)&\leq d_{\mathcal A}(G)\\
+ &\leq d_{\mathcal A}(G/N)+d_{\mathcal A}(N).
+\end{aligned}
  \end{equation}
  This is sharp for every finite pair of indices on the right, including for a noninvertible endomorphism and a nontrivial stable term.
 \end{enumerate}
@@ -322,7 +338,7 @@ is finite. Moreover, $R_{i+1}\leq D_{i+1}$ by monotonicity. Intersecting this ch
 
 For part (2), $K=D_r\cap N$ is normal in $D_r$ because $N\trianglelefteq G$, and it is invariant because both $D_r$ and $N$ are invariant. By Lemma~\ref{operatorbasics}, $p(D_r)$ is the $r$th term of the quotient series. Hence $\Delta(p(D_r))=p(D_{r+1})=p(D_r)$. The isomorphism $D_r/K\cong p(D_r)$ intertwines the induced operators, giving $\Delta(D_r/K)=D_r/K$. The operator series starting at $D_r$ is the tail $(D_{r+i})_{i\geq0}$. Part (1) applied to this invariant subgroup and its normal subgroup $K$ yields \eqref{opstruct}.
 
-For part (3), the only nonvacuous case is when both $r$ and $s=d_{\mathcal A}(N)$ are finite. The inclusions $R_r\leq K\leq N$ imply
+For part (3), the lower bound follows from the quotient property in Lemma~\ref{operatorbasics}, iterated along the series. For the upper bound, only the case when both $r$ and $s=d_{\mathcal A}(N)$ are finite requires proof. The inclusions $R_r\leq K\leq N$ imply
 \[
  R_{r+i}\leq E_i\leq R_i\qquad(i\geq0).
 \]
@@ -380,7 +396,7 @@ The right-hand side lies in $D_{i+1}$ by its $\mathcal A$-invariance. The revers
 \]
 equality of consecutive $D_i$ implies equality of consecutive $T_i$, and equality of consecutive $T_i$ implies equality of the next consecutive $D_i$ by \eqref{operator-tower}. The same implications handle infinite depth. This comparison applies to the cyclic subgroup $\langle L_x\rangle$ in Proposition~\ref{towerquandle}; it makes the connection between the three constructions explicit without identifying their stabilization indices.
 
-\section{Context, scope and further questions}\label{sec:context}
+\section{Context and scope}\label{sec:context}
 
 \paragraph{Orbit series.} Bonatto et al. \cite[Sections~4--5]{BCNW} study orbit-series conditions in relation to reductivity and local reductivity. The distinction between stabilization and singleton termination is essential here. The proof of Lemma~5.5 of \cite{BCNW} uses the fact that a principal term lies in a single full fibre once its image is a singleton; Theorem~\ref{main} does not require that condition. Example~4.2 of their paper already gives the disjoint sum used in Proposition~\ref{negative}. The orbit-tree results of Li, Nasybullov and Yan \cite{LNY} concern finite quandles in the singleton-termination class. The work of Imamura and Yoshida \cite{IYrel,IYnil} concerns relative inner and transvection groups and nilpotent or hypocentral homomorphisms; those conditions differ from finite principal orbit depth.
 
@@ -388,10 +404,10 @@ equality of consecutive $D_i$ implies equality of consecutive $T_i$, and equalit
 
 \paragraph{Operator series.} Isaacs and Meierfrankenfeld \cite{IM} study repeated and final commutators in finite group actions. Their results on subnormality, invariance and normality of the final term are recalled by Ercan and G\"ulo\u{g}lu \cite[Theorem~2.2]{EG}, who identify the left series of a finite skew brace with a repeated-commutator series \cite[Proposition~3.2]{EG}. Their Theorem~7.2 concerns eventual equality of the relative left series of an ideal with the final term of the ambient left series when the quotient is left nilpotent. In contrast, the conclusions here are absorption identities and an explicit stabilization bound, using the same operators on the group, invariant subgroup and quotient. As \eqref{semidirect-tower} shows, the group-action cases of our two group bounds are not independent; the additional scope of Theorem~\ref{operatormain} is the allowance of arbitrary endomorphism monoids. We have examined the account of \cite{IM} in \cite{EG} and the accessible bibliographic descriptions, but not the full text of \cite{IM}. The proof of Theorem~\ref{operatormain} is independent of that reference. For abelian groups the absorption identity follows from additivity, so the interest of the argument lies in the absence of a commutativity assumption.
 
-The bounds in this paper concern finite stabilization. The convention $\infty$ makes the inequalities vacuous when a depth on the right is infinite; it does not assert an ordinal-valued bound for transfinite series. In particular, the finite-subnormality argument used in the proofs does not extend directly to an arbitrary transfinite chain.
+The bounds in this paper concern finite stabilization. The convention $\infty$ makes the upper bounds vacuous when a summand on the right is infinite; it does not assert an ordinal-valued bound for transfinite series. In particular, the finite-subnormality argument used in the proofs does not extend directly to an arbitrary transfinite chain.
 
 \section*{Research provenance and availability}
-Large language models were used extensively in exploring the mathematics and drafting and checking the proofs. OpenAI ChatGPT (GPT-6.2) was used to prepare and revise this manuscript. The earlier quandle manuscript and research records are publicly available in the \href{https://github.com/555tery/quandle-orbit-series/tree/main/question-5-7}{research repository}, including \href{https://github.com/555tery/quandle-orbit-series/issues/13}{issue 13} (quandle extensions), \href{https://github.com/555tery/quandle-orbit-series/issues/2#issuecomment-7129936689}{issue 2} (normal closure towers) and \href{https://github.com/555tery/quandle-orbit-series/issues/6#issuecomment-7129939304}{issue 6} (operator series). The results have not undergone independent specialist review or complete formal verification. AI-generated reviews of preceding revisions suggested the comparison in Proposition~\ref{towerquandle}, the semidirect-product comparison \eqref{semidirect-tower}, and the reference \cite{EG}. The comparisons are included here with proofs. The literature comparison is not exhaustive.
+Large language models were used extensively in exploring the mathematics and drafting and checking the proofs. OpenAI ChatGPT (GPT-6.2) was used to prepare and revise this manuscript. The earlier quandle manuscript and research records are publicly available in the \href{https://github.com/555tery/quandle-orbit-series/tree/main/question-5-7}{research repository}, including \href{https://github.com/555tery/quandle-orbit-series/issues/13}{issue 13} (quandle extensions), \href{https://github.com/555tery/quandle-orbit-series/issues/2#issuecomment-7129936689}{issue 2} (normal closure towers) and \href{https://github.com/555tery/quandle-orbit-series/issues/6#issuecomment-7129939304}{issue 6} (operator series). The results have not undergone independent specialist review or complete formal verification. AI-generated reviews of preceding revisions suggested the comparison in Proposition~\ref{towerquandle}, the semidirect-product comparison \eqref{semidirect-tower}, and the reference \cite{EG}. The comparisons and the subsequent review's finite-orbit consequence, two-sided bounds and strengthened sharpness example are included here with proofs. The literature comparison is not exhaustive.
 
 \clearpage
 \begin{thebibliography}{99}
