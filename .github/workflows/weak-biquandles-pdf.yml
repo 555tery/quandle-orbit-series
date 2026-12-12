@@ -2,14 +2,31 @@ name: Weak biquandles PDF
 on:
   push:
     branches: [weak-biquandles-preprint]
+    paths:
+      - 'research/weak-biquandles/**/*.tex'
+      - 'research/weak-biquandles/**/*.bib'
+      - 'research/weak-biquandles/**/*.sty'
+      - 'research/weak-biquandles/**/*.cls'
+      - 'research/weak-biquandles/**/*.png'
+      - 'research/weak-biquandles/**/*.jpg'
+      - 'research/weak-biquandles/**/*.eps'
+      - '.github/workflows/weak-biquandles-pdf.yml'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: weak-biquandles-pdf-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   compile:
+    if: github.ref == 'refs/heads/weak-biquandles-preprint'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: weak-biquandles-preprint
+      - name: Record source revision
+        run: git rev-parse HEAD > /tmp/weak-biquandles-source-sha
       - uses: xu-cheng/latex-action@v3
         with:
           root_file: main.tex
@@ -22,3 +39,22 @@ jobs:
             research/weak-biquandles/main.pdf
             research/weak-biquandles/main.log
           if-no-files-found: error
+      - name: Commit PDF to preprint branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_sha="$(cat /tmp/weak-biquandles-source-sha)"
+          git fetch origin weak-biquandles-preprint
+          if [ "$(git rev-parse origin/weak-biquandles-preprint)" != "$source_sha" ]; then
+            echo "Branch advanced during compilation; not publishing a stale PDF."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f research/weak-biquandles/main.pdf
+          if git diff --cached --quiet; then
+            echo "PDF unchanged."
+            exit 0
+          fi
+          git commit -m "Update compiled preprint PDF" -m "Built from source revision $source_sha"
+          git push origin HEAD:refs/heads/weak-biquandles-preprint
