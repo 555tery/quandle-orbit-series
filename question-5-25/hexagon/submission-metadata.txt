@@ -14,14 +14,14 @@ Orbit series
 Local reductivity
 Pell numbers
 Conjugation quandles
-Wreath products
+Quasi-trivial quandles
 Orbit trees
 Subnormal defect
 Engel elements
 Unitriangular groups
 
 Abstract:
-Let $k(Q)$, $j(Q)$ and $i(Q)$ be the least positive local reductivity, singleton orbit-series termination and reductivity indices of a finite reductive quandle $Q$, respectively. We give explicit negative answers to both parts of Question 5.25 of Bonatto, Crans, Nasybullov and Whitney: $j(Q)$ is unbounded even at $k(Q)=2$, and $i(Q)$ is unbounded even at $k(Q)=j(Q)=2$. Both qualitative conclusions can be derived from earlier group constructions. Our main quantitative result concerns a full-matrix enlargement of the Noce--Tracey--Traustason construction, consisting of conjugation quandles of involutions in $3\times3$ matrix groups over square-free polynomial algebras in characteristic two. Their exact singleton depth is $\min\{r\geq1:2P_r>n\}$, where $n$ is the number of variables and $P_r$ is the $r$th Pell number. We determine every principal orbit term, its cardinality and the resulting orbit tree. The calculation extends to all full matrix models over finite commutative $\mathbb F_2$-algebras with residue field $\mathbb F_2$ and square-zero-element augmentation ideal, giving an exact minimum order at prescribed depth within that model and characterizing the unique extremal coefficient algebra up to isomorphism. For the second assertion an elementary abelian wreath product and a unitriangular construction give quandles with $(k,j,i)=(2,2,m)$ for every $m\geq2$, the latter of order $mp^{m-1}$ for any prime $p$. We compute all iterated retraction sizes for the unitriangular family, which attains the known reductivity bound by the number of orbits. We also give a derived-length bound for the depth of conjugacy classes of left Engel involutions. The first construction also gives an infinite locally finite involutory quandle in $\mathcal{LR}_2$ with a principal orbit series that never stabilizes.
+Let $k(Q)$, $j(Q)$ and $i(Q)$ be the least positive local reductivity, singleton orbit-series termination depth and reductivity index of a finite reductive quandle $Q$, respectively. We give explicit negative answers to both parts of Question 5.25 of Bonatto, Crans, Nasybullov and Whitney: $j(Q)$ is unbounded even at $k(Q)=2$, and $i(Q)$ is unbounded even at $k(Q)=j(Q)=2$. Both qualitative conclusions can be derived from earlier group constructions. Our main quantitative result concerns a full-matrix enlargement of the Noce--Tracey--Traustason construction, consisting of conjugation quandles of involutions in $3\times3$ matrix groups over truncated polynomial algebras with square-zero generators in characteristic two. Their exact singleton depth is $\min\{r\geq1:2P_r>n\}$, where $n$ is the number of variables and $P_r$ is the $r$th Pell number. We determine every principal orbit term, its cardinality and the resulting orbit tree. The calculation extends to all full matrix models over finite commutative $\mathbb F_2$-algebras with residue field $\mathbb F_2$ and augmentation ideal consisting of square-zero elements, giving an exact minimum order subject to a prescribed lower bound on depth within that model and characterizing the unique extremal coefficient algebra up to isomorphism. For the second assertion an elementary abelian wreath product and a unitriangular construction give quandles with $(k,j,i)=(2,2,m)$ for every $m\geq2$, the latter of order $mp^{m-1}$ for any prime $p$. We compute all iterated retraction sizes for the unitriangular family, which attains the known reductivity bound by the number of orbits. We also give a derived-length bound for the depth of conjugacy classes of left Engel involutions. The first construction also gives an infinite locally finite involutory quandle in $\mathcal{LR}_2$ with a principal orbit series that never stabilizes.
 
 Author comments:
 First Hexagon version. Presents elementary proofs of both negative answers to BCNW Question 5.25, including exact Pell-number orbit depths, cardinalities, orbit trees, a minimum-order theorem and equality characterization restricted to the full 3x3 matrix model, exact unitriangular retractions, and structural index bounds. The earlier manuscript and the related literature are discussed. Research and manuscript preparation involved substantial AI assistance.
@@ -36,18 +36,15 @@ Formalization: no complete formalization of this manuscript is claimed.
 Suggested license: CC BY 4.0, subject to author confirmation and rights authorization.
 arXiv identifier: leave empty unless independently assigned to this work.
 
-Source revision: 76735aa99050ab49b46a3f8feb18ebd46396bcae
-Source Git blob: b3f80e2e9d63448c3e3f5ba90f072885857fc041
-Source: https://github.com/555tery/quandle-orbit-series/blob/76735aa99050ab49b46a3f8feb18ebd46396bcae/question-5-25/hexagon/main.tex
+Source revision: 2b11615ba805fe0fd665bf640e376631bc452d45
+Source Git blob: 47ac23d611b5a1d66492a778f1c231c7e4d311c4
+Source: https://github.com/555tery/quandle-orbit-series/blob/2b11615ba805fe0fd665bf640e376631bc452d45/question-5-25/hexagon/main.tex
 Submission archive: submission.zip (main.tex only; inline bibliography).
 Preview: paper.pdf
-Build verification: PASSED (https://github.com/555tery/quandle-orbit-series/actions/runs/49004671023). Both finite mathematical checks passed. PDF: 17 A4 pages, 430237 bytes; ZIP: 22902 bytes, main.tex only. Archived source identical to built source; repository source/PDF/ZIP blob hashes matched downloaded artifacts. All 17 page renders visually scanned; no overfull boxes or unresolved LaTeX warnings; minor underfull bibliography line remains.
+Build verification: pending for second minor-review revision.
 Literature comparison includes BCNW, NTT, HT, Cohen–Mikhailov–Wu, Darné, Li–Nasybullov–Yan, Donahue, and the published Hexagon preprint on Question 5.7. Both qualitative answers follow from older group constructions (NTT and Cohen groups); the paper gives explicit proofs. The finite-label NTT groups embed in the full matrix model via the adjoint action on the three-dimensional ideal. The old conjugacy class is strictly smaller. Fresh exact enumeration of the NTT principal orbit sets for n=1,2,3 gives sizes (2,1), (8,1), (128,2,1); the full model was independently checked for n=1,2. The principal candidate for novelty is the exact Pell-number orbit parametrization of the enlarged family and its extension to the full coefficient-algebra model. Additional references: Traustason (1993), Kappe–Traustason (1999), the 2023 Engel survey, and Hadjievangelou–Traustason (2024). The earlier NTT-based calculation is reproduced for comparison and is not an input to the Pell theorem. The orbit-count bound is credited to Darné (arXiv:2205.02480v1, Prop. 6.4); the derived-length bound is given as an elementary supporting result without a priority claim. Full retraction tables were independently computed for ten prime-field parameter pairs: p=2,3 and 2<=m<=5, p=5 and 2<=m<=3. Absolute priority and independent specialist verification remain outstanding.
 Hexagon requirements checked against https://hexagonmath.org/about on 12 December 2026: pdfLaTeX source only; ZIP <= 100 MiB, expanded total <= 250 MiB; no Lean code in source ZIP; ORCID-linked human contributor, accurate provenance, license and submission declarations. Platform acceptance is not a validation of novelty or correctness. Account-specific submission quota and final screening require the authenticated form. PDF preview is not the uploaded source.
 Reproducible checks: checks/check_orbits.py, checks/check_retractions.py and checks/README.md (separate from submission ZIP).
-SHA-256 main.tex: 8837d6d80b94341dc2643f3bf4e91f704d335863b2a2fe993290038619fabedd
-SHA-256 paper.pdf: be42510ccf8bced6140c05ab12b72b161a30024ddb79dcc29000464e6485af1a
-SHA-256 submission.zip: 925fd183392f4fae47df8f33c29c223d11d3d687a72ea6d63e4a40d192125b81
 The manuscript has not been submitted to Hexagon.
 
 Attribution:
@@ -61,3 +58,5 @@ Result-by-result novelty audit: NOVELTY_AUDIT.md. Added Gruenberg (1959, Lemma 1
 Final pre-review pass: clarified NTT conjugator order and the strict initial normal-closure inclusion by determinant; no change to main statements. Ready for external specialist review, not a certificate of correctness or priority.
 
 Response to supplied review: equality characterization for Theorem 4.1, proof of generalization by quotient algebra, Pell-focused title, pinned source and reproducible orbit and retraction scripts. No claim of independent specialist peer review or absolute novelty; author confirms provenance, rights, license and understanding at submission.
+
+Second minor-review response: proved M(2)=3, added depth thresholds and exact logarithmic identity/asymptotic for restricted minimum, corrected DMN bibliographic fields, linked Darné preprint versions and Donahue PDF, cited Habegger–Lin and Inoue, clarified terminology. Retained MSC 20F45 (Engel conditions) rather than adding 20F40 (associated Lie structures), which is not the focus. No additional priority claim or independent human review asserted.
