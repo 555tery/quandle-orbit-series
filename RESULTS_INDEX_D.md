@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 116 (audit pass 114). **158 entries** (158 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 117 (audit pass 115). **159 entries** (159 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -73,6 +73,8 @@ Snapshot: 2026-12-12, methodology review 116 (audit pass 114). **158 entries** (
 - [Fortieth statement extraction — 2026-12-12](#fortieth-statement-extraction--2026-12-12) — 3
 
 - [Forty-eighth statement extraction — 2026-12-12](#forty-eighth-statement-extraction--2026-12-12) — 2
+
+- [Fifty-first statement extraction — 2026-12-12](#fifty-first-statement-extraction--2026-12-12) — 1
 
 ## Quandles, racks and free biquandles
 
@@ -432,3 +434,9 @@ Selected previously unindexed structural statements from the early #115 logs. Cl
 |---|---|---|---|---|---|
 | U-20261212-547 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For connected cubic three-port tangles use the five matching types A,B₁,B₂,B₃,C, with orientable/signed laws p_i,q_i, internal-circle gaps a_i and kernels K_+,K_− defined in the source. Write d_i=a_i·1+K_+p_i−K_−q_i and r_i=a_i·1+K_+(p_i−q_i). Then the glued face gap satisfies Δ=p₂ᵀr₁+q₁ᵀd₂≥min r₁+min d₂. Thus a tangle with coordinatewise nonnegative r₁ can be eliminated whenever all five closures of the other side have nonnegative gap. | Analytical one-sided elimination criterion; independent audit pending | **D — Internal consequence / consolidation** — Direct bilinear rearrangement of the three-terminal gluing identity shared with -529; no assertion of universal residual positivity. [Audit pass 114](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-547--d-pass-114). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7291317227) |
 | U-20261212-550 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | In the preceding binary-code setting replace coordinate i by ℓ_i identical copies with each ℓ_i odd, and choose a full-row-rank parity-check matrix X′ of the resulting code. With I the inactive coordinates, T a fair original-coordinate subset and J an independent subset with inclusion probabilities 2^(−ℓ_i), Γ(X′)−Γ(X)=Σ_(i∈I)(ℓ_i−1)/2+E d(T)−E d(J)≥0. Sufficiently long odd extensions of all coordinates therefore satisfy the auxiliary rank inequality. | Exact series-extension monotonicity; repository argument; independent audit pending | **D — Internal consequence / consolidation** — Odd repetition preserves the shortened-code dot product, so this follows from -549 by coordinatewise coupling. [Audit pass 114](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-550--d-pass-114). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7291874080) |
+
+## Fifty-first statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-567 | [#122](https://github.com/555tery/quandle-orbit-series/issues/122) | Under the thin-routing lemma -564, append common q≥2^121 and p≥0 routing to the j-block branching dictionary above. With L=α^j 2^(A₀(q)+p)/3^(62q), one obtains at least 2^j·2·3^(q−1) distinct actual representatives of x, all at the same clock 40j+A₀(q)+p and odd count 2j+62q, in 2^j disjoint clusters each covering all unit classes modulo 3^q; all lie in (L(x−0.503),Lx). Their normalized union has total covering length at most (2/α)^j2^(−p−20q), and the limiting offset tree has Hausdorff dimension at most log 2/log α. | Source-dependent branching amplification and thin-cluster obstruction; repository deduction | **D — Internal consequence / consolidation** — Composition of -566 with the conditional thin-routing input -564; disjoint clusters and dimension bound follow by the same separation and geometric covers. [Audit pass 115](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-567--d-pass-115). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7639553489) |
