@@ -36,17 +36,17 @@ Formalization: no complete formalization of this manuscript is claimed.
 Suggested license: CC BY 4.0, subject to author confirmation and rights authorization.
 arXiv identifier: leave empty unless independently assigned to this work.
 
-Source revision: 751421f9d45e426a4a4f1d5ebd04850242971298
-Source Git blob: 6a80befd9a0b8d3d6b9f1b4ef5f2f757e2c0f99e
-Source: https://github.com/555tery/quandle-orbit-series/blob/751421f9d45e426a4a4f1d5ebd04850242971298/question-5-25/hexagon/main.tex
+Source revision: 86db630c99066fc1ebff4bde1c9aa0d8a7cb1143
+Source Git blob: 0ed79716b54b99994989ca6e28e58f1a3d86b4b3
+Source: https://github.com/555tery/quandle-orbit-series/blob/86db630c99066fc1ebff4bde1c9aa0d8a7cb1143/question-5-25/hexagon/main.tex
 Submission archive: submission.zip (main.tex only; inline bibliography).
 Preview: paper.pdf
-Build verification: PASSED (https://github.com/555tery/quandle-orbit-series/actions/runs/49000554626). PDF: 17 A4 pages, 424684 bytes; all fonts embedded; ZIP contains main.tex only, integrity and source identity checked. Two pdfLaTeX passes; no overfull boxes; minor underfull bibliography line. All pages rendered by CI; this revision has not been visually re-reviewed page by page.
+Build verification: PASSED (https://github.com/555tery/quandle-orbit-series/actions/runs/49001643431). PDF: 17 A4 pages, 426012 bytes; all fonts embedded; ZIP: 22361 bytes, main.tex only. Archived source checked byte-for-byte; Git blob verified. No overfull boxes; minor underfull bibliography line. All 17 rendered pages visually scanned. Both small-case orbit and retraction scripts replayed successfully.
 Literature comparison includes BCNW, NTT, HT, Cohen–Mikhailov–Wu, Darné, Li–Nasybullov–Yan, Donahue, and the published Hexagon preprint on Question 5.7. Both qualitative answers follow from older group constructions (NTT and Cohen groups); the paper gives explicit proofs. The finite-label NTT groups embed in the full matrix model via the adjoint action on the three-dimensional ideal. The old conjugacy class is strictly smaller. Fresh exact enumeration of the NTT principal orbit sets for n=1,2,3 gives sizes (2,1), (8,1), (128,2,1); the full model was independently checked for n=1,2. The principal candidate for novelty is the exact Pell-number orbit parametrization of the enlarged family and its extension to the full coefficient-algebra model. Additional references: Traustason (1993), Kappe–Traustason (1999), the 2023 Engel survey, and Hadjievangelou–Traustason (2024). The earlier NTT-based calculation is reproduced for comparison and is not an input to the Pell theorem. The orbit-count bound is credited to Darné (arXiv:2205.02480v1, Prop. 6.4); the derived-length bound is given as an elementary supporting result without a priority claim. Full retraction tables were independently computed for ten prime-field parameter pairs: p=2,3 and 2<=m<=5, p=5 and 2<=m<=3. Absolute priority and independent specialist verification remain outstanding.
 Hexagon requirements checked against https://hexagonmath.org/about on 12 December 2026: pdfLaTeX source only; ZIP <= 100 MiB, expanded total <= 250 MiB; no Lean code in source ZIP; ORCID-linked human contributor, accurate provenance, license and submission declarations. Platform acceptance is not a validation of novelty or correctness. Account-specific submission quota and final screening require the authenticated form. PDF preview is not the uploaded source.
-SHA-256 main.tex: 4874c96c5597eb82354bf75dcacc65e93e22e04c6745a03c57bee1abc7f3ca13
-SHA-256 paper.pdf: 405efb9b515416a93d28b377843aeb09a1b30428dc3c47d387334d70d44ea4f1
-SHA-256 submission.zip: c494f78ab12f05d73234b18729d4cc1e060d0b6638ec4819e85754c3794bdbba
+SHA-256 main.tex: 91f4d8c7a2d68efb5e46ca23a57163d98cd9d3a7baf05c658beb53e60447ec20
+SHA-256 paper.pdf: 9a99fba741826f7d3c570c098078e78410b433ae26524ab3152b55a2df854912
+SHA-256 submission.zip: cdb0dd1d1c31407dfb27b958aaf1e068d097011b765910f991b0957295b2f0bc
 Reproducible unitriangular checks: checks/check_retractions.py (separate from submission ZIP).
 The manuscript has not been submitted to Hexagon.
 
@@ -57,3 +57,5 @@ Classical group-theoretic ingredients credited. Donahue's 3 December 2026 report
 Additional comparison: exact subnormal defect of the marked left 3-Engel involution in the full group is j+1 (nonzero J); in the generated normal closure it is j. Centralizer defect is at least j. The two-dimensional version of the same full matrix model is a trivial quandle of order 2^(2 dim J). This is only a restricted matrix-dimension result. Added Delizia–Moravec–Nicotera (2013) and Hadjievangelou–Noce–Traustason (2021); no separate priority claim for these deductions.
 
 Result-by-result novelty audit: NOVELTY_AUDIT.md. Added Gruenberg (1959, Lemma 12), Jabłonowski (2026, Remark 10.14), Imamura–Yoshida (2026, v2); Darné's v3 Proposition 7.13 and the earlier v1 Proposition 6.4 are credited. BCNW's extension principle gives a stronger quandle-specific derived-length estimate, j <= 2d-1, than the elementary Engel estimate 3(d-1). The principal novelty candidates remain the exact Pell filtration, its general coefficient-algebra version, and secondary exact cardinality formulas. No exclusive priority claim.
+
+Final pre-review pass: clarified NTT conjugator order and the strict initial normal-closure inclusion by determinant; no change to main statements. Ready for external specialist review, not a certificate of correctness or priority.
