@@ -1,0 +1,67 @@
+\section{Bardakov's question in Section 8.3(3): indistinguishable welded images}
+\label{sec:bardakov-closure}
+
+The third question in Section 8.3 of \cite[pp.~47--48 of the arXiv version]{FIKM} asks whether inequivalent virtual link closures can have equivalent welded closures under the particular Bardakov--Manturov homomorphism
+\(\rho:VB_n\to WB_{n+1}\subset\Aut(F_{n+1})\) described immediately before that question. This is stronger than merely asking whether two virtual links become equal under the ordinary welded quotient. The answer is affirmative, even with one of the two links an unlink, and indeed there is an infinite family of mutually inequivalent virtual links with the same welded image.
+
+\begin{theorem}\label{thm:bardakov-closure}
+Put
+\[
+ \beta=(\rho_3\sigma_2\rho_1\sigma_2^{-1})^3\in VB_4.
+\]
+For \(m\ge0\), let \(L_m=\widehat{\beta^m}\). Then \(L_m\) are pairwise inequivalent virtual links, and the welded closures of \(\rho(\beta^m)\) are all the five-component unlink.
+\end{theorem}
+\begin{proof}
+Chterental \cite[Proposition~5.3, Fig.~32]{Chterental} proves that this particular word belongs to the kernel of precisely the homomorphism in question (his \(\tau_i\) denotes our virtual generator \(\rho_i\)). Since the usual embedding of \(WB_5\) in \(\Aut(F_5)\) is injective, \(\rho(\beta^m)=1\) for every \(m\). The welded-image assertion follows.
+
+It remains to distinguish the virtual closures; nontriviality of a braid does not by itself establish this. Use the lower Wirtinger group of a virtual link, i.e. the ordinary virtual Wirtinger group after interchanging the over- and underpasses at all classical crossings. It is an invariant: this interchange sends every generalized Reidemeister move to a generalized Reidemeister move, and the usual Wirtinger proof of invariance applies, ignoring virtual crossings (compare \cite{BodenAlexander}).
+
+Here is the complete crossing computation, reading the braid word from left to right and the diagram from top to bottom. Use the convention in which \(\sigma_i\) has its left incoming strand over the right one. Label the four strands initially \(1,2,3,4\). A virtual generator transposes the labels at its positions, while a positive (negative) classical generator transposes them and has the left (right) incoming strand over the other. The following table records the labels immediately before each classical crossing.
+\[
+\begin{array}{c|c|c|c}
+\text{block}&\text{ordered strand labels}&\text{over, under}&\text{sign}\\ \hline
+1&(1,2,4,3)&(2,4)&+\\
+1&(4,1,2,3)&(2,1)&-\\
+2&(4,2,3,1)&(2,3)&+\\
+2&(3,4,2,1)&(2,4)&-\\
+3&(3,2,1,4)&(2,1)&+\\
+3&(1,3,2,4)&(2,3)&-
+\end{array}
+\]
+The labels after the three blocks are again \((1,2,3,4)\), so the braid is pure. In the lower diagram, component \(2\) is the underpassing component at all six classical crossings. Components \(4,1,3\) never underpass and have single meridian generators \(a,b,c\), respectively. The order and signs along component \(2\), after switching, are \(a^{-1},b,c^{-1},a,b^{-1},c\). In the Wirtinger convention where passing under meridian \(g\) at sign \(\epsilon\) changes \(z\) to \(g^{-\epsilon}zg^\epsilon\), eliminating the successive intermediate underarc generators and closing component \(2\) gives the presentation
+\[
+ G_-(L_m)=\langle a,b,c,z\mid [z,w^m]=1\rangle,
+ \qquad w=a^{-1}bc^{-1}ab^{-1}c.
+\]
+This includes \(m=0\), for which the relation is vacuous. Changing the overall conjugation convention only inverts the signs in the word and gives the same conclusions by replacing the free leaf generators by their inverses. The word \(w\) is nonempty and freely reduced. For \(m>0\), \(w^m\ne1\) in the free group on \(a,b,c\). The presentation has a retraction onto that free group obtained by killing \(z\), and a homomorphism to \(\mathbb Z\) sending \(z\) to \(1\) and \(a,b,c\) to \(0\). Since \(z\) commutes with \(w^m\), these maps prove that \(\langle z,w^m\rangle\cong\mathbb Z^2\). Thus \(G_-(L_m)\) is not free, unlike \(G_-(L_0)=F_4\), and \(L_m\) is not the unlink.
+
+For pairwise inequivalence, use the number of homomorphisms of the lower group to the finite dihedral group
+\[
+ D_{2N}=\langle r,s\mid r^N=s^2=1,\ srs=r^{-1}\rangle.
+\]
+Its commutator subgroup is \(\langle r^2\rangle\). Since \(w\) has exponent sum zero in each leaf generator, every value of \(w\) belongs to this subgroup. Conversely the value \(r^2\) is attained by \(a=s,\ b=rs,\ c=1\): the word becomes \(a^{-1}ba b^{-1}=s(rs)s(rs)=r^{-2}\), and reversing the choices gives \(r^2\). The center of \(D_{2N}\), for \(N\ge3\), consists of those rotations \(r^j\) with \(2j=0\bmod N\). Hence all assignments of the four meridians satisfy \([z,w^m]=1\) if and only if \(r^{2m}\) is central, equivalently \(N\mid4m\). If it is not central, the displayed assignment and a reflection for \(z\) violate the relation. Consequently
+\[
+ |\operatorname{Hom}(G_-(L_m),D_{2N})|=|D_{2N}|^4
+ \quad\Longleftrightarrow\quad N\mid4m .
+\]
+For any distinct nonnegative integers \(m,m'\), there exists \(N\ge3\) dividing exactly one of \(4m,4m'\) (with every positive integer dividing \(0\)). For positive unequal integers this follows by choosing a prime-power divisor with differing valuations; alternatively the larger of \(4m,4m'\) itself works. Thus the group homomorphism counts distinguish every two members of the family. The virtual link type determines the lower group up to isomorphism and therefore determines these counts. This completes the proof.
+\end{proof}
+
+\paragraph{Priority and scope.}
+The kernel word and its trivial image are Chterental's earlier result. Our additional argument is the explicit lower-group calculation for its closures, strengthened to pairwise separation of all nonnegative powers by finite dihedral targets. It answers the exact existence question in Section 8.3(3), not the separate linearity question in Section 8.3(1), and does not require the welded closure to be an invariant of the original virtual link independently of braid presentation. A targeted search has not established priority for the closure argument; no absolute novelty claim is made.
+
+\section{A negative answer to the one-sided optimality question in Problem 13}
+\label{sec:optimality}
+Problem 13 of \cite[p.~26 of the arXiv version]{FIKM} includes the question whether optimal diagrams are always minimal in their number of classical crossings. The stated definition explicitly allows a one-sided extremal term of the bracket coming from the all-\(B\) state. Under that literal definition the answer is no, already for classical diagrams.
+
+\begin{proposition}
+For every \(n\ge1\) there is a diagram of the unknot with \(n\) crossings for which the lowest possible bracket degree is attained by the all-\(B\) state alone. Thus such one-sided optimal diagrams can have arbitrarily many excess crossings.
+\end{proposition}
+\begin{proof}
+Start with the round unknot and add \(n\) disjoint Reidemeister-I curls of the type whose \(A\)-smoothing removes the curl with no extra circle and whose \(B\)-smoothing produces one extra circle. For a state choosing \(B\) at exactly \(j\) curls, its contribution is
+\[
+ A^{n-2j}(-A^2-A^{-2})^j.
+\]
+Its lowest degree is \(n-4j\). This is strictly larger than \(-3n\) for every \(j<n\). The unique all-\(B\) state contributes the term \((-1)^n A^{-3n}\), which cannot cancel. Indeed the full bracket is \((A+A^{-1}(-A^2-A^{-2}))^n=(-A^{-3})^n\). The minimal crossing number of the unknot is zero, whereas this diagram has \(n\) crossings. This proves the claimed negative answer.
+\end{proof}
+The argument addresses only the literal one-sided Kauffman-bracket optimality question. It does not answer the stronger variant restricted to reduced two-sided adequate diagrams, the Khovanov-optimality question, the classification of optimality-preserving moves, or the other questions of Problem 13. This is an elementary application of the standard curl identity and is included as a clarification of the stated definition, not as a priority claim.
