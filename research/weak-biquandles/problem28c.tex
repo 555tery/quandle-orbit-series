@@ -47,7 +47,14 @@ extends the partial switch. It is an involution with bijective translations and 
 If morphisms are also required to reflect the switch domain, there is no free partial biquandle on any nonempty generator set \(X\).
 \end{theorem}
 \begin{proof}
-Use two targets: the one-point total biquandle and the two-point minimal partial biquandle \(M(A,k)\), where \(k\) interchanges its two points. For any generator \(x\), every assignment into the first target sends \((x,x)\) to an admissible pair; every assignment into the second sends it to a nonadmissible pair. Domain reflection for the first extension would force \((x,x)\) to be in the source domain, whereas reflection for the second forces it not to be. This contradiction proves the assertion. The same argument applies to reflection of sideways domains by using a two-point minimal target and two distinct generators if required; we make no general assertion here about one-generator freeness for sideways reflection alone.
+Use two targets: the one-point total biquandle and the two-point minimal partial biquandle \(M(A,k)\), where \(k\) interchanges its two points. For any generator \(x\), every assignment into the first target sends \((x,x)\) to an admissible pair; every assignment into the second sends it to a nonadmissible pair. Domain reflection for the first extension would force \((x,x)\) to be in the source domain, whereas reflection for the second forces it not to be. This contradiction proves the assertion. For reflection of the sideways domain alone, use the pair \((x,k_A(x))\) in the putative free object instead. In the one-point target its image lies on the diagonal, whereas in the two-point minimal target with transposition kink it lies off the diagonal. Both sideways domains are exactly the diagonal, so reflection again gives a contradiction for any nonempty generator set.
+\end{proof}
+
+\begin{corollary}
+If the objects are required to be finite, there is no free partial biquandle on a nonempty finite generator set. If morphisms must be injective, there is no free partial biquandle on a nonempty generator set even with respect to injective generator assignments.
+\end{corollary}
+\begin{proof}
+In a finite free object the kink orbit of a chosen generator would have a finite period \(m\). A finite minimal partial target with kink an \((m+1)\)-cycle admits a generator assignment, but no extension can preserve that period. For the injective version, consider the two permutation sets \(X\) with identity kink and \(X\times\mathbb Z\) with shift kink, using their minimal partial switches. The two injective generator assignments \(x\mapsto x\) and \(x\mapsto(x,0)\) would both have to extend injectively. The first extension forces every source generator to be kink-fixed by injectivity; the second sends it to a nonfixed point. This is impossible.
 \end{proof}
 
 \paragraph{Scope and priority.}
