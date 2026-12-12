@@ -26,13 +26,13 @@ Formalization: no complete formalization of this manuscript is claimed.
 Suggested license: CC BY 4.0, subject to author confirmation.
 arXiv identifier: leave empty unless independently assigned to this work.
 
-Source revision: b61fad8cd1e470ce75cda8d16123e71faffb7291
-Source Git blob: dd0bba591f33282e7879dbd943c218cf67cea196
-Source: https://github.com/555tery/quandle-orbit-series/blob/b61fad8cd1e470ce75cda8d16123e71faffb7291/question-5-25/hexagon/main.tex
+Source revision: 3129628ee575954eaedb78cbf1d45d5290b1ca81
+Source Git blob: 89f170a0513e407e8fd209652c66c1fd20c25cfa
+Source: https://github.com/555tery/quandle-orbit-series/blob/3129628ee575954eaedb78cbf1d45d5290b1ca81/question-5-25/hexagon/main.tex
 Submission archive: submission.zip (main.tex only; inline bibliography).
 Preview: paper.pdf
 Build verification: pending for the NTT-comparison revision.
-Literature comparison includes BCNW, NTT, HT, Cohen–Mikhailov–Wu, Darné, Li–Nasybullov–Yan, Donahue, and the published Hexagon preprint on Question 5.7. Both qualitative answers follow from older group constructions (NTT and Cohen groups); the paper gives explicit proofs. The finite-label NTT groups embed in the full matrix model via the adjoint action on the three-dimensional ideal. The old conjugacy class is strictly smaller. The principal candidate for novelty is the exact Pell-number orbit parametrization of the enlarged family and its extension to the full coefficient-algebra model. Additional references: Traustason (1993), Kappe–Traustason (1999), the 2023 Engel survey, and Hadjievangelou–Traustason (2024). The earlier NTT-based calculation is retained separately and is not an input theorem. Absolute priority and independent specialist verification remain outstanding.
+Literature comparison includes BCNW, NTT, HT, Cohen–Mikhailov–Wu, Darné, Li–Nasybullov–Yan, Donahue, and the published Hexagon preprint on Question 5.7. Both qualitative answers follow from older group constructions (NTT and Cohen groups); the paper gives explicit proofs. The finite-label NTT groups embed in the full matrix model via the adjoint action on the three-dimensional ideal. The old conjugacy class is strictly smaller. Fresh exact enumeration of the NTT principal orbit sets for n=1,2,3 gives sizes (2,1), (8,1), (128,2,1); the full model was independently checked for n=1,2. The principal candidate for novelty is the exact Pell-number orbit parametrization of the enlarged family and its extension to the full coefficient-algebra model. Additional references: Traustason (1993), Kappe–Traustason (1999), the 2023 Engel survey, and Hadjievangelou–Traustason (2024). The earlier NTT-based calculation is retained separately and is not an input theorem. Absolute priority and independent specialist verification remain outstanding.
 The manuscript has not been submitted to Hexagon.
 
 Attribution:
