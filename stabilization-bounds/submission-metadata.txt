@@ -1,8 +1,12 @@
 HEXAGON SUBMISSION PACKAGE
-Revised and proofread 12 December 2026
+Revised after two AI-assisted reviews, 12 December 2026
 
-Upload: Stabilization_Bounds_Hexagon_reviewed.zip (main.tex only)
-Preview: Stabilization_Bounds_Hexagon_reviewed.pdf
+Upload: submission.zip (main.tex only)
+Preview: paper.pdf
+Fixed source revision: c8745d48190c839c65cc369cc4861b3d4f03df0d
+Source: https://github.com/555tery/quandle-orbit-series/blob/c8745d48190c839c65cc369cc4861b3d4f03df0d/stabilization-bounds/main.tex
+Build commit: 1acd827
+Build log: https://github.com/555tery/quandle-orbit-series/actions/runs/48945461859
 Submit: https://hexagonmath.org/submit
 Official requirements: https://hexagonmath.org/about
 Public API overview: https://hexagonmath.org/api/v1
@@ -42,9 +46,9 @@ https://github.com/555tery/quandle-orbit-series/issues/13#issuecomment-713327533
 Scope and attribution:
 - The central quandle bound is Theorem 1.1; the negative OS_omega example is a direct use of BCNW Example 4.2, not a new quandle construction.
 - The lower normal closure tower bound is Theorem 3.1. The tower itself, contranormality and finite subnormal defect are classical.
-- The monoid operator absorption and extension theorem is Theorem 4.2. The single-automorphism case is included. The abelian case is elementary; the main argument is nonabelian.
-- Twelve bibliography entries are included, with DOI, arXiv, journal links or ISBN as appropriate; Section 5 describes how each relevant research area relates to the results.
-- Full text of Isaacs–Meierfrankenfeld (2012) was not available. The comparison with this paper is explicitly qualified in Section 5; the mathematical proofs do not rely on it.
+- The monoid operator absorption and extension theorem is Theorem 4.2. The group-action case follows from the normal closure bound by the exact semidirect-product comparison; the operator theorem additionally permits noninvertible endomorphisms. The abelian case is elementary; the main argument is nonabelian. The absorption identities are structural results without an assumption of finite stabilization.
+- Thirteen bibliography entries are included, with DOI, arXiv, journal links or ISBN as appropriate; Section 5 describes how each relevant research area relates to the results.
+- Full text of Isaacs–Meierfrankenfeld (2012) was not available. The comparison with this paper is explicitly qualified in Section 5, which also discusses the account of its results by Ercan–Güloğlu (arXiv:2609.06994v1); the mathematical proofs do not rely on it.
 - No Lean verification, independent expert review or exhaustive priority check is claimed.
 - Submission credentials are intentionally excluded. The manuscript has not been submitted to Hexagon.
 
@@ -54,8 +58,8 @@ Preflight:
 - The source archive contains only main.tex.
 - The contributor name, actual AI model inventory, level of human understanding, and license require contributor confirmation before deposit.
 
-Revised preflight (local checks):
+Revised preflight (GitHub Actions checks):
 - Public Hexagon rules checked on 12 December 2026: pdfLaTeX sources only; AI systems are not contributors; ZIP limit 100 MiB, total expanded-plus-archive limit 250 MiB.
-- Archive contains only main.tex (37,693 bytes); ZIP is 13,084 bytes.
-- Fresh extraction and two successful pdfLaTeX passes; final log contains no errors, warnings, overfull or underfull boxes. PDF: 10 pages.
+- Archive contains only main.tex; ZIP is 14,874 bytes. CI verified that the archived source is byte-for-byte identical to the compiled source.
+- Two successful pdfLaTeX passes; final log passed the CI check for LaTeX warnings, undefined control sequences and overfull boxes. ZIP integrity test passed. PDF: 12 pages, 366,613 bytes.
 - The submission is not a request for the platform to certify correctness or novelty. The contributor must reasonably believe the work is correct and relevant and have made a good-faith effort to cite prior work. Confirm rights and chosen license before submitting.
