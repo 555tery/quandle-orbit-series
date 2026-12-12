@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 113 (audit pass 111). **152 entries** (152 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 114 (audit pass 112). **153 entries** (153 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -68,7 +68,7 @@ Snapshot: 2026-12-12, methodology review 113 (audit pass 111). **152 entries** (
 
 - [Thirty-eighth statement extraction — 2026-12-12](#thirty-eighth-statement-extraction--2026-12-12) — 1
 
-- [Thirty-ninth statement extraction — 2026-12-12](#thirty-ninth-statement-extraction--2026-12-12) — 1
+- [Thirty-ninth statement extraction — 2026-12-12](#thirty-ninth-statement-extraction--2026-12-12) — 2
 
 ## Quandles, racks and free biquandles
 
@@ -412,3 +412,5 @@ Selected previously unindexed structural statements from the early #115 logs. Cl
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-487 | [#123](https://github.com/555tery/quandle-orbit-series/issues/123) | For finite G choose a nonempty subset S of simultaneous G-conjugacy types (H,z), H≤G, z∈C_G(H) (z∈Z(H) for quandles), with intersection of cores trivial. Put N equal to the normal closure of the labels in G. For each representative g of N\G/H insert into a multiset M the N-conjugacy type (K,w)=(N∩gHg⁻¹,gzg⁻¹). Let m_t be the multiplicities, a_t=\|N_N(K)∩C_N(w)\|/\|K\|, and B the stabilizer of M in Aut(N). Then G is realizable as the full automorphism group iff some S satisfies \|G\|=\|B\|∏_t a_t^(m_t)m_t!. | Exact subgroup/double-coset recognition formula; repository argument; independent audit pending | **D — Internal consequence / consolidation** — Strengthens U-20261212-481–482 by replacing the permutation-group test with an order formula. Not a short intrinsic list of abstract group families; overlap with Saki unresolved. Internal dependency recorded. [Audit pass 111](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-487--d-pass-111). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/123#issuecomment-7639679477) |
+| U-20261212-492 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For a connected plane graph G with fixed planar rotations, if its simplified geometric dual has a vertex adjacent to all other vertices except at most one, the expected face count over orientable vertex switches is at least that over independent fair edge signatures. For cubic G this proves Conjecture 9.6 in this family, including all n-gonal prisms n≥3. | Almost-dominating dual vertex theorem; repository argument; independent audit pending | **D — Internal consequence / consolidation** — Uses the weighted rank lemma and a one-dimensional residual border; two or more missing root adjacencies not handled. Internal dependency recorded. [Audit pass 112](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-492--d-pass-112). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7292370001) |
+
