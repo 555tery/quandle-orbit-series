@@ -27,7 +27,7 @@ Additional analytical corollary: bounded-stretch divisibility covers of [N] have
 Finite illustrations: D(3)=3, D(5)=4, D(7)=4, independently checked by exhaustive finite search. The code is external to the TeX-only submission archive.
 Leading constant: existence and value not established.
 Formal proof endpoint: https://github.com/igor9silva/open-math-agents/blob/d3c3f1575f61fd8672ee5406b770d80e53fa118b/research/erdos142/prime-row-rigidity/lean/OrdemDaEsperaNosPrimos.lean
-No independent replay of the Lean proof or final literature audit has been performed for this draft.
+On 12 December 2026 a fresh local build compiled and replayed all 195 modules of the cited Lean package. The endpoint axiom audit found only propext, Classical.choice and Quot.sound. A final literature audit remains pending.
 
 Upload only pdfLaTeX source files (main.tex and sections/*.tex); no Lean, credentials, PDF-only archive, or unrelated repository files.
 Compile the source with pdflatex at least twice and inspect the resulting PDF and diagnostics before submission. Obtain both authors' explicit approval.
