@@ -1,0 +1,24 @@
+name: Weak biquandles PDF
+on:
+  push:
+    branches: [weak-biquandles-preprint]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: research/weak-biquandles
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weak-biquandles-preprint
+          path: |
+            research/weak-biquandles/main.pdf
+            research/weak-biquandles/main.log
+          if-no-files-found: error
