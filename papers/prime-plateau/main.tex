@@ -18,7 +18,7 @@
 \newcommand{\F}{\mathbb F}
 \title{The asymptotic order of the prime plateau in mixed van der Waerden numbers}
 \author{Danil Pokulevskii\\[3pt]\small Novosibirsk State Technical University, Novosibirsk, Russia\\\small ORCID: \href{https://orcid.org/0009-0005-9873-1294}{0009-0005-9873-1294}\and Igor Silva}
-\date{December 12, 2026 --- working draft}
+\date{December 13, 2026 --- working draft}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -35,24 +35,38 @@ Let $r_p(n)$ be the largest size of a subset of $\{1,\ldots,n\}$ containing no $
 \input{sections/formalization}
 \input{sections/open-problems}
 \section*{Research provenance and availability}
-The research developed through the public discussion \cite{upstream} and the successive research notes \cite{log9,log11}. Large language models were used extensively in mathematical exploration and proof development. OpenAI ChatGPT (GPT-6.2) was used to prepare this working draft. The precise contribution and AI-use statements, author metadata, license and scope of formal verification are to be agreed by both authors before submission. The \href{https://github.com/555tery/quandle-orbit-series/tree/prime-plateau-paper/papers/prime-plateau}{manuscript sources} are publicly available. No claim of exhaustive priority checking or independent expert review is made.
+The research developed through the public discussion \cite{upstream} and the successive research notes \cite{log5,log7,log9,log11}. The original adaptive upper construction was posted at 22:26 UTC on 29 November 2026, the matching unrestricted lower argument at 23:01 UTC, and the two-sided result communicated to Silva at 23:03 UTC \cite{announcement}. Silva reported the end-to-end Lean theorem at 00:12 UTC on 30 November \cite{verified}. These dates document the development within this collaboration; they do not establish priority over all other literature. Large language models were used extensively in mathematical exploration and proof development. OpenAI ChatGPT (GPT-6.2) was used to prepare this working draft. The precise contribution and AI-use statements, author metadata, license and scope of formal verification are to be agreed by both authors before submission. The \href{https://github.com/555tery/quandle-orbit-series/tree/prime-plateau-paper/papers/prime-plateau}{manuscript sources} are publicly available. No claim of exhaustive priority checking or independent expert review is made.
 
 \clearpage
 \begin{thebibliography}{99}
 \bibitem{LRC} B. Landman, A. Robertson and C. Culver, \emph{Some new exact van der Waerden numbers}, Integers \textbf{5} (2005), no.~2, A10. \href{https://arxiv.org/abs/math/0507019}{arXiv:math/0507019}.
-\bibitem{KL} A. Khodkar and B. Landman, \emph{Recent progress in Ramsey theory on the integers}, Integers \textbf{7} (2007), no.~2, A20.
+\bibitem{KL} A. Khodkar and B. Landman, \emph{Recent progress in Ramsey theory on the integers}, Integers \textbf{7} (2007), no.~2, A20. \href{https://doi.org/10.5281/zenodo.8346977}{doi:10.5281/zenodo.8346977}.
 \bibitem{Erdos142} T. F. Bloom, \emph{Erd\H{o}s Problem 142}, \url{https://www.erdosproblems.com/142}.
-\bibitem{ODesky} A. O'Desky, \emph{Functions with integer-valued divided differences}, \href{https://arxiv.org/abs/2005.08833}{arXiv:2005.08833} (2020).
-\bibitem{Maran} K. Maran, S. Reddy, D. Sharma and A. Tripathi, \emph{Some results on a class of mixed van der Waerden numbers}, Rocky Mountain Journal of Mathematics \textbf{48} (2018), no.~3, 885--904, \href{https://doi.org/10.1216/RMJ-2018-48-3-885}{doi:10.1216/RMJ-2018-48-3-885}.
+\bibitem{ODesky} A. O'Desky, \emph{Functions with integer-valued divided differences}, Journal of Number Theory \textbf{234} (2022), 179--199. \href{https://doi.org/10.1016/j.jnt.2021.06.020}{doi:10.1016/j.jnt.2021.06.020}. \href{https://arxiv.org/abs/2005.08833}{arXiv:2005.08833} (2020).
+\bibitem{Maran} K. Maran, S. P. Reddy, D. Sharma and A. Tripathi, \emph{Some results on a class of mixed van der Waerden numbers}, Rocky Mountain Journal of Mathematics \textbf{48} (2018), no.~3, 885--904, \href{https://doi.org/10.1216/RMJ-2018-48-3-885}{doi:10.1216/RMJ-2018-48-3-885}.
 \bibitem{STW} K. A. Sim, T. S. Tan and K. B. Wong, \emph{A note on the mixed van der Waerden number}, Bulletin of the Korean Mathematical Society \textbf{58} (2021), 1341--1354. \href{https://doi.org/10.4134/BKMS.b200718}{doi:10.4134/BKMS.b200718}.
 \bibitem{SilvaFixed} I. Silva, \emph{Mixed van der Waerden numbers at prime length with two extra colors}, working manuscript (1 December 2026), \href{https://github.com/igor9silva/open-math-agents/tree/1846854f53c082b1e7fa2ba6c62c43db3d611c0b/research/erdos142/mixed-van-der-waerden}{sources and verification}.
-\bibitem{Vinh} L. A. Vinh, \emph{The Szemerédi--Trotter type theorem and the sum-product estimate in finite fields}, European Journal of Combinatorics \textbf{32} (2011), 1177--1181.
+\bibitem{Vinh} L. A. Vinh, \emph{The Szemerédi--Trotter type theorem and the sum-product estimate in finite fields}, European Journal of Combinatorics \textbf{32} (2011), 1177--1181. \href{https://doi.org/10.1016/j.ejc.2011.06.008}{doi:10.1016/j.ejc.2011.06.008}.
 \bibitem{CGG} P. Cégielski, S. Grigorieff and I. Guessarian, \emph{Arithmetical Congruence Preservation: from Finite to Infinite}, \href{https://arxiv.org/abs/1506.00149}{arXiv:1506.00149} (2015).
 \bibitem{SilvaTransfer} I. Silva, \href{https://github.com/lefttosolve2/open-math-agents/pull/116939#issuecomment-7263985848}{Finite adaptive transfer and quotient counts}, public research record (29 November 2026).
-\bibitem{WSC} D. Wan, P. J.-S. Shiue and C. S. Chen, \emph{Value sets of polynomials over finite fields}, Proceedings of the American Mathematical Society \textbf{119} (1993), 711--717, \href{https://doi.org/10.1090/S0002-9939-1993-1155603-2}{doi:10.1090/S0002-9939-1993-1155603-2}.
+\bibitem{WSC} D. Wan, P. J.-S. Shiue and C.-S. Chen, \emph{Value sets of polynomials over finite fields}, Proceedings of the American Mathematical Society \textbf{119} (1993), 711--717, \href{https://doi.org/10.1090/S0002-9939-1993-1155603-2}{doi:10.1090/S0002-9939-1993-1155603-2}.
+\bibitem{Hall} R. R. Hall, \emph{On pseudo-polynomials}, Mathematika \textbf{18} (1971), 71--77. \href{https://doi.org/10.1112/S002557930000838X}{doi:10.1112/S002557930000838X}.
+\bibitem{CGGfinite} P. Cégielski, S. Grigorieff and I. Guessarian, \emph{Characterizing congruence preserving functions $\mathbb Z/n\mathbb Z\to\mathbb Z/m\mathbb Z$ via rational polynomials}, Integers \textbf{16} (2016), A50. \href{https://arxiv.org/abs/1506.00133}{arXiv:1506.00133}.
+\bibitem{Ford} K. Ford, \emph{The distribution of integers with a divisor in a given interval}, Annals of Mathematics \textbf{168} (2008), 367--433. \href{https://doi.org/10.4007/annals.2008.168.367}{doi:10.4007/annals.2008.168.367}.
+\bibitem{Bhunia} D. K. Bhunia, \emph{Good slopes, congruence preservation, and gaps over residue rings}, preprint (3 November 2026), \href{https://arxiv.org/abs/2611.04551}{arXiv:2611.04551}.
+\bibitem{SilvaInitial} I. Silva, \emph{Prime row rigidity}, \href{https://github.com/igor9silva/open-math-agents/tree/0aab11ae9ddb64fa4052e80ebbad2c07c309b03e/research/erdos142/prime-row-rigidity}{public research and proof archive}, revision \texttt{0aab11a} (2026).
+\bibitem{SilvaSublinear} I. Silva, \emph{Sublinear prime offset}, \href{https://github.com/igor9silva/open-math-agents/tree/5d69175e7bb3567f2906c3c437d5029ce904b7a9/research/erdos142/sublinear-prime-offset}{public research archive}, revision \texttt{5d69175} (2026).
+\bibitem{log5} D. Pokulevskii, \emph{Congruence-preserving interpolation and affine rigidity}, research log 5, \href{https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7263363927}{public note} (29 November 2026).
+\bibitem{log7} D. Pokulevskii, \emph{Diagonal frontier and disjoint-window theorem}, research log 7, \href{https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7263391318}{public note} (29 November 2026).
+\bibitem{SilvaDiagonal} I. Silva, \emph{Diagonal-window verification}, \href{https://github.com/lefttosolve2/open-math-agents/pull/116939#issuecomment-7263560654}{public research discussion} (29 November 2026).
 \bibitem{log9} D. Pokulevskii, Research log 9, \href{https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7263675649}{public research note} (29 November 2026).
 \bibitem{log11} D. Pokulevskii, Research log 11, \href{https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7264138925}{public research note} (29 November 2026).
 \bibitem{upstream} I. Silva and contributors, \href{https://github.com/lefttosolve2/open-math-agents/pull/116939}{public research discussion and formal proofs} (2026).
-\bibitem{verified} I. Silva, \href{https://github.com/lefttosolve2/open-math-agents/pull/116939#issuecomment-7265059068}{Two-sided Lean verification} and \href{https://github.com/lefttosolve2/open-math-agents/pull/116939#issuecomment-7264568163}{explicit lower-bound verification}, public research record (29 November 2026).
+\bibitem{announcement} D. Pokulevskii, \emph{Matching unconditional lower bound and two-sided order}, \href{https://github.com/lefttosolve2/open-math-agents/pull/116939#issuecomment-7264166196}{public research discussion} (29 November 2026).
+\bibitem{SilvaLower} I. Silva, \emph{Explicit lower-bound verification}, \href{https://github.com/lefttosolve2/open-math-agents/pull/116939#issuecomment-7264568163}{public research record} (29 November 2026).
+\bibitem{verified} I. Silva, \emph{Two-sided Lean verification}, \href{https://github.com/lefttosolve2/open-math-agents/pull/116939#issuecomment-7265059068}{public research record} (30 November 2026).
+\bibitem{log15} D. Pokulevskii, \emph{Structural concentration from modular-hyperbola equidistribution}, research log 15, \href{https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7264493171}{public note} (29 November 2026).
+\bibitem{log18} D. Pokulevskii, \emph{Residue-multiplicity-sensitive matching and adaptive product bands}, research log 18, \href{https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7264911778}{public note} (30 November 2026).
+\bibitem{log23} D. Pokulevskii, \emph{Overlapping three-prime supports extend the multiscale dual}, research log 23, \href{https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7265731162}{public note} (30 November 2026).
 \end{thebibliography}
 \end{document}
