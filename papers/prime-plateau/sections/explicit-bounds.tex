@@ -1,2 +1,8 @@
 \section{Explicit quantitative bounds}
-Reserved for verified constants, finite thresholds, and their precise hypotheses. Distinguish finite inequalities from asymptotic corollaries and restricted one-restoration bounds from bounds on $D(p)$.
+The proof of Theorem~\ref{thm:lower} gives the asymptotic lower coefficient $1/1100$ without evaluating the threshold for $p$. A separate explicit argument is reported in the formalization record \cite{verified}; with $\lambda=\lfloor\log_2 p\rfloor+1$ and $T=\max(2^{40},66\lambda)$, it gives a plateau at every integer offset $j\geq1$ satisfying
+\[
+ [2(T+195\lambda)+4]j\leq p
+\]
+for prime $p\geq2^{192}$. The reported lower bound is $p<800D(p)\log p$ under the additional condition $66\lambda\geq2^{40}$.
+
+The complete quantitative statement, hypotheses and comparison with the analytic proof are reserved for joint review with the formalization author. In particular these bounds should not be confused with proposed improvements for restricted classes of transversals, or with a determination of the leading asymptotic constant.
