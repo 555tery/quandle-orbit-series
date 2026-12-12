@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - question-5-25/hexagon/main.tex
+      - question-5-25/hexagon/checks/**
       - .github/workflows/build-q525-hexagon.yml
   workflow_dispatch:
 
@@ -27,7 +28,12 @@ jobs:
       - name: Install LaTeX
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern zip unzip poppler-utils
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern zip unzip poppler-utils python3-numpy
+      - name: Replay finite mathematical checks
+        working-directory: question-5-25/hexagon/checks
+        run: |
+          /usr/bin/python3 check_orbits.py
+          /usr/bin/python3 check_retractions.py
       - name: Build and verify
         working-directory: question-5-25/hexagon
         run: |
