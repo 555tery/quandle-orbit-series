@@ -3721,3 +3721,55 @@ Source: [original research log](https://github.com/555tery/quandle-orbit-series/
 ## Outcome after pass 106
 
 12 C→B; 627 distinct detailed comparisons plus earlier revisits and screenings. Numbered B 421→433, C 380→368. S/A/D/E unchanged; total 1043. No new proof certification or factoring speedup.
+
+## Pass 107 — 2026-12-12: remaining modular residue and representation results (#115)
+
+Eleven remaining statements in the thirty-third and thirty-fourth extractions assessed. Classical Mahler/Newton differences, square criteria, floor sums and affine bounds suffice. In particular -439 and -442 are resolved by full elementary deductions rather than assertions of earlier verbatim publication. Original source logs checked for -431–433, -439, -440, -442 and -447; numerical checks reported in them are not represented as a new independent replay.
+
+### U-20261212-431 — B (pass 107)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7420280353). Complete the square in r²−Sr+N=0; roots are units. For an odd prime, a nonzero discriminant is a square iff its valuation is even and its leading unit square, by Hensel. Unresolved nodes are roots of S²−4N mod ℓ^h; their derivatives 2S are units, giving at most two nodes per depth and O(ℓk) children overall, O(ℓ) for nonresidue N.
+
+### U-20261212-432 — B (pass 107)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7420280353). Choose representatives with r+s=2t, set w=(r−s)/2; conversely t±w have product N and thus are odd. Replacing t by t+2^(k−1) preserves t² mod 2^k. For h≥1 the discriminant is fixed mod 2^min(k,h+1). The dyadic square criterion for valuation v<k is even v and unit 1 mod 2^min(3,k−v). Unresolved h≥4 implies v≥h−1, hence t²=N mod 2^(h−1). At most four roots there, at most eight lifts mod 2^h. Terminal zero discriminant is square. O(k) follows.
+
+### U-20261212-433 — B (pass 107)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7420280353). By -432 the sum density is half the t density. For N≡3,7 mod 8 exactly one even t residue mod 4 gives unit discriminant 1 mod 8; odd t gives odd valuation. For N≡5 mod 8 only odd t with t²≡N+4 mod 32 work (two residues mod 16). For N≡1 mod 8 choose α²=N in ℤ₂. Odd t has one valuation v₂(t±α)=1 and the other j≥2. Need odd j≥3 and leading unit 1 mod 8. In either shell write t=±α+2^j u with u odd; the leading unit u(±α+2^(j−1)u) permutes odd residues mod 8. Total measure for each j across both roots is 2^(−j−2), summing odd j≥3 gives 1/24, hence sum density 1/48. Finite congruence indicators converge off the measure-zero exact roots. All four densities follow from classical local square arithmetic.
+
+### U-20261212-434 — B (pass 107)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7420904947). The odd-coordinate and sum-congruence substitution is an integer bijection onto the lifted two-variable lattice. All McCormick and rectangle constraints remain affine. The constant number of polygon edges partitions abscissae into constantly many ranges with affine bounds; each count is a difference of Euclidean floor sums with logarithmically many arithmetic operations in coefficient bound C. CRT gives disjoint refinements; zero parent excludes descendants. Compare https://cp-algorithms.com/geometry/lattice-points.html. No total branch or bit complexity bound.
+
+### U-20261212-435 — B (pass 107)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7421047072). For fixed residues X,Y,N mod m (and parities), allowed offset pairs are invariant. Expand the product to obtain the excess Yu+Xv+uv. Positivity gives coordinatewise monotonicity of the product, hence Pareto extrema suffice. For fixed offsets each excess is affine in X,Y; finite minima/maxima give the envelopes. Necessary conditions only.
+
+### U-20261212-439 — B (pass 107)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7421281149). Let M=2^K and h=floor(K/2). Translations (v,w) in a contained affine coset have even coordinates. Evaluate at multiples 1 and 2 to obtain xw+yv+vw=0 and 2vw=0 mod M. Unequal coordinate valuations give a unique least-valuation term, impossible because x,y are units; thus nonzero translations have equal valuations j with 2j+1≥K, i.e. j≥h. Each coset stays in one odd x residue class mod 2^h, so at least 2^(h−1) are needed. Conversely inverse expansion on x=a+2^h u is affine for K=2h and also for K=2h+1 using u²≡u mod 2; higher terms vanish. The slope is divisible by 2^h so each graph is an additive coset with u mod 2^(K−h). This proves sharpness. Targeted searches did not locate an earlier verbatim theorem; B rests on the full direct congruence deduction, not an external priority assertion. Consistent with the classical degree-one Newton criterion in -442. No general factoring lower bound.
+
+### U-20261212-440 — B (pass 107)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7427319991). For odd x₀,N and h≥1 (the branch setup of -438), induction by subtracting adjacent products gives Δ^j(1/(x₀+st)) at t=0 equal to (−1)^j j!s^j/∏_(i=0)^j(x₀+is), s=2^h. Denominators are odd, yielding the valuations and recurrence. For an integer representative R(t) between E₋ and E₊, the outer strip L−B−At−E₊≤Mv≤H−B−At−E₋ is necessary and inner strip L−B−At−E₋≤Mv≤H−B−At−E₊ sufficient. Count as in -434; equal counts certify exactness. Classical Newton/Mahler coefficients and direct enclosure; compare https://www.sciencedirect.com/science/article/abs/pii/S0022314X21002237.
+
+### U-20261212-441 — B (pass 107)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7427476556). Subtract N/a−Ns u/a² from N/(a+su) to get the residual. With u=2^j v odd v, the remaining unit after factoring 2^(2(h+j)) is Nv²/[a²(a+su)]≡Na^(−3) mod 8 since h≥3 and odd v²≡1. The zero tail begins at 2(h+j)≥K; each earlier valuation shell is a residue class mod 2^(j+1). Replacing the residual by its congruence yields an outer affine lattice constraint counted as in -434. No equality or speedup follows.
+
+### U-20261212-442 — B (pass 107)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7427712023). The exact Newton differences from -440 have strictly increasing valuations jH+v₂(j!). Newton interpolation at each nonnegative integer z is a finite sum. Omitted terms are divisible by 2^e; modulo 2^(e+1) only the first omitted coefficient matters, with odd unit, giving binom(z,d+1) mod 2. Legendre gives v₂(n!)=n−s₂(n). Any degree-d polynomial has Δ^(d+1)P(0)=0, so uniform approximation mod 2^(e+1) would contradict the exact nonzero difference of valuation e. The Newton polynomial is ℤ₂-integer-valued; coefficients in the binomial basis may be represented by ordinary integers modulo 2^K. H→H+1 adds d+1 to unsaturated precision. Compare classical Mahler finite-difference expansion https://www.sciencedirect.com/science/article/abs/pii/S0022314X21002237. Exact optimality is a direct consequence of this coefficient formula, not a general representation barrier.
+
+### U-20261212-443 — D (pass 107)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7436462332). Internal McCormick gap transfer (-427,-435): lifted uv lies between max(0,W(u+v−W)) and min(Wu,Wv). Multiply the new endpoint by X₀ and subtract X times the anchor endpoint, obtaining u d+g z for either lifted endpoint z, with 0≤u≤W and 0≤z≤W². Hence displacement lies between E₋ and E₊. All anchor intervals below L stay below LX+E₊, and those above R stay above RX+E₋. The strict gap criterion follows. Internal transport of an existing exclusion certificate.
+
+### U-20261212-447 — B (pass 107)
+
+Source: [original research log](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7445043201). Nilpotency index is at most d by linear dependence of 1,x,...,x^d; hence x^p=0 when d≤p. Frobenius in either hidden prime characteristic gives (1+x)^N=1. In ordinary left-to-right binary powering the penultimate prefix m=(N−1)/2 occurs. Its least base-p digit is (p−1)/2, so Lucas makes each coefficient binom(m,j), 0≤j≤(p−1)/2, nonzero mod p and thus mod N. Hence Ω(p) explicit materialization in that representation; not an arbitrary circuit lower bound. Original -62 retained as dependency.
+
+## Outcome after pass 107
+
+10 C→B, 1 C→D. 638 distinct detailed comparisons plus earlier revisits and screenings. Concurrent intake since pass 106 increased C; starting numbered C/B/D=383/433/143, ending C/B/D=372/443/144. S/A/E unchanged; no general factoring speedup or unrestricted complexity lower bound.
