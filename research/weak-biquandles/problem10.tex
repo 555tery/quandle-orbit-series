@@ -76,7 +76,7 @@ Conjugating the latter equation by \(B\) gives
 Conversely suppose \(x,1-x,q,B\) are units satisfying these two conjugation equations. Conjugating the first by \(B^{-1}\) gives
 \(x=1+qB^{-1}xB\), hence
 \((1-x)B^{-1}x^{-1}B=-q\).
-The substitutions \(A=x^{-1}\), \(A-1=x^{-1}(1-x)\) recover the original relation and unit conditions. Thus these are mutually inverse changes of presentation. The element \(q\) is exactly the parameter \(Q=(1-A)(1-D)\) used by Fenn \cite[Lemma~2.2]{FennQ} in the comparison with the Burau switch, since \(D=1-(A,B)\). We do not claim priority for this parameter.
+The substitutions \(A=x^{-1}\), \(A-1=x^{-1}(1-x)\) recover the original relation and unit conditions. Thus these are mutually inverse changes of presentation. The element \(q\) is exactly the parameter \(Q=(1-A)(1-D)\) used by Fenn \cite[Lemma~2.2]{FennQ} in the comparison with the Burau switch, since \(D=1-(A,B)\). Fenn and Turaev \cite[Lemma~6.8(c)]{FennTuraev} explicitly use the same affine equation in the scalar-parameter setting, and their Lemma~4.3 uses a skew Laurent ring with a commutative rational-function coefficient field to study the quantum Weyl algebra. We claim neither the substitution nor the skew Laurent technique itself as new; the present theorem concerns the universal nonscalar coefficient ring and its exact localization.
 
 The inverse of \(\sigma\) fixes \(q\) and takes \(x\) to \(q^{-1}(x-1)\). Hence it is an automorphism of \(R_0\). Its action shifts the indexed set of elements \(x_n\), so the universal property of adjoining their inverses extends \(\sigma\) and its inverse to \(R\). In particular \(1-x=-q x_{-1}\) is a unit in \(R\). No commutative or Ore localization of \(R_0\) is assumed here.
 
@@ -96,7 +96,8 @@ For the following statements let \(k\) be an algebraically closed field of chara
  R_c=k[x,(c^n x+s_n(c))^{-1}:n\in\mathbb Z].
 \]
 The quotient is \(R_c[B^{\pm1};\sigma_c]\), with
-\(\sigma_c(x)=1+cx\), by the same universal-property proof. A representation on a nonzero finite-dimensional vector space is precisely a pair of invertible linear maps \(x,B\) with \(1-x\) invertible and \(BxB^{-1}=1+cx\). Indeed all the remaining required inverses follow by conjugation.
+\(\sigma_c(x)=1+cx\), by the same universal-property proof.
+Equivalently it is the invertible-generator quantum Weyl algebra studied in \cite[Section~4]{FennTuraev}. Indeed, putting \(U=B,\ V=xB^{-1}\) gives \(UV-cVU=1\) and both generators are units. Conversely \(x=VU,\ B=U\) satisfies \(BxB^{-1}=1+cx\); the element \(x-1\) is invertible because it equals \(cB^{-1}xB\). Thus the substitutions give inverse maps between the scalar quotient and that algebra. The scalar representation classification below is included for completeness and comparison, not as a priority claim for the quantum Weyl-algebra mechanism. A representation on a nonzero finite-dimensional vector space is precisely a pair of invertible linear maps \(x,B\) with \(1-x\) invertible and \(BxB^{-1}=1+cx\). Indeed all the remaining required inverses follow by conjugation.
 
 \begin{theorem}\label{thm:scalar-reps}
 The finite-dimensional simple representations of the scalar-parameter quotient are as follows, up to isomorphism.
@@ -158,7 +159,7 @@ The two required units exist exactly under the stated exclusion of \(w\). Conver
 Finally an isomorphism must match eigenlines of \(B\) with the same eigenvalue, preserve the directed cycle and preserve its diagonal coefficients. Rescaling the eigenvectors changes the individual cycle weights by successive ratios, preserving their product; conversely any two nonzero weight lists with the same product can be matched by successive rescalings around the cycle. This proves the claimed parametrization. The excluded value and zero leave available choices of \(w\) over \(k\). Distinct eigenvalues and nonzero off-diagonal entries ensure that \(A=x^{-1}\) and \(B\) do not commute. Generic distinct \(b_i\) do not have all consecutive ratios equal, so \(q\) need not be scalar.
 \end{proof}
 
-This theorem concerns the simple-spectrum stratum only; it does not assert a classification when \(B\) has repeated eigenvalues or nontrivial Jordan blocks. The proof is an elementary matrix argument. Its priority relative to the literature on representations of the fundamental algebra needs separate checking.
+This theorem concerns the simple-spectrum stratum only; it does not assert a classification when \(B\) has repeated eigenvalues or nontrivial Jordan blocks. The proof is an elementary matrix argument. Its priority relative to the literature on representations of the fundamental algebra, including the scalar examples of Fenn--Turaev, needs separate checking.
 
 \subsection{Faithful series model and structural consequences}
 
@@ -228,7 +229,7 @@ For an arbitrary characteristic-zero field \(k\), extend scalars to its algebrai
 \end{proof}
 
 \paragraph{Scope.}
-The above structural results concern the universal algebra with the unit conditions of Budden--Fenn over characteristic-zero fields. The localization and inertia criteria used in the proofs are classical results of Cohn, not new results about general localizations. The specific application to this switch algebra, its center, effective equality test, non-Noetherianity and residual finite-dimensionality require a dedicated priority audit. We have not classified all simple modules with repeated eigenvalues or Jordan blocks for \(B\), at this point; the subsequent subsection extends the structural results to arbitrary characteristic.
+The above structural results concern the universal algebra with the unit conditions of Budden--Fenn over characteristic-zero fields. The localization and inertia criteria used in the proofs are classical results of Cohn, not new results about general localizations. The specific application to this switch algebra, its center, effective equality test, non-Noetherianity and residual finite-dimensionality require a dedicated priority audit. We have not classified all simple modules with repeated eigenvalues or Jordan blocks for \(B\). The subsequent subsection extends the structural results to arbitrary characteristic.
 
 \subsection{Extension to arbitrary characteristic and separation by simple modules}
 The characteristic-zero restriction in the preceding structural arguments is unnecessary. The classifications of scalar-parameter modules and the simple-spectrum stratum above retain their stated hypotheses; the following is a strengthening of the structural results only.
