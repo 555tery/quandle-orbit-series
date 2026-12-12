@@ -2,11 +2,11 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 111 (audit pass 109). **94 entries** (94 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 111 (audit pass 109). **48 entries** (48 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Scope of presumed novelty
 
-These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–99 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
+These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–109 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
 
 | ID | Scope of presumed novelty | Prior-art audit |
 |---|---|---|
@@ -56,6 +56,8 @@ These are provisional novelty candidates selected from the dated comparisons and
 | U-20261212-306 | Arbitrary-rank homocyclic relative commutator defect lift, preserving prefix profile and endpoint property E beyond the explicit G25 boundary. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-306--s-pass-98) |
 | U-20261212-319 | Lexicographic fair-path closure for arbitrary regular, possibly disconnected fibers, without transitivity. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-319--s-pass-99) |
 | U-20261212-320 | Uniform Hamilton-cycle law under explicit fiber-size conditions, without either factor being Hamiltonian or fair. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-320--s-pass-99) |
+| U-20261212-467 | Strict affine diagonal-fiber mean rank comparison for tree sums of full symmetric spaces, with local-generation hypotheses. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-467--s-pass-109) |
+| U-20261212-468 | Strict fixed-signature comparison for every subcubic K4-minor-free multigraph, not just orientable genus enumeration. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-468--s-pass-109) |
 
 ## Contents
 

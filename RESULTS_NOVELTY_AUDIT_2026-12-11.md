@@ -3860,4 +3860,4 @@ Source: [original research log](https://github.com/555tery/quandle-orbit-series/
 
 ## Outcome after pass 109
 
-2 C→S, 2 C→B, 1 C→D, 2 C→E; 3 retained C. 656 distinct detailed comparisons plus earlier revisits and screenings. Numbered category counts before: {"C":388,"B":448,"D":147,"E":50,"S":92}; after: {"C":381,"B":450,"D":148,"E":52,"S":94}. No external issue update, Lean verification, or independent certification of priority.
+2 C→S, 2 C→B, 1 C→D, 2 C→E; 3 retained C. 656 distinct detailed comparisons plus earlier revisits and screenings. Numbered category counts before: {"C":388,"B":448,"D":147,"E":50,"S":46}; after: {"C":381,"B":450,"D":148,"E":52,"S":48}. No external issue update, Lean verification, or independent certification of priority.
