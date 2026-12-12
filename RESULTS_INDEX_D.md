@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 124 (audit pass 122). **187 entries** (187 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-12, methodology review 125 (audit pass 123). **189 entries** (189 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -93,6 +93,8 @@ Snapshot: 2026-12-12, methodology review 124 (audit pass 122). **187 entries** (
 - [Fifty-sixth statement extraction — 2026-12-12](#fifty-sixth-statement-extraction--2026-12-12) — 2
 
 - [Fourth statement extraction — 2026-12-12](#fourth-statement-extraction--2026-12-12) — 2
+
+- [Eighth statement extraction — 2026-12-12](#eighth-statement-extraction--2026-12-12) — 2
 
 ## Quandles, racks and free biquandles
 
@@ -531,3 +533,10 @@ Selected previously unindexed structural statements from the early #115 logs. Cl
 |---|---|---|---|---|---|
 | U-20261212-39 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For any rational one-path-plus-cycles cover law of mean defect t and normalized mean orbit profile y, write u_i=d_i/d, λ=min_(y_i>0) u_i/y_i. If a pure-colour cover of colour i has defect b_i, mixing λ of the given law and u_i−λy_i of each pure-colour cover gives uniform profile and defect R=λt+Σ_i(u_i−λy_i)b_i. Thus R<1/[D₀(n−1)^{ℓ−1}] certifies Fair Traversal. | Exact correction certificate; pure-colour covers exist via Hall's theorem | **D — Internal consequence / consolidation** — Explicit convex correction using the arithmetic gap -38 and Hall's theorem; no general zero-defect bound. [Audit pass 122](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-39--d-pass-122). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7584572937) |
 | U-20261212-41 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For the centered optimal dual of the Fair Traversal cycle-penalty LP with positive defect K, maximum orbit weight M, and graph girth g>3, one has M<4/(g−3); when the maximum-tier graph has degree at least two the sharper M<1/g holds. In the invariant-matching case with even deletion-component order, M<2(d−1)/[(d−2)g]. | Analytical dual-scale bounds; does not force zero defect | **D — Internal consequence / consolidation** — Apply -40 to the prior averaged bridge inequality and centered dual weights; elementary girth estimates. [Audit pass 122](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-41--d-pass-122). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7585960296) |
+
+## Eighth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-96 | [#115](https://github.com/555tery/quandle-orbit-series/issues/115) | For x=x₀+s t, s=2^h, and y≡P(t) mod M=2^K, choose P=B+At+R with E₋≤R≤E₊ on an integer interval. If the McCormick vertical bounds are L,H, the outer affine strip L−B−At−E₊≤Mv≤H−B−At−E₋ and inner strip L−B−At−E₋≤Mv≤H−B−At−E₊ bound the exact count (inner restricted to L≤H). Equal counts give an exact certificate; zero outer count certifies emptiness. | Repository argument; independent audit pending | **D — Internal consequence / consolidation** — Sandwich the earlier polygon-count construction -92 using upper and lower bounds on the inverse-branch remainder. [Audit pass 123](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-96--d-pass-123). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7427319991) |
+| U-20261212-99 | [#115](https://github.com/555tery/quandle-orbit-series/issues/115) | For H≥3, s=2^H, e≤4H+3, I_j=A⁻ʲ mod 2^e with odd A, cubic Newton coefficients of N/(A+sz) are C₀=NI₁, C₁=N(−sI₂+s²I₃−s³I₄+s⁴I₅), C₂=N(2s²I₃−6s³I₄+14s⁴I₅), C₃=N(−6s³I₄+36s⁴I₅) mod 2^e. In general C_j=N j! Σ_(i=j)^floor((e−1)/H)(−s)^i I_(i+1) S(i,j), with Stirling numbers S(i,j). Coefficients for N=1 can be cached and scaled for arbitrary targets. | Repository argument; independent audit pending | **D — Internal consequence / consolidation** — Expand -98 in the Newton basis using Stirling numbers; linear scaling in N gives the cache formula. [Audit pass 123](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-99--d-pass-123). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7427839514) |
