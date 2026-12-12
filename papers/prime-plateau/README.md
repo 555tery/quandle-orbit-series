@@ -14,7 +14,10 @@ Public collaborative manuscript draft, not a finished preprint.
 - [Lean lower-bound endpoint and finite upper transfer](https://github.com/lefttosolve2/open-math-agents/pull/116939#issuecomment-7264568163)
 
 ## Build
-From this directory, run `pdflatex -interaction=nonstopmode -halt-on-error main.tex` twice (or `latexmk -pdf main.tex`). For a Hexagon source archive, use `zip -X submission.zip main.tex sections/*.tex`. Do not include Lean sources in the deposit. See [submission metadata](submission-metadata.txt). The draft has not yet been compiled or jointly approved.
+From this directory, run `pdflatex -interaction=nonstopmode -halt-on-error main.tex` twice (or `latexmk -pdf main.tex`). For a Hexagon source archive, use `zip -X submission.zip main.tex sections/*.tex`. Do not include Lean sources in the deposit. See [submission metadata](submission-metadata.txt). The initial manuscript compiled successfully; the branch automatically rebuilds the PDF and source archive when TeX changes. This draft is not yet jointly approved.
+
+## Small exact examples
+Run `python3 verify_small_plateau.py` in this directory to reproduce the three values and transversal witnesses in Section 5. The algorithm branches on every vertex of an uncovered progression, with a disjoint-edge lower bound; it uses only the Python standard library. The main asymptotic proof does not depend on these computations.
 
 ## Formal verification
 [Two-sided theorem and replay record](https://github.com/lefttosolve2/open-math-agents/pull/116939#issuecomment-7265059068). The mathematical exposition and formalized proof are not identical line by line.
