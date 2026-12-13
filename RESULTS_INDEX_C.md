@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-14, methodology review 161 (audit pass 159). **214 entries** (214 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-14, methodology review 162 (audit pass 160). **213 entries** (213 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 Of the original 14 retained C entries from passes 1–2, 9 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, G-01, G-03, G-35, Q-05, Q-18, B-03, B-06. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 
@@ -20,7 +20,7 @@ Of the original 14 retained C entries from passes 1–2, 9 remain C pending clos
 
 - [Fifth statement extraction — 2026-12-12](#fifth-statement-extraction--2026-12-12) — 2
 
-- [Sixth statement extraction — 2026-12-12](#sixth-statement-extraction--2026-12-12) — 1
+- [Sixth statement extraction — 2026-12-12](#sixth-statement-extraction--2026-12-12) — 0
 
 - [Seventh statement extraction — 2026-12-12](#seventh-statement-extraction--2026-12-12) — 2
 
@@ -314,7 +314,6 @@ Selected previously unindexed statements from #117 logs 63–69. Not an independ
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
-| U-20261212-67 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For A(t)=A₀+Σ t_l u_l v_lᵀ over a finite field, reduce A₀ to diag(I_k,0), split U=(U₁;U₂), V=(V₁,V₂), and set M=V₁U₁. In the graph j→i iff M_ij≠0, inputs have nonzero V₂ rows and outputs nonzero U₂ columns. Maximum rank exceeds k iff an input reaches an output, including paths of length zero. In the no-growth case let R be reachable from inputs, B be able to reach outputs, C the remainder. Rank is constantly k iff C is acyclic and neither ker(V₂_Rᵀ) nor ker(U₂_B) contains a nonzero x with supp(x)⊆supp(M_RRᵀx) or supp(x)⊆supp(M_BBx), respectively. | Exact rank-one affine family criterion; 4,200 finite checks reported | **C — Priority unresolved** — Applies to the full elementary-central deformation family of log62; constant group order does not imply recognizability. | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7597217242) |
 
 ## Seventh statement extraction — 2026-12-12
 
