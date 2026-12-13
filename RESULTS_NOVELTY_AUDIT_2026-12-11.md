@@ -5201,3 +5201,13 @@ Five statement-level checks from #122, updates 2, 3, 8, 11 and 12. One direct es
 ## Outcome after pass 145
 
 1 C→B, 2 C→D, 2 retained C. Numbered inventory A=4, B=542, S=49, C=248, D=275, E=52; total 1170 unchanged. 918 distinct detailed comparisons in the cumulative ledger. No new S assignment or independent formal certification.
+
+## Audit pass 146 — 2026-12-14
+
+### U-20261212-331 — B (pass 146)
+
+[Research log 6](https://github.com/555tery/quandle-orbit-series/issues/103#issuecomment-7319760268); [Nakanishi, arXiv:2407.00646v3](https://arxiv.org/abs/2407.00646v3), pp. 2–3 as identified in the original log. The v3 PDF was not retrievable in this pass, so the exact identification of the paper's inferences relies on that earlier recorded reading. The three mathematical counterexamples are elementary and can be verified independently. (1) Complementation preserves the automorphism group, and an automorphism of C9 is determined by the image of 0 and its neighbor 1. The unique automorphism sending 0 to 1 and 1 to 2 is translation by one, sending 2 to 3 rather than 0. (2) In the stated triangle partition of the Cartesian cube K3, the simple quotient has three K3 layers. Outer layers are joined by a matching, and each joins the middle layer by K3,3. Outer degree is 2+1+3=6, middle degree is 2+3+3=8. (3) A spanning path in C5 deletes exactly one cycle edge, so its ordered endpoint displacement is ±1 modulo 5. The three cross-layer edges preserve the C5 coordinate; closure requires a sum of three signs equal to zero modulo 5, impossible. These are direct consequences of elementary cycle automorphisms, Cartesian adjacency and cycle-path endpoint constraints, not evidence against the underlying Hamiltonicity conjecture. Classify B, preserving the original references and the limitation on the external-text check. No priority claim or independent assessment of the whole paper.
+
+## Outcome after pass 146
+
+1 C→B. Numbered inventory A=4, B=543, S=49, C=247, D=275, E=52; total 1170 unchanged. 919 distinct detailed comparisons in the cumulative ledger. No new S assignment or independent formal certification.
