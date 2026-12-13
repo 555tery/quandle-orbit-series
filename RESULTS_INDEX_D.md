@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-14, methodology review 127 (audit pass 125). **192 entries** (192 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-14, methodology review 128 (audit pass 126). **195 entries** (195 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -97,6 +97,10 @@ Snapshot: 2026-12-14, methodology review 127 (audit pass 125). **192 entries** (
 - [Eighth statement extraction — 2026-12-12](#eighth-statement-extraction--2026-12-12) — 2
 
 - [Forty-fourth statement extraction — 2026-12-12](#forty-fourth-statement-extraction--2026-12-12) — 1
+
+- [Ninth statement extraction — 2026-12-12](#ninth-statement-extraction--2026-12-12) — 1
+
+- [Tenth statement extraction — 2026-12-12](#tenth-statement-extraction--2026-12-12) — 2
 
 ## Quandles, racks and free biquandles
 
@@ -550,3 +554,17 @@ Selected previously unindexed structural statements from the early #115 logs. Cl
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-527 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For a fixed marked finite p-group G and faithful realization subfamily, let a_i(U) count permissible local stabilizers with exact intersection U with Ω₁(Z(G)). For vectors a of positive local counts, let c_a be the number of patterns (U_i) with trivial intersection having vector a. Put M=∏_τ m_τ! for full-profile multiplicities and d_p(n) the base-p digit sum. The ordinary class count satisfies N(T)≥ceil((Σ_a d_p(c_a)∏_i d_p(a_i))/M). The bound remains valid with additional label-fixing invariant local signatures, grouping patterns by the signature and local cardinality vectors. | Arithmetic lower bound via stratified local digit sums; repository argument; independent audit pending | **D — Internal consequence / consolidation** — Exact local pools and pattern counts required. Distinct from the automorphism-orbit sum in U-20261212-142: this bound does not require enumeration of automorphism orbits. No claim that it always exceeds one. Direct internal consequence of -526: label-fixing p-group orbit sizes are powers of p, and local orbit products and the profile permutation index yield the digit-sum bound. [Audit pass 124](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-527--d-pass-124). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7553586094) |
+
+## Ninth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-106 | [#113](https://github.com/555tery/quandle-orbit-series/issues/113) | For a mixed angular cycle, take raw-edge lower thresholds β_e and boundary exclusion halfwidth thresholds γ_i. On the radial region defined by their convex quadratic and monotone radial inequalities, put T=Σ_raw β_e+Σ_i d_i γ_i, with d_i counting count-dependent edge incidences. If t_a counts traversals of gap a by count-dependent edges B and g_a is its wall count, every feasible composition satisfies Σ_a t_a g_a≤size(B)+floor((2πw−T)/α), with 0≤t_a≤w. A violated cut excludes the region only under its radial conditions. | Exact conditioned integer cut; independent audit pending | **D — Internal consequence / consolidation** — Not a globally valid unconditioned composition inequality. Sum the existing mixed angular cycle inequalities using the thresholds of -105 and count gap traversals; take the integer floor under the same radial hypotheses. [Audit pass 126](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-106--d-pass-126). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/113#issuecomment-7400839356) |
+
+## Tenth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-126 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | In the preceding graph-core deformation let N_S be the normal closure of marks indexed by nonempty S, T_S its image in E/(R_i∩E′), and V=T_S∩(Δ_i×C_i). Put C⁰=V∩C_i, L=pr_Δ V and κ:L→C_i/C⁰ given by the second coordinate of V modulo C⁰. The order of the local source-normal-closure action under θ is size(T̄_S)·size(C⁰)·size(im(κ−θ restricted to L mod C⁰)), where T̄_S is its fixed image in B_i. | Exact source-subset order formula; independent audit pending | **D — Internal consequence / consolidation** — Pre-quotient C⁰ is not necessarily the actual central intersection of the deformed source group. Apply the graph quotient of -123 to the source incidence subgroup and count its kernel and fixed quotient using the first isomorphism theorem. [Audit pass 126](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-126--d-pass-126). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7590830340) |
+| U-20261212-127 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For a single other source j and the preceding local incidence data, let L=ℤ n e_j, m the positive generator of pr_j Λ_i, W=C_i/C⁰ and k=κ(n e_j). Then n=ord(a_j in G_i/([G_i,N_(j,i)]C_i)), m divides n, and pure coordinate twists attain all local source orders size(T̄_j)·size(C⁰)·ord_W(x), x∈k+(n/m)W. Maximum element order is max(ord k,exp((n/m)W)); minimum is the least p^d with k∈W[p^d]+(n/m)W. Variation proves ordinary nonrecognition by changing one entry of the source-action order matrix. | Exact pure-coordinate source-order criterion; independent audit pending | **D — Internal consequence / consolidation** — Can work in the saturated exponent-budget regime; no claim that variation always occurs. Specialize -126 to a cyclic degree lattice, then use elementary orders of elements in a coset of a finite abelian p-group; the intrinsic sum separates when one entry varies. [Audit pass 126](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-127--d-pass-126). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7590830340) |
+
