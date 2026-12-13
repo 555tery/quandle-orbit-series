@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-12, methodology review 125 (audit pass 123). **189 entries** (189 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-14, methodology review 126 (audit pass 124). **190 entries** (190 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -95,6 +95,8 @@ Snapshot: 2026-12-12, methodology review 125 (audit pass 123). **189 entries** (
 - [Fourth statement extraction — 2026-12-12](#fourth-statement-extraction--2026-12-12) — 2
 
 - [Eighth statement extraction — 2026-12-12](#eighth-statement-extraction--2026-12-12) — 2
+
+- [Forty-fourth statement extraction — 2026-12-12](#forty-fourth-statement-extraction--2026-12-12) — 1
 
 ## Quandles, racks and free biquandles
 
@@ -540,3 +542,9 @@ Selected previously unindexed structural statements from the early #115 logs. Cl
 |---|---|---|---|---|---|
 | U-20261212-96 | [#115](https://github.com/555tery/quandle-orbit-series/issues/115) | For x=x₀+s t, s=2^h, and y≡P(t) mod M=2^K, choose P=B+At+R with E₋≤R≤E₊ on an integer interval. If the McCormick vertical bounds are L,H, the outer affine strip L−B−At−E₊≤Mv≤H−B−At−E₋ and inner strip L−B−At−E₋≤Mv≤H−B−At−E₊ bound the exact count (inner restricted to L≤H). Equal counts give an exact certificate; zero outer count certifies emptiness. | Repository argument; independent audit pending | **D — Internal consequence / consolidation** — Sandwich the earlier polygon-count construction -92 using upper and lower bounds on the inverse-branch remainder. [Audit pass 123](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-96--d-pass-123). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7427319991) |
 | U-20261212-99 | [#115](https://github.com/555tery/quandle-orbit-series/issues/115) | For H≥3, s=2^H, e≤4H+3, I_j=A⁻ʲ mod 2^e with odd A, cubic Newton coefficients of N/(A+sz) are C₀=NI₁, C₁=N(−sI₂+s²I₃−s³I₄+s⁴I₅), C₂=N(2s²I₃−6s³I₄+14s⁴I₅), C₃=N(−6s³I₄+36s⁴I₅) mod 2^e. In general C_j=N j! Σ_(i=j)^floor((e−1)/H)(−s)^i I_(i+1) S(i,j), with Stirling numbers S(i,j). Coefficients for N=1 can be cached and scaled for arbitrary targets. | Repository argument; independent audit pending | **D — Internal consequence / consolidation** — Expand -98 in the Newton basis using Stirling numbers; linear scaling in N gives the cache formula. [Audit pass 123](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-99--d-pass-123). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7427839514) |
+
+## Forty-fourth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-527 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For a fixed marked finite p-group G and faithful realization subfamily, let a_i(U) count permissible local stabilizers with exact intersection U with Ω₁(Z(G)). For vectors a of positive local counts, let c_a be the number of patterns (U_i) with trivial intersection having vector a. Put M=∏_τ m_τ! for full-profile multiplicities and d_p(n) the base-p digit sum. The ordinary class count satisfies N(T)≥ceil((Σ_a d_p(c_a)∏_i d_p(a_i))/M). The bound remains valid with additional label-fixing invariant local signatures, grouping patterns by the signature and local cardinality vectors. | Arithmetic lower bound via stratified local digit sums; repository argument; independent audit pending | **D — Internal consequence / consolidation** — Exact local pools and pattern counts required. Distinct from the automorphism-orbit sum in U-20261212-142: this bound does not require enumeration of automorphism orbits. No claim that it always exceeds one. Direct internal consequence of -526: label-fixing p-group orbit sizes are powers of p, and local orbit products and the profile permutation index yield the digit-sum bound. [Audit pass 124](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-527--d-pass-124). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7553586094) |
