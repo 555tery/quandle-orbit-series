@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-11, methodology review 104 (audit pass 102). **13 entries** (3 numbered, 10 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-14, methodology review 129 (audit pass 127). **14 entries** (4 numbered, 10 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -12,6 +12,7 @@ Snapshot: 2026-12-11, methodology review 104 (audit pass 102). **13 entries** (3
 
 - [Twenty-ninth statement extraction — 2026-12-12](#twenty-ninth-statement-extraction--2026-12-12) — 1
 
+- [Tenth statement extraction — 2026-12-12](#tenth-statement-extraction--2026-12-12) — 1
 
 ## Braid groups and representations
 
@@ -51,3 +52,9 @@ Selected additional analytical statements from #107. C-281 records the coarse ce
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-379 | [#107](https://github.com/555tery/quandle-orbit-series/issues/107) | Let D&lt;−4 be fundamental, K=ℚ(√D), f squarefree and coprime to 3D. Set s equal to the number of primes p dividing f with 3 dividing p−(D/p). The ring-class sequence yields λ:Cl(K)[3]→𝔽₃^s, sending an ideal cube a³=(α) to local residue classes of α. Then r₃(Pic(O_f))=r₃(Cl(K))+s−rank λ. Each coordinate can be computed by the cubic character of α/conj(α) in the norm-one torus of order p−(D/p). | Exact multi-prime conductor defect rank formula; independent audit pending | **A — Earlier result / stronger prior theorem** — Classical ring-class exact sequence and snake lemma; no GRH. Mayer's earlier general rank formula. [Audit pass 102](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-379--a-pass-102). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7348940238) |
+
+## Tenth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-117 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For any surjective root-label-preserving quandle map f:Q→P, define D_f as the normal closure in Inn(Q) of L_y L_x⁻¹ for all f(x)=f(y). Then D_f≤ker(Inn(Q)→Inn(P))∩Inn(Q)′, and Q/D_f→P is a covering. Every intermediate quotient covering P factors uniquely through Q/D_f. For compatible seeds and fibre stabilizers K_i, D_f is the normal closure of [k,a_i], k∈K_i. Thus f is a covering iff every K_i centralizes its seed mark. | Canonical covering reflector; independent audit pending | **A — Earlier result / stronger prior theorem** — The induced inner-action kernel need not equal D_f. For a hypothetical recognizable primary height-three tree with at least three roots, the reflector over its canonical pairwise base must lose some second branching exponent, using the compression theorem. Earlier covering reflection: Duckerts-Antoine, Even, Montoli, arXiv:1703.09155v2 (29 March 2017), Theorem 5.5 and p.13. Their generated centralization congruence is exactly the orbit congruence of D_f. Seed commutator criterion is its immediate equivariant reformulation; application to the recognition problem retains the internal compression dependency. [Audit pass 127](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-117--a-pass-127). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7588036846) |
