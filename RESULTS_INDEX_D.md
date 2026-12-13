@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-14, methodology review 144 (audit pass 142). **268 entries** (268 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-14, methodology review 145 (audit pass 143). **269 entries** (269 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -103,7 +103,7 @@ Snapshot: 2026-12-14, methodology review 144 (audit pass 142). **268 entries** (
 - [Tenth statement extraction — 2026-12-12](#tenth-statement-extraction--2026-12-12) — 5
 
 - [Twentieth statement extraction — 2026-12-12](#twentieth-statement-extraction--2026-12-12) — 5
-- [Forty-second statement extraction — 2026-12-12](#forty-second-statement-extraction--2026-12-12) — 1
+- [Forty-second statement extraction — 2026-12-12](#forty-second-statement-extraction--2026-12-12) — 2
 - [Forty-fifth statement extraction — 2026-12-12](#forty-fifth-statement-extraction--2026-12-12) — 4
 - [Seventh statement extraction — 2026-12-12](#seventh-statement-extraction--2026-12-12) — 10
 - [Fifth statement extraction — 2026-12-12](#fifth-statement-extraction--2026-12-12) — 2
@@ -639,6 +639,7 @@ Selected previously unindexed structural statements from the early #115 logs. Cl
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
+| U-20261212-512 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For a random alternating binary matrix A whose off-diagonal entries on a simple support graph H are independent fair bits and zero elsewhere, with independent uniform diagonal D, E rank(A+D)−E rank(A)≥Σ_(i∈V(H))2^(−1−deg_H(i)−Σ_(j∈N_H(i))deg_H(j)). For a fundamental-cycle basis of a connected cubic graph, let A₀ be a reference intersection form, L_T the span of vertex-switch alternating forms, and π_i projection onto the i-th off-diagonal row/column. Signing chord i is safe after other independent diagonal signs if π_i(L_T)⊆L_T and π_i(A₀)∈L_T. In particular a subcubic graph admitting a spanning tree whose fundamental cycles have at most two through each vertex satisfies the full mean-face inequality. | Quantitative row-separation criterion; repository argument; independent audit pending | **D — Internal consequence / consolidation** — Internal quantitative application of the zero-centred row formula -490, using a zero-neighbor-row event and coordinate splitting of the rotation space. [Audit pass 143](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-512--d-pass-143). Extends the zero-centred row formula already recorded in U-20261212-490 with a strict quantitative bound and graph-specific linear criterion. | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7291594169) |
 | U-20261212-516 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For connected cubic G of cycle rank b and independent edge signs with biases t_e=E(−1)^s_e, let X range over the binary cycle space and C(X) over its circuit components. Then E 2^(F−1)=2^(−b)Σ_X∏_(C∈C(X))(2+∏_(e∈C)t_e). This includes deterministic signs and is multiaffine with nonnegative coefficients in the biases; all mixed partials are nonnegative on [0,1]^E, so independent partial signing monotonically decreases this exponential moment. | Biased binary loop-model identity; repository argument; independent audit pending | **D — Internal consequence / consolidation** — Extends the fixed-sign evaluation in U-20261212-480 to arbitrary independent biases. Monotonicity of the exponential moment is not monotonicity of mean face count. Exact averaging of the previously indexed deterministic-sign loop evaluation -480 over independent circuit parities. [Audit pass 130](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-516--d-pass-130). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7292149955) |
 
 ## Forty-fifth statement extraction — 2026-12-12
