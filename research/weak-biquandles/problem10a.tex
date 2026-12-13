@@ -1,0 +1,36 @@
+\section{Problem 10A: non-completeness for virtual links}\label{sec:noncomplete}
+
+The first question of Problem 10 in \cite[pp.~25--26 of the arXiv version]{FIKM} asks whether the fundamental biquandle classifies virtual \emph{links} up to mirror images. The same paragraph recalls invariance under the orientation-reversed mirror, with the mirror perpendicular to the diagram plane. Write \(m(K)\) for this operation. The following elementary obstruction uses the literal scope of the question; it is not an assertion about the one-component or nonsplit variants.
+
+\begin{lemma}
+For a split disjoint union \(L=L_1\sqcup L_2\), represented by diagrams in disjoint disks, the fundamental biquandle is the coproduct
+\[
+ BQ(L)\cong BQ(L_1)\amalg BQ(L_2)
+\]
+in the category of biquandles.
+\end{lemma}
+\begin{proof}
+The semiarc presentation of the union consists of the two presentations with disjoint generating sets and no additional crossing relations. Thus for every target \(C\), restriction of maps gives a natural bijection
+\[
+ \operatorname{Hom}(BQ(L),C)
+ \cong
+ \operatorname{Hom}(BQ(L_1),C)\times
+ \operatorname{Hom}(BQ(L_2),C).
+\]
+This is the universal property of a coproduct. By the collapse theorem the same assertion holds in the historical weak category.
+\end{proof}
+
+\begin{theorem}\label{thm:split-counterexample}
+There exist two classical two-component links, viewed as virtual links, with isomorphic full fundamental biquandles but inequivalent even after allowing global mirror images and orientation reversals. In fact, for every \(n\geq2\), there are at least \(\lfloor n/2\rfloor+1\) such inequivalent \(n\)-component links sharing a fundamental biquandle.
+\end{theorem}
+\begin{proof}
+Let \(K\) be a right-handed trefoil. Its mirror \(m(K)\) with orientation reversed has the same fundamental biquandle, by the symmetry recalled in \cite[Problem 10]{FIKM}. Equivalently, the classical fundamental quandle has this symmetry, and the functorial reconstruction theorem of Ishikawa \cite{ish20} implies the same for \(BQ\). For \(0\leq j\leq \lfloor n/2\rfloor\) form the split union \(L_j\) of \(n-j\) copies of \(K\) and \(j\) copies of \(m(K)\). The coproduct lemma gives
+\[
+ BQ(L_j)\cong \coprod_{i=1}^{n}BQ(K).
+\]
+Deleting all components but one is compatible with generalized Reidemeister moves; hence an equivalence of virtual links induces a bijection of their multisets of component virtual-knot types. The Jones polynomial distinguishes the two trefoil handednesses: in one standard convention the two polynomials are \(t+t^3-t^4\) and \(t^{-1}+t^{-3}-t^{-4}\). Reversing the orientation of a single knot does not change this polynomial, and globally mirroring the link interchanges the handedness of every component. Thus \(L_j\) and \(L_{j'}\) can be equivalent up to these global symmetries only if \(j'=j\) or \(j'=n-j\). In the indicated range this forces \(j'=j\). In particular \(K\sqcup K\) and \(K\sqcup m(K)\) give the two-component counterexample.
+\end{proof}
+
+\paragraph{Priority and scope.}
+This is a direct consequence of known facts, rather than a claim of a new completeness obstruction. Traldi \cite[p.~5 of the preprint]{Traldi} explicitly observes that independently replacing a split portion of a classical link by its orientation-reversed mirror preserves the full fundamental quandle. The functorial reconstruction of the classical fundamental biquandle from the quandle in \cite{ish20}, also discussed in \cite{IT}, transfers that obstruction to fundamental biquandles. The coproduct argument makes the literal negative answer self-contained apart from the standard mirror symmetry already acknowledged in the question and chirality of the trefoil. It does not settle completeness for single virtual knots or nonsplit virtual links.
+
