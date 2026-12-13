@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-14, methodology review 169 (audit pass 167). **196 entries** (196 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-14, methodology review 170 (audit pass 168). **194 entries** (194 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 Of the original 14 retained C entries from passes 1–2, 9 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, G-01, G-03, G-35, Q-05, Q-18, B-03, B-06. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 
@@ -26,7 +26,7 @@ Of the original 14 retained C entries from passes 1–2, 9 remain C pending clos
 
 - [Eighth statement extraction — 2026-12-12](#eighth-statement-extraction--2026-12-12) — 0
 
-- [Ninth statement extraction — 2026-12-12](#ninth-statement-extraction--2026-12-12) — 3
+- [Ninth statement extraction — 2026-12-12](#ninth-statement-extraction--2026-12-12) — 1
 
 - [Tenth statement extraction — 2026-12-12](#tenth-statement-extraction--2026-12-12) — 4
 
@@ -322,9 +322,7 @@ Selected previously unindexed analytic statements from #113. No new proof or com
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
-| U-20261212-108 | [#113](https://github.com/555tery/quandle-orbit-series/issues/113) | For the stated N=30 radius range 4.8547<b≤5.1977410709 and normalized cores r≤q=b−4/b, a wall point has at most two strict core blockers: the inward blocker cone has opening <120 degrees. In a maximum-wall packing every insertable wall position has exactly two blockers, constant on each connected insertion window. Their forbidden-arc overlap is at most ell=2α−2 asin(1/q); each old wall gap is strictly less than 2α+ell. Even without maximality, mλ+Σ_i(2h_i−λ)_+≤2π for λ∈[ell,α]. | Analytic double-blocker theorem and angular budget; independent audit pending | **C — Priority unresolved** — Specific radius regime; does not exclude all low-wall profiles. | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/113#issuecomment-7401360096) |
 | U-20261212-111 | [#113](https://github.com/555tery/quandle-orbit-series/issues/113) | For a fixed normalized core with h_i≤α, minimize c_M, the number of distinct core blockers of M cyclically α-separated new wall points. An optimum occurs among phases a+jα mod 2π with a=0 or a right endpoint of a core forbidden arc, 0≤j<M_max. For M≥3, blocker cost equals the sum of local blocker counts minus cyclic adjacent intersections. If each phase has at most two blockers, a prefix-minimum DP over blocker subsets computes all c_M in O((k+1)² M_max²) time after phase/blocker construction, O(size(V)+k²) working memory. Promotion with fixed retained core exists iff c_M≤M−m for some admissible M>m. | Exact finite candidate reduction and minimum-blocker DP; discrete regression reported; independent audit pending | **C — Priority unresolved** — Requires enough deletable cores and exact angular comparisons; not a solution with movable cores. Finite candidate phase reduction and circular minimum-union blocker DP are substantive; proof reconstructed, reported discrete regression not replayed, no external algorithm comparison. [Audit pass 134](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-111--c-pass-134). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/113#issuecomment-7407489641) |
-| U-20261212-114 | [#113](https://github.com/555tery/quandle-orbit-series/issues/113) | For the normalized 16-wall+14-core N30 profile at R₀=6.19774107087, put α=2 asin(1/(R₀−1)), S=2π−16α. Selected excited cores occupy distinct gaps; an occupied run of length l has slack cost at least (h(first)+h(last)+Σ consecutive D−lα)_+. Disjoint run costs sum to ≤S. Four consecutive selected gaps are impossible; for radii ≥3.2 triple runs are impossible. Rational bounds in the source imply descending radial ranks r₉<3.2361, r₁₀<3.227, r₁₁<b−2. | Analytic run/cycle cuts; exact arithmetic checks reported; independent audit pending | **C — Priority unresolved** — Fixed test radius and normalized profile only; not global exclusion. Earlier weaker rank thresholds subsumed in this entry. | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/113#issuecomment-7417345569) |
 
 ## Tenth statement extraction — 2026-12-12
 
