@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-14, methodology review 145 (audit pass 143). **553 entries** (541 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-14, methodology review 147 (audit pass 145). **554 entries** (542 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
@@ -108,6 +108,8 @@ Snapshot: 2026-12-14, methodology review 145 (audit pass 143). **553 entries** (
 - [Tenth statement extraction — 2026-12-12](#tenth-statement-extraction--2026-12-12) — 3
 - [Forty-second statement extraction — 2026-12-12](#forty-second-statement-extraction--2026-12-12) — 2
 - [Seventh statement extraction — 2026-12-12](#seventh-statement-extraction--2026-12-12) — 1
+
+- [Fiftieth statement extraction — 2026-12-12](#fiftieth-statement-extraction--2026-12-12) — 1
 
 ## Quandles, racks and free biquandles
 
@@ -967,3 +969,9 @@ Selected previously unindexed structural statements from the early #115 logs. Cl
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-82 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For directed permutation factors σ,τ, put ρ=σ⁻¹τ. For each start a choose end b=β_O(a) by a permutation of its relative cycle O, swap successor assignments along the forward interval from a to b excluding b, then cut σ(b) and τ(ρ⁻¹a). Both outputs are one-path covers and for uniform a their mean aggregate arc incidence is (1−1/n)(v(σ)+v(τ)). The optimal expected aggregate defect in this family is (1/n)Σ_O min_β Σ_(a∈O) L(a,β(a)), L the two-output cycle count. | Repository argument; independent audit pending | **B — Direct established consequence** — Exact partial exchange and assignment optimization for a fixed pair; no global zero-defect guarantee. Direct alternating-path matching exchange and Birkhoff–von Neumann assignment theorem; uniform cut-row marginals give the exact profile. Fixed-pair family only. [Audit pass 132](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-82--b-pass-132). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7584812164) |
+
+## Fiftieth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-565 | [#122](https://github.com/555tery/quandle-orbit-series/issues/122) | For the thin representatives of the preceding routing lemma at unequal precisions q₁<q₂=Q with q₁≥2^121, targets x,y positive odd 3-units (possibly equal), M=max(x,y), arbitrary extra clocks p_i≥0, H_i=A₀(q_i)+p_i and C₂=2^H₂ y/3^(62Q), if ln M≤Q/[2^42(1+ln(102Q))], then the representative separation satisfies abs(u−v)>(1/4)C₂ exp(−Q)>1. The proof uses a nontrivial rational logarithmic form with factors 2,3,x/y and Matveev's bound; the relative thin errors are exponentially smaller. Equal precision and distinct odd targets are already separated by >Λ₀(1−2^(−20q)) even with independent clocks. | Matveev separation theorem for restricted thin-route families; repository argument using external theorem | **B — Direct established consequence** — Direct application of the real-field Matveev bound in Bugeaud–Mignotte–Siksek (2006), Theorem 9.4, to the rational center ratio, plus the conditional thin-error bounds of -564; no unrestricted path separation. [Audit pass 145](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-565--b-pass-145). Barrier only for this compressed-intercept construction, not a no-merger theorem for actual Collatz paths. Fixed finite preprocessing cannot overcome it at sufficiently high precision; larger targets and broad offsets remain open. | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/122#issuecomment-7639519156) |
