@@ -5343,3 +5343,25 @@ Five statement-level checks from #122, updates 2, 3, 8, 11 and 12. One direct es
 ## Outcome after pass 152
 
 3 C→D, 1 retained C. Numbered inventory A=4, B=553, S=49, C=230, D=282, E=52; total 1170 unchanged. 943 distinct detailed comparisons in the cumulative ledger. No new S assignment or independent formal certification.
+
+## Audit pass 153 — 2026-12-14
+
+### U-20261212-04 — B (pass 153)
+
+[Repository proof](research/potentially-solved/bou-rabee-hooper-question-1d.md); [Genevois–Tessera, Theorem 1.1](https://arxiv.org/abs/2110.09822), published online 8 October 2025 ([DOI](https://doi.org/10.1017/S0305004125101709)); [Bou-Rabee–Hooper](https://arxiv.org/abs/1708.02093). For the marked lift H, primitive d-th powers lie in the cyclic-lamp base, hence their dm-th powers vanish. The first marked generator has finite order e in the top, and its e-th power in H has e distinct nonzero lamp coordinates, so H meets the base nontrivially. Its top image is infinite. Genevois–Tessera rules out a finitely presented subgroup with these properties. For residual finiteness, finite top quotients separating the finite support give equivariant lamp pushforwards, separating each nonidentity element. Published infinite linear rank-two seeds and Mal'cev residual finiteness supply the application. This is B, not A: no earlier verbatim formulation of the primitive-torsion application is claimed. The result addresses Question 1(d), not the universal quotient's finite presentability.
+
+### U-20261212-08 — B (pass 153)
+
+[Repository proof, sections 2 and 4](research/potentially-solved/bou-rabee-hooper-universal-multiples-of-four.md). Fix a finite family of primitive-power relators and choose D so all positions in each expanded lamp word are pairwise at distance at most D. The corresponding graph-product cyclic vertex groups commute, so each selected relator vanishes exactly as in the abelian base. An omitted primitive word with two nonzero d-th-power lamp coordinates farther apart than D maps under the two-vertex retraction to C_m*C_m with both abelianization coordinates nonzero. The classical free-product torsion theorem forces infinite order; its m-th power is therefore nontrivial. Finite normal generation of the original kernel would imply finite normal generation by a subset of its defining primitive powers. This gives the full conditional criterion by elementary graph-product and free-product arguments, B rather than an earlier verbatim theorem. The unbounded-diameter hypothesis is not proved in general; concrete instances remain separate in -09.
+
+### U-20261212-07 — C (pass 153)
+
+[Repository proof, section 3](research/potentially-solved/bou-rabee-hooper-question-2.md). The order-four cyclic subgroups of the quaternion reductions intersect trivially, so fourth powers of the marked lifts have overlapping support only at the identity. Their commutator is one nontrivial A5 lamp; conjugation by the two fourth powers generates its full normal closure A5. Top translations propagate this to all lamps, proving generation of each finite wreath product. The common rank-two quotient Q8 forces each intrinsic primitive element to have nonidentity quaternion coordinate; its fourth power lies in a base of exponent 30. The diagonal subgroup is residually finite, and a normal solvable subgroup of finite index would project to solvable normal subgroups of uniformly bounded index, each intersecting the nonabelian-simple base trivially, impossible as the base orders grow. This is a separate substantive construction, not a consequence of the abelian-lamp non-finite-presentability theorem alone. No exact earlier intrinsic-primitive counterexample established by the targeted literature screening. Retain C pending closer prior comparison, not S by absence of a match.
+
+### U-20261212-09 — C (pass 153)
+
+[Quaternion proof](research/potentially-solved/bou-rabee-hooper-universal-multiples-of-four.md) and [odd-family proof](research/potentially-solved/bou-rabee-hooper-universal-odd-divisors.md). For d=4 the Nielsen updates preserve the top coordinates; the lamp polynomial p_t is monic of degree t. The linear functional on quaternion translation coordinates takes value at most two per x-power, with equality only at x^2 preceded by quaternion 1. Thus the unique degree-t monomial at gamma^t is (x^2 y^2)^t, with integral coefficient 1; lower degrees cannot reach it. Left invariance of N_y provides the second coefficient at y gamma^t, at distance at least 2t. Hence -08 applies for every m>=2 in this family. The d=5,7,9 max-plus certificates and the full comparison with Dlugie's related 2026 preprint were not independently completed in this pass; retain the composite statement in C, including the substantial explicit unbounded-support construction. No inference for all k>=6.
+
+## Outcome after pass 153
+
+2 C→B, 2 retained C. Numbered inventory A=4, B=555, S=49, C=228, D=282, E=52; total 1170 unchanged. 947 distinct detailed comparisons in the cumulative ledger. No new S assignment or independent formal certification.
