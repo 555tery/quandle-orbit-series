@@ -4409,3 +4409,31 @@ Eight #115 statements. This is an explicit direct-consequence/dependency audit, 
 ## Outcome after pass 123
 
 6 C→B, 2 C→D. 764 distinct detailed comparisons plus earlier revisits and screenings. Numbered category counts before: C=381, B=498, D=187; after: C=373, B=504, D=189. Other categories unchanged. Finite tests total 21844 affine values, 37872 shell instances, 10800 coefficient instances. No new external search, performance benchmark, external issue update or Lean verification.
+
+## Audit pass 124 — 2026-12-14
+
+Five selected C entries; direct deduction and internal dependency review, not a fresh external literature survey. Read the rank-bound manuscript and #117 log 32, and the full #125 CFSG candidate. The original source links, exact statements, and qualifications are retained.
+
+### U-20261212-24 — B (pass 124)
+
+[Source](research/potentially-solved/zelmanov-rank-bound.md). Products w_S of distinct basis letters have w_S w_T^{-1} primitive for S≠T, since a letter in the symmetric difference occurs exactly once and Nielsen moves send that letter to the word. On the j-th exterior power of dimension D, the trace matrix Q=(D−c)I+c11^T has rank ≥2^n−1 when D≠c; factor through the D²-dimensional matrix algebra via the bilinear trace pairing. In the trace-only case, semisimplification preserves traces of all words, including products and inverses, and the same factorization uses the actual image-algebra dimension, bounded by the sum of squared constituent dimensions. Complete direct elementary implication. No claim that this exact inequality was previously published; the unavailable companion manuscript is not asserted checked.
+
+### U-20261212-526 — B (pass 124)
+
+[Source, log 32](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7553586094). In G=F/K any nontrivial normal subgroup meets Ω₁Z(G) nontrivially: conjugation on that subgroup gives a nontrivial central intersection by the p-group class equation, then take an order-p element. Central elements lie in a core iff they lie in the subgroup. Thus exact action kernel is equivalent to trivial intersection of the U_i; the remaining independent local conditions give the product. Using the internal marked parametrization of log 27, orbits over a stratum orbit are stabilizer orbits of one fiber. For a fixed marked action, a permutation cycle forces all entries from its initial entry and the sole closing condition is the return-map fixed-point condition. Burnside then gives the displayed sum. This is the complete direct standard deduction at the stated scope; log 27 itself is not re-proved.
+
+### U-20261212-527 — D (pass 124)
+
+[Same log](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7553586094). For the label-fixing p-group action, every orbit has p-power size, so the number of orbits of a finite set of size m is at least d_p(m) (base-p carrying never increases the sum of digits). Apply to pattern pools of size c_a and, under each pattern stabilizer, to each local pool of size a_i. A diagonal orbit cannot cross tuples of local orbits, giving the product lower bound. Passing to the full marked group merges at most M=∏m_τ! label-fixing orbits, proving the ceiling inequality. Invariant local signatures give the same argument. The p-group property is inherited from the marked action: the automorphism part is trivial on the Frattini quotient and the conjugator components are p-groups. Internal consequence of -526, not a separate novelty claim. No claim of monotonicity for arbitrary refinements or universal nonrecognition.
+
+### U-20261212-03 — retained C (pass 124)
+
+Compare [C-137](RESULTS_INDEX_S.md) (pass 29) and [draft](research/potentially-solved/bou-rabee-hooper-table-conjecture.md). The shared Burau witness and the full commutator-power orbit already occur in C-137, but its indexed conclusion is infinitude, not non-virtual-solvability. Infinitude alone does not imply the latter. Retain the full stronger row; no separate novelty claim for the shared witness. A targeted external comparison of the stronger image property remains needed.
+
+### U-20261212-534 — retained C (pass 124)
+
+[Full candidate](https://github.com/555tery/quandle-orbit-series/issues/125#issuecomment-7640050561). The source uses previous -483/-484 and regular unipotent, root-torus and passive parabolic markers, with primitive-prime-divisor arguments for twisted types. The announced external result by Jung precludes an unqualified priority claim; its full proof was not retrieved. Small-parameter automorphism conventions, rational root SL₂ embeddings and the Weyl-group claims have not been independently checked in full. Retain C, neither an independently verified theorem nor a demonstrated false claim. No Lean replay.
+
+## Outcome after pass 124
+
+2 C→B, 1 C→D, 2 retained C. Numbered inventory: A=3, B=506, S=49, C=370, D=190, E=52; total 1170 unchanged. 769 distinct detailed comparisons if the five fresh entries are counted with the preceding ledger. No new external search, full proof certification, or formal verification.
