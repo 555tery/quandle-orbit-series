@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-14, methodology review 157 (audit pass 155). **222 entries** (222 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-14, methodology review 158 (audit pass 156). **219 entries** (219 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 Of the original 14 retained C entries from passes 1–2, 9 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, G-01, G-03, G-35, Q-05, Q-18, B-03, B-06. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 
@@ -13,7 +13,7 @@ Of the original 14 retained C entries from passes 1–2, 9 remain C pending clos
 - [Braid groups and representations](#braid-groups-and-representations) — 4
 - [Combinatorics, Burnside groups, graphs and analysis](#combinatorics-burnside-groups-graphs-and-analysis) — 91
 - [External applications and acknowledgements](#external-applications-and-acknowledgements) — 2
-- [Incremental mathematical results — 2026-12-11](#incremental-mathematical-results--2026-12-11) — 7
+- [Incremental mathematical results — 2026-12-11](#incremental-mathematical-results--2026-12-11) — 5
 - [Second statement extraction — 2026-12-11](#second-statement-extraction--2026-12-11) — 6
 - [Third statement extraction — 2026-12-12](#third-statement-extraction--2026-12-12) — 7
 - [Fourth statement extraction — 2026-12-12](#fourth-statement-extraction--2026-12-12) — 2
@@ -58,7 +58,7 @@ Of the original 14 retained C entries from passes 1–2, 9 remain C pending clos
 
 - [Twenty-fourth statement extraction — 2026-12-12](#twenty-fourth-statement-extraction--2026-12-12) — 0
 
-- [Twenty-fifth statement extraction — 2026-12-12](#twenty-fifth-statement-extraction--2026-12-12) — 1
+- [Twenty-fifth statement extraction — 2026-12-12](#twenty-fifth-statement-extraction--2026-12-12) — 0
 
 - [Twenty-sixth statement extraction — 2026-12-12](#twenty-sixth-statement-extraction--2026-12-12) — 0
 
@@ -269,8 +269,6 @@ Of the original 14 retained C entries from passes 1–2, 9 remain C pending clos
 | U-20261211-13 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For a coprime mark-power automorphism t of order h, acting on a source mark by a Teichmüller unit of order h and fixing all other marks, the source normal closure N satisfies C_N(t)⊆γ_h(N). The resulting nonrecognition argument covers abelian source normal closures in the stated coordinate-torus regime. | Conditional on marked symmetry; p=2 and trivial torus not covered | **C — Priority unresolved** — Standard lower-central scalar action covers the fixed-point inclusion, but the arbitrary-class nonrecognition theorem requires the internal separation/projector argument. [Audit pass 66](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-13--c-pass-66). | [Source](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7589162783) |
 | U-20261211-15 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For a character-feasible root in the augmented centralizer module M with filtered subgroups M_k, a layer a with δ_a>0, r_a≥2 and a homomorphism M→ℤ/p² killing M_{a+1} but nonzero mod p on M_a gives nonrecognition. Such a map exists iff the image of M_a in B=M/M_{a+1} is not contained in pB+B[p]. | All-depth sufficient criterion; not universal feasibility | **C — Priority unresolved** — Cyclic decomposition gives the integral liftability criterion, but the flag replacement and ordinary deck separation are substantive additional deductions. [Audit pass 66](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-15--c-pass-66). | [Source](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7610905746) |
 | U-20261211-16 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | In the supplied one-trivial-root cyclic-module construction, the parameters e∈Fix(t on K) give at least cardinality(Fix(t on K)) pairwise nonisomorphic realizations of the same tree. In any finite two-root tOS quandle, cross-translation cycles all have full translation order. | Multiplicity refinement and obstruction; credit supplied independent proof | **C — Priority unresolved** | [Source](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7611297133) |
-| U-20261211-19 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For any connected finite vertex-transitive X of degree d, X Cartesian K_L is fair for L≥d+7 (even L≥d+5); for class-I X, L≥d+3 (even L≥d+1). The earlier L≥2χ′(X) sufficient bound also applies. | Stabilized fairness; no descent to X | **C — Priority unresolved** | [Source](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7586912133) |
-| U-20261211-21 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | Finite connected regular fair graphs are closed under single-matching graph bundles with isomorphic fibres and matching maps that are graph isomorphisms; this closure iterates without vertex transitivity. | Repository proof; reverse implication open | **C — Priority unresolved** | [Source](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7587827234) |
 
 ## Second statement extraction — 2026-12-11
 
@@ -478,7 +476,6 @@ Selected previously unindexed statements from #98 logs 11–12 and 14–16 on ho
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
-| U-20261212-314 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | For each α>0 there exist n₀,R such that every connected VT graph of order n≥n₀ and degree d≥αn either has a nontrivial Aut(X)-invariant partition into at most R blocks or admits a uniform Hamilton-cycle multiset and is fair. In particular sufficiently large dense vertex-primitive graphs are fair. | Dense primitive and bounded-block dichotomy; independent audit pending | **C — Priority unresolved** — Uses Christofides–Hladký–Máthé iron-connectivity and near-bipartite partition results plus robust Hamilton decomposition. Constants depend on α. | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7312777698) |
 
 ## Twenty-sixth statement extraction — 2026-12-12
 
