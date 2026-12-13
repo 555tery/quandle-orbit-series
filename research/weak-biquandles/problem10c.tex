@@ -55,7 +55,7 @@ The iterates are explicit: \(x_n=q^n x+s_n(q)\), where \(s_0=0\) and \(s_{n+1}=1
 
 \subsection{Scalar-parameter quotients}
 
-For the following statements let \(k\) be an algebraically closed field of characteristic zero and \(c\in k^\times\). In the quotient by \(q-c\), the coefficient ring becomes the ordinary localization
+For the following statements let \(k\) be an algebraically closed field of arbitrary characteristic and \(c\in k^\times\). In the quotient by \(q-c\), the coefficient ring becomes the ordinary localization
 \[
  R_c=k[x,(c^n x+s_n(c))^{-1}:n\in\mathbb Z].
 \]
@@ -66,7 +66,12 @@ Equivalently it is the invertible-generator quantum Weyl algebra studied in \cit
 \begin{theorem}\label{thm:scalar-reps}
 The finite-dimensional simple representations of the scalar-parameter quotient are as follows, up to isomorphism.
 \begin{enumerate}
-\item If \(c=1\), none exist.
+\item If \(c=1\) and \(\operatorname{char} k=0\), none exist. If \(c=1\) and \(\operatorname{char} k=p>0\), all finite-dimensional simple representations have dimension \(p\). They are parametrized by \(a\in k\setminus\mathbb F_p\) modulo translation by \(\mathbb F_p\) and \(b\in k^\times\): in a basis \(v_0,\dots,v_{p-1}\),
+\[
+ xv_j=(a-j)v_j,\qquad
+ Bv_j=v_{j+1}\ (j<p-1),\qquad Bv_{p-1}=bv_0 .
+\]
+Equivalently the central values \(x^p-x=a^p-a\ne0\) and \(B^p=b\ne0\) parametrize these classes.
 \item If \(c\ne1\) is not a root of unity, they are all one-dimensional, with \(x=(1-c)^{-1}\) and \(B=b\) for arbitrary \(b\in k^\times\).
 \item If \(c\) has finite order \(m>1\), the same one-dimensional representations occur. The other simple representations have dimension \(m\). They are parametrized by a nonzero \(z\in k\) modulo multiplication by \(c\) and a scalar \(b\in k^\times\), subject to
 \[
@@ -77,16 +82,18 @@ In these representations \(x\) has precisely the displayed \(m\) eigenvalues and
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-For \(c=1\), taking traces in \(BxB^{-1}=1+x\) contradicts positive dimension in characteristic zero. Otherwise set \(u=(1-c)^{-1}\) and \(N=x-u\,\mathrm{id}\). Then \(BNB^{-1}=cN\). If \(c\) is not a root of unity, the finite spectrum of \(N\), being invariant under multiplication by \(c\), is contained in \(\{0\}\). Thus \(N\) is nilpotent. Its nonzero kernel is invariant under \(B,B^{-1}\) and \(x\) and all required inverses. Simplicity forces \(N=0\), and then an eigenline of \(B\) is invariant under all generators and inverses. This proves the second case, including existence because \(u\ne0,1\).
+If \(c=1\) in characteristic zero, taking traces in \(BxB^{-1}=1+x\) contradicts positive dimension. If \(c=1\) in characteristic \(p>0\), the elements \(x^p-x\) and \(B^p\) are central, since the affine action \(x\mapsto x+1\) has order \(p\) and \((x+1)^p-(x+1)=x^p-x\). By Schur's lemma their values on a finite-dimensional simple module are scalars \(\alpha\) and \(b\), respectively. Here \(b\ne0\) because \(B\) is invertible, and \(\alpha\ne0\) because \(x^p-x=\prod_{j\in\mathbb F_p}(x-j)\) and every factor is a unit, being a conjugate of \(x\). The polynomial \(T^p-T-\alpha\) has derivative \(-1\), hence has \(p\) distinct roots, forming the orbit \(a+\mathbb F_p\) for any root \(a\notin\mathbb F_p\). Thus \(x\) is diagonalizable with eigenvalues in this orbit. The identity \(xB=B(x-1)\) transports an eigenvalue \(a\) to \(a-1\). Starting from a nonzero eigenvector \(v_0\) with eigenvalue \(a\), the vectors \(B^jv_0\) for \(0\le j<p\) lie on distinct eigenlines and their span is invariant under the generators and all inverses. Simplicity implies that these vectors form a basis, with the displayed action. Conversely those matrices satisfy the relation, are invertible with \(1-x\) invertible, and any submodule is a sum of the \(p\) eigenlines, invariant under their full cyclic permutation. They are simple; the spectrum orbit and \(B^p=b\) classify them, by cyclic reindexing of the basis. Every \(\alpha\ne0\) occurs since \(k\) is algebraically closed. This proves the first case in both characteristics.
 
-If \(c^m=1\) with \(m>1\) minimal, \(N^m\) commutes with \(x,B\) and their inverses. By Schur's lemma on a finite-dimensional simple module it is a scalar. If this scalar is zero the preceding nilpotent argument applies. Otherwise \(N^m=\alpha\,\mathrm{id}\) with \(\alpha\ne0\); the polynomial \(t^m-\alpha\) has distinct roots, so \(N\) is diagonalizable. An eigenvalue \(z\ne0\) has full orbit of length \(m\), with eigenspaces cycled by \(B\) (in the inverse order since \(N B=c^{-1} B N\)). Also \(B^m\) is central in the image and is a nonzero scalar \(b\). The span of \(v,Bv,\dots,B^{m-1}v\) for any nonzero eigenvector \(v\) is stable under \(B^{\pm1}\), \(x\), and the required inverses, so simplicity forces it to be the entire module. This gives one-dimensional eigenspaces and dimension \(m\). Invertibility of \(x\) and \(1-x\) is exactly the indicated exclusion. Conversely choose a basis \(v_0,\dots,v_{m-1}\) with \(Nv_j=c^{-j}zv_j\), \(Bv_j=v_{j+1}\) for \(j<m-1\), \(Bv_{m-1}=bv_0\). The relation holds, and any invariant subspace for \(N,B\) is a sum of eigenlines and must be either zero or all of them. The conjugation condition supplies the requisite inverses, so the module is simple. Its isomorphism class is determined by the orbit of \(z\) and the scalar \(b\), since a different starting eigenline only cyclically reindexes the basis. Conversely these invariants distinguish the classes.
+Otherwise set \(u=(1-c)^{-1}\) and \(N=x-u\,\mathrm{id}\). Then \(BNB^{-1}=cN\). If \(c\) is not a root of unity, the finite spectrum of \(N\), being invariant under multiplication by \(c\), is contained in \(\{0\}\). Thus \(N\) is nilpotent. Its nonzero kernel is invariant under \(B,B^{-1}\) and \(x\) and all required inverses. Simplicity forces \(N=0\), and then an eigenline of \(B\) is invariant under all generators and inverses. This proves the second case, including existence because \(u\ne0,1\).
+
+If \(c^m=1\) with \(m>1\) minimal, \(N^m\) commutes with \(x,B\) and their inverses. By Schur's lemma on a finite-dimensional simple module it is a scalar. If this scalar is zero the preceding nilpotent argument applies. Otherwise \(N^m=\alpha\,\mathrm{id}\) with \(\alpha\ne0\); the polynomial \(t^m-\alpha\) has distinct roots, so \(N\) is diagonalizable (in positive characteristic the order \(m\) of a root of unity is prime to that characteristic). An eigenvalue \(z\ne0\) has full orbit of length \(m\), with eigenspaces cycled by \(B\) (in the inverse order since \(N B=c^{-1} B N\)). Also \(B^m\) is central in the image and is a nonzero scalar \(b\). The span of \(v,Bv,\dots,B^{m-1}v\) for any nonzero eigenvector \(v\) is stable under \(B^{\pm1}\), \(x\), and the required inverses, so simplicity forces it to be the entire module. This gives one-dimensional eigenspaces and dimension \(m\). Invertibility of \(x\) and \(1-x\) is exactly the indicated exclusion. Conversely choose a basis \(v_0,\dots,v_{m-1}\) with \(Nv_j=c^{-j}zv_j\), \(Bv_j=v_{j+1}\) for \(j<m-1\), \(Bv_{m-1}=bv_0\). The relation holds, and any invariant subspace for \(N,B\) is a sum of eigenlines and must be either zero or all of them. The conjugation condition supplies the requisite inverses, so the module is simple. Its isomorphism class is determined by the orbit of \(z\) and the scalar \(b\), since a different starting eigenline only cyclically reindexes the basis. Conversely these invariants distinguish the classes.
 \end{proof}
 
 Theorem~\ref{thm:scalar-reps} does not classify representations in which \(q\) is nonscalar. It uses standard finite-orbit reasoning for skew Laurent extensions, and no separate priority is asserted for that method. Budden--Fenn \cite{BF} classify quaternionic solutions and Fenn \cite{FennQ} extends the study to generalized quaternions. The exact universal skew Laurent presentation above is a candidate contribution to the open-ended request; a complete literature comparison remains outstanding.
 
 \subsection{Simple representations with simple spectrum of \(B\)}
 
-The scalar-parameter restriction can be removed on the open matrix stratum where \(B\) has distinct eigenvalues. Continue to work over an algebraically closed field \(k\) of characteristic zero.
+The scalar-parameter restriction can be removed on the open matrix stratum where \(B\) has distinct eigenvalues. Continue to work over an algebraically closed field \(k\) of arbitrary characteristic.
 
 \begin{theorem}\label{thm:simple-spectrum}
 Let \(d\geq2\). The isomorphism classes of \(d\)-dimensional simple representations of \(\mathcal F_k\) in which \(B\) has \(d\) distinct eigenvalues are parametrized by a cyclically ordered tuple \((b_0,\dots,b_{d-1})\) of distinct elements of \(k^\times\), up to cyclic rotation, and a scalar \(w\in k^\times\), subject to
@@ -123,7 +130,7 @@ The two required units exist exactly under the stated exclusion of \(w\). Conver
 Finally an isomorphism must match eigenlines of \(B\) with the same eigenvalue, preserve the directed cycle and preserve its diagonal coefficients. Rescaling the eigenvectors changes the individual cycle weights by successive ratios, preserving their product; conversely any two nonzero weight lists with the same product can be matched by successive rescalings around the cycle. This proves the claimed parametrization. The excluded value and zero leave available choices of \(w\) over \(k\). Distinct eigenvalues and nonzero off-diagonal entries ensure that \(A=x^{-1}\) and \(B\) do not commute. Generic distinct \(b_i\) do not have all consecutive ratios equal, so \(q\) need not be scalar.
 \end{proof}
 
-This theorem concerns the simple-spectrum stratum only; it does not assert a classification when \(B\) has repeated eigenvalues or nontrivial Jordan blocks. The proof is an elementary matrix argument. Its priority relative to the literature on representations of the fundamental algebra, including the scalar examples of Fenn--Turaev, needs separate checking.
+This theorem concerns the simple-spectrum stratum only; it does not assert a classification when \(B\) has repeated eigenvalues or nontrivial Jordan blocks. The proof is an elementary matrix argument and is characteristic-independent. Its priority relative to the literature on representations of the fundamental algebra, including the scalar examples of Fenn--Turaev, needs separate checking.
 
 \subsection{Faithful series model and structural consequences}
 
@@ -196,7 +203,7 @@ For an arbitrary characteristic-zero field \(k\), extend scalars to its algebrai
 The above structural results concern the universal algebra with the unit conditions of Budden--Fenn over characteristic-zero fields. The localization and inertia criteria used in the proofs are classical results of Cohn, not new results about general localizations. The specific application to this switch algebra, its center, effective equality test, non-Noetherianity and residual finite-dimensionality require a dedicated priority audit. We have not classified all simple modules with repeated eigenvalues or Jordan blocks for \(B\). The subsequent subsection extends the structural results to arbitrary characteristic.
 
 \subsection{Extension to arbitrary characteristic and separation by simple modules}
-The characteristic-zero restriction in the preceding structural arguments is unnecessary. The classifications of scalar-parameter modules and the simple-spectrum stratum above retain their stated hypotheses; the following is a strengthening of the structural results only.
+The characteristic-zero restriction in the preceding structural arguments is unnecessary. The preceding representation classifications are already valid over algebraically closed fields of arbitrary characteristic; the following extends the structural results over the base field itself.
 
 \begin{theorem}\label{thm:allchar}
 For every field \(k\), the algebra \(\mathcal F_k\) is a domain, has center \(k\), is neither left nor right Noetherian, and is residually finite-dimensional. Its word problem is decidable if \(k\) is computable. If \(k\) is algebraically closed, the intersection of annihilators of its finite-dimensional simple modules is zero.
