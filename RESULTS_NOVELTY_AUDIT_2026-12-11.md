@@ -5634,3 +5634,19 @@ Revisit of pass 162. [Step 48](https://github.com/555tery/quandle-orbit-series/i
 ## Outcome after pass 166
 
 2 C→B, 1 C→D, 1 retained C. Numbered inventory A=4, B=570, S=49, C=198, D=296, E=53; total 1170 unchanged. 992 cumulative detailed comparison records (not all distinct). No new S assignment or independent formal certification.
+
+## Audit pass 167 — 2026-12-14
+
+Two revisits of compound rows previously retained for scope ambiguities. Corrected statements retain the original sources and disclose the narrower hypotheses; no new literature search or novelty claim.
+
+### U-20261212-107 — B (pass 167)
+
+[Research log](https://github.com/555tery/quandle-orbit-series/issues/113#issuecomment-7401238156), revisiting pass 132. For a feasible packing of N unit disks with centers in the disk of radius b>2, choose a packing of maximum wall count m (the finite integer maximum exists if feasible). If a core center x=ru, |u|=1, has r>b−4/b, then for every other center y, |x−y|²≥4 and |y|≤b imply 2r u·y≤r²+b²−4≤r(r+b). Hence |bu−y|²−|ru−y|²=(b−r)(b+r−2u·y)≥0, so x could be moved to the wall, contradiction. Thus all cores have radius ≤b−4/b. An extreme core center can likewise move along a supporting outward normal v, since |x+tv−y|²−|x−y|²=2t v·(x−y)+t²≥0. For a template of M wall points with cyclic gaps g_j≥α and sum 2π, α=2 asin(1/b), core i is blocked over a phase set of measure Σ_j min(g_j,2h_i): its complementary arc length is Σ_j max(g_j−2h_i,0). At every phase at least M−m+1 core blockers are necessary, else delete exactly M−m cores and retain the rest, contradicting maximality. This requires m<M≤N; the source's unrestricted template range is corrected. Integration yields the claimed sum for the specific admissible clustered template g_1=...=g_(M−1)=α, g_M=2π−(M−1)α. Thus the corrected general-N row is a direct elementary geometric and averaging consequence; no assertion for M>N or arbitrary low-wall profiles and no new optimal packing result. B rather than S.
+
+### U-20261212-394 — B (pass 167)
+
+[Research log 5](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7346369185), revisiting pass 129. The source operates at odd p (explicit p=5,7 and squarefree monic models), so the scope of the second assertion is now explicit. A rational g-dimensional subgroup W of J[3] is isotropic since μ_3(Q)=1; hence W is Lagrangian. At good p≠3 the prime-to-p torsion specializes injectively, and Frobenius fixes W. The perfect alternating Weil pairing identifies J[3]/W with W* with cyclotomic twist, on which Frobenius acts by p mod 3. This gives (T−1)^g(T−p)^g, and the rational subgroup gives 3^g divisibility. For odd p and smooth squarefree monic G of degree 2g+1 with G(0)≠0, each affine fiber y²=F(z) has 1+χ(F(z)) points; there are one and two rational points at infinity for F=G and F=zG respectively. Subtracting from p^k+1 gives the two asserted traces, since χ(zG)=χ(z)χ(G) including zeros. Newton identities give j c_j=−Σ_(i=1)^j c_(j−i) s_i. These are standard deductions over the full corrected scope, not a sufficient 3-rank test or an independent local-exclusion computation. B.
+
+## Outcome after pass 167
+
+2 C→B. Numbered inventory A=4, B=572, S=49, C=196, D=296, E=53; total 1170 unchanged. 994 cumulative detailed comparison records (not all distinct). No new S assignment or independent formal certification.
