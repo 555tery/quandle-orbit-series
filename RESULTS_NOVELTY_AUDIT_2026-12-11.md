@@ -4609,3 +4609,51 @@ Eight fresh C rows. Read the underlying #117 logs 3, 25 and 49 and #98 logs 34 a
 ## Outcome after pass 128
 
 1 C→B, 6 C→D, 1 retained C. Numbered inventory A=4, B=521, S=49, C=336, D=208, E=52; total 1170 unchanged. 804 distinct detailed comparisons if counted with the preceding ledger. No new S assignment or independent certification.
+
+## Audit pass 129 — 2026-12-14
+
+Ten fresh C entries. Inspected #98 logs 36, 37, 39 and 31, #107 oriented Artin and paired Frobenius logs; checked smooth hyperelliptic model conventions. Two standard deductions, six internal consequences, two retained C (priority or scope). No computational or Lean replay.
+
+### U-20261212-247 — D (pass 129)
+
+[Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7568929690). Log 36 §3: each exit port is the complement of its missing-neighbor cell (or the full block if the label is absent). In the two-orbit case the connected internal graph is edge-transitive and constant-weight, so -246 with A=F gives the required endpoint outside any designated cell. In the weighted case the fair law gives W*≥(h−1)bc/a, and -246 loses at most l(M−ω); the displayed condition leaves weight ≥c per block. A quotient Hamilton path can therefore be lifted by successive entry/exit choices, with q blocks and q−1 crossings of weight −c, yielding a nonnegative path, contradicting the separator. Direct internal application conditional on -246 and minimality.
+
+### U-20261212-248 — D (pass 129)
+
+[Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7568929690). Log 36 §4: for singleton labels the path ending outside the starting cell can be moved by H_u to any distinct label under the specified transitivity. For two-subset labels of four directions, the complementary pairs form three invariant supercells. By -246 a path from u leaves its own supercell, so its end label meets both I and I^c. Separate transitivity of H_u on the two pairs allows either prescribed direction to be attained. The double transposition generates a subgroup transitive on each two-element pair, whereas a single transposition does not. This is a direct consequence of the earlier avoidance theorem and group action; no remaining split cases excluded.
+
+### U-20261212-249 — D (pass 129)
+
+[Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7569005028). Log 37 §1: if the starting endpoint is already outside U there is nothing to prove. Otherwise let R_j be the reachable moving endpoints in ≤j rotations. While R_(j+1)⊂U, every outside neighbor y of R_j belongs to the original path-neighborhood of R_(j+1): if not, y cannot have been a moving endpoint, and its first use as pivot would delete an original edge to a reachable new endpoint, a contradiction. An allowed edge to a reachable endpoint either is already an original path edge or creates a new endpoint by rotation at y (the fixed start can be a pivot by reversing the suffix). Thus 2|R_j|≤|N_A(R_j) minus U|≤2|R_(j+1)|−1, counting the original terminal endpoint only once. The endpoint set grows by at least one per step until it leaves U, within |U| steps. Each rotation loses ≤M−ω. This is the same proof mechanism as log 36 §2 (-246), removing the original independence and invariance assumptions by assuming the precise external expansion directly. Internal generalization, no new priority claim.
+
+### U-20261212-252 — D (pass 129)
+
+[Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7569005028). Log 37 §4: if t>k/2, every distinct t-subset intersects I and contains a direction outside I. Apply -246 to the starting label cell with A=F and constant weight to find such an endpoint. If t=k/2, the unordered complementary pairs give at least three invariant supercells for k≥4. Apply the same theorem to the supercell of I; a terminal label neither I nor I^c meets both. In either case H_u transitive on I and its complement transports the terminal label to contain any requested direction. No need for cell-kernel transitivity or matchings; direct application of -246.
+
+### U-20261212-257 — D (pass 129)
+
+[Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7569312233). Log 39 §1: the endpoint graph is invariant and its components are equal-size cells. If an edge orbit crosses this partition, each of its components meets at least two cells; if it meets at least three, apply -246 with constant weights to the cell containing the fixed start, a contradiction. If it meets exactly two, that component is regular bipartite and has even order. For odd order of the transitive ambient graph each orbital component has odd size, so this exception cannot occur; connectivity then forces the endpoint graph connected. If F is edge-transitive, apply the same reasoning with A=F: a disconnected endpoint graph can only have two cells, and the connected regular bipartite F has equal sides, so a Hamilton path must end in the opposite cell, again contradicting its definition. Fairness is unnecessary since all paths have equal weight and traceability is assumed. Direct unweighted consequence, not a proof of traceability.
+
+### U-20261212-258 — D (pass 129)
+
+[Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7569312233). Log 39 §2: choose the largest-weight crossing orbit ω. By -256 and its at-least-three-cell hypothesis, L(ω)<c. All internal weights are positive and every crossing weight is ≤ω, so the sum p of crossing weighted degrees satisfies 0<p≤Σ a_i min(w_i,ω)<ac/(h−1)≤c. Delete those crossing orbits in every original block; components refine endpoint cells and are strictly smaller. Their remaining weighted degree s−p>s−c≥c when s≥2c, hence they are nontrivial, and the smaller-graph fair law supplies paths of weight at least (h′−1)(s−p)/a′≥s−p>c. In odd order regular bipartite orbital components cannot occur and every nonempty edge orbit has even degree, giving both hypotheses. This is a direct application of -256 with an elementary reserve estimate; no claim of unbounded iteration.
+
+### U-20261212-324 — B (pass 129)
+
+[Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7317850981). Log 31: on residual vertex set R, the selected edges at any threshold form a forest within A_j, of size ≤|R|−components(A_j). Their incident degrees are bounded by min(deg_Aj(v),cap_v), with cap_u=1 and other caps 2. When all other vertices have threshold degree at least 2, the terminal endpoint of a nontrivial suffix has actual degree 1, reducing the sum of those caps by at least one; for a singleton suffix the formula still gives zero. Double-count edges and take the integer floor. Every edge weight equals a_min plus the sum of successive positive threshold differences that it meets, giving the stated weight upper bound by summing the individual count inequalities. This is standard forest-rank/degree accounting, useful only as a necessary pruning bound. No numerical benchmark replay.
+
+### U-20261212-377 — B (pass 129)
+
+[Source / argument](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7348484586). For an irreducible cubic over F_p the three roots are r,r^p,r^(p²); Frobenius cyclically permutes them, so the alternating product δ is Frobenius fixed and lies in F_p. Its square is the polynomial discriminant Dm²; at a split prime in the quadratic discriminant field away from Dm, δ/(m sqrt D) is ±1 (orientation distinction requires odd p). Choosing the opposite discriminant orientation reverses the sign of the associated nontrivial C3 Frobenius character; full splitting is the identity character. Thus changing a character's orientation multiplies its matrix column by −1 over F_3, preserving rank. This is the standard discriminant/Frobenius description, not new class-field theory. The field discriminant and unramifiedness must be checked separately; no rank computations replayed. The sign-based recipe applies at odd auxiliary primes, as in the actual examples.
+
+### U-20261212-256 — C (pass 129)
+
+[Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7569312233). Log 39 §1: a fair law gives expected clipped weight L(λ); maximize clipped weight, translate start, and rotate along any edge orbit of weight≥λ, preserving the clipped maximum and thus original weight≥c. If a crossing orbit component meets ≥3 endpoint cells, -246 contradicts the endpoint partition; only regular bipartite two-cell components remain. Odd order eliminates those. This is a coherent proof route but the weighted global filtration goes beyond the unweighted avoidance statement, and no targeted priority comparison was completed. Retain C; -257 and -258 are its direct specializations/applications.
+
+### U-20261212-394 — C (pass 129)
+
+[Source / argument](https://github.com/555tery/quandle-orbit-series/issues/107#issuecomment-7346369185). The rational g-dimensional 3-torsion space is isotropic over Q by Galois equivariance of the Weil pairing and absence of nontrivial rational third roots of unity, hence Lagrangian. At good p≠3 it injects into the reduced torsion and Frobenius acts on the quotient by p, giving the polynomial and divisibility. For the point-count clause, on smooth models in odd characteristic one has 1+χ(G(x)) affine points above x; one infinity for odd degree and two for even degree with square leading coefficient. This gives both trace formulas using χ(zG(z))=χ(z)χ(G(z)), then Newton identities. See https://math.mit.edu/~drew/Definitions.html and https://academic.oup.com/imrn/article/2022/8/6038/5944147 for the standard smooth hyperelliptic model conventions. The source experiments use odd primes and squarefree smooth reductions; the indexed general statement does not explicitly state these conditions, and p≠3 alone includes p=2. Retain C for scope repair, not on account of novelty; expected B after clarification. No computational rerun.
+
+## Outcome after pass 129
+
+2 C→B, 6 C→D, 2 retained C. Numbered inventory A=4, B=523, S=49, C=328, D=214, E=52; total 1170 unchanged. 814 distinct detailed comparisons if counted with the preceding ledger. No new S assignment or independent certification.
