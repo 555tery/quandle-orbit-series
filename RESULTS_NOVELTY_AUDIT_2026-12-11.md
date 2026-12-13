@@ -4437,3 +4437,39 @@ Compare [C-137](RESULTS_INDEX_S.md) (pass 29) and [draft](research/potentially-s
 ## Outcome after pass 124
 
 2 C→B, 1 C→D, 2 retained C. Numbered inventory: A=3, B=506, S=49, C=370, D=190, E=52; total 1170 unchanged. 769 distinct detailed comparisons if the five fresh entries are counted with the preceding ledger. No new external search, full proof certification, or formal verification.
+
+## Audit pass 125 — 2026-12-14
+
+Seven fresh C rows. Read the underlying #117 log 73, #78 step 63, #113 sector report, both #115 factoring logs, and the Zelmanov bounded-test proof. This is a complete implication/internal-dependency audit of the stated deductions, with a limited external check of the standard Bernoulli Fourier identity, not a comprehensive search for priority.
+
+### U-20261212-28 — D (pass 125)
+
+[Proof §8.3](research/potentially-solved/zelmanov-diagonal-rank.md#83-elementary-finite-primitive-word-version-of-6). In a complementary unital matrix algebra set I_l=span(h−1) over positive products of length at most l. I_(l+1)=I_1+Σ A_j I_l, so the first equality stabilizes the chain permanently, by dimension at most d². Its stable space is a two-sided ideal, and Cayley–Hamilton places inverses in the algebra. Thus bounded singleton-letter tests yield the full trace orthogonality required by the internal -27 proof. The induction uses only shorter bounded tests in dimension d−1, and the final distinct-letter product has length d. For unknown common trace, the subset-product Gram matrix from -24 uses signed primitive words of length at most 2d≤d²+1 and forces c=d when d≥5. This is an internal refinement conditional on the correctness of the underlying trace-only proof; that proof and its priority are not independently certified here.
+
+### U-20261212-33 — D (pass 125)
+
+[Log 73 §4](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7609994691). The inherited two-mark constraints are h≤b_i≤s+k', k'≤e≤s+h with 0≤h,k'≤s. Necessity gives e−s≤b_i≤e+s and 0≤b_i≤2s. Conversely choose h=max(0,e−s), k'=max(0,max_i b_i−s), satisfying all constraints including k'≤e. Each nonpivot integer interval is therefore independent once e is fixed. Sums of consecutive integer intervals are consecutive; a pivot of its final layer contributes its fixed e instead. This proves the arithmetic claim for the earlier specific construction, not a general classification of realizable trees. The previous incidence/gluing theorem and local skeleton remain dependencies, not re-proved.
+
+### U-20261212-52 — B (pass 125)
+
+[Step 63 §§1–2](https://github.com/555tery/quandle-orbit-series/issues/78#issuecomment-7560193947). The Bellman operator is order preserving; self-splits give V_(n+1)≥V_n. If f is a bounded potential, induction gives V_n(y)≤sup f−f(y). Conversely a uniform bound implies a finite pointwise limit V satisfying V(y)≥(V(x)+V(z))/2+R(x,z) for every feasible split, hence f=−V. Openness of B lets any finite tree be translated slightly with identical reward; taking the supremum proves lower semicontinuity and measurability. For each y in closure D, endpoints in D can be perturbed oppositely to avoid the finite kernel of multiplication by 2c, producing positive reward. Translation gives a neighborhood of each y with that reward; compactness gives a finite subcover and uniform ε>0. Iteration then yields V_n≥nε on D. All at the stated scope; no finite decision algorithm or admissibility theorem inferred.
+
+### U-20261212-53 — B (pass 125)
+
+[Step 63 §3](https://github.com/555tery/quandle-orbit-series/issues/78#issuecomment-7560193947); classical [NIST DLMF §24.8](https://dlmf.nist.gov/24.8). Integrating the cell indicator over a primitive (a,b)-line retains Fourier modes n(b,−a); the product of interval integrals produces the four exponentials divided by 4π²n²ab. Summing n≠0 with the periodic B₂ Fourier identity gives exactly the four-term formula plus cell area. Between consecutive grid offsets k/m all shifted B₂ terms are quadratic with the same quadratic coefficient, which cancels, leaving affine dependence; continuity covers endpoints. For fixed signed residues the correction numerator is constant at each grid offset; area≤1/2 implies a nonpositive correction is harmless, while a positive correction is maximized at the least positive |ab|. If gcd(a₀,b₀,m)=1, choose a positive representative a₀ and choose b in its prescribed residue avoiding the primes of a via CRT (primes dividing m already harmless). Thus the minimum exists and is found by finite enumeration up to any such witness product. Axes separate. Complete direct Fourier/arithmetic deduction; reported 165 numerical crosschecks not replayed.
+
+### U-20261212-54 — B (pass 125)
+
+[Sector report](https://github.com/555tery/quandle-orbit-series/issues/113#issuecomment-7568448454). For angular difference θ≤d=P/n, the squared distance is (r−s)²+2rs(1−cos θ)≤(r−s)²+rs d². This expression is separately convex in r,s, so its maximum on [l,u]² occurs at corners. The largest equal-radius corner gives u²d² and the mixed corner gives (u−l)²+lu d². If both are strictly below 4, every angular cell contains at most one center. Apply to the two disjoint radial bands with boundary assigned once. On the specified angular range use the recorded cosine lower Taylor polynomial in the same argument (or use monotonicity of cosine on [0,π] before applying its lower bound at d). The exact arithmetic span certificates and integration caveats remain as in the source; not a replay of the 41,158 cases, Lean proof, or N=21 optimum.
+
+### U-20261212-100 — B (pass 125)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7436651199). Expand (ap+bq)²−4abpq=(ap−bq)² and subtract f(c) and f'(c)(x−c) from f(x)=ax+bN/x to obtain exactly bN(x−c)²/(c²x). For a balanced interval, x,c are comparable to sqrt N. The continued-fraction approximation of N/c² gives positive coprime a,b with b≤B and |a−bN/c²|≤1/B in the stated balanced factor regime; hence width O(W/B+BW²/sqrt N). Balance terms at B≈sqrt(sqrt N/W), with B≥1, giving O(W^(3/2)/N^(1/4)); W≈N^(1/6) gives O(1) candidate sums in each of O(N^(1/3)) strips. This is a direct weighted Fermat/continued-fraction deduction, with the classical Lehman connection acknowledged. No new runtime or improved asymptotic exponent.
+
+### U-20261212-101 — B (pass 125)
+
+[Source](https://github.com/555tery/quandle-orbit-series/issues/115#issuecomment-7436893404). Squarefree factor CRT gives a product of finite fields, so the E-power map on the unit group has kernel ∏t_i and image with cyclic coordinate orders n_i/t_i. The diagonal scalar group is cyclic of order r−1; its intersections with those coordinate image subgroups have common order gcd(r−1,n_1/t_1,…,n_k/t_k). Each image element has ∏t_i preimages. Divide the resulting scalar-preimage count by ∏n_i. Independence gives P_p(1−P_q)+P_q(1−P_p); bounding t_i≤E and the scalar intersection by r−1 gives O_(E,d)(r^(1−d)). Complete standard cyclic-group deduction, not an efficient factorization theorem. Reported enumeration not independently replayed.
+
+## Outcome after pass 125
+
+5 C→B, 2 C→D. Numbered inventory A=3, B=511, S=49, C=363, D=192, E=52; total 1170 unchanged. 776 distinct detailed comparisons if the seven fresh entries are counted with the preceding ledger. No new S assignment, full proof certification, benchmark or Lean replay.
