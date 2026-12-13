@@ -29,7 +29,9 @@ jobs:
         run: git rev-parse HEAD > /tmp/weak-biquandles-source-sha
       - uses: xu-cheng/latex-action@v3
         with:
-          root_file: main.tex
+          root_file: |
+            main.tex
+            companion.tex
           working_directory: research/weak-biquandles
           args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
       - uses: actions/upload-artifact@v4
@@ -38,6 +40,8 @@ jobs:
           path: |
             research/weak-biquandles/main.pdf
             research/weak-biquandles/main.log
+            research/weak-biquandles/companion.pdf
+            research/weak-biquandles/companion.log
           if-no-files-found: error
       - name: Commit PDF to preprint branch
         shell: bash
@@ -51,10 +55,10 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f research/weak-biquandles/main.pdf
+          git add -f research/weak-biquandles/main.pdf research/weak-biquandles/companion.pdf
           if git diff --cached --quiet; then
             echo "PDF unchanged."
             exit 0
           fi
-          git commit -m "Update compiled preprint PDF" -m "Built from source revision $source_sha"
+          git commit -m "Update compiled preprint and companion PDFs" -m "Built from source revision $source_sha"
           git push origin HEAD:refs/heads/weak-biquandles-preprint
