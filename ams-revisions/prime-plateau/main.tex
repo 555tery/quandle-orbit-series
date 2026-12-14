@@ -1,0 +1,51 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[hmargin=27mm,vmargin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The asymptotic order of the prime plateau in mixed van der Waerden numbers},pdfauthor={Danil Pokulevskii and Igor Silva}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\title{The asymptotic order of the prime plateau in mixed van der Waerden numbers}
+\author{%
+\begin{tabular}{@{}p{0.46\textwidth}@{\hspace{0.04\textwidth}}p{0.46\textwidth}@{}}
+\centering Danil Pokulevskii & \centering Igor Silva \tabularnewline[4pt]
+\centering\small ORCID: \href{https://orcid.org/0009-0005-9873-1294}{0009-0005-9873-1294} &
+\centering\small ORCID: \href{https://orcid.org/0009-0000-0660-5236}{0009-0000-0660-5236} \tabularnewline[4pt]
+\centering\small Novosibirsk State Technical University & \tabularnewline[-1pt]
+\centering\small Novosibirsk, Russia & \tabularnewline
+\end{tabular}%
+}
+\date{December 13, 2026 --- working draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r_p(n)$ be the largest size of a subset of $\{1,\ldots,n\}$ containing no $p$-term arithmetic progression, where $p$ is an odd prime. At $n=p(p-1)$ one has $r_p(n)=(p-1)^2$. We study the first offset $D(p)$ at which this value increases. The main result is the unconditional order bound $D(p)=\Theta(p/\log p)$ as $p$ tends to infinity through the primes. The upper bound is obtained by grouping prime factors of the possible common differences and placing the resulting divisibility labels in distinct columns by a finite-field incidence argument. The lower bound uses congruence-preserving polynomial interpolation, a finite-field value-set estimate, and a continuation argument controlled by the surplus of a transversal. Equivalently, the classical lower bound for $w_2(p;r)$ is attained at exactly $D(p)-1$ consecutive integers $r$ starting at $p$. The existence and value of a leading asymptotic constant remain open.
+\end{abstract}
+\noindent\textbf{Keywords:} mixed van der Waerden numbers, arithmetic progressions, transversals, finite fields, congruence-preserving polynomials, divisibility covers.\\
+\textbf{MSC 2020:} 05D10, 11B25, 11T06.
+
+\input{sections/introduction}
+\input{sections/preliminaries}
+\input{sections/upper-bound}
+\input{sections/lower-bound}
+\input{sections/explicit-bounds}
+\input{sections/formalization}
+\input{sections/open-problems}
+\section*{Research provenance and availability}
+The research developed through the public discussion \cite{upstream} and the successive research notes \cite{log5,log7,log9,log11}. The original adaptive upper construction was posted at 22:26 UTC on 29 November 2026, the matching unrestricted lower argument at 23:01 UTC, and the two-sided result communicated to Silva at 23:03 UTC \cite{announcement}. Silva reported the end-to-end Lean theorem at 00:12 UTC on 30 November \cite{verified}. These dates document the development within this collaboration; they do not establish priority over all other literature. Large language models were used extensively in mathematical exploration and proof development. OpenAI ChatGPT (GPT-6.2) was used to prepare this working draft. The precise contribution and AI-use statements, author metadata, license and scope of formal verification are to be agreed by both authors before submission. The \href{https://github.com/555tery/quandle-orbit-series/tree/prime-plateau-paper/papers/prime-plateau}{manuscript sources} are publicly available. No claim of exhaustive priority checking or independent expert review is made.
+
+\clearpage
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

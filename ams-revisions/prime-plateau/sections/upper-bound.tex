@@ -1,0 +1,140 @@
+\section{The upper bound}\label{sec:upper}
+We establish the upper half of Theorem~\ref{thm:main} using the adaptive grouping construction of \cite{log9}, based on the one-restoration and matching framework of \cite{SilvaSublinear}. All implicit constants in this section are absolute once the parameter $\delta=1/20$ is fixed.
+
+\begin{lemma}[Adaptive divisibility labels]\label{lem:labels}
+Fix $\delta>0$. For every sufficiently large prime $p$ there is a finite set $S$ of positive integers, all coprime to $p$, and a map $g:[p-1]\to S$ such that
+\[
+ |S|\ll_\delta p/\log p,\qquad d\mid g(d),\qquad
+ g(d)/d\leq p^{2\delta}.
+\]
+In particular every used label is at most $p^{1+2\delta}$.
+\end{lemma}
+\begin{proof}
+Put $L=\log p$ and $y=c_\delta L$ with $c_\delta>0$ sufficiently small. Set
+\[
+ Q=\prod_{\substack{\ell\leq y\\\ell\ {\rm prime}}}
+ \ell^{\lceil2\log y/\log\ell\rceil}.
+\]
+The usual Chebyshev estimates for $\pi(y)$ and $\theta(y)$ give $\log Q=O(y)$, so we can arrange $Q\leq p^\delta$. The number of integers $d<p$ whose exponent at a prime $\ell\leq y$ exceeds that in $Q$ is at most
+\[
+ p\sum_{\ell\leq y,\ \ell\ {\rm prime}}
+ \ell^{-1-\lceil2\log y/\log\ell\rceil}
+ \leq p\pi(y)/y^2=o(p/L).
+\]
+Give each of these exceptional integers its own label $d$.
+
+For the other integers write $d=tu$, where $t\mid Q$ and every prime factor of $u$ exceeds $y$. If $u=1$, assign $d$ the label $Q$. Otherwise let $k=\Omega(u)$, the number of prime factors counted with multiplicity. In each dyadic interval $[2^h,2^{h+1})$ partition the primes strictly between $y$ and $p$ into successive full groups of size
+\[
+ K_{k,h}=\max\{1,\lfloor\delta L/(k(h+1)\log 2)\rfloor\}
+\]
+members, allowing one final group of smaller size in each bin. For each group let $B$ be the product of its primes and $r$ its smallest prime. Replace each prime factor of $u$ by the product of its group, with repetitions retained, and take $g(d)$ to be $Q$ times all these products. This label is divisible by $d$ and prime to $p$. For each replacement $\ell\mapsto B$, the inequality
+\[
+ \log(B/\ell)\leq (K_{k,h}-1)(h+1)\log 2
+ \leq \delta L/k
+\]
+holds (if $K_{k,h}=1$, the left side is zero). Hence $g(d)/d\leq p^{2\delta}$.
+
+It remains to count labels, rather than the original integers. Let $P_k$ be the set of group representatives. Chebyshev's bound in each dyadic interval, together with the rounding of the number of groups, gives
+\[
+ |P_k\cap[2^h,2^{h+1})|
+ \ll_\delta 2^h\min\{1/(h+1),k/L\}.
+\]
+Indeed the reciprocal group size is bounded by the minimum of $1$ and $2k(h+1)\log 2/(\delta L)$, and the final incomplete group contributes at most one. For a nonempty bin, $2^h>y/2$ and $h+1=O(L)$, so this extra unit is absorbed in the displayed bound. Summing geometrically, and then summing reciprocal weights over bins, respectively gives
+\begin{equation}\label{eq:representatives}
+ \#\{r\in P_k:r\leq X\}\ll_\delta kX/L,\qquad
+ \sum_{r\in P_k}\frac1r\ll_\delta 1+\log(k+1).
+\end{equation}
+For the second inequality, split the dyadic indices at a constant multiple of $L/k$; the initial part contributes $O_\delta(1)$ and the remaining harmonic sum is $O_\delta(1+\log(k+1))$.
+
+The representatives of an assigned multiset have product at most $u<p$. Remove one largest representative and denote the product of the other $k-1$ by $v$. By \eqref{eq:representatives} there are at most $O_\delta(kp/(Lv))$ possible last representatives. The sum of $1/v$ over all multisets of size $k-1$ is
+\[
+ [z^{k-1}]\prod_{r\in P_k}(1-z/r)^{-1}
+ \leq 2^{-(k-1)}\prod_{r\in P_k}(1-2/r)^{-1}.
+\]
+For large $p$ all representatives exceed $4$. Using $-\log(1-2/r)\leq4/r$ and \eqref{eq:representatives}, the last product is $O_\delta((k+1)^{A_\delta})$ for some constant $A_\delta$. The number of possible labels with this $k$ is therefore bounded by
+\[
+ O_\delta\!\left(\frac{p}{L}\,k(k+1)^{A_\delta}2^{-k}\right).
+\]
+The sum over $k\geq1$ converges after division by $p/L$. Adding the exceptional labels and the possible label $Q$ proves the assertion. Identical labels can be identified, and unused labels discarded.
+\end{proof}
+
+\begin{corollary}[Bounded-stretch divisibility covers]\label{cor:cover}
+For a fixed real $\varepsilon>0$ and integer $N\geq2$, let $M_\varepsilon(N)$ be the minimum cardinality of a finite set $S\subseteq\mathbb Z_{>0}$ such that for every $d\in[N]$ there is $s\in S$ with $d\mid s$ and $s/d\leq N^\varepsilon$. Then
+\[
+ M_\varepsilon(N)=\Theta_\varepsilon(N/\log N).
+\]
+Moreover, if $0<\varepsilon<1$, then
+\[
+ \liminf_{N\to\infty}\frac{M_\varepsilon(N)\log N}{N}\geq1.
+\]
+\end{corollary}
+\begin{proof}
+Choose a prime $P$ with $N<P<2N$ by Bertrand's postulate. Apply Lemma~\ref{lem:labels} with $\delta=\varepsilon/4$ and restrict the assignment to $[N]$. The number of labels is $O_\varepsilon(N/\log N)$ and the stretch is at most $P^{\varepsilon/2}\leq N^\varepsilon$ for $N\geq2$.
+
+For the converse, discard unused labels; each remaining label is at most $N^{1+\varepsilon}$. Any such label is divisible by at most $O_\varepsilon(1)$ distinct primes in $(N/2,N]$, since their product divides the label. The prime number theorem therefore gives the lower bound of order $N/\log N$. When $\varepsilon<1$, two distinct primes greater than $N^{(1+\varepsilon)/2}$ cannot divide the same label. The number of primes in $(N^{(1+\varepsilon)/2},N]$ is $(1-o(1))N/\log N$, giving the sharper assertion.
+\end{proof}
+This consequence is independent of arithmetic-progression transversals. It concerns a simultaneous cover of all integers in an initial interval, rather than a count of integers possessing divisors in a prescribed range.
+
+\begin{lemma}[Finite-field incidence obstruction]\label{lem:incidence}
+Let $X,Y,Z\subseteq\F_p$. Suppose no $x\in X$, $y\in Y$ and $u,v\in Z$ satisfy $xy=u+v$. Then
+\[
+ |X||Y||Z|^2\leq p^3.
+\]
+\end{lemma}
+\begin{proof}
+This is the zero-incidence case of the finite-field point-line estimate of Vinh \cite{Vinh}; we give the elementary second-moment proof. The points $Y\times Z$ have no incidence with the distinct lines $t=xs-v$ indexed by $(x,v)\in X\times Z$. If there are $M=|X||Z|$ such lines and $f$ denotes the number passing through a point, then
+\[
+ \sum f=pM,\qquad \sum f^2\leq pM+M^2.
+\]
+The second inequality follows by counting ordered pairs of distinct lines, each intersecting in at most one point. Thus $\sum(f-M/p)^2\leq pM$ on $\F_p^2$. The points in $Y\times Z$ have $f=0$, so $|Y||Z|(M/p)^2\leq pM$. The result follows, with the case $M=0$ immediate.
+\end{proof}
+
+\begin{theorem}\label{thm:upper}
+For every sufficiently large prime $p$, $D(p)\ll p/\log p$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:labels} with $\delta=1/20$. Take $j=\lceil Cp/\log p\rceil$, with $C$ sufficiently large that $|S|\leq j/8$, and $h=\lfloor p^{1-2\delta}/8\rfloor$. For large $p$ we have $3\leq j<p/2$. We first match labels to columns in $\{3,\ldots,j\}$: join a label $s$ to column $c$ if $c\equiv-as\pmod p$ for some $1\leq a\leq2h$.
+
+Choose a maximal matching, with unmatched labels $S_0$ and unmatched columns $B_0$. Then $|B_0|\geq j-2-|S|\geq j/2$. In Lemma~\ref{lem:incidence} take
+\[
+ X=\{-s^{-1}\bmod p:s\in S_0\},\quad
+ Y=B_0,\quad Z=[h].
+\]
+An equation $xy=u+v$ would give an edge between two unmatched vertices, so it is impossible. Labels need not be distinct modulo $p$; however, each residue has at most $1+\lfloor p^{2\delta}\rfloor$ representatives among the labels. Hence
+\[
+ |S_0|\leq (1+\lfloor p^{2\delta}\rfloor)
+ \frac{p^3}{|B_0|h^2}=O(p^{6\delta}\log p).
+\]
+For each unmatched label $s$, the distinct differences $d$ assigned to it give distinct positive integer quotients $s/d\leq p^{2\delta}$. Consequently the total number of unmatched differences is
+\[
+ O(p^{8\delta}\log p)=o(p/\log p).
+\]
+This quotient count, suggested in the finite transfer developed by Silva \cite{SilvaTransfer}, avoids the need for a divisor-function bound.
+
+We now construct the transversal in $[w+j]$. Retain as holes the $p-2$ old points $p,2p,\ldots,(p-2)p$, restoring $w$ to the progression-free set. Reserve columns $1$ and $2$ for the holes $w+1$ and $w-(p-2)$, respectively. For every matched label $s$ with multiplier $a$, place a hole at $w-as$ in the matched column. For each difference $d\geq2$ assigned to that label,
+\[
+ as/d\leq 2h p^{2\delta}\leq p/4.
+\]
+The same stretch bound holds for every difference assigned to $s$, including $d=1$ if necessary, so $as\leq (p/4)(p-1)<w$. Thus this hole is positive and, for $d\geq2$, can be reached from $w$ in at most $p/4$ backward steps of size $d$.
+
+For each difference $2\leq d<p$ whose label was left unmatched, choose a fresh column $c\in\{3,\ldots,j\}$ and an integer $t$ satisfying
+\[
+ c\equiv-td\pmod p,\qquad 1\leq t\leq p-1-\lfloor j/d\rfloor.
+\]
+Such a column exists: multiplication by $-d$ permutes the nonzero residues, and at most $\lfloor j/d\rfloor\leq j/2$ columns are forbidden by the upper bound on $t$. More than $j/2$ columns remain free at every step because at most $j/8$ labels were matched and there are $o(j)$ unmatched differences. Place the hole $w-td>0$. Finally put a hole at $w+c$ in each unused column $c\leq j$.
+
+There is exactly one new hole in each of columns $1,\ldots,j$. Every $p$-term progression in $[w+j]$ has common difference $d\leq p$. If $d=p$, it lies in one of those columns and meets a hole. If $d<p$, its terms meet each residue class modulo $p$ exactly once, so it either hits an old multiple of $p$ or passes through $w$. For $d=1$, a progression through $w$ which extends rightward contains $w+1$; otherwise it ends at $w$ and contains $w-(p-2)$. For $2\leq d<p$, a progression through $w$ has at least $p-1-\lfloor j/d\rfloor$ terms to its left. It therefore contains its assigned hole, whether matched or placed in the subsequent repair.
+
+The transversal has exactly $p-2+j$ holes. By \eqref{eq:affordable}, $D(p)\leq j$, completing the proof.
+\end{proof}
+
+
+\begin{remark}[Restricted one-restoration order]\label{rem:one}
+Let $D_1(p)$ be the least positive offset admitting an affordable transversal which contains exactly $p-2$ of the $p-1$ multiples of $p$ in $[w]$. The construction above proves $D_1(p)=O(p/\log p)$ and $D(p)\leq D_1(p)$. For completeness, the lower estimate for this restricted class in \cite{log9} has a short independent proof.
+
+Let $x$ be the missing multiple and $U$ the holes outside these $p-1$ multiples. For an affordable offset $j<p$, we have $|U|\leq j$. For every prime $\ell<p$, the residue line through $x$ modulo $\ell$ contains at least $p$ sites in $[w+j]$, since $w\geq p\ell$. It therefore contains a $p$-term progression of step $\ell$ through $x$. This progression contains no other multiple of $p$ and must meet $U$. Hence $\prod_{\ell<p,\ \ell\ {\rm prime}}\ell$ divides $\prod_{y\in U}|y-x|$, whose nonzero factors are less than $p^2$. The prime number theorem gives
+\[
+ (1-o(1))p\leq 2|U|\log p\leq2j\log p.
+\]
+The case $j\geq p$ is automatic for this lower estimate. Thus $D_1(p)\geq(1/2-o(1))p/\log p$, and $D_1(p)=\Theta(p/\log p)$. This restricted argument does not imply the lower bound on $D(p)$; the latter requires Section~\ref{sec:lower}.
+\end{remark}

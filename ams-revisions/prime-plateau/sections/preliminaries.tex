@@ -1,0 +1,72 @@
+\section{Preliminaries}\label{sec:prelim}
+Write $[n]=\{1,\ldots,n\}$. For integers $p\geq3$ and $n\geq1$, let $r_p(n)$ be the maximum cardinality of a subset of $[n]$ containing no $p$-term arithmetic progression with positive common difference. Throughout the paper $p$ is an odd prime and all logarithms are natural. For $p=2$, $r_2(n)=1$ for every $n\geq1$ and there is no finite first increase; this is why we exclude that case. We use $w=p(p-1)$ and $b=(p-1)^2$. Write $\pi(x)$ for the number of primes at most $x$ and $\theta(x)=\sum_{\ell\leq x,\ \ell\ {\rm prime}}\log\ell$. We use the prime number theorem in the forms $\theta(x)\sim x$, $\pi(x)\sim x/\log x$ and $\log\operatorname{lcm}(1,\ldots,\lfloor x\rfloor)\sim x$. The last form follows from $\log\operatorname{lcm}(1,\ldots,\lfloor x\rfloor)=\sum_{\ell^a\leq x}\log\ell$, whose prime-power terms with $a\geq2$ are $O(\sqrt{x}\log^2 x)$. The notation $A\ll B$ means $A=O(B)$.
+
+\begin{lemma}\label{lem:baseline}
+One has $r_p(w)=b$, and $D(p)$ is finite.
+\end{lemma}
+\begin{proof}
+The $p-1$ disjoint consecutive intervals of length $p$ in $[w]$ must each omit at least one point, giving $r_p(w)\leq b$. Conversely, delete all multiples of $p$ from $[w]$. A $p$-term progression in this interval has common difference at most $p-1$; by primality its terms represent every residue modulo $p$. Hence it meets a deleted point. The remaining set has size $b$. Finally, the powers of two contain no three-term arithmetic progression and give arbitrarily large progression-free sets as the interval grows.
+\end{proof}
+
+A transversal is a set meeting every $p$-term progression in the ambient interval. Taking complements gives
+\begin{equation}\label{eq:affordable}
+ r_p(w+j)>b\quad\Longleftrightarrow\quad
+ \exists H\subseteq[w+j]\text{ transversal},\quad |H|\leq p+j-2.
+\end{equation}
+We call a transversal satisfying this inequality affordable.
+
+For $1\leq j<p$, arrange $[w+j]$ in $p-1$ full rows of length $p$, followed by a partial row of length $j$. A point $ip+c$ has column $c$ for $1\leq c\leq p$. Every full row meets an affordable transversal (a singleton row contains exactly one point of the transversal, called a hole). The first $j$ columns also meet it, since each is itself a $p$-term progression of common difference $p$. A window of $d$ consecutive full rows contains $d$ disjoint progressions of common difference $d$, one in each residue class modulo $d$. Consequently the holes of any such window meet every residue class modulo $d$.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{ccc}
+\textnormal{(a) Grid and tail}&\textnormal{(b) Affine run}&\textnormal{(c) Prefix matching}\\[3pt]
+$\begin{array}{|ccccc|}\hline
+ \cdot&\cdot&\bullet&\cdot&\cdot\\
+ \cdot&\bullet&\cdot&\cdot&\bullet\\
+ \cdot&\cdot&\bullet&\cdot&\cdot\\
+ \cdot&\bullet&\cdot&\cdot&\cdot\\ \hline
+ \cdot&\bullet&&&\\ \cline{1-2}
+\end{array}$&
+$\begin{array}{|ccccccc|}\hline
+ \cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\bullet\\
+ \cdot&\cdot&\cdot&\cdot&\bullet&\cdot&\cdot\\
+ \cdot&\cdot&\bullet&\cdot&\cdot&\cdot&\cdot\\
+ \bullet&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot\\ \hline
+\end{array}$&
+$\begin{array}{|ccccc|l}\cline{1-5}
+ \cdot&\cdot&\bullet&\cdot&\cdot&f(0)\\
+ \cdot&\cdot&\bullet&\cdot&\cdot&f(1)\\
+ \cdot&\circ&\bullet&\cdot&\cdot&f(3),f(2)\\
+ \cdot&\cdot&\times&\cdot&\cdot&\\ \cline{1-5}
+\end{array}$
+\end{tabular}
+\caption{Local illustrations. Dots denote retained sites and the other marks denote holes. (a) Full rows and the partial row. (b) An affine run for $p=7$, $q=2$ with spacing $5$. (c) The prefix invariant of Lemma~\ref{lem:nonaffine} for $p=5$. The values of $f(t)=3+5t-6\binom{t}{3}$ at $0,1,2,3$ are $3,8,13,12$. The open circle $f(3)$ lies in the third row. The cross at $18$ is still unused. Panels (b) and (c) illustrate local conditions only, without imposing the hypotheses on the length or surplus of a long run.}
+\label{fig:grid}
+\end{figure}
+
+For a full row $i$, let $E_i$ be the number of holes minus one, and let $E_{\rm tail}$ be the number of holes in the partial row. Then
+\begin{equation}\label{eq:surplus}
+ \sum_i E_i+E_{\rm tail}\leq j-1.
+\end{equation}
+In particular there are at most $j-1$ nonsingleton full rows and at most $j$ maximal runs of singleton full rows.
+
+For the mixed number $w_2(p;r)$, where there are $r$ colors and a pair of sites in any nondistinguished color is forbidden, an avoiding coloring of $[n]$ exists precisely when $n-r_p(n)\leq r-1$. Indeed the distinguished color must be progression-free and every other color occurs at most once; conversely a largest progression-free set can be assigned the distinguished color and its complement distinct other colors. Thus
+\[
+ w_2(p;r)=\min\{n\geq1:n-r_p(n)\geq r\}.
+\]
+Put $T(n)=n-r_p(n)$ and $T(0)=0$. Both $r_p(n)$ and $T(n)$ are nondecreasing with successive increments zero or one, by restriction to the preceding interval and by adding at most one point. In particular $T(w)=p-1$.
+
+\begin{proposition}[Exact mixed-number interpretation]\label{prop:plateau}
+For every prime $p\geq3$ and every integer $r\geq p$,
+\[
+ w_2(p;r)\geq (p-1)^2+r,
+\]
+with equality if and only if $r\leq p+D(p)-2$. Thus the number of consecutive values of $r\geq p$ attaining the lower bound is $D(p)-1$.
+\end{proposition}
+\begin{proof}
+Set $n=b+r=w+(r-p+1)$. Since $n-1\geq w$ and $r_p(n-1)\geq b$, one has $T(n-1)\leq r-1$, giving the lower bound. At $n$ we have $T(n)\geq r$ exactly when $r_p(n)=b$, since $r_p(n)\geq b$. By monotonicity and the definition of $D(p)$, this is equivalent to $r-p+1<D(p)$, proving the assertion.
+\end{proof}
+Theorem~\ref{thm:main} therefore determines the order of the length of the initial equality range of the classical lower bound in \cite[Theorem~2.1]{Maran}, as the prime $p$ grows.

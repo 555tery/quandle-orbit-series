@@ -1,0 +1,138 @@
+\section{The lower bound}\label{sec:lower}
+We now consider an arbitrary affordable transversal. The argument follows \cite{log11}, using the earlier finite interpolation and diagonal-window estimates of \cite{log5,log7}. It is enough to consider $1\leq j\leq p/4$, since larger offsets already exceed any fixed constant multiple of $p/\log p$ for sufficiently large $p$. We use the notation and surplus budget of Section~\ref{sec:prelim}. For any row interval $I$, let $E(I)$ denote the sum of its surpluses, including the partial row if present. All statements below are for sufficiently large primes.
+
+\subsection{Singleton runs and interpolation}
+A polynomial $f\in\mathbb Q[T]$ is called integer-valued and congruence-preserving on $\mathbb Z_{\geq0}$ if $f(a)\in\mathbb Z$ for every nonnegative integer $a$ and $a-b\mid f(a)-f(b)$ whenever $a>b\geq0$. Equivalently, it induces a well-defined map modulo every positive integer. Here and below the equivalence concerns integer-valued polynomials.
+Let $h_0,\ldots,h_{L-1}$ be the physical positions of the unique holes in a run of $L$ consecutive full rows, listed in row order. Every window of $d$ rows inside the run contains one hole in each residue class modulo $d$. Comparing consecutive such windows yields
+\begin{equation}\label{eq:congruence}
+ d\mid h_{i+d}-h_i\qquad (0\leq i<i+d<L).
+\end{equation}
+Moreover, consecutive singleton columns are nonincreasing: otherwise the gap between consecutive holes would exceed $p$ and contain a $p$-term progression of common difference one.
+
+Let
+\[
+ f(T)=\sum_{r=0}^{L-1}a_r\binom{T}{r},
+ \qquad a_r=\Delta^r h_0
+\]
+be the Newton interpolant of this trace. Here $\Delta$ is the forward difference operator.
+
+\begin{lemma}\label{lem:newton}
+The polynomial $f$ is integer-valued and congruence-preserving on nonnegative integers. Its degree $m$ satisfies $m\leq32\log p$. For every prime $\ell\leq L$ its induced map modulo $\ell$ is a permutation.
+\end{lemma}
+\begin{proof}
+The divisibility criterion for congruence-preserving Newton polynomials is classical (see \cite{Hall,CGG,CGGfinite,CGGNewton}); the following finite-trace argument includes its proof. The degree estimate is related to the classical Hall--Ruzsa polynomiality theorem for globally congruence-preserving functions with controlled growth (see \cite{ODesky}). Here we start with a finite trace and must prove that its continuation consists of actual holes; that conclusion does not follow from global polynomiality alone. Put $M_r=\operatorname{lcm}(1,\ldots,r)$ for $r\geq1$ and $M_0=1$. The function $M_r\binom{T}{r}$ preserves congruences: for a positive increment $d$, Vandermonde's identity expresses its difference as a sum of terms involving $M_r\binom{d}{s}$, and $d\mid M_r\binom{d}{s}$ follows from $s\binom{d}{s}=d\binom{d-1}{s-1}$ and $s\mid M_r$. Inductively subtract the Newton terms already determined. The residual is congruence-preserving on the original trace and vanishes at $0,\ldots,r-1$; its value $a_r$ at $r$ is therefore divisible by $1,\ldots,r$. This proves $M_r\mid a_r$ and hence global congruence preservation.
+
+Since all original hole positions lie in $[1,w]$, the elementary difference bound gives $|a_r|\leq2^rw$. The prime number theorem implies $\log M_r\sim r$ as $r\to\infty$. For all sufficiently large $r$ with $a_r\neq0$, this gives
+\[
+ (0.9-\log2)r\leq \log w<2\log p.
+\]
+Together with the finitely many smaller indices this implies $m\leq32\log p$. Finally the first $\ell$ holes give all residue classes modulo $\ell$, and global congruence preservation defines the claimed permutation.
+\end{proof}
+
+The same lemma applies after reflecting the full rectangle by $x\mapsto w+1-x$, since reflection preserves all progressions lying in that rectangle. We shall also use an extrapolation bound. Whenever $k\geq m+1$ and $f(0),\ldots,f(k-1)\in[1,w]$, the identity $\Delta^{m+1}f=0$ yields, for every $y\in[1,w]$,
+\begin{equation}\label{eq:extrapolation}
+ |f(k)-y|\leq 2^{m+1}w\leq p^{32}.
+\end{equation}
+Indeed, $f(k)$ is a signed binomial combination of its previous $m+1$ values with sum of absolute coefficients $2^{m+1}-1$.
+
+\subsection{A finite-field value-set gap}
+\begin{lemma}\label{lem:gap}
+Let $\ell$ be prime and $1\leq m<\ell$. If a polynomial $F\in\F_\ell[T]$ of degree at most $m$ is not a permutation of $\F_\ell$, then its image omits at least $\lceil(\ell-1)/m\rceil$ elements.
+\end{lemma}
+\begin{proof}
+This is the prime-field case of a standard value-set estimate \cite{WSC}. For completeness, if $F$ is constant the assertion is immediate. Otherwise, for $1\leq t\leq\lfloor(\ell-2)/m\rfloor$ we have $\sum_x F(x)^t=\sum_x x^t=0$ in $\F_\ell$, by the sums of powers in a finite field. Cancel one occurrence of every present value from the multiset of polynomial values and the multiset of all field elements. The two remaining multisets, of repeated and missing values, have disjoint supports and the same cardinality $D>0$. If $D\leq\lfloor(\ell-2)/m\rfloor$, their first $D$ power sums agree. Newton's identities, with $1,\ldots,D$ invertible in $\F_\ell$, imply equality of their monic root polynomials and therefore of the multisets, a contradiction.
+\end{proof}
+
+\subsection{Continuation of a nonaffine trace}
+Put $T_0=\lceil256\log p\rceil$. A maximal singleton run is called long if its length is at least $T_0$, and affine if its trace interpolant has degree one. (A run with at least two rows cannot have degree zero.)
+
+\begin{lemma}\label{lem:nonaffine}
+Every long nonaffine singleton run is contained in a row interval $I$ satisfying
+\[
+ |I|\leq129(E(I)+1)\log p.
+\]
+\end{lemma}
+\begin{proof}
+Orient the full rectangle, reflecting if necessary, so that from the beginning of the run there are $K\geq(p-1)/2$ full rows available. Reflecting reverses the trace and sends $f(T)$ to $w+1-f(L-1-T)$, preserving its degree. Number these rows $0,\ldots,K-1$, and write $E(k)$ for the surplus of the first $k$ rows. Here $L$ is the length of the initial run and $f$ is its Newton polynomial in the chosen orientation, of degree $2\leq m\leq32\log p$.
+
+We maintain the following properties for a prefix of length $k\geq L$:
+\begin{enumerate}
+\item the values $f(0),\ldots,f(k-1)$ are distinct actual holes;
+\item each $f(i)$ lies in one of the first $i+1$ rows;
+\item the induced function of $f$ modulo each prime $\ell\leq k$ is a permutation.
+\end{enumerate}
+The initial run satisfies all three by Lemma~\ref{lem:newton}. Suppose $k<K$ and
+\begin{equation}\label{eq:budget}
+ E(k+1)+1\leq \frac{k}{128\log p}.
+\end{equation}
+Let $U$ be the holes in the first $k+1$ rows not yet used by the $k$ values of the prefix. Thus $|U|=E(k+1)+1$.
+
+For each prime $\ell\leq k$, the last $\ell$ rows of this enlarged prefix meet every residue class modulo $\ell$. By property (2), a used value with index $i\leq k-\ell$ is outside that window. For the other used indices $k-\ell+1\leq i<k$, property (3) and congruence preservation imply $f(i)\not\equiv f(k)\pmod\ell$. Hence some $y\in U$ satisfies $y\equiv f(k)\pmod\ell$. If $f(k)\notin U$, the product $\prod_{y\in U}|f(k)-y|$ is nonzero and divisible by every prime at most $k$. By \eqref{eq:extrapolation} and \eqref{eq:budget},
+\[
+ \theta(k)\leq32|U|\log p\leq k/4.
+\]
+But $\theta(k)\geq k/2$ for all $k\geq T_0$ when $p$ is sufficiently large, by the prime number theorem. Thus $f(k)\in U$, proving properties (1) and (2) at the next step.
+
+Only the modulus $\ell=k+1$ needs to be considered for property (3), and only when it is prime. The first $\ell$ rows cover every residue modulo $\ell$. There are exactly $E(\ell)$ holes other than the $\ell$ polynomial values, so the values omit at most $E(\ell)$ residues. Since $m<\ell$, the Newton polynomial reduces to an ordinary polynomial over $\F_\ell$ of degree at most $m$. Now $mE(\ell)\leq k/4<\ell-1$, and Lemma~\ref{lem:gap} forces it to be a permutation. This completes the extension.
+
+If the induction reaches $K$ (including when $L=K$ initially), all $K$ polynomial values lie in $[1,w]$. For $h=\lfloor(K-1)/m\rfloor$ the $m$th difference of step $h$ at zero equals $a_mh^m$. Its absolute value is at most $2^mw$, so $(h/2)^m\leq w$. Since $h\gg p/\log p$, this is impossible for $m\geq3$ and large $p$. If $m=2$, every odd prime $\ell\leq K$ divides $a_2$, since a genuine quadratic over a field of odd characteristic cannot permute that field. Their product exceeds $4w$ for large $p$, contradicting $0<|a_2|\leq4w$.
+
+Hence the continuation stops at some $k<K$ because \eqref{eq:budget} fails. The first $k+1$ rows form an interval containing the original run, and
+\[
+ k+1\leq129(E(k+1)+1)\log p
+\]
+for large $p$. Mapping the row interval back if reflected proves the lemma.
+\end{proof}
+
+\subsection{Affine traces and the surplus budget}
+\begin{lemma}\label{lem:affine}
+Every long affine singleton run is contained in a row interval $I$ satisfying
+\[
+ |I|\leq129(E(I)+1)\log p.
+\]
+\end{lemma}
+\begin{proof}
+This is the diagonal-window argument of \cite{log7}, extending the vertical frontier in \cite{SilvaInitial}; the exact window count was independently checked and formalized in \cite{SilvaDiagonal}. Let $L\geq T_0$ be its length. The holes are equally spaced by some $b'=p-q$, where $0\leq q<p$ and $q(L-1)\leq p-1$ by the nonincreasing column property. In particular $q=o(p)$ uniformly for long runs. Extend this progression of holes maximally in both directions within $[1,N]$, where $N=w+j$; write its first point as $a$ and its length as $B\geq L$.
+
+If $q=0$, a whole column cannot consist of holes: a column outside the first $j$ has $p-1$ sites and requires an additional hole in each of the first $j$ columns, while a column among the first $j$ has $p$ sites and requires a hole in the other $j-1$ columns. Both cases exceed the affordable budget. Hence at least one adjacent point of the maximal chain is inside the ambient interval and is retained.
+
+If $q>0$, the interval $[1,pb']\subseteq[1,w]$ has a $p$-term progression in every residue class modulo $b'$. Thus there must be holes in all $b'$ residue classes. The $B$ anchors in one class imply $B-1\leq |H|-b'\leq j+q-2$, so $B\leq p/4+o(p)$. At least one of the adjacent prospective points $a-b'$ and $a+Bb'$ satisfies
+\[
+ a-b'\geq qB+1\quad\text{or}\quad a+Bb'\leq N-qB,
+\]
+respectively. Otherwise $N<(B+1)b'+2qB$, impossible since the right side is at most $(1/4+o(1))p^2$. The qualifying point is inside the ambient interval and retained by maximality.
+
+For this local argument, reflect the ambient interval if necessary (the original row partition will be used again after mapping back) and write the anchors as $x+b',\ldots,x+Bb'$ with $x$ retained. In either case the interval
+\[
+ J=[x-qB,x+b'B]
+\]
+lies inside the ambient interval. For every prime $d\leq B$ not dividing $b'$, the progression from $x-qd$ to $x+(b'-1)d$ of common difference $d$ has $q+b'=p$ terms. It lies in $J$ and avoids all anchors: a positive anchor distance $ib'$ divisible by $d$ would require $i\geq d$, and then $ib'\geq db'>(b'-1)d$. Thus it must meet a nonanchor hole at a nonzero distance from $x$ divisible by $d$. If $u$ is the number of nonanchor holes in $J$, the product of these primes divides the product of their nonzero distances (using all nonanchor holes once); the primes omitted because they divide $b'$ have product at most $b'$. Hence
+\[
+ \theta(B)\leq \log b'+2u\log p.
+\]
+Here all distances are less than $p^2$.
+
+In the original coordinates $J$ spans a distance of $Bp$ and meets exactly $B+1$ rows, including a partial row if present. Let $I$ consist of these rows. There are at most $B+1+E(I)$ holes in them and $B$ anchors, so $u\leq1+E(I)$. Since $\theta(B)\geq B/2$ for large $p$, we get
+\[
+ |I|=B+1\leq7(E(I)+1)\log p.
+\]
+The interval contains the original run, which proves the desired inequality.
+\end{proof}
+
+\begin{theorem}\label{thm:lower}
+For every sufficiently large prime $p$,
+\[
+ D(p)\geq \frac{p}{1100\log p}.
+\]
+\end{theorem}
+\begin{proof}
+Choose one interval from Lemmas~\ref{lem:nonaffine} and \ref{lem:affine} for every long run. Greedily select a disjoint subfamily, considering the intervals in nonincreasing order of length. Every discarded interval intersects a selected interval of at least its length, so is contained in the enlargement of that selected interval by its length on each side. Thus the number of rows in long runs is at most
+\[
+ 3\sum_{I\ {\rm selected}}|I|
+ \leq387\log p\sum_{I\ {\rm selected}}(E(I)+1)
+ \leq774j\log p.
+\]
+The last step uses disjointness on original row indices and \eqref{eq:surplus}, as well as the bound of $j$ on the number of singleton runs. Short runs have total length at most $256j\log p$, since their integer lengths are less than $\lceil256\log p\rceil$. There are at most $j-1$ exceptional full rows. Summing the three bounds gives $p-1\leq1031j\log p$ for sufficiently large $p$, so every affordable offset satisfies $j\geq p/(1100\log p)$. The same conclusion holds when $j>p/4$. Apply this to $j=D(p)$.
+\end{proof}
+
+Theorems~\ref{thm:upper} and \ref{thm:lower} prove Theorem~\ref{thm:main}. The prime number theorem is used only in its ordinary form, without a prime-distribution hypothesis in arithmetic progressions.
