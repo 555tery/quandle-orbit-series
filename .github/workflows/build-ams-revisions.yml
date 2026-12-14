@@ -1,0 +1,97 @@
+name: Build AMS bibliography revisions
+
+on:
+  push:
+    branches: [main, hexagon-q525-reviewed, weak-biquandles-preprint, prime-plateau-paper]
+    paths:
+      - 'ams-revisions/**/*.tex'
+      - 'ams-revisions/**/*.bib'
+      - '.github/workflows/build-ams-revisions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ams-revisions-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install TeX and PDF utilities
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-cyrillic lmodern zip unzip poppler-utils
+      - name: Compile each candidate independently
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/ams-review"
+          git rev-parse HEAD > "$RUNNER_TEMP/ams-source-sha"
+          failures=0
+          for entry in ams-revisions/*/main.tex; do
+            dir="$(dirname "$entry")"
+            id="$(basename "$dir")"
+            mkdir -p "$RUNNER_TEMP/ams-review/$id"
+            if (
+              set -e
+              cd "$dir"
+              latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error -file-line-error main.tex > "$RUNNER_TEMP/ams-review/$id/build.txt" 2>&1
+              test -s main.bbl
+              test -s main.pdf
+              if grep -Eq 'There were undefined references|Citation .* undefined|Reference .* undefined|Undefined control sequence' main.log; then exit 1; fi
+              cp main.pdf paper.pdf
+              cp main.log "$RUNNER_TEMP/ams-review/$id/main.log"
+              cp main.blg "$RUNNER_TEMP/ams-review/$id/main.blg"
+              pdfinfo paper.pdf > "$RUNNER_TEMP/ams-review/$id/pdfinfo.txt"
+              pdftotext -layout paper.pdf "$RUNNER_TEMP/ams-review/$id/paper.txt"
+              rm -f submission.zip
+              find . -type f \( -name '*.tex' -o -name '*.bib' -o -name '*.bbl' \) -print | LC_ALL=C sort | zip -X -q submission.zip -@
+              unzip -tq submission.zip
+              git rev-parse HEAD > SOURCE_COMMIT
+              sha256sum paper.pdf submission.zip > SHA256SUMS
+              cp paper.pdf submission.zip SHA256SUMS SOURCE_COMMIT "$RUNNER_TEMP/ams-review/$id/"
+            ); then
+              echo "Built $id"
+            else
+              echo "::error::Build failed for $id"
+              failures=$((failures+1))
+            fi
+          done
+          echo "$failures" > "$RUNNER_TEMP/ams-failures"
+      - name: Upload review artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ams-revisions-review
+          path: ${{ runner.temp }}/ams-review/
+          if-no-files-found: warn
+      - name: Commit successful compiled candidates only
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_sha="$(cat "$RUNNER_TEMP/ams-source-sha")"
+          git fetch origin "$GITHUB_REF_NAME"
+          if [ "$(git rev-parse "origin/$GITHUB_REF_NAME")" != "$source_sha" ]; then
+            echo "Branch advanced; do not publish stale build products."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for d in "$RUNNER_TEMP"/ams-review/*; do
+            if [ -f "$d/paper.pdf" ] && [ -f "$d/submission.zip" ]; then
+              dest="ams-revisions/$(basename "$d")"
+              git add -f "$dest/paper.pdf" "$dest/submission.zip" "$dest/SHA256SUMS" "$dest/SOURCE_COMMIT"
+            fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Build AMS revision review PDFs and source archives"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          fi
+          test "$(cat "$RUNNER_TEMP/ams-failures")" = 0
