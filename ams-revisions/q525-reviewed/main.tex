@@ -525,6 +525,8 @@ AI systems, including OpenAI ChatGPT (GPT-6.2), assisted substantially with the 
 
 \clearpage
 \begingroup\small\raggedright
+\let\originalbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\originalbibliography{#1}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}}
 \bibliographystyle{amsplain}
 \bibliography{references}
 \endgroup

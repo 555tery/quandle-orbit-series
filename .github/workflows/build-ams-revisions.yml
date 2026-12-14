@@ -6,6 +6,7 @@ on:
     paths:
       - 'ams-revisions/**/*.tex'
       - 'ams-revisions/**/*.bib'
+      - 'ams-revisions/**/checks/**'
       - '.github/workflows/build-ams-revisions.yml'
   workflow_dispatch:
 
@@ -53,6 +54,9 @@ jobs:
               pdftotext -layout paper.pdf "$RUNNER_TEMP/ams-review/$id/paper.txt"
               rm -f submission.zip
               find . -type f \( -name '*.tex' -o -name '*.bib' -o -name '*.bbl' \) -print | LC_ALL=C sort | zip -X -q submission.zip -@
+              if [ -d checks ]; then
+                zip -X -q submission.zip checks/README.md checks/*.py
+              fi
               unzip -tq submission.zip
               git rev-parse HEAD > SOURCE_COMMIT
               sha256sum paper.pdf submission.zip > SHA256SUMS
