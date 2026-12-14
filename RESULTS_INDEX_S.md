@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 184 (audit pass 182). **77 entries** (77 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 185 (audit pass 183). **77 entries** (77 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-S re-audit, pass 171 (2026-12-15):** four IDs transferred to C; Q-21 provisionally retained after rereading its finite-table separation argument. See [audit record](RESULTS_NOVELTY_S_REAUDIT_PASS_171.md).
 
@@ -27,6 +27,8 @@ Snapshot: 2026-12-15, methodology review 184 (audit pass 182). **77 entries** (7
 **Category-S re-audit, pass 181 (2026-12-15):** C-150, C-196 S→C; C-164, C-179, C-197, C-203, C-211 provisionally retained in S. Source-code replays for C-164/C-203 and fresh coefficient check for C-211. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_181.md).
 
 **Category-S re-audit, pass 182 (2026-12-15):** C-225, C-236 S→C; C-219, C-228, C-235 provisionally retained in S. Four exact cyclotomic-rank replays for C-228. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_182.md).
+
+**Category-S re-audit, pass 183 (2026-12-15):** Seven entries (C-276, U-20261212-475, U-20261212-476, U-20261212-477, U-20261212-494, U-20261212-518, U-20261212-519) provisionally retained in S; no transfers. Replayed 423533 corank-four coset comparisons and independently recoded 111888 dimension-three mixed-rank comparisons. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_183.md).
 
 ## Scope of presumed novelty
 

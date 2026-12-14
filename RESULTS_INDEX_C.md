@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 184 (audit pass 182). **132 entries** (132 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 185 (audit pass 183). **132 entries** (132 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 Of the original 14 retained C entries from passes 1–2, 5 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, G-03, G-35, Q-05. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 
@@ -29,6 +29,8 @@ Of the original 14 retained C entries from passes 1–2, 5 remain C pending clos
 **Category-S re-audit, pass 181 (2026-12-15):** C-150, C-196 S→C; C-164, C-179, C-197, C-203, C-211 provisionally retained in S. Source-code replays for C-164/C-203 and fresh coefficient check for C-211. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_181.md).
 
 **Category-S re-audit, pass 182 (2026-12-15):** C-225, C-236 S→C; C-219, C-228, C-235 provisionally retained in S. Four exact cyclotomic-rank replays for C-228. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_182.md).
+
+**Category-S re-audit, pass 183 (2026-12-15):** Seven entries (C-276, U-20261212-475, U-20261212-476, U-20261212-477, U-20261212-494, U-20261212-518, U-20261212-519) provisionally retained in S; no transfers. Replayed 423533 corank-four coset comparisons and independently recoded 111888 dimension-three mixed-rank comparisons. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_183.md).
 
 ## Contents
 
