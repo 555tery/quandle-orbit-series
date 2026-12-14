@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 196 (audit pass 194). **138 entries** (138 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 197 (audit pass 195). **139 entries** (139 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 Of the original 14 retained C entries from passes 1–2, 5 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, G-03, G-35, Q-05. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 
@@ -53,6 +53,8 @@ Of the original 14 retained C entries from passes 1–2, 5 remain C pending clos
 **Category-S second-cycle re-audit, pass 193 (2026-12-15):** Q-01, Q-43, G-21, C-37, C-268, U-20261211-10, U-20261211-33 provisionally retained; no transfers. Rechecked exact connected-base extension proof, Laurent-module and graded medial constructions, cyclotomic-unit dependency and 10221 exact three-sum comparisons. Second-cycle coverage 43/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_193.md).
 
 **Category-S second-cycle re-audit, pass 194 (2026-12-15):** C-164, C-179, C-197, C-203, C-211, C-219 provisionally retained; no transfers. Independently checked all 3125 five-symbol blocks and all 780 pairs of affine decagons; rechecked Engel, curvature and integral contraction dependencies. Second-cycle coverage 49/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_194.md).
+
+**Category-S second-cycle re-audit, pass 195 (2026-12-15):** U-20261212-477 S→C (substantial prior-art overlap with Nguyen–Oum's average cut-rank extremal theorem); U-20261212-350, U-20261212-355, U-20261212-518, U-20261212-542 provisionally retained. Fresh exact rational Fourier certificate check and 485 port-flip orbit comparisons. Second-cycle coverage 54/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_195.md).
 
 ## Contents
 
@@ -523,6 +525,7 @@ Further #102 analytical results: normalized Fourier coefficients use the polynom
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
+| U-20261212-477 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For alternating binary n×n adjacency matrix A with underlying simple graph components H_i of sizes n_i, let ε_i=1 when H_i has an odd-degree vertex, and 2 otherwise. Independent fair diagonal D satisfies E rank(A+D)≥n/2+Σ_i(1−ε_i2^(−n_i)), with equality iff every component is complete, including isolated vertices. | Sharp componentwise diagonal-perturbation bound; independent audit pending | **C — Research result; priority unresolved** — Pass 195 finds substantial earlier overlap in the all-cut rank-one equality classification and the extremal average cut-rank theorem of Nguyen–Oum (2020), [arXiv:1906.02895](https://arxiv.org/abs/1906.02895). The full parity-sensitive random-diagonal bound is not identified with that theorem; mathematical proof reread without a new counterexample. Conservative S→C pending a theorem-level implication comparison. [Pass 195](RESULTS_NOVELTY_S_REAUDIT_PASS_195.md#u-20261212-477). Previous S rationale: Uses complementary diagonal identity and equality analysis of cut ranks; not a full graph embedding comparison. Substantive unmatched extremal bound and equality classification; provisional priority. [Audit pass 110](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-477--s-pass-110). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7304682047) |
 
 ## Thirty-ninth statement extraction — 2026-12-12
 
