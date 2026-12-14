@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 199 (audit pass 197). **141 entries** (141 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 200 (audit pass 198). **141 entries** (141 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 Of the original 14 retained C entries from passes 1–2, 5 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, G-03, G-35, Q-05. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 
@@ -59,6 +59,8 @@ Of the original 14 retained C entries from passes 1–2, 5 remain C pending clos
 **Category-S second-cycle re-audit, pass 196 (2026-12-15):** U-20261212-320 S→C (Kriesell 1997 exact inter-fiber Hamilton-cycle multiplicities and Eulerian linear-forest lifting); U-20261212-267, U-20261212-300, U-20261212-319 provisionally retained. Independently tested 509 Petersen parameter cases, 200 explicit positive witnesses and 1782149 forest-parameter feasibility checks. Second-cycle coverage 58/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_196.md).
 
 **Category-S second-cycle re-audit, pass 197 (2026-12-15):** U-20261212-468 S→C (unresolved comparison with 2026 pre-signed graph theory and prior series-parallel genus recursions); U-20261212-467, U-20261212-475, U-20261212-476, U-20261212-494, U-20261212-519, C-276 provisionally retained. Fresh 2523 strict affine-coset comparisons and exact theta quotient rank table replay. Second-cycle coverage 65/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_197.md).
+
+**Category-S second-cycle re-audit, pass 198 (2026-12-15):** C-96, U-20261211-07, U-20261211-42, U-20261212-162, U-20261212-166, U-20261212-07, U-20261212-09, U-20261212-541 provisionally retained; no transfers. Fresh independent enumeration of all 40320 coherent two-edge exterior permutations; pinned C-96 statement and current catalog attribution checked. Second cycle complete: 73/73 screened, 5 transfers to C, 68 retained. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_198.md).
 
 ## Contents
 
