@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 194 (audit pass 192). **138 entries** (138 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 195 (audit pass 193). **138 entries** (138 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 Of the original 14 retained C entries from passes 1–2, 5 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, G-03, G-35, Q-05. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 
@@ -49,6 +49,8 @@ Of the original 14 retained C entries from passes 1–2, 5 remain C pending clos
 **Category-S second-cycle re-audit, pass 191 (2026-12-15):** Q-21, Q-10, B-03, B-23, U-20261212-10, U-20261212-16 provisionally retained; no transfers. Checked free-table dependencies, rank-two braid proof and independently replayed small matrix orbits. Second-cycle coverage 30/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_191.md).
 
 **Category-S second-cycle re-audit, pass 192 (2026-12-15):** C-02, C-12, C-33, C-91, C-106, C-109 provisionally retained; no transfers. Fresh exact fractional-cover and carry-gadget replays. Second-cycle coverage 36/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_192.md).
+
+**Category-S second-cycle re-audit, pass 193 (2026-12-15):** Q-01, Q-43, G-21, C-37, C-268, U-20261211-10, U-20261211-33 provisionally retained; no transfers. Rechecked exact connected-base extension proof, Laurent-module and graded medial constructions, cyclotomic-unit dependency and 10221 exact three-sum comparisons. Second-cycle coverage 43/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_193.md).
 
 ## Contents
 
