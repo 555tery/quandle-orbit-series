@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 191 (audit pass 189). **71 entries** (71 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 192 (audit pass 190). **71 entries** (71 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-S re-audit, pass 171 (2026-12-15):** four IDs transferred to C; Q-21 provisionally retained after rereading its finite-table separation argument. See [audit record](RESULTS_NOVELTY_S_REAUDIT_PASS_171.md).
 
@@ -41,6 +41,8 @@ Snapshot: 2026-12-15, methodology review 191 (audit pass 189). **71 entries** (7
 **Category-S second-cycle re-audit, pass 188 (2026-12-15):** C-11 S→C (unresolved comparison with Ramm's general uniqueness claims); U-20261211-40, U-20261211-48, U-20261212-306, U-20261212-164, U-20261212-119 provisionally retained after dependency review. Second-cycle coverage 12/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_188.md).
 
 **Category-S second-cycle re-audit, pass 189 (2026-12-15):** G-08, G-29, G-78, G-90, G-94, G-113 provisionally retained; no transfers. Rechecked finite-to-discrete arguments, exceptional two-generator case, and exact ring counterexample. Second-cycle coverage 18/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_189.md).
+
+**Category-S second-cycle re-audit, pass 190 (2026-12-15):** B-06, B-20, C-09, C-10, C-31, C-63 provisionally retained; no transfers. Replayed nonlinear braid substitution and checked Maynard's precise effective theorem. Second-cycle coverage 24/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_190.md).
 
 ## Scope of presumed novelty
 
