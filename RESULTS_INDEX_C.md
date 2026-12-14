@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 181 (audit pass 179). **128 entries** (128 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 182 (audit pass 180). **128 entries** (128 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 Of the original 14 retained C entries from passes 1–2, 5 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, G-03, G-35, Q-05. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 
@@ -23,6 +23,8 @@ Of the original 14 retained C entries from passes 1–2, 5 remain C pending clos
 **Category-S re-audit, pass 178 (2026-12-15):** U-20261211-02, U-20261211-18 S→C; Q-43, C-106, C-109, U-20261211-07 provisionally retained in S. Exact independent C++ residue replay for U-20261211-07. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_178.md).
 
 **Category-S re-audit, pass 179 (2026-12-15):** U-20261211-11, U-20261211-12 S→C; U-20261211-10, U-20261211-33, U-20261211-40 provisionally retained in S. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_179.md).
+
+**Category-S re-audit, pass 180 (2026-12-15):** Eight entries (U-20261211-48, U-20261212-300, U-20261212-319, U-20261212-320, U-20261212-166, U-20261212-164, C-204, C-69) provisionally retained in S; no transfers. Fresh integer replay of the C-69 macro certificate. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_180.md).
 
 ## Contents
 
