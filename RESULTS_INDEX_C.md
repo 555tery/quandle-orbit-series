@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 197 (audit pass 195). **139 entries** (139 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 198 (audit pass 196). **140 entries** (140 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 Of the original 14 retained C entries from passes 1–2, 5 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, G-03, G-35, Q-05. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 
@@ -55,6 +55,8 @@ Of the original 14 retained C entries from passes 1–2, 5 remain C pending clos
 **Category-S second-cycle re-audit, pass 194 (2026-12-15):** C-164, C-179, C-197, C-203, C-211, C-219 provisionally retained; no transfers. Independently checked all 3125 five-symbol blocks and all 780 pairs of affine decagons; rechecked Engel, curvature and integral contraction dependencies. Second-cycle coverage 49/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_194.md).
 
 **Category-S second-cycle re-audit, pass 195 (2026-12-15):** U-20261212-477 S→C (substantial prior-art overlap with Nguyen–Oum's average cut-rank extremal theorem); U-20261212-350, U-20261212-355, U-20261212-518, U-20261212-542 provisionally retained. Fresh exact rational Fourier certificate check and 485 port-flip orbit comparisons. Second-cycle coverage 54/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_195.md).
+
+**Category-S second-cycle re-audit, pass 196 (2026-12-15):** U-20261212-320 S→C (Kriesell 1997 exact inter-fiber Hamilton-cycle multiplicities and Eulerian linear-forest lifting); U-20261212-267, U-20261212-300, U-20261212-319 provisionally retained. Independently tested 509 Petersen parameter cases, 200 explicit positive witnesses and 1782149 forest-parameter feasibility checks. Second-cycle coverage 58/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_196.md).
 
 ## Contents
 
@@ -464,6 +466,7 @@ Selected previously unindexed statements from #98 logs 11–12 and 14–16 on ho
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
+| U-20261212-320 | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | Let B be finite connected b-regular of order q≥2, F a-regular of order h≥2. If h≥b and h(h−b)≥a, then B[F] admits a uniform rational Hamilton-cycle law (hence fairness) without Hamiltonicity or fairness of either factor. In particular h≥b+1 suffices, and h=b suffices for independent fibers. The Eulerian detachment uses mean internal forest size ha/(a+bh). | Uniform Hamilton cycles in lexicographic products with large fibers; independent audit pending | **C — Research result; priority unresolved** — Kriesell (1997), *A Note on Hamiltonian Cycles in Lexicographical Products*, JALC 2, 135–138, as quoted in [Ekstein–Teska, Theorem 4](https://arxiv.org/abs/2012.10123), already supplies exact inter-fiber multiplicities via a connected regular multiple and spanning linear forests. For independent fibers the uniform cycle law follows by averaging fiber permutations and using the regular base arc-cover construction; arbitrary regular fibers require the extra within-fiber uniformity argument. Substantial prior-art overlap in the central lifting mechanism; no complete implication established for the full statement. [Pass 196](RESULTS_NOVELTY_S_REAUDIT_PASS_196.md#u-20261212-320). Previous S rationale: Euler circuits with k≥b visits per base vertex and uniform forest detachment; neither factor needs transitivity. Uniform Hamilton-cycle law for large regular lexicographic fibers without either factor being Hamiltonian. [Audit pass 99](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-320--s-pass-99). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7313016519) |
 
 ## Twenty-sixth statement extraction — 2026-12-12
 
