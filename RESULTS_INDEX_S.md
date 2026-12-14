@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 195 (audit pass 193). **71 entries** (71 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 196 (audit pass 194). **71 entries** (71 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-S re-audit, pass 171 (2026-12-15):** four IDs transferred to C; Q-21 provisionally retained after rereading its finite-table separation argument. See [audit record](RESULTS_NOVELTY_S_REAUDIT_PASS_171.md).
 
@@ -49,6 +49,8 @@ Snapshot: 2026-12-15, methodology review 195 (audit pass 193). **71 entries** (7
 **Category-S second-cycle re-audit, pass 192 (2026-12-15):** C-02, C-12, C-33, C-91, C-106, C-109 provisionally retained; no transfers. Fresh exact fractional-cover and carry-gadget replays. Second-cycle coverage 36/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_192.md).
 
 **Category-S second-cycle re-audit, pass 193 (2026-12-15):** Q-01, Q-43, G-21, C-37, C-268, U-20261211-10, U-20261211-33 provisionally retained; no transfers. Rechecked exact connected-base extension proof, Laurent-module and graded medial constructions, cyclotomic-unit dependency and 10221 exact three-sum comparisons. Second-cycle coverage 43/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_193.md).
+
+**Category-S second-cycle re-audit, pass 194 (2026-12-15):** C-164, C-179, C-197, C-203, C-211, C-219 provisionally retained; no transfers. Independently checked all 3125 five-symbol blocks and all 780 pairs of affine decagons; rechecked Engel, curvature and integral contraction dependencies. Second-cycle coverage 49/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_194.md).
 
 ## Scope of presumed novelty
 
