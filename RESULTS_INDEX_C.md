@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 209 (audit pass 207). **144 entries** (144 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 210 (audit pass 208). **144 entries** (144 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 Of the original 14 retained C entries from passes 1–2, 5 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, G-03, G-35, Q-05. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 
@@ -79,6 +79,8 @@ Of the original 14 retained C entries from passes 1–2, 5 remain C pending clos
 **Category-S third-cycle re-audit, pass 206 (2026-12-15):** C-197 and C-203 S→C (missing reduced/minimal diagram hypotheses in indexed curvature inequalities); C-164, C-179, C-211 provisionally retained. Independent exact replay of 40 affine cells, boundary rank, 15 word/rank cases and 20 norm coefficient identities. Third-cycle coverage 44/68. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_206.md).
 
 **Category-S third-cycle re-audit, pass 207 (2026-12-15):** Q-10, C-219, C-228, C-235 provisionally retained; no transfers. Rechecked Pell parametrization, integral contraction, first-jet Koszul correction and scalar support degree. Independent direct evaluation-rank checks at seven parameter triples. Clarified the nonzero first-carry range b≥2 and the exponent-two recurrence exception. Third-cycle coverage 48/68. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_207.md).
+
+**Category-S third-cycle re-audit, pass 208 (2026-12-15):** Q-43, B-06, U-20261212-267, U-20261212-306 provisionally retained; no transfers. Rechecked welded peripheral obstruction, coabelian image/kernel, all-spoke criterion, homocyclic drift. New exact diagnostics of 509 Petersen parameters and 14 drift models. Compared Davis's overlapping December 14 obstruction with our December 1 dated source. Third-cycle coverage 52/68. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_208.md).
 
 ## Contents
 
