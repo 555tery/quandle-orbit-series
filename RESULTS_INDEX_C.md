@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 192 (audit pass 190). **138 entries** (138 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 193 (audit pass 191). **138 entries** (138 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 Of the original 14 retained C entries from passes 1–2, 5 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, G-03, G-35, Q-05. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 
@@ -45,6 +45,8 @@ Of the original 14 retained C entries from passes 1–2, 5 remain C pending clos
 **Category-S second-cycle re-audit, pass 189 (2026-12-15):** G-08, G-29, G-78, G-90, G-94, G-113 provisionally retained; no transfers. Rechecked finite-to-discrete arguments, exceptional two-generator case, and exact ring counterexample. Second-cycle coverage 18/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_189.md).
 
 **Category-S second-cycle re-audit, pass 190 (2026-12-15):** B-06, B-20, C-09, C-10, C-31, C-63 provisionally retained; no transfers. Replayed nonlinear braid substitution and checked Maynard's precise effective theorem. Second-cycle coverage 24/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_190.md).
+
+**Category-S second-cycle re-audit, pass 191 (2026-12-15):** Q-21, Q-10, B-03, B-23, U-20261212-10, U-20261212-16 provisionally retained; no transfers. Checked free-table dependencies, rank-two braid proof and independently replayed small matrix orbits. Second-cycle coverage 30/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_191.md).
 
 ## Contents
 
