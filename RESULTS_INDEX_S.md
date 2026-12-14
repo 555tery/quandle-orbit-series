@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 200 (audit pass 198). **68 entries** (68 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 201 (audit pass 199). **68 entries** (68 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-S re-audit, pass 171 (2026-12-15):** four IDs transferred to C; Q-21 provisionally retained after rereading its finite-table separation argument. See [audit record](RESULTS_NOVELTY_S_REAUDIT_PASS_171.md).
 
@@ -59,6 +59,8 @@ Snapshot: 2026-12-15, methodology review 200 (audit pass 198). **68 entries** (6
 **Category-S second-cycle re-audit, pass 197 (2026-12-15):** U-20261212-468 S→C (unresolved comparison with 2026 pre-signed graph theory and prior series-parallel genus recursions); U-20261212-467, U-20261212-475, U-20261212-476, U-20261212-494, U-20261212-519, C-276 provisionally retained. Fresh 2523 strict affine-coset comparisons and exact theta quotient rank table replay. Second-cycle coverage 65/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_197.md).
 
 **Category-S second-cycle re-audit, pass 198 (2026-12-15):** C-96, U-20261211-07, U-20261211-42, U-20261212-162, U-20261212-166, U-20261212-07, U-20261212-09, U-20261212-541 provisionally retained; no transfers. Fresh independent enumeration of all 40320 coherent two-edge exterior permutations; pinned C-96 statement and current catalog attribution checked. Second cycle complete: 73/73 screened, 5 transfers to C, 68 retained. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_198.md).
+
+**Category-S third-cycle re-audit, pass 199 (2026-12-15):** Q-01, G-90, G-94, G-113, C-33, C-91 provisionally retained; no transfers. Focus on general antecedent theorems, full connected-base argument and pro-p dependency chains; fresh 11175 fractional-cover and 374490 anchored-AP parameter checks. Third-cycle coverage 6/68. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_199.md).
 
 ## Scope of presumed novelty
 
