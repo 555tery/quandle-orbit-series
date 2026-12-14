@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 187 (audit pass 185). **134 entries** (134 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 188 (audit pass 186). **136 entries** (136 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 Of the original 14 retained C entries from passes 1–2, 5 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, G-03, G-35, Q-05. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 
@@ -35,6 +35,8 @@ Of the original 14 retained C entries from passes 1–2, 5 remain C pending clos
 **Category-S re-audit, pass 184 (2026-12-15):** U-20261212-35 S→C; U-20261211-42, U-20261212-07, U-20261212-09, U-20261212-10, U-20261212-16 provisionally retained in S. Independent max-plus recurrence replay at d=5,7,9. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_184.md).
 
 **Category-S re-audit, pass 185 (2026-12-15):** U-20261212-140 S→C; U-20261212-267, U-20261212-306, U-20261212-162, U-20261212-119 provisionally retained in S. New 289-case Petersen matching replay and comparison with Davis's 14 Dec result. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_185.md).
+
+**Category-S re-audit, pass 186 (2026-12-15):** U-20261212-498, U-20261212-499 S→C; U-20261212-350, U-20261212-355, U-20261212-467, U-20261212-468, U-20261212-541, U-20261212-542 provisionally retained in S. First complete re-audit cycle: 104/104 original S entries screened, 31 transferred to C, 73 retained. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_186.md).
 
 ## Contents
 
@@ -110,7 +112,7 @@ Of the original 14 retained C entries from passes 1–2, 5 remain C pending clos
 
 - [Thirty-ninth statement extraction — 2026-12-12](#thirty-ninth-statement-extraction--2026-12-12) — 0
 
-- [Fortieth statement extraction — 2026-12-12](#fortieth-statement-extraction--2026-12-12) — 0
+- [Fortieth statement extraction — 2026-12-12](#fortieth-statement-extraction--2026-12-12) — 2
 
 - [Forty-first statement extraction — 2026-12-12](#forty-first-statement-extraction--2026-12-12) — 2
 
@@ -517,6 +519,8 @@ Further #102 analytical results on fixed signature classes, the deleted product,
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
+| U-20261212-499 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | With the same corner statistic on a finite simple cubic graph of girth g≥19, for every ℓ≤3g−1 the face-length CDF gap is at least (15/64)S_c(ℓ); for g≥21 it is at least S_c(ℓ)/2. The corresponding expected number of faces of length at most ℓ has gap at least η_g Σ_(C simple, length C≤ℓ)2^(−length C), with the same constants η_g. A weaker constant 1/3 for g≥25 follows from a uniform elementary bound. | Quantitative high-girth short-face dominance; repository argument; independent audit pending | **C — Priority unresolved** — [S re-audit pass 186](RESULTS_NOVELTY_S_REAUDIT_PASS_186.md#u-20261212-499): The arithmetic charge bound for girths 19–26 was independently reproduced; the higher-girth bound is analytic. The same close Ulrigg preprint and unresolved full-text comparison apply to the underlying short-face framework. The extension to 3g−1 with explicit constants is promising; transfer conservatively pending exact priority comparison. No numerical failure or counterexample found. Previous S rationale: Multiple intersections can be charged before 3g with explicit high-girth constants for both fixed corners and face counts [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-499). Previous review: Extends the length range of preceding result under stronger girth assumptions; finite arithmetic checks for stated thresholds independently replayed. Long faces remain uncontrolled. Close July 2026 short-face literature requires full-text comparison. [Audit pass 113](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-499--c-pass-113). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7304269555) |
+| U-20261212-498 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For a connected simple cubic graph of girth g and a prescribed corner c, write L_+,L_± for its orientable and independently signed face lengths, and S_c(ℓ)=Σ_(C simple using c, length C≤ℓ)2^(−length C). For every integer ℓ≤2g+1, Pr(L_+≤ℓ)−Pr(L_±≤ℓ)≥S_c(ℓ)/4, with exact equality to S_c(ℓ) for ℓ<2g. | Marked-corner short-length stochastic comparison; repository argument; independent audit pending | **C — Priority unresolved** — [S re-audit pass 186](RESULTS_NOVELTY_S_REAUDIT_PASS_186.md#u-20261212-498): Short-walk weights and the splitting/charging proof were reread; no counterexample found. Austin Ulrigg, On the Genus Polynomial of Cubic Graphs (arXiv:2607.25410, July 2026), explicitly uses the short-face/long-face split at twice the girth. Full-text HTML and PDF retrieval failed, leaving the precise theorem comparison already flagged in pass 113 unresolved. The signed marked-corner extension through 2g+1 may be distinct, but retain in C until the prior-work boundary is checked. Previous S rationale: Marked-corner signed versus orientable length distribution through 2g+1 extends beyond the orientable simple-cycle regime [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-498). Previous review: Only the displayed length range is covered; no full stochastic domination asserted. Close July 2026 short-face literature requires full-text comparison. [Audit pass 113](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-498--c-pass-113). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7304103077) |
 
 ## Forty-first statement extraction — 2026-12-12
 

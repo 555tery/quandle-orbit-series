@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 187 (audit pass 185). **75 entries** (75 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 188 (audit pass 186). **73 entries** (73 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-S re-audit, pass 171 (2026-12-15):** four IDs transferred to C; Q-21 provisionally retained after rereading its finite-table separation argument. See [audit record](RESULTS_NOVELTY_S_REAUDIT_PASS_171.md).
 
@@ -34,6 +34,8 @@ Snapshot: 2026-12-15, methodology review 187 (audit pass 185). **75 entries** (7
 
 **Category-S re-audit, pass 185 (2026-12-15):** U-20261212-140 S→C; U-20261212-267, U-20261212-306, U-20261212-162, U-20261212-119 provisionally retained in S. New 289-case Petersen matching replay and comparison with Davis's 14 Dec result. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_185.md).
 
+**Category-S re-audit, pass 186 (2026-12-15):** U-20261212-498, U-20261212-499 S→C; U-20261212-350, U-20261212-355, U-20261212-467, U-20261212-468, U-20261212-541, U-20261212-542 provisionally retained in S. First complete re-audit cycle: 104/104 original S entries screened, 31 transferred to C, 73 retained. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_186.md).
+
 ## Scope of presumed novelty
 
 These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–110 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
@@ -43,8 +45,6 @@ These are provisional novelty candidates selected from the dated comparisons and
 | U-20261212-542 | Exact minima conditional on internal sign parity and arbitrary exterior matchings through k=6 are distinct from total or all-edge signed genus polynomials. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-542) |
 | U-20261212-541 | The exact obstruction types and the resulting unrestricted-size connectivity exclusion are not consequences of the face-counting identity alone. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-541) |
 | U-20261212-519 | Ear charging controls all rank-three error supports and gives a uniform p≤1/12 interval for the shortened radical, not p=1. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-519) |
-| U-20261212-499 | Multiple intersections can be charged before 3g with explicit high-girth constants for both fixed corners and face counts. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-499) |
-| U-20261212-498 | Marked-corner signed versus orientable length distribution through 2g+1 extends beyond the orientable simple-cycle regime. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-498) |
 | U-20261212-494 | Rectangular quotient comparison controls shortened full-graph radicals on arbitrarily many disjoint theta and cycle blocks. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-494) |
 | U-20261212-476 | Mixed contraction and Gram cost for arbitrary lists with relation dimension at most three is not a fixed-matrix toggle or the corank-four special case. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-476) |
 | U-20261212-475 | The all-length corank-four comparison under arbitrary attainable syndromes survives independent replay; ordinary rank updates and free diagonal toggling do not imply it. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-475) |
@@ -119,7 +119,7 @@ These are provisional novelty candidates selected from the dated comparisons and
 ## Contents
 
 - [Forty-sixth statement extraction — 2026-12-12](#forty-sixth-statement-extraction--2026-12-12) — 2
-- [Fortieth statement extraction — 2026-12-12](#fortieth-statement-extraction--2026-12-12) — 2
+- [Fortieth statement extraction — 2026-12-12](#fortieth-statement-extraction--2026-12-12) — 0
 - [Thirty-ninth statement extraction — 2026-12-12](#thirty-ninth-statement-extraction--2026-12-12) — 1
 - [Twenty-seventh statement extraction — 2026-12-12](#twenty-seventh-statement-extraction--2026-12-12) — 2
 - [Eleventh statement extraction — 2026-12-12](#eleventh-statement-extraction--2026-12-12) — 0
@@ -315,8 +315,6 @@ These are provisional novelty candidates selected from the dated comparisons and
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
-| U-20261212-498 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For a connected simple cubic graph of girth g and a prescribed corner c, write L_+,L_± for its orientable and independently signed face lengths, and S_c(ℓ)=Σ_(C simple using c, length C≤ℓ)2^(−length C). For every integer ℓ≤2g+1, Pr(L_+≤ℓ)−Pr(L_±≤ℓ)≥S_c(ℓ)/4, with exact equality to S_c(ℓ) for ℓ<2g. | Marked-corner short-length stochastic comparison; repository argument; independent audit pending | **S — Presumed novel** — Marked-corner signed versus orientable length distribution through 2g+1 extends beyond the orientable simple-cycle regime [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-498). Previous review: Only the displayed length range is covered; no full stochastic domination asserted. Close July 2026 short-face literature requires full-text comparison. [Audit pass 113](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-498--c-pass-113). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7304103077) |
-| U-20261212-499 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | With the same corner statistic on a finite simple cubic graph of girth g≥19, for every ℓ≤3g−1 the face-length CDF gap is at least (15/64)S_c(ℓ); for g≥21 it is at least S_c(ℓ)/2. The corresponding expected number of faces of length at most ℓ has gap at least η_g Σ_(C simple, length C≤ℓ)2^(−length C), with the same constants η_g. A weaker constant 1/3 for g≥25 follows from a uniform elementary bound. | Quantitative high-girth short-face dominance; repository argument; independent audit pending | **S — Presumed novel** — Multiple intersections can be charged before 3g with explicit high-girth constants for both fixed corners and face counts [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-499). Previous review: Extends the length range of preceding result under stronger girth assumptions; finite arithmetic checks for stated thresholds independently replayed. Long faces remain uncontrolled. Close July 2026 short-face literature requires full-text comparison. [Audit pass 113](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-499--c-pass-113). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7304269555) |
 
 ## Forty-sixth statement extraction — 2026-12-12
 
