@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 186 (audit pass 184). **76 entries** (76 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 187 (audit pass 185). **75 entries** (75 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-S re-audit, pass 171 (2026-12-15):** four IDs transferred to C; Q-21 provisionally retained after rereading its finite-table separation argument. See [audit record](RESULTS_NOVELTY_S_REAUDIT_PASS_171.md).
 
@@ -32,6 +32,8 @@ Snapshot: 2026-12-15, methodology review 186 (audit pass 184). **76 entries** (7
 
 **Category-S re-audit, pass 184 (2026-12-15):** U-20261212-35 S→C; U-20261211-42, U-20261212-07, U-20261212-09, U-20261212-10, U-20261212-16 provisionally retained in S. Independent max-plus recurrence replay at d=5,7,9. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_184.md).
 
+**Category-S re-audit, pass 185 (2026-12-15):** U-20261212-140 S→C; U-20261212-267, U-20261212-306, U-20261212-162, U-20261212-119 provisionally retained in S. New 289-case Petersen matching replay and comparison with Davis's 14 Dec result. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_185.md).
+
 ## Scope of presumed novelty
 
 These are provisional novelty candidates selected from the dated comparisons and reconsiderations in passes 1–110 in the principal-result audit. The exact full statements, proof links, evidence statuses and qualifications are retained in the topical tables below; this section is navigation, not an additional inventory or a list of independently certified theorems. Only the unmatched scope below is considered potentially new. The historical audit headings retain their original classifications at the time of each pass.
@@ -48,7 +50,6 @@ These are provisional novelty candidates selected from the dated comparisons and
 | U-20261212-475 | The all-length corank-four comparison under arbitrary attainable syndromes survives independent replay; ordinary rank updates and free diagonal toggling do not imply it. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-475) |
 | U-20261212-355 | A joint Fourier interval certificate forces S≤1810, hence δ≥47/3000, at order 25. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-355) |
 | U-20261212-350 | One odd edge is impossible in a Leech tree of order greater than six; the residual order-25 case has a distinct obstruction. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-350) |
-| U-20261212-140 | The canonical full-center quotient makes the last-layer isomorphism action a translation action. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-140) |
 | U-20261212-119 | Independent pair capacities and simultaneous compression with coupled stabilizers at height at most three. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-119) |
 | U-20261212-16 | Monogenic and support-separated free subbraces of an unrestricted free skew brace; not the general Nielsen–Schreier problem. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-16) |
 | U-20261212-10 | Twisted free-rack model and finite separation for unrestricted bijective nondegenerate solutions, including noninjective targets. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-10) |
@@ -121,7 +122,7 @@ These are provisional novelty candidates selected from the dated comparisons and
 - [Fortieth statement extraction — 2026-12-12](#fortieth-statement-extraction--2026-12-12) — 2
 - [Thirty-ninth statement extraction — 2026-12-12](#thirty-ninth-statement-extraction--2026-12-12) — 1
 - [Twenty-seventh statement extraction — 2026-12-12](#twenty-seventh-statement-extraction--2026-12-12) — 2
-- [Eleventh statement extraction — 2026-12-12](#eleventh-statement-extraction--2026-12-12) — 1
+- [Eleventh statement extraction — 2026-12-12](#eleventh-statement-extraction--2026-12-12) — 0
 - [Tenth statement extraction — 2026-12-12](#tenth-statement-extraction--2026-12-12) — 1
 - [Fourth statement extraction — 2026-12-12](#fourth-statement-extraction--2026-12-12) — 0
 - [Third statement extraction — 2026-12-12](#third-statement-extraction--2026-12-12) — 4
@@ -296,7 +297,6 @@ These are provisional novelty candidates selected from the dated comparisons and
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
-| U-20261212-140 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For a deep primary quandle let E be its augmented marked group, D=E′, C=γ_c(E), Λ_i=deg K_i, J_i=K_i∩D. The last-layer central twist parameter group is Θ=∏_i Hom(Λ_i/ℤe_i,C/(C∩J_i)). All twists share the canonical full-center quotient P=⊔_i E/(Z(E)K_i) and the canonical surjection Adj(P)→E. Let B be the label-preserving base automorphisms preserving its kernel and the seed-corrected coarse stabilizers K_iC and J_i. Their induced action on Θ is by translations η:B→Θ, trivial on Inn(P). Exact labelled class count is size(Θ/η(B)); in particular η is not onto if d_p(Θ)>dim_Fp Hom(B/Inn(P),F_p). | Exact last-central-layer translation quotient; independent audit pending | **S — Presumed novel** — The canonical full-center quotient makes the last-layer isomorphism action a translation action [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-140). Previous review: For repeated profiles ordinary separation needs the profile permutation bound. Earlier explicit example has surjective η, so no universal nonsurjectivity claim. Exact translation quotient for the last-central-layer twist family is substantive; nearby quandle extension automorphism theory requires a theorem-level comparison. [Audit pass 137](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-140--c-pass-137). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7556209985) |
 
 ## Twenty-seventh statement extraction — 2026-12-12
 

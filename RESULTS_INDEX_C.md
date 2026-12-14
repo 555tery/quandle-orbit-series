@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 186 (audit pass 184). **133 entries** (133 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 187 (audit pass 185). **134 entries** (134 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 Of the original 14 retained C entries from passes 1–2, 5 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, G-03, G-35, Q-05. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 
@@ -34,6 +34,8 @@ Of the original 14 retained C entries from passes 1–2, 5 remain C pending clos
 
 **Category-S re-audit, pass 184 (2026-12-15):** U-20261212-35 S→C; U-20261211-42, U-20261212-07, U-20261212-09, U-20261212-10, U-20261212-16 provisionally retained in S. Independent max-plus recurrence replay at d=5,7,9. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_184.md).
 
+**Category-S re-audit, pass 185 (2026-12-15):** U-20261212-140 S→C; U-20261212-267, U-20261212-306, U-20261212-162, U-20261212-119 provisionally retained in S. New 289-case Petersen matching replay and comparison with Davis's 14 Dec result. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_185.md).
+
 ## Contents
 
 - [Quandles, racks and free biquandles](#quandles-racks-and-free-biquandles) — 13
@@ -58,7 +60,7 @@ Of the original 14 retained C entries from passes 1–2, 5 remain C pending clos
 
 - [Tenth statement extraction — 2026-12-12](#tenth-statement-extraction--2026-12-12) — 3
 
-- [Eleventh statement extraction — 2026-12-12](#eleventh-statement-extraction--2026-12-12) — 0
+- [Eleventh statement extraction — 2026-12-12](#eleventh-statement-extraction--2026-12-12) — 1
 
 - [Twelfth statement extraction — 2026-12-12](#twelfth-statement-extraction--2026-12-12) — 0
 
@@ -336,6 +338,7 @@ Selected previously unindexed structural results from #117 logs 28–29, 34–35
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
+| U-20261212-140 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For a deep primary quandle let E be its augmented marked group, D=E′, C=γ_c(E), Λ_i=deg K_i, J_i=K_i∩D. The last-layer central twist parameter group is Θ=∏_i Hom(Λ_i/ℤe_i,C/(C∩J_i)). All twists share the canonical full-center quotient P=⊔_i E/(Z(E)K_i) and the canonical surjection Adj(P)→E. Let B be the label-preserving base automorphisms preserving its kernel and the seed-corrected coarse stabilizers K_iC and J_i. Their induced action on Θ is by translations η:B→Θ, trivial on Inn(P). Exact labelled class count is size(Θ/η(B)); in particular η is not onto if d_p(Θ)>dim_Fp Hom(B/Inn(P),F_p). | Exact last-central-layer translation quotient; independent audit pending | **C — Priority unresolved** — [S re-audit pass 185](RESULTS_NOVELTY_S_REAUDIT_PASS_185.md#u-20261212-140): The exact translation action on the last-central-layer parameter family is a promising specialization, but Bardakov–Singh, Quandle cohomology, extensions and automorphisms (J. Algebra 585 (2021), 558–591, DOI 10.1016/j.jalgebra.2021.06.016, arXiv:2005.08564), give a general automorphism action and a four-term exact sequence for abelian extensions, with a dynamical-cohomology counterpart. The present proof's last-layer pointwise action and fixed augmented group may yield a genuinely stronger explicit translation quotient, but the precise map from Theta into extension cohomology and comparison with the existing action have not been established. In addition the common canonical augmented-group and faithful-derived-action claims depend on logs 7–8. The translation computation itself was reread and no specific counterexample found. Preserve exact labelled count and rank obstruction; assess novelty at theorem level before restoring S. Previous S rationale: The canonical full-center quotient makes the last-layer isomorphism action a translation action [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-140). Previous review: For repeated profiles ordinary separation needs the profile permutation bound. Earlier explicit example has surjective η, so no universal nonsurjectivity claim. Exact translation quotient for the last-central-layer twist family is substantive; nearby quandle extension automorphism theory requires a theorem-level comparison. [Audit pass 137](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-140--c-pass-137). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7556209985) |
 
 ## Twelfth statement extraction — 2026-12-12
 
