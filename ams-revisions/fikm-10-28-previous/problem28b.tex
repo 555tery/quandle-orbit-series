@@ -1,0 +1,135 @@
+\section{Problem 28B: a marked geometric model of the fundamental biquandle}\label{sec:geometry}
+
+The second question of Problem 28 asks for a topological explanation of the fundamental biquandle. The model below uses the complement of an actual lifted link in a covering of its supporting surface. The marking, obtained from a diagram presentation, is part of the construction. We do not assert that the unmarked original exterior alone determines the fundamental biquandle.
+
+Let \(D\) be a finite generic projection of an oriented link \(K\subset F\times(0,1)\), where \(F\) is a compact oriented supporting surface. Let \(B=BQ(D)\) be the biquandle presented by its semiarcs, and \(Q(B)\) its associated quandle as in Lemma~\ref{free:characterization}. At a crossing use the normal-side convention of \cite{bns22,IT}: if \(a,b\) are the normal-side under- and over-inputs and \(c,d\) the corresponding outputs, the relations are
+\[
+ c=\beta_b(a*b),\qquad d=\beta_a(b).
+\]
+The two inputs need not be the two oriented incoming ends.
+
+\subsection{The diagram brace and its sheet group}
+We first construct the marking without computing \(B\). Write the additive group of a skew left brace multiplicatively (juxtaposition), its other group law as \(\circ\), and \(\lambda_g(h)=g^{-1}(g\circ h)\). Start with the free skew left brace on the semiarc set \(X\) (the two group laws, their inverse operations and the brace identity give an equational presentation). Denote its generators by \(e_x\). Impose, for every normal-side crossing,
+\begin{equation}\label{geom:brace-presentation}
+ e_d=\lambda_{e_a}^{-1}(e_b),\qquad
+ e_c=\lambda_{e_b}^{-1}(e_b^{-1}e_a e_b).
+\end{equation}
+Let \(E_D\) be the resulting presented brace, \(G=(E_D,\circ)\), and let \(1\) denote the common identity. In subscripts of lifted generators and deck transformations below, products and inverses in \(G\) use \(\circ\). Products inside conjugation expressions in the additive group use juxtaposition. The relations imply
+\[
+ e_a\circ e_d=e_a e_b=e_b\circ e_c.
+\]
+Thus the sheet transitions used below are already determined by this diagram presentation, not by a known set of fundamental biquandle elements. This construction is a presentation, not a claim of a finite normal form for the brace.
+
+For the comparison proof only, let \(B=BQ(D)\). We recall why \(E_D\) is its structure brace. On any skew left brace \(E\), the conjugation quandle \(a*b=b^{-1}ab\) and \(\beta_b=\lambda_b^{-1}\) satisfy the characterization of Lemma~\ref{free:characterization}: the identity \(b\circ\beta_b(a*b)=a\circ\beta_a(b)=ab\) gives the structure identity, and \(b\mapsto\beta_b(b)=(b^{\circ-1})^{-1}\) is bijective. The resulting switch is the canonical brace solution. Consequently homomorphisms from the presented brace \(E_D\) to \(E\) correspond exactly to biquandle maps from \(B\) to this canonical biquandle, by the crossing equations \eqref{geom:brace-presentation} and the two universal properties.
+
+For a nondegenerate solution the multiplicative structure group carries the canonical structure brace by \cite[Definition 3.4, Lemma 3.6 and Theorem 3.7]{Bachiller}. Its canonical map from the solution has the same universal property: a solution map into a brace extends multiplicatively by the structure-group relations and additively by the derived-group relations, and the two extensions coincide under the bijective cocycle (on generators and their multiplicative words, using the equivariance of the lambda actions). In our switch convention \(r(a,\beta_a(b))=(b,\beta_b(a*b))\); the derived relation is \(e_a e_b=e_b e_{a*b}\). Hence the additive group is the associated group of \(Q(B)\). This yields an isomorphism of the two representing braces identifying the semiarc generators. In particular we may use the multiplicative structure-group presentation
+\[
+ G=\langle e_b,\ b\in B\mid e_a e_{\beta_a(b)}=e_b e_{\beta_b(a*b)}\rangle
+\]
+in the comparison proof. The first-coordinate action extends to \(L:G\to\Aut(Q(B))\), \(L_{e_b}=\beta_b^{-1}\), by the identity of Lemma~\ref{free:characterization}. Moreover
+\begin{equation}\label{geom:equivariance}
+ e_{L_g(b)}=\lambda_g(e_b).
+\end{equation}
+This holds on generators by the canonical solution map and then on all of \(G\) by the action laws. Neither \(b\mapsto e_b\) nor \(L\) is assumed injective. The symbols \(e_b\) for general \(b\) are used only in the verification, not to define the geometric marking.
+
+\subsection{Unfolding the presentation}
+Let \(C\) be the quandle on generators \(x_g\) for each diagram semiarc \(x\) and \(g\in G\), with relations, for each crossing and \(g\),
+\begin{equation}\label{geom:unfold}
+ b_g=d_{g e_a},\qquad a_g*b_g=c_{g e_b}.
+\end{equation}
+The left action \(T_h(x_g)=x_{hg}\) respects all relations. The map \(p:C\to Q(B)\), \(p(x_g)=L_g(x)\), respects the two relations since \(L_{e_a}(d)=b\) and \(L_{e_b}(c)=a*b\), and satisfies \(pT_h=L_hp\).
+
+\begin{lemma}\label{geom:algebra}
+The maps \(\alpha_y=T_{e_{p(y)}^{-1}}\) form a biquandle structure on \(C\). With this structure \(p:C\to B\) is a biquandle isomorphism.
+\end{lemma}
+\begin{proof}
+We have \(p\alpha_y=\beta_{p(y)}p\). For \(u,v\in C\), set \(a=p(u)\), \(b=p(v)\). The relation \(e_a e_{\beta_a(b)}=e_b e_{\beta_b(a*b)}\), inverted, proves
+\(\alpha_{\alpha_v(u*v)}\alpha_v=\alpha_{\alpha_u(v)}\alpha_u\).
+For \(w\in C\), put \(b=D_B^{-1}(p(w))\), where \(D_B(b)=\beta_b(b)\). The element \(T_{e_b}w\) has \(p\)-image \(b\), so its image under the diagonal map \(y\mapsto\alpha_y(y)\) is \(w\). Conversely every preimage has \(p\)-image \(b\) and hence is \(T_{e_b}w\). The characterization in Lemma~\ref{free:characterization} now gives the biquandle structure, and \(p\) preserves it.
+
+At a crossing in the identity sheet, \eqref{geom:unfold} gives
+\(\alpha_{a_1}(b_1)=d_1\) and
+\(\alpha_{b_1}(a_1*b_1)=c_1\).
+Thus \(x\mapsto x_1\) extends to a biquandle map \(h:B\to C\).
+The composite \(ph\) fixes all diagram generators and is the identity.
+Since \(h\) preserves the structure maps and their inverses,
+\(hL_{e_b}=T_{e_b}h\) for all \(b\in B\), and hence \(hL_g=T_gh\)
+for every \(g\in G\). In particular \(hp(x_g)=T_g(x_1)=x_g\).
+These generators generate \(C\) as a quandle, proving \(hp=\mathrm{id}_C\).
+\end{proof}
+
+\subsection{The covering surface and lifted link}
+Make copies of each complementary region of the projection indexed by \(G\). Crossing a semiarc labeled \(x\) in its positive normal direction changes sheet \(g\) to \(ge_x\); the negative crossing uses the inverse. The consistency condition at a crossing is exactly \(e_a e_d=e_b e_c\). Thus the four quadrants glue to an ordinary disk in each sheet; along a semiarc the two half-disks glue by a bijection. This gives a covering \(\widehat F\to F\), allowing disconnected covers and nondisk complementary regions. The designated left \(G\)-action commutes with the transition maps and is regular on each fiber. It need not be the full group of deck transformations.
+
+Let \(\widehat K\) be the full preimage of \(K\) in \(\widehat F\times I\). Its projection is locally finite, and its components can be circles or properly embedded lines. With reference paths indexed by the specified normal-side region, the ordinary quandle crossing relations of this lifted diagram are precisely \eqref{geom:unfold}: the lifted overstrand continues from \(b_g\) to \(d_{ge_a}\), and the lifted understrand goes from \(a_g\) to \(c_{ge_b}\). The normal-side convention chooses the usual meridian sign in the understrand relation.
+
+Choose a tubular neighborhood \(N(\widehat K)\) pulled back from a neighborhood of \(K\). Put
+\[
+ W=\big((\widehat F\times I)\setminus\operatorname{int}N(\widehat K)\big)/
+       (\widehat F\times\{1\}),\qquad Y=\partial N(\widehat K).
+\]
+All upper boundary components are collapsed to one common basepoint \(o\). We use the CW quotient topology, not a metric compactification. Let \(P\) consist of paths from \(Y\) to \(o\) modulo homotopy with initial point free to move in \(Y\) and terminal point fixed. Its right quandle operation is concatenation by the based positive meridian \(\mu_y\) transported along \(y\):
+\(x*y=x\cdot\mu_y\). The orientation of the link fixes the meridian convention.
+
+\begin{lemma}\label{geom:wirtinger}
+The relative-path quandle \(P\) is the quandle of the locally finite lifted diagram, with presentation \eqref{geom:unfold}. The based fundamental group \(H=\pi_1(W,o)\) has the corresponding Wirtinger group presentation.
+\end{lemma}
+\begin{proof}
+We spell out the locally finite extension of the geometric Wirtinger argument (compare the finite surface case in \cite[Theorem 25]{Winter}). Decompose the compact base into crossing disks, one-strand strips and empty disk pieces, subdividing seams so that they contain at most one transverse intersection with a strand. A component with no crossings can be cut at dummy seams. Lift the decomposition. Choose compatible CW structures and tubes. In the quotient, each block contains the common apex \(o\). An empty block is contractible by vertical contraction, a one-strand block has group \(\mathbb Z\), and a crossing block has group free on two meridians, by the usual local tangle calculation. Collapsing the upper disk in each such block does not change its fundamental group. An overlap along a seam is contractible if empty and has meridian group \(\mathbb Z\) if punctured; vertex overlaps are contractible. Multiple seams meet at the common apex. The usual vertical reference paths in a crossing block give equal overstrand meridians; comparison of the two understrand paths by sliding along the tube sweeps a strip punctured once by the overstrand and inserts the corresponding based meridian. Thus the local relations are \(m_d=m_b\) and \(m_c=m_b^{-1}m_am_b\) with the normal-side indexing. Van Kampen on finite unions of blocks identifies the seam meridians and introduces no other relations. In the infinite lift, a compact path or homotopy in the CW quotient lies in a finite subcomplex, hence in a finite union of blocks. Passing to the directed union gives exactly the asserted group presentation.
+
+For the quandle assertion, equality of group presentations alone would not suffice. The relative path set is a right \(H\)-set, with one reference path for each local peripheral annulus piece. Any path is such a reference followed by a based loop. Equality is generated by the local meridian stabilizers and changes of reference along the peripheral boundary: subdivide the comparison path in \(Y\) into finitely many annulus paths and seam transfers. This accounts for a longitudinal stabilizer when a component closes, and adds no spurious closing relation when it is a line. The one-strand and crossing calculations above give exactly the right-\(H\)-set relations \(x m_x=x\), \(b=d\), \(a m_b=c\), with the indicated lifted indices.
+
+For the presented quandle \(C\), its associated group has precisely the Wirtinger group presentation, by replacing each quandle relation with its conjugation relation. Its canonical right action by translations is therefore an action of \(H\), satisfying these right-\(H\)-set relations. Sending the reference paths to the corresponding generators defines an equivariant map \(P\to C\) preserving the meridian augmentation and thus the quandle operation. In the reverse direction, the path references satisfy the quandle presentation and define \(C\to P\). The composites fix all generators. The references generate \(P\) under quandle operations and inverse right translations because their meridians generate \(H\), so both composites are identities. No injectivity of the meridian augmentation is used.
+\end{proof}
+
+\subsection{The two geometric operations}
+Define a marking homomorphism
+\[
+ \theta:\pi_1(W,o)\longrightarrow (E_D,\text{additive group}),
+ \qquad m_{x_g}\longmapsto\lambda_g(e_x).
+\]
+Here \(m_{x_g}\) is the transported positive meridian of the reference path \(x_g\). The Wirtinger relations are respected: the overstrand equality follows from \(\lambda_{e_a}(e_d)=e_b\), and the understrand conjugation relation follows from \(\lambda_{e_b}(e_c)=e_b^{-1}e_a e_b\), applying the automorphism \(\lambda_g\) in each case. Thus the group presentation of Lemma~\ref{geom:wirtinger} defines \(\theta\) without an evaluation in \(B\). In fact this is the usual meridian marking with values in the presented brace; no injectivity of \(\theta\) is needed here.
+
+For a relative path \(y\in P\), let \(j(y)=\theta(\mu_y)\), regarding the resulting element also as an element of \(G\) by the two group structures of \(E_D\). Define the operations by
+\begin{equation}\label{geom:ops}
+ x\mathbin{\overline{*}}y=T_{j(y)^{\circ-1}}(x),\qquad
+ x\mathbin{\underline{*}}y=T_{j(y)^{\circ-1}}(x*y).
+\end{equation}
+All data on the right are available from the lifted exterior, its meridians, the diagram brace \eqref{geom:brace-presentation}, and the designated deck action. The transported meridian is independent of the chosen path representative, by the oriented peripheral boundary condition.
+
+To verify these operations, identify \(P=C\) by Lemma~\ref{geom:wirtinger}. The map \(j\) is a quandle map to the additive conjugation quandle of \(E_D\). On reference paths, \eqref{geom:equivariance} gives \(j(x_g)=e_{L_g(x)}=e_{p(x_g)}\). Both \(j\) and the map \(y\mapsto e_{p(y)}\) are quandle homomorphisms; the latter assertion uses the derived-group relation above. Since the reference paths generate \(P\), they agree everywhere. The operations \eqref{geom:ops} are therefore exactly those in Lemma~\ref{geom:algebra}. This argument avoids defining the operations by evaluating paths in a previously constructed fundamental biquandle.
+
+\begin{theorem}\label{geom:main}
+For every finite oriented classical or virtual link diagram, its fundamental biquandle is isomorphic to the marked relative-path biquandle \eqref{geom:ops} of the full lifted link exterior. The same universal property holds for historical weak and strong targets.
+\end{theorem}
+\begin{proof}
+Combine Lemmas~\ref{geom:algebra} and \ref{geom:wirtinger}; the last assertion follows from Theorem~\ref{thm:main} and the equality of categories.
+\end{proof}
+
+\subsection{Example: the crossingless unknot}
+Take the standard diagram with one semiarc \(x\) on \(S^2\). The brace \(E_D\) is the free skew left brace on \(e_x\), with no crossing relations. Its multiplicative group \(G\) is countable (the brace is generated by a single element in a finite signature) and infinite: mapping \(e_x\) to \(1\) in the trivial brace on \(\mathbb Z\) gives a surjection onto the infinite cyclic multiplicative group. The covering of \(S^2\) is a disjoint union of spheres indexed by \(G\). Each lifted sphere contains a single crossingless unknot, and the collapsed-top relative-path quandle is free on the references \(x_g\), by Lemma~\ref{geom:wirtinger}. In particular \(x_1\) and \(x_{e_x^{\circ-1}}\) are distinct quandle generators. Since \(j(x_1)=e_x\),
+\[
+ x_1\mathbin{\overline{*}}x_1=x_{e_x^{\circ-1}}\ne x_1 .
+\]
+Thus the second operation is not lost even in the crossingless case, and the model has infinitely many path classes. In contrast, the ordinary fundamental quandle of the original unknot has one element. This example does not identify our marked pair with Horvat's construction: it illustrates concretely the information retained by the sheet structure.
+
+\subsection{Changes of diagram and stabilization}
+For a Reidemeister move the usual unique transport of the universal colors identifies the fundamental biquandles and therefore their structure groups and actions. Under this identification the sheet transitions outside the move disk agree. Coverings of a disk are trivial; the boundary identification extends over the disk. Lifting the isotopy simultaneously over the locally finite collection of lifted disks preserves the peripheral marking and gives the corresponding isomorphism of path biquandles. An orientation-preserving surface homeomorphism similarly transports the construction.
+
+For stabilization away from the projection, two disks in arbitrary complementary regions may be removed and their boundary circles joined by an annulus. On the cover this replaces the families of disk blocks by annulus blocks with a matching of their boundary sheets. There is no strand in these blocks. The disk blocks and the annulus blocks, after upper-boundary collapse, are contractible, by vertical contraction. Their attaching subspaces are, respectively, a cone on a circle and a wedge of two such cones at the apex, also contractible. Since these are CW subcomplex inclusions, each block strongly deformation retracts onto its attaching subspace. Apply the retractions equivariantly on all lifts, fixing the common outside exterior, the peripheral boundary and the apex. The CW topology ensures continuity of these simultaneous homotopies. Both collapsed-top exteriors thus retract to the same outside exterior, giving an equivariant homotopy equivalence of marked pairs. This argument does not require the covering connectivity or monodromy on new cycles to remain unchanged.
+
+These constructions concern the indicated elementary moves; they do not prove triviality of all coloring monodromy along loops of moves.
+
+
+\subsection{Comparison through the universal colouring functor}
+Nikonov \cite[Example~34 and Theorem~22]{Nikonov} uses homotopy classes of based semiarc and region probes of a tangle in \(F\times I\), with an action of \(\pi_1(F)\). Consider the ordinary biquandle \(U\) presented by one generator for each based semiarc probe class, imposing the relations for every defined biquandloid operation and identifying each generator with its translates by this \(\pi_1(F)\)-action. In an ordinary biquandle target \(C\), regarded as a biquandloid with one region value, all region constraints are automatic. By the presentation of \(U\), its homomorphisms to \(C\) are precisely the invariant probe homomorphisms in Nikonov's theorem. The bijection with diagram colourings is natural under postcomposition by a morphism \(C\to C'\): the probe evaluation is computed by transporting a colouring along diagram moves, and these transports commute with homomorphisms.
+
+Consequently, for the fixed surface diagram \(D\),
+\[
+ \operatorname{Hom}(U,C)\ \cong\ \operatorname{Col}_{C}(D)\
+ \cong\ \operatorname{Hom}(P,C),
+\]
+where \(P\) carries the marked operations \eqref{geom:ops}. The second bijection uses Theorem~\ref{geom:main}. One may describe the mutually inverse maps without invoking an abstract Yoneda argument: a reference semiarc path \(x_1\) in \(P\) maps to the class in \(U\) of the corresponding vertical semiarc probe, based by any path in \(F\) (the relation for \(\pi_1(F)\) removes the choice). In the other direction the universal \(P\)-colouring of \(D\) extends to an invariant probe colouring by the transport construction in the proof of Nikonov's Theorem~22. This defines a map \(U\to P\) by evaluation on probe generators. Both composites induce the identity universal colouring; the two natural bijections imply that they are identities. This is an algebraic comparison of the representing objects, not a geometric identification of their probe spaces or deck groups. In particular the \(\pi_1(F)\)-action in Nikonov's construction must not be identified with the group \(G\) of our marked covering. The universal-completion interpretation of the original topological question therefore follows from earlier work. Our more specific proposal is the marked relative-path presentation, subject to the geometric checks stated below.
+
+\paragraph{Scope and prior work.}
+Horvat \cite{Horvat} constructs a topological biquandle which is a quotient of the fundamental one; Ishikawa and Tanaka \cite{IT} compare these constructions and give reconstruction from the fundamental quandle for classical links. Ishikawa's adjunction \cite{ish20}, Winter's surface-exterior quandle \cite{Winter}, and the structure-group and coset machinery of Bachiller \cite{Bachiller} are important prior inputs. Nikonov's topological biquandloids \cite{Nikonov} supply another geometric framework for coloring invariants. Our candidate contribution is the actual marked surface-cover unfolding with both biquandle operations and ordinary relative path equality. The marking is now specified by the semiarc brace presentation and meridian homomorphism, independently of computing \(B\). This removes the need to use the unknown biquandle as input, but the stronger request for an unmarked, diagram-independent model solely in the original exterior is not addressed; a direct geometric comparison of the probe and lifted-exterior spaces and an independent specialist audit of the locally finite path and move arguments are outstanding. In particular we make no claim that the resulting fundamental biquandle is a complete invariant of virtual knots.

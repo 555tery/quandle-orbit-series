@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\newcommand{\FB}{\mathrm{FB}}
+\newcommand{\FQ}{\mathrm{FQ}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Sym}{Sym}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Fix}{\operatorname{Fix}}
+\title{Further questions in virtual knot theory and combinatorial knot theory\\\large Companion research notes on the 2014 survey}
+\author{Danil Pokulevskii\\\small Novosibirsk State Technical University, Novosibirsk, Russia}
+\date{13 December 2026 -- preliminary companion draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+This companion research draft collects the results concerning Problems 8, 9, 13, 39, 40, 42, 50 and 52 and Section 8.3(3) of the 2014 survey by Fenn, Ilyutko, Kauffman and Manturov. We separate prior solutions, elementary consequences and candidate new results; not every numbered question is completely answered. The algebraic results on Problems 8 and 9 use the free-biquandle and fundamental-algebra constructions of the separate manuscript \cite{Companion1028}. The remaining sections concern braid closures, chord complexes, extreme homology, fixed-cobordism parity and the cubical metric of rack spaces.
+\end{abstract}
+\section{Introduction}
+The present file preserves the additional research formerly collected in the unified draft. The main article \cite{Companion1028} now treats only Problems 10 and 28 of \cite{FIKM}. This companion is a working collection for later division into thematic papers, not a claim that the remaining questions are all solved. In particular the free-object word problem and the structural theorems for the switch algebra used below are established in the main article and are not reproved here.
+\tableofcontents
+\input{problem8}
+\input{problem9}
+\input{further-questions}
+\input{problem40}
+\input{problem50}
+\input{problem52}
+
+\section{Research status and prior work}
+\begin{description}
+\item[Problems 8, 9 and 13.] The virtual-pair formalism and examples with
+nontrivial virtual crossing data precede this paper \cite{BarFenn}; Problem~8
+asks for constructions, not a universal classification. For Problem~9,
+Chterental's earlier kernel word settles the question about the particular
+Bardakov--Manturov representation; the two-strand construction and common
+kernel test do not settle faithfulness from a birack in general. The suggestion
+to use the free switch already appears in the 2004 discussion \cite[Section~5]{FJK};
+the test here makes that reduction effective in the biquandle class. For Problem~13,
+Manturov's projection already gives the classical-crossing comparison
+\cite{MantProj}; the curl example answers the literal one-sided bracket and Khovanov
+minimality question, and the construction from Bolognini--Sentinelli answers
+the extreme-torsion question. Classification of optimal diagrams and
+optimality-preserving moves is not claimed.
+
+\item[Section 8.3(3).] The kernel word is due to Chterental \cite{Chterental}.
+A proof that its closures are distinct is needed in addition to the braid
+kernel computation. The argument here concerns the particular
+Bardakov--Manturov image, not just the ordinary welded quotient.
+
+\item[Problems 39, 40, 42 and 52.] The heptagonal free knot is already covered by
+Kauffman--Manturov \cite{KMsl3}. For Problem~40(i), Bakshi et al. already give disjoint unions of bouquets, such as two circles, which give an affirmative answer to the literal survey question with fixed-basepoint wedges \cite[Section~4]{BakshiCircle}. Bolognini--Sentinelli's torus independence complex \cite[Section~5.3]{BologniniSentinelli} also rules out the broader disjoint-union-of-bouquets formulation. The second part is a separate question:
+the obstruction given here concerns the raw chord complexes of all permitted
+one-circle diagrams. The related Lando-graph interpretation and the join
+formula for a disjoint union are already in the literature \cite[Remark~2.4
+and Theorem~2.5]{LandoComplexity}. For Problem~42, Kriebel's earlier preprint
+gives an even-strand Markov calculus for ordinary classical and virtual closures
+\cite{KriebelEven}. It permits arbitrary finite word blocks and does not claim
+a uniformly local or minimal geometric calculus. For Problem~52, Fenn--Rourke--Sanderson
+already proved the free-rack homotopy type \cite[Theorem~5.13]{FRSspace};
+in positive rank it also gives the negative answer to the literal global
+CAT(0) question by nontrivial fundamental group. The repeated-square argument
+in this paper addresses the different, stronger local metric question,
+including the universal cover.
+
+\item[Problem 50.] Manturov's cobordism parity and Nikonov's general
+universal-parity constructions are prior work
+\cite{MantCob,NikParity2,NikParityFunctors}. Manturov's earlier construction
+already covers disc cobordisms (his Lemma~2) and the higher-genus cases in his Section~7
+where the required intersection parity is well defined. In particular the idea of taking
+crossing generators modulo the parity relations is not new
+\cite[Theorem~1]{NikParityFunctors}. Here the stated result is the relative
+homology description for a \emph{fixed} singular cobordism and the resulting
+boundary extension test. This is not a claim about a nonzero binary parity for
+every cobordism or invariance under changing the entire cobordism.
+\end{description}
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

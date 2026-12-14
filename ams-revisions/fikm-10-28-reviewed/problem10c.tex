@@ -1,0 +1,238 @@
+\section{Problem 10C: the fundamental switch algebra}\label{sec:switchalgebra}
+
+The last paragraph of Problem 10, continuing on the next page, asks for further information about the fundamental algebra of Budden and Fenn \cite{BF}. It is an open-ended request rather than a specified yes/no conjecture. We describe its universal coefficient ring and show that finite-dimensional simple representations separate elements. We recall the scalar case and classify simple modules on the simple-spectrum stratum over algebraically closed fields.
+
+Fix a commutative unital base ring \(k\). Let \(\mathcal F_k\) denote the universal unital \(k\)-algebra with units \(A,B,A-1\) and the relation
+\[
+ [B,(A-1)(A,B)]=0,\qquad
+ (A,B)=A^{-1}B^{-1}AB,\quad [U,V]=UV-VU.
+\]
+We include commuting specializations in the universal algebra; the condition that images of \(A,B\) do not commute is an additional condition on representations, not an algebra relation.
+
+\begin{theorem}\label{thm:skewlaurent}
+Put
+\[
+ x=A^{-1},\qquad q=-(A-1)(A,B).
+\]
+Let \(R_0=k\langle q,q^{-1},x\mid qq^{-1}=q^{-1}q=1\rangle\) and let
+\(\sigma\) be its automorphism determined by
+\[
+ \sigma(q)=q,\qquad \sigma(x)=1+qx.
+\]
+Write \(x_n=\sigma^n(x)\) for \(n\in\mathbb Z\), and let \(R\) be the universal algebra obtained from \(R_0\) by adjoining two-sided inverses of all \(x_n\). Then \(\sigma\) extends to an automorphism of \(R\), and
+\[
+ \mathcal F_k\cong R[B,B^{-1};\sigma],
+ \qquad Br=\sigma(r)B\quad(r\in R).
+\]
+In particular each element of \(\mathcal F_k\) has a unique finite Laurent expansion \(\sum_i r_i B^i\), with \(r_i\in R\).
+\end{theorem}
+\begin{proof}
+In the original algebra \(q\) is a unit commuting with \(B\).
+Its definition rewrites as
+\[
+ q=-(1-x)B^{-1}x^{-1}B,
+ \qquad q B^{-1}xB=x-1.
+\]
+Conjugating the latter equation by \(B\) gives
+\[
+ BxB^{-1}=1+qx,\qquad BqB^{-1}=q.
+\]
+Conversely suppose \(x,1-x,q,B\) are units satisfying these two conjugation equations. Conjugating the first by \(B^{-1}\) gives
+\(x=1+qB^{-1}xB\), hence
+\((1-x)B^{-1}x^{-1}B=-q\).
+The substitutions \(A=x^{-1}\), \(A-1=x^{-1}(1-x)\) recover the original relation and unit conditions. Thus these are mutually inverse changes of presentation. The element \(q\) is exactly the parameter \(Q=(1-A)(1-D)\) used by Fenn \cite[Lemma~2.2]{FennQ} in the comparison with the Burau switch, since \(D=1-(A,B)\). Fenn and Turaev \cite[Lemma~6.8(c)]{FennTuraev} explicitly use the same affine equation in the scalar-parameter setting, and their Lemma~4.3 uses a skew Laurent ring with a commutative rational-function coefficient field to study the quantum Weyl algebra. We claim neither the substitution nor the skew Laurent technique itself as new; the present theorem concerns the universal nonscalar coefficient ring and its exact localization.
+
+The inverse of \(\sigma\) fixes \(q\) and takes \(x\) to \(q^{-1}(x-1)\). Hence it is an automorphism of \(R_0\). Its action shifts the indexed set of elements \(x_n\), so the universal property of adjoining their inverses extends \(\sigma\) and its inverse to \(R\). In particular \(1-x=-q x_{-1}\) is a unit in \(R\). No commutative or Ore localization of \(R_0\) is assumed here.
+
+In \(\mathcal F_k\), every \(x_n=B^n x B^{-n}\) is a unit. The map \(R_0\to\mathcal F_k\) therefore extends to \(R\) and intertwines \(\sigma\) with conjugation by \(B\). The universal property of the skew Laurent algebra gives a homomorphism
+\(R[B^{\pm1};\sigma]\to\mathcal F_k\).
+Conversely in this skew Laurent algebra the units \(x,1-x,q,B\) satisfy the displayed conjugation equations, so the inverse substitution gives
+\(\mathcal F_k\to R[B^{\pm1};\sigma]\).
+The maps fix the original generators in one composite and \(x,q,B\) and every specified inverse in the other. They are inverse homomorphisms. The Laurent expansion is unique by the construction of the skew Laurent algebra as the direct sum of copies \(RB^i\), with multiplication \((rB^i)(sB^j)=r\sigma^i(s)B^{i+j}\).
+\end{proof}
+
+The iterates are explicit: \(x_n=q^n x+s_n(q)\), where \(s_0=0\) and \(s_{n+1}=1+qs_n\) for all integers \(n\). This is a relative normal form with coefficients in a universal localization. Over a computable field the series model below gives one algorithm for deciding equality of coefficient expressions (Theorems~\ref{thm:center-domain} and~\ref{thm:allchar}).
+
+\subsection{Scalar-parameter quotients}\label{sec:scalar}
+
+For the following statements let \(k\) be an algebraically closed field of arbitrary characteristic and \(c\in k^\times\). In the quotient by \(q-c\), the coefficient ring becomes the ordinary localization
+\[
+ R_c=k[x,(c^n x+s_n(c))^{-1}:n\in\mathbb Z].
+\]
+The quotient is \(R_c[B^{\pm1};\sigma_c]\), with
+\(\sigma_c(x)=1+cx\), by the same universal-property proof.
+Equivalently it is the invertible-generator quantum Weyl algebra studied in \cite[Section~4]{FennTuraev}. Indeed, putting \(U=B,\ V=xB^{-1}\) gives \(UV-cVU=1\) and both generators are units. Conversely \(x=VU,\ B=U\) satisfies \(BxB^{-1}=1+cx\); the element \(x-1\) is invertible because it equals \(cB^{-1}xB\). Thus the substitutions give inverse maps between the scalar quotient and that algebra. 
+
+\paragraph{Relation to the known simple modules.}
+Among finite-dimensional simple modules for the ordinary relation \(UV-cVU=1\), keep precisely those on which both \(U,V\) are invertible. This restriction is exact in both directions: any invariant subspace of a finite-dimensional representation on which \(U,V\) are units is stable under their inverses, and the extension is unique. In terms of \(x,B\), one needs \(x,B,1-x\) invertible and \(BxB^{-1}=1+cx\); all remaining inverses follow by conjugation.
+
+For \(c=1\) the trace obstruction in characteristic zero and the central fibres of the first Weyl algebra in characteristic \(p>0\) give the first case below. Indeed the latter algebra is Azumaya over its center, with matrix fibres of degree \(p\) over an algebraically closed field \cite[Proposition~1]{BKK}. The nonzero central values of \(U^p,V^p\) translate to those of \(B^p,x^p-x\), since \(U=B\) and
+\[
+ V^p U^p=\prod_{j=0}^{p-1}(x-j)=x^p-x.
+\]
+For \(c\) of infinite order, see \cite[Proposition~2.3, citing Jordan]{Fukuda}; passage between right and left modules here is by finite-dimensional duality. For order \(m>1\), see \cite[Section~1.1 and Proposition~2.6]{HW} for noncommuting pairs and \cite[Section~5]{BavulaQWA} for related localizations; commuting simple pairs are one-dimensional. These cases also fit the weight-module description for generalized Weyl algebras \cite{BavulaGWA,DGO96}, in particular \cite[Theorem~5.8]{DGO96}. In our setting the span of the \(x\)-eigenvectors is nonzero and is stable under \(B^{\pm1}\), hence is the whole simple module. We give the short orbit proof to make the unit restrictions explicit, not as a new classification.
+
+\begin{theorem}\label{thm:scalar-reps}
+The finite-dimensional simple representations of the scalar-parameter quotient are as follows, up to isomorphism.
+\begin{enumerate}
+\item If \(c=1\) and \(\operatorname{char} k=0\), none exist. If \(c=1\) and \(\operatorname{char} k=p>0\), all finite-dimensional simple representations have dimension \(p\). They are parametrized by \(a\in k\setminus\mathbb F_p\) modulo translation by \(\mathbb F_p\) and \(b\in k^\times\): in a basis \(v_0,\dots,v_{p-1}\),
+\[
+ xv_j=(a-j)v_j,\qquad
+ Bv_j=v_{j+1}\ (j<p-1),\qquad Bv_{p-1}=bv_0 .
+\]
+Equivalently the central values \(x^p-x=a^p-a\ne0\) and \(B^p=b\ne0\) parametrize these classes.
+\item If \(c\ne1\) is not a root of unity, they are all one-dimensional, with \(x=(1-c)^{-1}\) and \(B=b\) for arbitrary \(b\in k^\times\).
+\item If \(c\) has finite order \(m>1\), the same one-dimensional representations occur. The other simple representations have dimension \(m\). They are parametrized by a nonzero \(z\in k\) modulo multiplication by \(c\) and a scalar \(b\in k^\times\), subject to
+\[
+ (1-c)^{-1}+c^jz\notin\{0,1\}
+ \qquad (0\leq j<m).
+\]
+In these representations \(x\) has precisely the displayed \(m\) eigenvalues and \(B^m=b\,\mathrm{id}\); \(B\) cyclically permutes the corresponding eigenlines.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If \(c=1\) in characteristic zero, taking traces in \(BxB^{-1}=1+x\) contradicts positive dimension. If \(c=1\) in characteristic \(p>0\), the elements \(x^p-x\) and \(B^p\) are central, since the affine action \(x\mapsto x+1\) has order \(p\) and \((x+1)^p-(x+1)=x^p-x\). By Schur's lemma their values on a finite-dimensional simple module are scalars \(\alpha\) and \(b\), respectively. Here \(b\ne0\) because \(B\) is invertible, and \(\alpha\ne0\) because \(x^p-x=\prod_{j\in\mathbb F_p}(x-j)\) and every factor is a unit, being a conjugate of \(x\). The polynomial \(T^p-T-\alpha\) has derivative \(-1\), hence has \(p\) distinct roots, forming the orbit \(a+\mathbb F_p\) for any root \(a\notin\mathbb F_p\). Thus \(x\) is diagonalizable with eigenvalues in this orbit. The identity \(xB=B(x-1)\) transports an eigenvalue \(a\) to \(a-1\). Starting from a nonzero eigenvector \(v_0\) with eigenvalue \(a\), the vectors \(B^jv_0\) for \(0\le j<p\) lie on distinct eigenlines and their span is invariant under the generators and all inverses. Simplicity implies that these vectors form a basis, with the displayed action. Conversely those matrices satisfy the relation, are invertible with \(1-x\) invertible, and any submodule is a sum of the \(p\) eigenlines, invariant under their full cyclic permutation. They are simple; the spectrum orbit and \(B^p=b\) classify them, by cyclic reindexing of the basis. Every \(\alpha\ne0\) occurs since \(k\) is algebraically closed. This proves the first case in both characteristics.
+
+Otherwise set \(u=(1-c)^{-1}\) and \(N=x-u\,\mathrm{id}\). Then \(BNB^{-1}=cN\). If \(c\) is not a root of unity, the finite spectrum of \(N\), being invariant under multiplication by \(c\), is contained in \(\{0\}\). Thus \(N\) is nilpotent. Its nonzero kernel is invariant under \(B,B^{-1}\) and \(x\) and all required inverses. Simplicity forces \(N=0\), and then an eigenline of \(B\) is invariant under all generators and inverses. This proves the second case, including existence because \(u\ne0,1\).
+
+If \(c^m=1\) with \(m>1\) minimal, \(N^m\) commutes with \(x,B\) and their inverses. By Schur's lemma on a finite-dimensional simple module it is a scalar. If this scalar is zero the preceding nilpotent argument applies. Otherwise \(N^m=\alpha\,\mathrm{id}\) with \(\alpha\ne0\); the polynomial \(t^m-\alpha\) has distinct roots, so \(N\) is diagonalizable (in positive characteristic the order \(m\) of a root of unity is prime to that characteristic). An eigenvalue \(z\ne0\) has full orbit of length \(m\), with eigenspaces cycled by \(B\) (in the inverse order since \(N B=c^{-1} B N\)). Also \(B^m\) is central in the image and is a nonzero scalar \(b\). The span of \(v,Bv,\dots,B^{m-1}v\) for any nonzero eigenvector \(v\) is stable under \(B^{\pm1}\), \(x\), and the required inverses, so simplicity forces it to be the entire module. This gives one-dimensional eigenspaces and dimension \(m\). Invertibility of \(x\) and \(1-x\) is exactly the indicated exclusion. Conversely choose a basis \(v_0,\dots,v_{m-1}\) with \(Nv_j=c^{-j}zv_j\), \(Bv_j=v_{j+1}\) for \(j<m-1\), \(Bv_{m-1}=bv_0\). The relation holds, and any invariant subspace for \(N,B\) is a sum of eigenlines and must be either zero or all of them. The conjugation condition supplies the requisite inverses, so the module is simple. Its isomorphism class is determined by the orbit of \(z\) and the scalar \(b\), since a different starting eigenline only cyclically reindexes the basis. Conversely these invariants distinguish the classes.
+\end{proof}
+
+Theorem~\ref{thm:scalar-reps} does not classify representations in which \(q\) is nonscalar. Budden--Fenn \cite{BF} classify quaternionic solutions and Fenn \cite{FennQ} extends the study to generalized quaternions. In contrast, Theorem~\ref{thm:skewlaurent} places no scalar restriction on the parameter.
+
+\subsection{Simple representations with simple spectrum of \texorpdfstring{\(B\)}{B}}
+
+The scalar-parameter restriction can be removed on the open matrix stratum where \(B\) has distinct eigenvalues. Continue to work over an algebraically closed field \(k\) of arbitrary characteristic.
+
+\begin{theorem}\label{thm:simple-spectrum}
+Let \(d\geq2\). The isomorphism classes of \(d\)-dimensional simple representations of \(\mathcal F_k\) in which \(B\) has \(d\) distinct eigenvalues are parametrized by a cyclically ordered tuple \((b_0,\dots,b_{d-1})\) of distinct elements of \(k^\times\), up to cyclic rotation, and a scalar \(w\in k^\times\), subject to
+\[
+ w\ne (-1)^d\prod_{i=0}^{d-1}\frac{1}{1-b_i/b_{i-1}} .
+\]
+Indices are taken modulo \(d\). In a suitable basis \(v_i\), the representation has the form
+\[
+ Bv_i=b_i v_i,\qquad qv_i=(b_i/b_{i-1})v_i,\qquad
+ xv_i=u_i v_i+w_i v_{i+1},
+ \qquad u_i=(1-b_i/b_{i-1})^{-1},
+\]
+where each \(w_i\ne0\) and \(\prod_i w_i=w\). In particular there exist noncommuting simple representations in every dimension \(d\geq2\), with nonscalar \(q\) for generic parameters.
+\end{theorem}
+\begin{proof}
+Because \(q\) commutes with the simple-spectrum operator \(B\), both are diagonal in an eigenbasis of \(B\). Write \(qv_i=c_i v_i\), where \(c_i\ne0\), and \(xv_j=\sum_i x_{ij}v_i\). The equation \(BxB^{-1}=1+qx\) becomes
+\[
+ (b_i/b_j-c_i)x_{ij}=\delta_{ij}.
+\]
+Consequently \(c_i\ne1\), \(x_{ii}=(1-c_i)^{-1}\), and for each row \(i\) at most one off-diagonal entry can be nonzero, since the eigenvalues \(b_j\) are distinct.
+
+Give the indices a directed graph with an arrow \(j\to i\) for every nonzero off-diagonal entry \(x_{ij}\). Every subspace invariant under \(B\) is a sum of eigenlines (by polynomial spectral projections); such a subspace is invariant under \(x\) precisely when its index set is closed under outgoing arrows. It is then invariant under \(q\) and all required inverses as well, since these operators are invertible and the subspace is finite-dimensional. Hence simplicity is equivalent to strong connectivity of this directed graph. For \(d\geq2\), a strongly connected graph with at most one incoming edge at every vertex is one directed cycle: each vertex must have at least one incoming and one outgoing edge, and the total number of edges is at most \(d\). Thus after cyclic indexing the nonzero off-diagonal entries are exactly \(x_{i+1,i}=w_i\), forcing \(c_i=b_i/b_{i-1}\).
+
+For such a cycle matrix, the only determinant terms are the diagonal and the full cycle, so
+\[
+ \det x=\prod_i u_i+(-1)^{d-1}\prod_i w_i .
+\]
+Moreover \(1-u_i=-c_i u_i\) and \(\prod_i c_i=1\), giving
+\[
+ \det(1-x)=(-1)^d\det x.
+\]
+The two required units exist exactly under the stated exclusion of \(w\). Conversely, these parameters give invertible \(B,q,x,1-x\) with the required conjugation equations, so yield a representation. The directed cycle guarantees simplicity.
+
+Finally an isomorphism must match eigenlines of \(B\) with the same eigenvalue, preserve the directed cycle and preserve its diagonal coefficients. Rescaling the eigenvectors changes the individual cycle weights by successive ratios, preserving their product; conversely any two nonzero weight lists with the same product can be matched by successive rescalings around the cycle. This proves the claimed parametrization. The excluded value and zero leave available choices of \(w\) over \(k\). Distinct eigenvalues and nonzero off-diagonal entries ensure that \(A=x^{-1}\) and \(B\) do not commute. Generic distinct \(b_i\) do not have all consecutive ratios equal, so \(q\) need not be scalar.
+\end{proof}
+
+This theorem concerns the simple-spectrum stratum only; it does not assert a classification when \(B\) has repeated eigenvalues or nontrivial Jordan blocks. The proof is an elementary matrix argument and is characteristic-independent.
+
+\subsection{Faithful series model and structural consequences}
+
+We now take \(k\) to be any field of characteristic zero. Inverting arbitrary nonzero elements of a noncommutative domain need not give a domain (see \cite[Section 7.11]{CohnFIR}). The following proof uses the specific atoms inverted in the coefficient ring \(R\) of Theorem~\ref{thm:skewlaurent}, not a general assertion that every universal localization embeds in a skew field.
+
+\begin{lemma}\label{thm:series-coeff}
+The substitution
+\[
+ q\longmapsto 1+u,\qquad x\longmapsto \tfrac12+v
+\]
+embeds \(R\) in the free formal power series algebra \(k\langle\!\langle u,v\rangle\!\rangle\).
+\end{lemma}
+\begin{proof}
+Put \(P=k\langle q,x\rangle\). By the universal property of adjoining inverses, \(R\) is the universal localization of \(P\) at the following \(1\times1\) matrices (elements):
+\[
+ q,\quad x,\quad
+ p_n=q^n x+\sum_{j=0}^{n-1}q^j\ (n\ge1),\qquad
+ p_{-m}=x-\sum_{j=0}^{m-1}q^j\ (m\ge1).
+\]
+Indeed \(x_n=p_n\) for \(n>0\), while \(x_{-m}=q^{-m}p_{-m}\). Inverting \(q\) and these elements is precisely the original universal requirement.
+
+All displayed elements are atoms of \(P\), meaning nonzero nonunits with no factorization into two nonunits. The elements \(q,x\) are atoms by total degree. For each of the others, grade \(P\) by the number of occurrences of \(x\). The maximal \(x\)-degree is additive on nonzero products because the product of the top homogeneous components is nonzero in the free algebra. Each \(p_n\) has \(x\)-degree one, so in any factorization one factor lies in \(k[q]\). The homogeneous component of \(x\)-degree one is identified with \(k[q]\otimes_k k[q]\) by \(q^i xq^j\leftrightarrow q^i\otimes q^j\). For positive \(n\), a left factor in \(k[q]\) would have to divide both \(q^n\) (by the degree-one component \(q^n\otimes1\)) and \(\sum_{j=0}^{n-1}q^j\) (by the degree-zero component). Their greatest common divisor is one. A right factor in \(k[q]\) would divide \(1\) in the right tensor coordinate, hence be a unit. For negative indices the degree-one component is \(1\otimes1\), so either kind of factor in \(k[q]\) is a unit. This proves atomicity.
+
+Let \(\Sigma\) consist of these \(1\times1\) matrices and let \(\Sigma^*\) be its upper-triangular multiplicative closure as in Cohn \cite[Lemma 7.11.1]{CohnFIR}: its elements are invertible-row-and-column transforms of upper triangular matrices with the specified entries or \(1\) on the diagonal. Its localization is still \(R\), since a triangular matrix with invertible diagonal entries is invertible. Atomicity gives the factor-inverting property for the original singleton matrices: any square factorization of one of them has a unit factor in \(P\), and both factors become units in \(R\). Since \(P\) is a free ideal ring, the cited lemma implies that \(\Sigma^*\) is factor-inverting.
+
+The affine substitution identifies \(P\) with \(k\langle u,v\rangle\). Its inclusion into \(k\langle\!\langle u,v\rangle\!\rangle\) is honest, in the sense that full square matrices remain full, by Cohn's inertia theorem \cite[Theorem 2.9.16]{CohnFIR}. To see the implication, a factorization of a polynomial matrix through \(r\) columns over the power series ring can, by total inertia, be transformed by an invertible \(r\times r\) matrix so that each product in the corresponding outer-product sum has both factors polynomial or is zero. Discarding zero outer products gives a factorization through at most \(r\) columns over the polynomial algebra. Thus a full polynomial matrix cannot become nonfull.
+
+At \(u=v=0\) the elements \(q,x,p_n,p_{-m}\) have constant terms \(1,\tfrac12,n+\tfrac12,\tfrac12-m\), all nonzero. Therefore they are units in the power series ring, which also inverts \(\Sigma^*\). Cohn's injectivity criterion \cite[Proposition 7.5.9(ii)]{CohnFIR} for a factor-inverting multiplicative set and an honest inverting map now proves that the induced map from the universal localization \(R\) to the series ring is injective.
+\end{proof}
+
+\begin{theorem}\label{thm:center-domain}
+For every field \(k\) of characteristic zero the algebra \(\mathcal F_k\) is a domain, its center is exactly \(k\), and it is neither left nor right Noetherian. If \(k\) is a computable field, the word problem in the specified finite presentation of \(\mathcal F_k\) is decidable.
+\end{theorem}
+\begin{proof}
+The free power series algebra is a domain: the product of the lowest nonzero homogeneous components of two series is nonzero in the free polynomial algebra. Thus \(R\) is a domain by Lemma~\ref{thm:series-coeff}. In a skew Laurent ring with an automorphism and domain coefficients, the top-degree coefficient of the product of two nonzero Laurent sums is \(r_i\sigma^i(s_j)\ne0\), so \(\mathcal F_k\) is a domain.
+
+Let \(z=\sum_i r_iB^i\) be central. Since \(\sigma(q)=q\), commuting with \(q\) forces each \(r_i\) to commute with \(q\). In the faithful series model, each \(r_i\) is therefore a series \(f_i(u)\) in \(u\) alone. Here the elementary centralizer fact follows by comparing homogeneous components: a polynomial commuting with \(u\) has no monomial involving \(v\), since the equation \(uh=hu\) forces all its nonzero words to start with \(u\), and repeated cancellation gives the assertion degree by degree.
+
+Commuting with \(x\) gives \(r_i\sigma^i(x)=xr_i\) for every \(i\). Write \(q=1+u,\ x=\frac12+v\) and \(\sigma^i(x)=q^ix+s_i(q)\). The part of \(v\)-degree one reads
+\[
+ f_i(u)(1+u)^i v=v f_i(u).
+\]
+Comparing coefficients of \(vu^j\) for \(j>0\) forces \(f_i(u)\) to be constant. If that constant is nonzero, the same equation gives \((1+u)^i=1\), so \(i=0\) (its linear coefficient is \(i\), nonzero in characteristic zero for \(i\ne0\)). Consequently \(z\in k\), and the reverse inclusion is automatic.
+
+For non-Noetherianity put \(u=q-1,\ v=x-\tfrac12\) in \(R\). The words \(u^nv\) for \(n\ge0\) are prefix-free: none is a prefix of another. Hence they are right-linearly independent over the whole free series algebra: the supports of series with these distinct prefixes are disjoint. They are therefore right-linearly independent over \(R\). Comparing Laurent coefficients gives right-linear independence over \(\mathcal F_k\) as well. The right ideals \(\sum_{n=0}^N u^nv\mathcal F_k\) form a strictly increasing chain. Similarly the suffix-free words \(vu^n\) are left-linearly independent over \(R\). If a finite sum \(\sum_n f_nvu^n=0\) holds in the skew Laurent algebra, its coefficient at \(B^i\) is \(\sum_n r_{n,i}\sigma^i(vu^n)=0\). Applying \(\sigma^{-i}\) and using this independence gives \(r_{n,i}=0\) for all \(n,i\). This yields a strictly increasing chain of left ideals too.
+
+For decidability, the original finite presentation can be written with separate inverse generators for \(A,B,A-1\), and finitely many polynomial relations including the two-sided inverse equations. Over a computable field, equality to zero is semidecidable by enumerating finite polynomial combinations of the defining relations in the free algebra. Inequality to zero is semidecidable by first computing the finite Laurent sum using the explicit skew presentation, then successively computing all coefficients up to increasing word length in the series images of the \(r_i\). All required inverses have computable series coefficients, since their constant terms are nonzero. By faithfulness and Laurent uniqueness, a nonzero expression eventually exhibits a nonzero coefficient. Running the two procedures in parallel terminates on every input, and decides equality of arbitrary terms by taking their difference. No complexity bound is asserted.
+\end{proof}
+
+\subsection{Residual finite-dimensionality}
+
+\begin{theorem}\label{thm:rfd}
+For every field \(k\) of characteristic zero, the intersection of the kernels of all finite-dimensional \(k\)-linear representations of \(\mathcal F_k\) is zero.
+\end{theorem}
+\begin{proof}
+We first work over an algebraically closed field \(k\). Let \(0\ne f=\sum_i r_iB^i\) and choose \(r_{i_0}\ne0\). By Lemma~\ref{thm:series-coeff}, one of its series coefficients is nonzero. Truncating the free series algebra at a degree beyond this coefficient gives a finite-dimensional algebra. Left multiplication on this algebra is a faithful matrix representation of the truncation; the matrices \(q=1+u,x=\frac12+v\) satisfy every coefficient-ring invertibility condition, and the image of \(r_{i_0}\) is nonzero.
+
+Fix the resulting matrix size \(d\), and view a chosen nonzero entry of \(r_{i_0}(Q,X)\) as a rational function of the \(2d^2\) commuting entries of the matrices \(Q,X\). This use of matrix evaluation belongs to the standard theory of noncommutative rational functions and realizations \cite{KVV12,Volcic18}. We use only the elementary finite-expression part of that theory, not an assertion that all universal localizations are faithful in the free skew field. This is legitimate because every expression for \(r_{i_0}\) uses only finitely many of the specified inverses, which can be written using matrix adjugates and determinants. At the truncation point its denominators are nonzero and its value is nonzero. Thus, after clearing denominators, there is a nonempty Zariski-open condition on \((Q,X)\) ensuring that this evaluation is defined and nonzero.
+
+Matrices \(Q\) with distinct root-of-unity eigenvalues, none equal to \(1\), are Zariski dense in \(M_d(k)\): tuples of roots of unity excluding \(1\) and repeated coordinates are dense in the diagonal torus, since a polynomial vanishing on all such tuples is zero by successive univariate specialization. Conjugation of diagonal matrices with distinct eigenvalues covers the dense simple-spectrum invertible stratum, yielding the assertion. Consequently we may choose such a \(Q\) for which the preceding open condition is nonempty as a condition on \(X\). Explicitly, a nonzero polynomial in the entries of \(Q,X\) defining a principal open subset of that condition has some nonzero coefficient as a polynomial in the \(X\)-entries; choose \(Q\) where that coefficient is nonzero.
+
+For this \(Q\) choose a positive integer \(N\) divisible by its finite order and larger than the difference of the largest and smallest Laurent exponents of \(f\). Then \(Q^N=I\) and \(\sum_{j=0}^{N-1}Q^j=0\), since \(I-Q\) is invertible. Thus \(N\) is a common return time for \(X\mapsto I+QX\), all that is needed here. Individual orbits may be shorter: \((I-Q)^{-1}\) is fixed. For each \(0\le j<N\), invertibility of \(Q^jX+s_j(Q)\) is a nonempty principal open condition in \(X\), since \(Q^j\) is invertible and this affine map is surjective on \(M_d(k)\). The finite intersection of these conditions and the earlier nonvanishing condition is nonempty. Choose \(X\) in it. All required iterates, including negative ones, are now invertible by periodicity. We obtain a representation \(\pi:R\to M_d(k)\) with \(\pi(r_{i_0})\ne0\) and \(\pi\circ\sigma^N=\pi\), the latter equality following on generators and specified inverses.
+
+On \(V=\bigoplus_{j\in\mathbb Z/N\mathbb Z} k^d\), represent \(r\in R\) by the block-diagonal matrix with block \(\pi(\sigma^j(r))\) on the \(j\)-th summand. Represent \(B\) by the cyclic shift carrying the \(j\)-th summand identically to the \((j-1)\)-st. Conjugation by this shift transforms the block for \(r\) into the block for \(\sigma(r)\), including at the cyclic seam by periodicity. This is a representation of the skew Laurent algebra. Apply \(f\) to a vector in summand \(i_0\) on which \(\pi(r_{i_0})\) is nonzero. Its output in summand \(0\) is precisely \(\pi(r_{i_0})\) on that vector: no other Laurent exponent contributes there because the exponent width is less than \(N\). Thus the representation does not annihilate \(f\).
+
+For an arbitrary characteristic-zero field \(k\), extend scalars to its algebraic closure. The given finite presentation commutes with field extension, and the map \(\mathcal F_k\to\mathcal F_{\bar k}\) is injective by faithful flatness of a field extension. A separating finite matrix representation over \(\bar k\) uses only finitely many entries in the images of the finitely many original generators and their specified inverses, so it is defined over a finite algebraic extension of \(k\). Restriction of scalars gives a finite-dimensional \(k\)-representation still separating the original element.
+\end{proof}
+
+\paragraph{Scope.}
+The above structural results concern the universal algebra with the unit conditions of Budden--Fenn over characteristic-zero fields. The localization and inertia criteria used in the proofs are classical results of Cohn, not new results about general localizations. The next step removes the characteristic assumption and replaces arbitrary finite-dimensional representations by simple ones.
+
+\subsection{Extension to arbitrary characteristic and separation by simple modules}
+We treat the base field and the field of definition of simple modules separately.
+
+\begin{theorem}\label{thm:allchar}
+For every field \(k\), the algebra \(\mathcal F_k\) is a domain, has center \(k\), is neither left nor right Noetherian, and is residually finite-dimensional. Its word problem is decidable if \(k\) is computable. If \(k\) is algebraically closed, the intersection of annihilators of its finite-dimensional simple modules is zero.
+\end{theorem}
+\begin{proof}
+First suppose the field contains a scalar \(a\) outside its prime subfield in positive characteristic, or take \(a=1/2\) in characteristic zero. In either case \(a+j\ne0\) for every integer \(j\) interpreted in the field. The proof of Lemma~\ref{thm:series-coeff} works verbatim with \(q=1+u,\ x=a+v\): the atom argument is characteristic-free, and the denominator constant terms are \(1,a,a+n,a-m\), all nonzero. The three cited results of Cohn hold over an arbitrary commutative field. In the center calculation the same coefficient comparison gives \((1+u)^i=1\) whenever a nonzero constant Laurent coefficient has exponent \(i\). For any nonzero integer \(i\), this equality is impossible even in positive characteristic: for positive \(i\) the polynomial has degree \(i\) with leading coefficient \(1\), and for negative \(i\) invert the equality. The domain and non-Noetherianity arguments are unchanged with \(v=x-a\).
+
+For a general base field one may extend to \(K=k(t)\), use \(a=t\), and apply the foregoing arguments there. Both \(R\) and \(\mathcal F_k\) commute with field extension by their presentations. The canonical maps to the extended algebras are injective, since they are the maps of vector spaces into their scalar extensions. The domain property descends. If an element is central in \(\mathcal F_k\), it commutes after extension with the generators and with \(K\), so its image is in \(K\); the intersection of \(\mathcal F_k\) with \(K\) in the scalar extension is \(k\) (extend the vector \(1\) to a basis). For non-Noetherianity over the original field choose the element \(xq-qx=vu-uv\). The words \(u^n(vu-uv)\) are right-linearly independent in the series ring: in a putative nontrivial finite relation, choose the smallest \(n\) with nonzero right coefficient, and examine the words beginning \(u^n v\). The term \(u^n v u\) times that coefficient is the only contributor to that prefix, and is nonzero. The analogous suffix argument shows that \((vu-uv)u^n\) are left-linearly independent. These families lie in \(R\) over \(k\), and the Laurent-coefficient argument of Theorem~\ref{thm:center-domain} transfers both independences to \(\mathcal F_k\). Thus the strictly increasing chains of one-sided ideals exist over \(k\) itself. The effective equality algorithm works over the computable rational function field \(k(t)\), so applies to inputs over any computable \(k\).
+
+For separation by simple modules, now let \(k\) be algebraically closed, of arbitrary characteristic. It contains a suitable \(a\). Repeat the truncation and rational-function argument in Theorem~\ref{thm:rfd}. The roots of unity of order prime to the characteristic form an infinite set (all roots of unity can be used in characteristic zero); deleting finitely many of them leaves an infinite set, and the same diagonal specialization argument gives Zariski density. We may choose \(Q\) with distinct root-of-unity eigenvalues, none \(1\), and with order \(N\) greater than the Laurent exponent width of the given nonzero \(f\): require each eigenvalue to have order exceeding that width, which only deletes finitely many roots. The original nonvanishing condition on \(X\) remains nonempty for this \(Q\), as in Theorem~\ref{thm:rfd}. The affine transformation \(X\mapsto I+QX\) itself has order \(N\): its \(N\)-th iterate is the identity by invertibility of \(I-Q\), and its linear part has order \(N\). We now choose a point of full orbit length.
+
+There are two additional open conditions on \(X\). In an eigenbasis of \(Q\), require every off-diagonal entry of \(X\) to be nonzero. Then the matrices \(Q,Q^j X+s_j(Q)\) act irreducibly for every \(j\): a \(Q\)-invariant subspace is a sum of eigenlines, and every proper nonempty set of eigenlines has a nonzero outgoing matrix entry. Next require the \(N\) traces \(\operatorname{tr}(Q^j X+s_j(Q))\), \(0\le j<N\), to be pairwise distinct. This forces the selected \(X\) to have exact period \(N\). Each equality of two such traces is a proper affine hyperplane, because \(Q^j-Q^\ell\ne0\) for distinct indices and the trace pairing on matrices is nondegenerate. The finitely many open conditions, together with all denominator conditions and nonvanishing of the selected coefficient, have nonempty intersection over the infinite field \(k\).
+
+The resulting cyclic block representation used in Theorem~\ref{thm:rfd} still separates \(f\). Its restriction to \(R\) is a direct sum of pairwise nonisomorphic simple modules, by irreducibility and their distinct traces of \(x\). Every submodule of this multiplicity-free semisimple module is a sum of a subset of the summands (use the projections and the absence of nonzero homomorphisms between distinct simples). The operator \(B\) cyclically permutes the summands. Therefore no proper nonzero \(R\)-submodule is invariant under \(B\) and the representation of \(\mathcal F_k\) is simple. This proves separation by finite-dimensional simple representations. For arbitrary \(k\), extend to its algebraic closure, choose a separating representation, and restrict scalars from the finite algebraic extension generated by its finitely many matrix entries, as in Theorem~\ref{thm:rfd}. This proves residual finite-dimensionality over \(k\).
+\end{proof}
+
+\begin{corollary}\label{thm:allfield-simple}
+Over every field \(k\), not necessarily algebraically closed, the intersection of annihilators of finite-dimensional simple \(\mathcal F_k\)-modules is zero. In particular its Jacobson radical is zero.
+\end{corollary}
+\begin{proof}
+For \(0\ne f\in\mathcal F_k\), Theorem~\ref{thm:allchar} gives a finite-dimensional simple representation over \(\bar k\) which does not annihilate \(f\). The images of the finitely many original generators and their specified inverses have entries in a finite algebraic extension \(L/k\). Let \(C\subseteq M_d(L)\) be the image of \(\mathcal F_k\) under this representation restricted to \(k\). Then \(C\) is a finite-dimensional \(k\)-algebra, and its \(\bar k\)-linear span acts irreducibly on \(\bar k^d\), because that span is the image of \(\mathcal F_{\bar k}\). The radical \(J(C)\) is nilpotent. The subspace \(J(C)\bar k^d\) (the \(\bar k\)-span of all images under elements of \(J(C)\)) is invariant under \(C\) and its scalar span. If it were nonzero, irreducibility would give \(J(C)\bar k^d=\bar k^d\), and iteration would contradict nilpotence. Therefore \(J(C)\) acts by zero, and since \(C\) is a concrete matrix algebra this implies \(J(C)=0\). The finite-dimensional algebra \(C\) is semisimple, so its regular module is a finite direct sum of simple \(C\)-modules. Its nonzero element given by the image of \(f\) acts nontrivially on at least one such summand (otherwise it would act trivially on the regular module). Pulling back that simple module along the surjective map \(\mathcal F_k\to C\) yields the desired finite-dimensional simple \(k\)-module. No absolute simplicity of the descended module is asserted.
+\end{proof}
+No assertion that all finite-dimensional representations are semisimple, or that all simple modules have finite dimension, is made.

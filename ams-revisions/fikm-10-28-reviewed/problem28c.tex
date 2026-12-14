@@ -1,0 +1,63 @@
+\section{Problem 28C: free partial biquandles}\label{sec:partial}
+The third question in Problem 28 of \cite{FIKM} asks whether free partial biquandles exist, suggesting a negative answer. The partial-switch convention in Fenn \cite[Sections 6--7]{FTrefoils} requires invertible partial actions, an invertible partial switch, a sideways bijection preserving the entire diagonal bijectively, and the partial braid relation. Unlike the total weak case, the partial category depends essentially on what is required of its morphisms. We state these conventions explicitly rather than attributing an unstated choice to the original authors. More precisely, the opening paragraph of Fenn's Section~6 (pp.~9--10 of the arXiv version, \href{https://arxiv.org/abs/1110.0582}{arXiv:1110.0582}) takes \(S:Y\to Y\) with \(Y\subseteq A^2\), but the subsequent inverse notation in B2 is written on \(A^2\). We read it as inverse on the specified domain \(Y\), as required for genuinely partial switches; B1 and its two unique-witness consequences specify the full diagonal. We impose B3 as equality of partial maps including equality of domains. This is an explicit precise interpretation of the partial axioms, not a claim that every possible formalization of the informal partial convention is equivalent.
+
+Write \(Y_A\subseteq A^2\) for the switch domain and \(S_A:Y_A\to Y_A\) for the partial switch. Its sideways map takes \((a,u)\) to \((b,v)\) whenever \(S_A(a,b)=(u,v)\). Thus its diagonal restriction is a permutation \(k_A:A\to A\), and
+\begin{equation}\label{partial:kink}
+ S_A(a,b)=(a,b)\quad\Longleftrightarrow\quad b=k_A(a).
+\end{equation}
+In particular all these pairs are defined. A morphism preserving defined values is a function \(f:A\to B\) such that whenever \((a,b)\in Y_A\), the pair \((f(a),f(b))\) belongs to \(Y_B\) and
+\[
+ S_B(f(a),f(b))=(f\times f)(S_A(a,b)).
+\]
+No reflection of the domain is required. Such maps preserve \(k_A\) and its inverse by uniqueness of the fixed pairs. If inverses and the sideways operation are included explicitly in the signature, the same maps preserve them wherever defined by their defining identities and uniqueness.
+
+\begin{theorem}\label{partial:free}
+In the category just described, the free partial biquandle on a nonempty set \(X\) has carrier \(A=X\times\mathbb Z\), with
+\[
+ k(x,n)=(x,n+1),\qquad
+ Y_A=\{(a,k(a)):a\in A\},\qquad
+ S_A=\mathrm{id}_{Y_A}.
+\]
+The universal generating map is \(x\mapsto(x,0)\).
+\end{theorem}
+\begin{proof}
+Both partial action families have singleton domains and singleton images for each fixed input; their maps are partial bijections. The switch is its own inverse. The sideways map is defined on precisely the full diagonal and maps \((a,a)\) to \((k(a),k(a))\), hence is bijective and preserves the diagonal in both directions. Each braid composite is an identity map on the same domain
+\[
+ \{(a,k(a),k^2(a)):a\in A\}.
+\]
+Indeed the composites are defined precisely when both adjacent pairs belong to \(Y_A\), because the switch is an identity wherever defined. Thus the partial braid relation holds even with equality of the domains of the two composites.
+
+For any target \(B\) and any assignment \(f:X\to B\), a morphism extending \(f\) must take \((x,n)\) to \(k_B^n(f(x))\), by preservation of the kink permutation in both directions. Conversely this formula preserves every defined pair and its switch value by \eqref{partial:kink}. It gives the unique extension, proving the universal property.
+\end{proof}
+
+More generally the same construction on any permutation set \((A,k)\) defines a fully faithful functor \(M\) left adjoint to the kink-permutation functor: a map from \(M(A,k)\) to a partial biquandle \(B\) is precisely a function commuting with the two permutations. The theorem is the composite with the free permutation-set functor. The free partial object therefore exists without needing a choice of admissible pairs between distinct generators. If empty carriers are admitted the formula also gives the free object on the empty set.
+
+\begin{corollary}\label{partial:completion}
+The free partial object above extends to a total biquandle on its own carrier. Its universal total completion is the free total biquandle \(\FB(X)\) of Problem 28A, and its canonical map into that completion is injective.
+\end{corollary}
+\begin{proof}
+The formula
+\[
+ S_{\mathrm{tot}}(a,b)=(k^{-1}(b),k(a))
+\]
+extends the partial switch. It is an involution with bijective translations and the specified fixed pairs. Each of the two braid words sends \((a,b,c)\) to \((k^{-2}(c),b,k^2(a))\). It is therefore a total biquandle in the historical sense. Restriction along \(X\to A\) identifies the maps \(A\to B\) to any total target with all assignments \(X\to B\). The free total biquandle represents the same functor of total targets, proving the universal completion assertion. The map \(A\to\FB(X)\) is injective because its composite with the total extension map \(\FB(X)\to (A,S_{\mathrm{tot}})\) extending the generators is the identity on \(A\).
+\end{proof}
+
+The extension on \(A\) is not itself the universal total completion. Indeed its switch is involutive. In \(\FB(X)\) the associated quandle is free on \(S_X\), which has at least two elements even for a single generator. Conjugation of one basis element by another is nontrivial. Thus \(a*u\ne a\) for some \(a,u\); by \eqref{free:switch} the first coordinate of \(r^2(a,L_a^{-1}(u))\) is \(a*u\), so this switch is not involutive.
+
+\begin{theorem}\label{partial:negative}
+If morphisms are also required to reflect the switch domain, there is no free partial biquandle on any nonempty generator set \(X\).
+\end{theorem}
+\begin{proof}
+Use two targets: the one-point total biquandle and the two-point minimal partial biquandle \(M(A,k)\), where \(k\) interchanges its two points. Let \(u\) be the image of any generator under the putative universal map \(X\to A\). Every assignment into the first target sends \((u,u)\) under its extension to an admissible pair. Domain reflection forces \((u,u)\in Y_A\). But every assignment into the second target would send \((u,u)\) to a nonadmissible pair, contradicting preservation of defined values. This contradiction proves the assertion. For reflection of the sideways domain alone, use the pair \((u,k_A(u))\) in the putative free object instead. In the one-point target its image lies on the diagonal, whereas in the two-point minimal target with transposition kink it lies off the diagonal. Both sideways domains are exactly the diagonal. Reflection for the first target and preservation for the second again contradict one another.
+\end{proof}
+
+\begin{corollary}
+If the objects are required to be finite, there is no free partial biquandle on a nonempty finite generator set. If morphisms must be injective, there is no free partial biquandle on a nonempty generator set even with respect to injective generator assignments.
+\end{corollary}
+\begin{proof}
+In a finite free object the kink orbit of a chosen generator would have a finite period \(m\). A finite minimal partial target with kink an \((m+1)\)-cycle admits a generator assignment, but no extension can preserve that period. For the injective version, consider the two permutation sets \(X\) with identity kink and \(X\times\mathbb Z\) with shift kink, using their minimal partial switches. The two injective generator assignments \(x\mapsto x\) and \(x\mapsto(x,0)\) would both have to extend injectively. The first extension forces every source generator to be kink-fixed by injectivity; the second sends it to a nonfixed point. This is impossible.
+\end{proof}
+
+\paragraph{Scope and priority.}
+General free partial-model existence theorems, such as Palmgren and Vickers \cite[Theorem 29]{PV}, are prior art and are not claimed here. The concrete carrier, switch, universal map and completion in Theorem~\ref{partial:free} and Corollary~\ref{partial:completion} are direct constructions. The original problem does not explicitly specify reflection of definedness, finiteness, or restriction to the motivating doubles. The affirmative answer holds for ordinary defined-value-preserving maps in the partial-switch category specified above; the negative answer holds for the stated alternative. We do not claim that every partial biquandle embeds in a total one, nor a theorem about a new weak partial category with multivalued sideways maps. The total weak--strong theorem does not depend on, and cannot automatically be applied to, partial switches.
