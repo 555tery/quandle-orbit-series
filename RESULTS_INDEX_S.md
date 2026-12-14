@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 198 (audit pass 196). **69 entries** (69 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 199 (audit pass 197). **68 entries** (68 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-S re-audit, pass 171 (2026-12-15):** four IDs transferred to C; Q-21 provisionally retained after rereading its finite-table separation argument. See [audit record](RESULTS_NOVELTY_S_REAUDIT_PASS_171.md).
 
@@ -55,6 +55,8 @@ Snapshot: 2026-12-15, methodology review 198 (audit pass 196). **69 entries** (6
 **Category-S second-cycle re-audit, pass 195 (2026-12-15):** U-20261212-477 S→C (substantial prior-art overlap with Nguyen–Oum's average cut-rank extremal theorem); U-20261212-350, U-20261212-355, U-20261212-518, U-20261212-542 provisionally retained. Fresh exact rational Fourier certificate check and 485 port-flip orbit comparisons. Second-cycle coverage 54/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_195.md).
 
 **Category-S second-cycle re-audit, pass 196 (2026-12-15):** U-20261212-320 S→C (Kriesell 1997 exact inter-fiber Hamilton-cycle multiplicities and Eulerian linear-forest lifting); U-20261212-267, U-20261212-300, U-20261212-319 provisionally retained. Independently tested 509 Petersen parameter cases, 200 explicit positive witnesses and 1782149 forest-parameter feasibility checks. Second-cycle coverage 58/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_196.md).
+
+**Category-S second-cycle re-audit, pass 197 (2026-12-15):** U-20261212-468 S→C (unresolved comparison with 2026 pre-signed graph theory and prior series-parallel genus recursions); U-20261212-467, U-20261212-475, U-20261212-476, U-20261212-494, U-20261212-519, C-276 provisionally retained. Fresh 2523 strict affine-coset comparisons and exact theta quotient rank table replay. Second-cycle coverage 65/73. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_197.md).
 
 ## Scope of presumed novelty
 
@@ -130,7 +132,6 @@ These are provisional novelty candidates selected from the dated comparisons and
 | U-20261212-306 | Arbitrary-rank homocyclic relative commutator defect lift, preserving prefix profile and endpoint property E beyond the explicit G25 boundary. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-306--s-pass-98) |
 | U-20261212-319 | Lexicographic fair-path closure for arbitrary regular, possibly disconnected fibers, without transitivity. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-319--s-pass-99) |
 | U-20261212-467 | Strict affine diagonal-fiber mean rank comparison for tree sums of full symmetric spaces, with local-generation hypotheses. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-467--s-pass-109) |
-| U-20261212-468 | Strict fixed-signature comparison for every subcubic K4-minor-free multigraph, not just orientable genus enumeration. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-468--s-pass-109) |
 
 ## Contents
 
@@ -261,7 +262,6 @@ These are provisional novelty candidates selected from the dated comparisons and
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-467 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | Let subspaces U_i span a finite F₂-space V and be indexed by a tree such that across each edge ij the two side spans intersect exactly in U_i∩U_j. Put M=Σ Sym(U_i), Sym(U)=span{xxᵀ:x∈U}, with diagonal map d:M→V. For Q=Σ(Q∩U_i), let r_M(a+Q) be mean rank conditional on d(B)∈a+Q. Then r_M(a+Q)≥r_M(Q), strictly unless a∈Q. | Affine diagonal-coset domination for tree sums; independent audit pending | **S — Presumed novel / no explicit prior match located** — Local generation and tree intersection hypotheses retained; arbitrary rank-one spaces not settled. Substantive unmatched contribution; provisional priority. [Audit pass 109](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-467--s-pass-109). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7292193321) |
-| U-20261212-468 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | Every finite subcubic K₄-minor-free multigraph satisfies E F_s≤E F_+ for every fixed edge signature s, with equality iff every component has balanced signature. Proof uses bridge and degree-two reductions, theta base case, and exact fixed-sign double-edge matching identities. The accompanying triangle reduction implies a smallest cubic counterexample to the strengthened fixed-class statement is simple, bridgeless and triangle-free. | Strict fixed-class theorem for subcubic series-parallel graphs; independent audit pending | **S — Presumed novel / no explicit prior match located** — No extension to arbitrary-degree series-parallel graphs assumed. Substantive unmatched contribution; provisional priority. [Audit pass 109](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-468--s-pass-109). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7292268527) |
 
 ## Thirty-seventh statement extraction — 2026-12-12
 
