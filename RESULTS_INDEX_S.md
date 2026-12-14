@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 205 (audit pass 203). **67 entries** (67 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 206 (audit pass 204). **67 entries** (67 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-S re-audit, pass 171 (2026-12-15):** four IDs transferred to C; Q-21 provisionally retained after rereading its finite-table separation argument. See [audit record](RESULTS_NOVELTY_S_REAUDIT_PASS_171.md).
 
@@ -69,6 +69,8 @@ Snapshot: 2026-12-15, methodology review 205 (audit pass 203). **67 entries** (6
 **Category-S third-cycle re-audit, pass 202 (2026-12-15):** U-20261211-10, U-20261211-33, U-20261211-40, U-20261212-164, U-20261212-166, U-20261212-119 provisionally retained; no transfers. Checked marked-module seed changes, graded medial normalization, tagged torus and Lazard dependencies, reciprocal helpers, faithful two-root class bound and independent pair capacities. Rechecked LNY v1 Lemma 2 and Theorem 4. Third-cycle coverage 24/68. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_202.md).
 
 **Category-S third-cycle re-audit, pass 203 (2026-12-15):** C-02, C-96, C-106, C-109, C-268 provisionally retained; no transfers. Reviewed central-shell, digit-check and short-window obstructions, cyclotomic B3 proof, and current Tao catalog and Kao note. Fresh exact replay of 12864 carry-gadget APs, 40 signatures, and equal-window APs through L=12. Third-cycle coverage 29/68. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_203.md).
+
+**Category-S third-cycle re-audit, pass 204 (2026-12-15):** C-12, C-37, U-20261211-48, U-20261212-300, U-20261212-319 provisionally retained; no transfers. Rechecked half-graph congruence and cut bound, central-extension and matching-bundle interpolation, clique three-port detachment, lexicographic forest lift. Fresh exact diagnostics for 297 clique sizes and 51829260 integer budget combinations. Third-cycle coverage 34/68. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_204.md).
 
 ## Scope of presumed novelty
 
