@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 203 (audit pass 201). **142 entries** (142 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 204 (audit pass 202). **142 entries** (142 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 Of the original 14 retained C entries from passes 1–2, 5 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, G-03, G-35, Q-05. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 
@@ -67,6 +67,8 @@ Of the original 14 retained C entries from passes 1–2, 5 remain C pending clos
 **Category-S third-cycle re-audit, pass 200 (2026-12-15):** B-20 S→C (sharp kernel equality in index lacks generic-parameter qualification; root-of-unity counterexample to unrestricted equality); Q-21, U-20261212-10, U-20261212-16, B-03, B-23 provisionally retained. Third-cycle coverage 12/68. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_200.md).
 
 **Category-S third-cycle re-audit, pass 201 (2026-12-15):** G-08, G-10, G-21, G-29, G-78, G-82 provisionally retained; no transfers. Rechecked Yadav Lemma 7.1 scope, regular-affine/Macaulay dependencies, ideal-class local-global obstruction, and independently replayed six exact G-78 product-set diagnostics. Third-cycle coverage 18/68. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_201.md).
+
+**Category-S third-cycle re-audit, pass 202 (2026-12-15):** U-20261211-10, U-20261211-33, U-20261211-40, U-20261212-164, U-20261212-166, U-20261212-119 provisionally retained; no transfers. Checked marked-module seed changes, graded medial normalization, tagged torus and Lazard dependencies, reciprocal helpers, faithful two-root class bound and independent pair capacities. Rechecked LNY v1 Lemma 2 and Theorem 4. Third-cycle coverage 24/68. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_202.md).
 
 ## Contents
 
