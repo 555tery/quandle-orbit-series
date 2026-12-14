@@ -1,0 +1,289 @@
+\section{Problem 28A: an explicit free biquandle}
+The first question of Problem 28 in \cite{FIKM} asks for a descriptive representation of the free biquandle. By the collapse theorem, it suffices to construct the free object in the strong switch convention: the very same universal property then holds in the original weak category. We give the construction and proof in full, rather than invoking an abstract term quotient. For every nonempty generator set \(X\) it produces a freely completed permutation table \(S_X\) and a biquandle on the conjugates of the basis of \(F(S_X)\). The notation \(\FB(X)\) refers to the free biquandle and \(\FQ(S)\) to the free right quandle.
+
+\subsection{Conventions and a characterization of biquandles}
+A \emph{right quandle} is a set with an operation $a*b$ such that $a*a=a$, every $R_b:a\mapsto a*b$ is a bijection, and $(a*b)*c=(a*c)*(b*c)$. We write $a*^{-1}b=R_b^{-1}(a)$. Composition of maps is right to left. Thus \(R_b\) is a right quandle translation, whereas \(L_a\) below acts on the second input of the switch with first input \(a\) fixed.
+
+In the notation of Fenn, Jordan-Santana and Kauffman, a strong biquandle has a bijective switch $r(a,b)=(b_a,a^b)$ satisfying the braid equation $r_{12}r_{23}r_{12}=r_{23}r_{12}r_{23}$ on triples. The down map $b\mapsto b_a$ for fixed $a$ and the up map $a\mapsto a^b$ for fixed $b$ are bijections. The type-I condition is that the fixed pairs of $r$ have both coordinate projections bijective: for each value of either coordinate there is exactly one fixed pair with that coordinate. These are the strong birack and biquandle conditions of \cite[\S4]{FJK}. Morphisms are functions commuting with $r$ (and hence with its inverse and all uniquely determined division and type-I operations). Here $r_{ij}$ acts on adjacent coordinates and leaves the remaining coordinate unchanged.
+
+We recall the biquandle-structure description from \cite[Remark~2.8 and Theorem~4.5]{bns22}, including the conversion of conventions.
+\begin{lemma}[Quandle description]\label{free:characterization}
+Equivalently, a strong biquandle is a right quandle $Q$ with a family of automorphisms $\beta_b\in\Aut(Q)$ satisfying
+\begin{equation}\label{free:bns}
+\beta_{\beta_b(a*b)}\beta_b=\beta_{\beta_a(b)}\beta_a,
+\qquad D(b)=\beta_b(b)\text{ is bijective}.
+\end{equation}
+Put $L_b=\beta_b^{-1}$. The switch is
+\begin{equation}\label{free:switch}
+r(a,b)=(u,v),\qquad u=L_a(b),\quad v=L_u^{-1}(a*u).
+\end{equation}
+In the BNS convention \cite[Remark~2.8]{bns22} and \cite[Theorem~4.5]{bns22}, the two operations are $a\mathbin{\overline{*}}b=\beta_b(a)$ and $a\mathbin{\underline{*}}b=\beta_b(a*b)$. Thus $b_a=L_a(b)$ and $a^b=\beta_{b_a}(a*(b_a))$ in the original switch notation. Morphisms in these descriptions agree.
+\end{lemma}
+\begin{proof}
+\emph{From the switch to the quandle.} Starting with a strong switch, define $L_a(b)=b_a$ and define $a*u=L_u(v)$ when $r(a,L_a^{-1}(u))=(u,v)$. Each $R_u$ is bijective because $r$ is bijective and the input $L_a^{-1}(u)$ is uniquely determined by $a,u$. Fixed pairs are exactly $(a,L_a^{-1}(a))$, by the type-I condition and left nondegeneracy. Hence $a*a=a$ and $D(a)=L_a^{-1}(a)$ is bijective.
+
+\emph{Equivariance and the braid identity.} Comparing the first coordinates of the two braid composites on $(p,b,c)$, for arbitrary $c$, gives
+\begin{equation}\label{free:Lid}
+L_p L_b=L_u L_v,\qquad u=L_p(b),\quad v=L_u^{-1}(p*u).
+\end{equation}
+We show that every $L_a$ preserves $*$. Write $r(a,b)=(u,v)$, $r(b,c)=(m,n)$, and $r(a,m)=(p,k)$. In the left braid composite the first two steps send $(a,b,c)$ to $(u,L_v(c),\ldots)$. The first coordinate of the last step is $L_uL_v(c)=L_aL_b(c)=p$ by \eqref{free:Lid}; its second coordinate is therefore $L_p^{-1}(u*p)$ by \eqref{free:switch}. In the right composite the first two steps send $(a,b,c)$ to $(p,k,n)$. The last step has second coordinate $L_k(n)$. Equality of these second coordinates gives $u*p=L_pL_k(n)$. Applying \eqref{free:Lid} to $r(a,m)=(p,k)$ gives $L_pL_k=L_aL_m$, while $L_m(n)=b*m$. Hence
+\[
+u*p=L_p L_k(n)=L_a(b*m).
+\]
+Substitute $u=L_a(b)$ and $p=L_a(m)$. Since $m=L_b(c)$ ranges over the entire set as $c$ varies, the resulting identity shows that $L_a$ preserves $*$.
+
+For either direction of the lemma, the bijection
+\[
+J(a,b,c)=(a,L_a(b),L_aL_b(c))
+\]
+conjugates $r_{12},r_{23}$ to the adjacent maps of the form $r_Q(x,y)=(y,x*y)$, respectively. Indeed for $r_{12}$ this follows from $L_u(v)=a*u$ and $L_uL_v=L_aL_b$; for $r_{23}$, write $r(b,c)=(m,n)$ and use $L_aL_m(n)=L_a(b*m)=L_a(b)*L_a(m)$. The braid equation for $r_Q$ is precisely right self-distributivity. This proves the quandle axioms starting from the switch. Inverting \eqref{free:Lid} and replacing $b$ by $L_p^{-1}(u)$ yields \eqref{free:bns}.
+
+\emph{From the quandle to the switch.} Conversely, start with a quandle and \eqref{free:bns}, define $r$ by \eqref{free:switch}, and obtain \eqref{free:Lid} by inversion. The map $r$ is bijective: given $(u,v)$, recover $a=R_u^{-1}\bigl(L_u(v)\bigr)$, then $b=L_a^{-1}(u)$. The identity for $J$ gives the braid equation. Left nondegeneracy follows from $L_a$ being bijective. For right nondegeneracy consider the auxiliary map $P(a,u)=(\beta_a(u),\beta_u(a*u))$. If $P(a,u)=(b,v)$, then \eqref{free:bns} gives $\beta_v\beta_u=\beta_b\beta_a$, and evaluation at $u$ gives $\beta_v(D(u))=D(b)$. Consequently
+\[
+u=D^{-1}(\beta_v^{-1}(D(b))),\qquad
+ a=R_u^{-1}(\beta_u^{-1}(v)).
+\]
+Conversely, for these $u,a$, the second output of $P$ is $v$; if the first output is $b'$, the same identity gives $D(b')=D(b)$, hence $b'=b$. Thus $P$ is bijective. Since $r(a,b)=(u,v)$ exactly when $P(a,u)=(b,v)$, for fixed $b$ every $v$ has a unique preimage $a$, as required. The inverse switch is also nondegenerate: for fixed $u$, its first output $a=R_u^{-1}\bigl(L_u(v)\bigr)$ varies bijectively with $v$. For fixed $v$, its second output $b$ varies bijectively with $u$, by the bijectivity of $P$ and the unique formula for $a$ given $u,v$. Finally, \eqref{free:switch} and $a*a=a$ show that the fixed pairs are exactly $(a,D(a))$; both projections are bijective.
+
+\emph{Morphisms and conventions.} The formulas $L_a(b)=b_a$ and $a*u=L_u(v)$ with $r(a,L_a^{-1}(u))=(u,v)$ recover the quandle and structure maps from $r$. Their inverses and $D^{-1}$ are preserved by any morphism by uniqueness of preimages. Conversely, a quandle morphism $q$ with $qL_a=L_{q(a)}q$ preserves the switch by \eqref{free:switch}. Explicitly, $r(a,\beta_a(u))=(u,\beta_u(a*u))$. Thus the BNS upper operation on $(u,a)$ is the second input $\beta_a(u)$ in this identity, and the lower operation on $(a,u)$ is the second output $\beta_u(a*u)$. The same morphisms preserve these operations and their inverses.
+\end{proof}
+
+\subsection{A freely completed permutation table}
+A table is a set $S$ with bijections $L_s:S\to S$ for all $s\in S$ such that $D(s)=L_s^{-1}(s)$ is bijective. Morphisms preserve the operations $L_s(t),L_s^{-1}(t),D^{-1}(t)$.
+\begin{lemma}\label{free:table}
+Every nonempty set $X$ admits an explicit free table $S=S_X$. If $X$ is finite, the symbols of $S$ and its three operations can be effectively enumerated or evaluated.
+\end{lemma}
+\begin{proof}
+Start with the symbols $X$ and no entries of a partial table $T$. Maintain injectivity of each partial row and require the entries $T(s,t)=s$ to form a partial matching between rows and columns. At each stage, use a snapshot of the existing symbols, and carry out the following three phases in order, skipping already satisfied requests:
+\begin{enumerate}
+\item For each undefined $T(s,t)$ on snapshot symbols, introduce a fresh output $u$ and set $T(s,t)=u$.
+\item For each snapshot pair $(s,u)$ with $u$ missing from the image of row $s$, introduce a fresh input $t$ and set $T(s,t)=u$.
+\item For each snapshot $t$ with no diagonal witness, introduce a fresh row symbol $s$ and set $T(s,t)=s$.
+\end{enumerate}
+All fresh symbols are distinct. Phase 1 uses a new output and adds no diagonal witness. Phase 2 uses a new input and a previously unused row output. Phase 3 creates a new row at an unmatched column. Hence the two invariants persist. In the union over stages, all requests are eventually met: each row is a permutation and the diagonal witnesses form a bijective matching. For infinite $X$, use disjoint tagged sets of fresh symbols in each phase.
+
+For example, if $X=\{x\}$, the first stage introduces three distinct symbols $a,b,c$ with
+\[
+L_x(x)=a,\qquad L_x(b)=x,\qquad L_c(x)=c.
+\]
+Thus $D(x)=b$ and $D^{-1}(x)=c$. In the switch notation the latter two symbols correspond to the two possible type-I partners of $x$, according to which coordinate is prescribed. Subsequent stages apply the same three rules to all previously introduced symbols.
+
+Any map $X\to C$ to a table extends uniquely, since the image of each new symbol is forced, respectively, by $L_s(t)$, $L_s^{-1}(u)$ or $D^{-1}(t)$ in $C$. Induction on the stage and phase proves preservation of every entry. No injectivity of the map into $C$ is required. For finite $X$, each stage is finite; a fixed ordering gives an effective numbering, and searching successive stages evaluates all three operations.
+\end{proof}
+
+\subsection{The free quandle as conjugates}
+We use the standard free-quandle model and recall the proof to fix the direction of conjugation.
+\begin{lemma}\label{free:freeq}
+For any nonempty set $S$, the conjugates $w^{-1}sw$ of its free generators in $H=F(S)$ form the free right quandle on $S$, under $a*b=b^{-1}ab$.
+\end{lemma}
+\begin{proof}
+Conjugation satisfies the three quandle axioms directly. For any function $f:S\to Q$ into a right quandle, let $H$ act on the right of $Q$ by letting each generator $s$ act as $R_{f(s)}$ (and its inverse as $R_{f(s)}^{-1}$). Write the action as $y\cdot w$. Define
+\[
+q(w^{-1}sw)=f(s)\cdot w.
+\]
+If $w^{-1}sw=v^{-1}tv$, abelianization of $H$ gives $s=t$, and $vw^{-1}$ centralizes $s$. By the reduced-word normal form in a free group, the centralizer of $s$ is $\langle s\rangle$. Indeed, write a reduced word as $s^k z$, where $z$ is empty or begins with a letter other than $s^{\pm1}$. If $z$ is nonempty, $z^{-1}sz$ is reduced and has length $2|z|+1>1$, so the word cannot centralize $s$. Thus $v=s^k w$ for some integer $k$, and $f(s)\cdot v=f(s)\cdot w$ by idempotence. This proves well-definedness.
+
+Every right translation is a quandle automorphism, so for each $y,z\in Q$ and $v\in H$,
+\[
+(y\cdot v^{-1}*z)\cdot v=y*(z\cdot v).
+\]
+If $a=w^{-1}sw$ and $b=v^{-1}tv$, then
+\[
+\begin{aligned}
+q(a*b)&=f(s)\cdot(wv^{-1}tv)\\
+&=((q(a)\cdot v^{-1})*f(t))\cdot v\\
+&=q(a)*(f(t)\cdot v)=q(a)*q(b).
+\end{aligned}
+\]
+All conjugates are obtained by successive right translations or their inverses by elements of $S$. This forces uniqueness of $q$, proving the claim.
+\end{proof}
+
+\subsection{A bijective cocycle and the model}
+For \(s\triangleright t=L_s(t)\), a table is exactly a diagonal left-regular magma in the sense of Al-Kaabi, Ebrahimi-Fard and Manchon \cite[Section~5.4]{post24}. A magma map automatically preserves inverse rows and the inverse diagonal by uniqueness of preimages. Their Theorem~12 extends the magma to the free post-group over it, and Proposition~14 identifies the two associated group laws by an isomorphism fixing the basis. We give a Cayley-tree implementation to make the cocycle and its inverse effective. We keep the two group multiplications distinct: juxtaposition denotes multiplication in $H$, and $\circ$ denotes a second group law defined below. Let $H=F(S)$ and let $G$ be a second copy of the free group on $S$. Define $\Lambda:G\to\Aut(H)$ by extending each basis permutation $L_s$ to $H$. The homomorphism $G\to H\rtimes_\Lambda G$ given by $s\mapsto(s,s)$ has first component $\pi$, the unique cocycle with
+\[
+\pi(s)=s,\qquad \pi(gh)=\pi(g)\Lambda_g(\pi(h)).
+\]
+\begin{lemma}\label{free:cocycle}
+The cocycle $\pi:G\to H$ is bijective.
+\end{lemma}
+\begin{proof}
+The oriented edges from $g$ to $gs$ and $gs^{-1}$ in the Cayley tree of $G$ map to edges at $\pi(g)$ labelled $\Lambda_g(s)$ and $\Lambda_g(D(s))^{-1}$, respectively, since $\pi(s^{-1})=D(s)^{-1}$. Both label maps are bijections onto the positive and negative labels. Thus the induced map of Cayley trees is locally bijective. The unique reduced path from $1$ to any vertex of $H$ lifts uniquely from $1$ in $G$. If two distinct vertices of the Cayley tree of $G$ had the same image, the reduced path joining them would map to a nonempty closed path in the Cayley tree of $H$. Local injectivity ensures that the image has no backtracking, contradicting the fact that a tree has no nonempty reduced closed path. This proves bijectivity.
+\end{proof}
+Transport the group law of $G$ to $H$ by $\pi$, writing
+\[
+a\circ b=a\lambda_a(b),\qquad \lambda_a=\Lambda_{\pi^{-1}(a)}.
+\]
+Since $\pi$ transports the multiplication, $\circ$ is a group law with identity $1$, and $\lambda_{a\circ b}=\lambda_a\lambda_b$. The action $\Lambda$ is generated by extensions of permutations of $S$, so its image lies in the embedded subgroup $\Sym(S)\leq\Aut(H)$. Thus $\lambda_a(S)=S$ for every $a\in H$, not only for $a\in S$. Also $\lambda_s|_S=L_s$ because $\pi(s)=s$. 
+
+These two laws form a \emph{skew left brace}. Our convention writes its additive law by juxtaposition: both groups have identity \(1\), and
+\[
+ a\circ(bc)=(a\circ b)a^{-1}(a\circ c).
+\]
+Here this follows at once from \(a\circ b=a\lambda_a(b)\) and the fact that \(\lambda_a\) is an automorphism. Conversely the brace identity and the two group laws imply that \(\lambda_a(b)=a^{-1}(a\circ b)\) is an automorphism of the additive group and that \(\lambda_{a\circ b}=\lambda_a\lambda_b\). A brace morphism preserves both group laws.
+
+\begin{theorem}\label{free:main}
+Let $S=S_X$ be the table of \cref{free:table}. Set
+\[
+B=\{w^{-1}sw:s\in S,\ w\in H\},\qquad a*b=b^{-1}ab.
+\]
+With $\beta_b=\lambda_b^{-1}$ and operations
+\[
+a\mathbin{\overline{*}}b=\beta_b(a),\qquad
+a\mathbin{\underline{*}}b=\beta_b(a*b),
+\]
+$B$ is the free strong biquandle on $X$.
+\end{theorem}
+\begin{proof}[Proof of the axioms]
+The quandle $B$ is free on $S$ by \cref{free:freeq}. Every $\lambda_b$ and its inverse preserves $B$. The following identity holds:
+\[
+b\circ\beta_b(a*b)=ab=a\circ\beta_a(b).
+\]
+Applying $\lambda$ and taking inverses gives \eqref{free:bns}. In the ambient set $H$ the diagonal $a\mapsto\lambda_a^{-1}(a)$ equals $(a^{\circ-1})^{-1}$, where the unmarked inverse is taken in $H$. This follows from $a\circ a^{\circ-1}=a\lambda_a(a^{\circ-1})=1$. Its inverse is $a\mapsto(a^{-1})^{\circ-1}$. If $c=(a^{-1})^{\circ-1}$, then $c\circ a^{-1}=1$, so $\lambda_c(a)=c$, so $c\in B$ whenever $a\in B$. Thus both the diagonal and its inverse preserve $B$, and \eqref{free:bns} holds on $B$. \cref{free:characterization} then gives a strong biquandle in the original switch convention, with its explicit switch given by \eqref{free:switch}. Moreover the restrictions of $L_s=\lambda_s$ to $S$ recover the original table, including the diagonal and its inverse.
+\end{proof}
+
+\subsection{Universal property}
+\begin{proof}[Completion of the proof of \cref{free:main}]
+Let $C$ be an arbitrary strong biquandle with associated quandle $Q(C)$, and let $f:X\to C$ be any map. Its underlying table $(C,L,D)$ satisfies the hypotheses of \cref{free:table} by \eqref{free:bns}. Extend $f$ to a table morphism on $S$, then to a quandle morphism $q:B=\FQ(S)\to Q(C)$. We must show
+\begin{equation}\label{free:eqv}
+qL_a=L_{q(a)}q\qquad (a\in B).
+\end{equation}
+In $B$, write $L_a=\lambda_a|_B$. As shown above, each such automorphism preserves the set $S$ bijectively. For $a\in S$, \eqref{free:eqv} holds on $S$ by table freeness, hence on $B$ by quandle freeness. Whenever \eqref{free:eqv} holds, the corresponding identity for inverses holds as well, since both $L$ maps are bijective.
+
+For $a\in B$ define its complexity by
+\[
+\ell(a)=\min\{|z|:a=z^{-1}sz,\ s\in S,\ z\in H\},
+\]
+where $|z|$ is reduced-word length. Every basis-permuting automorphism preserves $\ell$ (apply it and its inverse to shortest representatives). We prove \eqref{free:eqv} by strong induction on $\ell(w)$, with the case $\ell(w)=0$ established above. If $\ell(w)=n+1$, remove the last letter of a shortest conjugator to write $w=a*t$ or $w=a*^{-1}t$ for some $t\in S$ and $\ell(a)\leq n$. Here $*^{-1}$ denotes inverse right quandle translation.
+
+\emph{Positive step.} Write $w=a*t$ and set
+\[
+u=D^{-1}(t),\qquad p=L_u(a),\qquad b=L_p^{-1}(u).
+\]
+Here $u,b\in S$ and $p$ has conjugator length no greater than that of $a$. Furthermore $L_p(b)=u$. Since $D(u)=t$ means $L_u(t)=u$, the quandle automorphism property gives
+\[
+p*u=L_u(a)*L_u(t)=L_u(a*t),\qquad L_u^{-1}(p*u)=w.
+\] Equation~\eqref{free:Lid} gives $L_w=L_u^{-1}L_pL_b$. In $C$ the images of $u,p,b,w$ satisfy the same defining equalities, by the induction hypothesis and the fact that $q$ preserves $*$ and the table operations. Applying \eqref{free:Lid} in $C$ yields $L_{q(w)}=L_{q(u)}^{-1}L_{q(p)}L_{q(b)}$. Thus
+\[
+qL_w=qL_u^{-1}L_pL_b
+      =L_{q(u)}^{-1}L_{q(p)}L_{q(b)}q=L_{q(w)}q.
+\]
+
+\emph{Negative step.} Write $w=a*^{-1}u$ with $u\in S$. Put $v=L_u^{-1}(a)$ and $b=L_w^{-1}(u)\in S$. Since $w*u=a$, \eqref{free:Lid} gives $L_wL_b=L_uL_v$. Because $L_b(D(b))=b$ and $L_w(b)=u$, evaluation at $D(b)$ yields
+\[
+u=L_uL_v(D(b)),\qquad b=D^{-1}\bigl(L_v^{-1}(D(u))\bigr).
+\]
+The element $v$ has conjugator length no greater than that of $a$. Crucially, we do not assume \eqref{free:eqv} for $w$ in the target. Define $b'=L_{q(w)}^{-1}(q(u))$ there. As $q(w)*q(u)=q(a)$ and $L_{q(u)}^{-1}(q(a))=q(v)$, the identity in $C$ reads $L_{q(w)}L_{b'}=L_{q(u)}L_{q(v)}$. Evaluating it at $D_C(b')$ gives $q(u)=L_{q(u)}L_{q(v)}(D_C(b'))$. Applying the inverses in order yields
+\[
+D_C(b')=L_{q(v)}^{-1}(D_C(q(u)))=q(D(b))=D_C(q(b)).
+\]
+The middle equality uses the induction hypothesis and the table morphism property, since $D(u),D(b)\in S$. Injectivity of $D_C$ implies $b'=q(b)$. Now $L_w=L_uL_vL_b^{-1}$ and $L_{q(w)}=L_{q(u)}L_{q(v)}L_{q(b)}^{-1}$, so
+\[
+qL_w=L_{q(u)}L_{q(v)}L_{q(b)}^{-1}q=L_{q(w)}q.
+\]
+This completes the induction.
+
+Consequently $q$ preserves $\beta_b=L_b^{-1}$ as well as the quandle operation, so it preserves both biquandle operations. Any strong biquandle morphism extending $f$ must agree with the table extension on $S$. Since $S$ generates $B$ as a quandle, the morphism must then agree with $q$ on all of $B$. Thus the extension exists and is unique. This proves the universal property for every strong target, without assuming its injectivity into a brace or structure group.
+\end{proof}
+
+\subsection{Consequences and relation to prior work}
+\begin{corollary}[The free-associated-quandle question]\label{free:associated}
+For every nonempty set \(X\), the associated quandle of \(\FB(X)\) is isomorphic to \(\FQ(S_X)\). In particular the free biquandle is obtained from a biquandle structure on a free quandle, as anticipated by Bardakov--Nasybullov--Singh \cite[discussion after Proposition~4.24 in the preprint]{bns22}.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{free:main} identifies the free biquandle with the constructed model, whose associated quandle is exactly the conjugation quandle of basis conjugates by Lemma~\ref{free:freeq}.
+\end{proof}
+\begin{corollary}\label{free:algorithm}
+For finite nonempty \(X\), \(S_X\) is countably infinite and equality of biquandle terms is decidable.
+\end{corollary}
+\begin{proof} For finite nonempty $X$, each stage is finite. The first phase creates a fresh output symbol with an empty row; the next stage must fill that row and creates further fresh output symbols. Hence $S_X$ is countably infinite. \cref{free:cocycle} is effective: to lift a positive edge labelled $t$ from $\pi(g)$, append $s=\Lambda_g^{-1}(t)$ to $g$; for a negative edge labelled $t^{-1}$, append $s^{-1}$ with $s=D^{-1}(\Lambda_g^{-1}(t))$. Hence $\lambda_a$ and its inverse are computable on reduced words. The displayed quandle and switch operations are computable by these formulas and free reduction. The axioms proved above guarantee existence and uniqueness of the preimages defining the inverse switch, divisions with one input prescribed, and type-I operations. Since $B$ and $B^2$ are effectively enumerable, these preimages can be found by search using the computable forward operations. By structural induction on a term in the strong-biquandle signature, starting from its generators in $X$, every term therefore evaluates to a specific reduced word in $H$ belonging to $B$. Two terms are equal in $\FB(X)$ if and only if their reduced words agree, by the universal property just proved.
+\end{proof}
+
+\paragraph{A one-generator calculation.}
+For \(X=\{x\}\), the first completion stage gives distinct basis letters \(x,a,b,c\) with \(L_x(x)=a,\ L_x(b)=x,\ L_c(x)=c\). Thus the fixed pairs with first coordinate \(x\) and second coordinate \(x\) are respectively \((x,b)\) and \((c,x)\); the switch fixes each of these pairs. The upper operation in the structure convention gives \(x\mathbin{\overline{*}}x=b\), whereas \(r(x,x)\) has first coordinate \(a\), so the latter pair is not fixed. Further, the associated quandle elements \(x*a=a^{-1}xa\) and \(x*^{-1}a=axa^{-1}\) are different from one another and from the four basis letters, by free reduction. This provides explicit distinct elements of the one-generator free biquandle, using operations recoverable from its switch rather than merely arbitrary extra symbols.
+
+\paragraph{Relation to previous constructions.}
+The associated quandle is free on \(S_X\), not merely on the original letters. This answers the question following Proposition~4.24 of \cite{bns22}. The universal-property proof above uses neither residual finiteness of arbitrary free skew braces nor an embedding of the target biquandle into its structure group.
+
+\subsection{Comparison with free skew braces and free injective solutions}
+The structure group and cocycle background originates in Lu--Yan--Zhu and Soloviev \cite{LuYanZhu,Soloviev}; the associated rack and injectivization are developed in \cite{LebedVendramin}. Jespers, Letourmy, Properzi, Trombetti and Van Antwerpen \cite[Theorems~3.7, 3.11 and Proposition~3.12 of v2]{JLP26} identify the structure skew brace of a free solution with the free skew brace, and describe the free injective solution inside that brace by additive conjugates of lambda-translates of the original generators. Thus the abstract description by conjugates in a brace is not new. We give an explicit comparison, keeping separate the two meanings of injectivity: injectivity of the switch as a map of pairs, and injectivity of the canonical map into its structure group.
+
+\paragraph{Composing the free constructions.}
+The brace assertion below follows by composing Lemma~\ref{free:table} with \cite[Theorem~12 and Proposition~14]{post24}. Indeed a skew left brace is equivalently a post-group, with
+\(a\triangleright b=\lambda_a(b)\) and \(a\circ b=a(a\triangleright b)\). Every assignment of \(X\) into such a target first extends uniquely to a magma map on \(S_X\), then to a post-group morphism on \(F(S_X)\). The resulting object is free as a brace on \(X\); the common basis for the two groups is \(S_X\). We verify this identification directly for our cocycle, then compare the biquandle universal properties.
+
+\begin{proposition}\label{free:bracecomparison}
+The skew brace \(H\) used in Theorem~\ref{free:main} is free on \(X\) in the category of skew left braces. Both its group structures are free groups on the same table \(S_X\). Moreover the free biquandle \(B\) is the free injective non-degenerate bijective solution on \(X\), in the structure-group sense of injective.
+\end{proposition}
+\begin{proof}
+For any skew left brace \(E\), with additive group written multiplicatively, its canonical solution is
+\[
+ r_E(a,b)=(u,v),\qquad u=\lambda^E_a(b),\quad v=(\lambda^E_u)^{-1}(u^{-1}au).
+\]
+Its associated quandle is conjugation. Its diagonal \(D_E(a)=(\lambda^E_a)^{-1}(a)=(a^{\circ-1})^{-1}\) is bijective, with inverse \(a\mapsto(a^{-1})^{\circ-1}\), by the same calculation as for \(H\). Thus the underlying lambda table of \(E\) satisfies Lemma~\ref{free:table}. Any assignment \(X\to E\) extends uniquely to a table map \(f:S\to E\). Extend it as a group map \(h:H\to(E,\cdot)\) and, separately, as a group map \(g:G\to(E,\circ)\). For each basis symbol \(s\) the identity \(h\Lambda_s=\lambda^E_{g(s)}h\) holds on \(S\) by the table property and therefore on the entire free group. It holds for inverse basis elements and products as well, since both lambda actions are group homomorphisms. The two maps \(h\pi\) and \(g\), regarded as maps into the underlying set of \(E\), agree on the identity and on the positive and negative basis elements (use the cocycle identity for inverses). Both obey
+\[
+ (h\pi)(ab)=(h\pi)(a)\lambda^E_{g(a)}((h\pi)(b)),\qquad
+ g(ab)=g(a)\lambda^E_{g(a)}(g(b)).
+\]
+Induction on reduced words gives \(h\pi=g\), so \(h\) preserves the transported circle law. A brace morphism must preserve the table operations, including the inverse diagonal, and then the additive group map, proving uniqueness. This identifies the free brace on \(X\).
+
+The implication from structure-group injectivity to the biquandle property is already used by Colazzo--Van Antwerpen \cite[Section~3, Definition~3.10 and Remark~3.11]{CVA26}, following \cite{LebedVendramin}. For completeness, for any injective solution \(Y\) in the structure-group sense, a pair with \(r(a,b)=(a,c)\) satisfies the relation \(g_Y(a)g_Y(b)=g_Y(a)g_Y(c)\) in its structure group, hence \(b=c\). Likewise if the second output equals the second input then the first output equals the first input. Local non-degeneracy now gives both fixed-pair projections onto, and uniqueness follows from local bijectivity. Thus every such solution is a biquandle. Conversely \(B\) itself is injective in the structure-group sense: its inclusion into \(H\) is a morphism to the canonical solution of the brace, so the map from its structure group to \((H,\circ)\) induced by the crossing relations sends the canonical generator indexed by \(b\in B\) to \(b\). Distinct elements of \(B\) remain distinct. The universal property of Theorem~\ref{free:main}, restricted to injective targets, now identifies it with the free injective solution of \cite[Theorem~3.11]{JLP26}.
+\end{proof}
+In fact the table basis admits a direct description:
+\[
+ S_X=\bigcup_{b\in H}\lambda_b(X).
+\]
+Every \(\lambda_b\) permutes \(S_X\). For the reverse inclusion, each new symbol of phase~1 or~2 is obtained by a row or inverse row, and so is in the orbit of an earlier symbol. A new row \(s=D^{-1}(t)\) of phase~3 satisfies \(\lambda_s(t)=s\), so it too lies in the orbit of \(t\). This proves the formula by induction. Taking additive conjugates recovers precisely \cite[Proposition~3.12]{JLP26} in the unrestricted injective category. The additional content of Theorem~\ref{free:main} is that the same explicit model works for maps into \emph{all} biquandles: a target need not embed into its structure group.
+
+\paragraph{Why the unrestricted free solution is different.}
+The canonical map to the injectivization factors through the associated biquandle \cite[Definition~3.10 and Remark~3.11]{CVA26}. Question~3.9 of \cite[v2]{JLP26} asks about the free solution itself. Theorem~5.9 and Corollary~5.10 there prove noninjectivity for a particular equational class attached to right nilpotency of class at most two. Noninjectivity of that quotient alone would not prove the unrestricted case. Instead, use the inverse of their two-point permutation solution \((a,b)\mapsto(b+1,a)\). In fact, for the unrestricted free non-degenerate bijective solution on a nonempty set, the canonical structure-group map cannot be injective. For a generator \(x\), let \(y=\lambda_x^{-1}(x)\), and let \(z=\rho_y(x)\), so that \(r(x,y)=(x,z)\). The structure-group relation gives \(g(x)g(y)=g(x)g(z)\), hence \(g(y)=g(z)\). In the two-element solution
+\[
+ r(a,b)=(b,a+1)\quad(a,b\in\mathbb Z/2\mathbb Z),
+\]
+the two braid composites both send \((a,b,c)\) to \((c,b+1,a)\), and the translations and switch are bijective. Assigning \(x\) to \(0\) in this solution sends \(y\) to \(0\) and \(z\) to \(1\), so \(y\ne z\) in the unrestricted free solution. Thus the same witness, with the switch inverted and the two terms specified before passing to the group, gives a negative answer in the unrestricted category. This is a short consequence of the earlier ideas, not a statement about all equational subclasses.
+
+\subsection{Finite separating targets}
+The preceding explicit construction also permits finite approximations. The following argument concerns free objects, not arbitrary finitely generated skew braces or arbitrary biquandles.
+
+\begin{lemma}\label{free:finitetable}
+Every finite partial table satisfying row injectivity and the partial diagonal-matching invariant of Lemma~\ref{free:table} extends to a total diagonal table of size at most \(2|U|\), where \(U\) is its finite carrier. All original symbols remain distinct.
+\end{lemma}
+\begin{proof}
+Take its finite carrier \(U\), including all entries and outputs. Add one fresh symbol for every old row missing its own output. In each such row prescribe its own output at a distinct fresh column. All old rows now have exactly one prescribed diagonal witness; these witnesses use distinct columns. The number of unused columns of the enlarged carrier equals the number of new rows. Assign them bijectively to the new rows as their diagonal witnesses, and prescribe the corresponding own outputs. Each row is now a partial injection containing its own output, and the diagonal matching is complete. Independently extend each partial row to a permutation by matching unused inputs to unused outputs. This does not change the diagonal witnesses. At most one symbol was added per original row. No injectivity down the columns is required.
+\end{proof}
+
+\begin{lemma}\label{free:finitequotient}
+For any finite nonempty diagonal table \(T\), the brace obtained by the cocycle construction on \(F(T)\) is residually finite as a brace.
+\end{lemma}
+\begin{proof}
+Use the same notation \(G,H,\pi,\Lambda\) as in the construction, with \(T\) in place of \(S\). The subgroup \(K=\ker(\Lambda:G\to\operatorname{Sym}(T))\) has finite index in \(G\). Its image \(J=\pi(K)\) is an additive subgroup of \(H\): on \(K\) the cocycle is a homomorphism, and \(\pi\) is a bijection. For \(k\in K\) and \(g\in G\), \(\pi(kg)=\pi(k)\pi(g)\); consequently \(\pi\) maps the right cosets \(Kg\) bijectively to the cosets \(J\pi(g)\), and \(J\) has finite index in \(H\). Every element of \(J\) has trivial lambda action.
+
+Given \(1\ne w\in H\), residual finiteness of the finitely generated free group gives a finite-index subgroup excluding \(w\). Intersect it with \(J\), and then take the intersection of all subgroups of \(H\) of index at most the index of that intersection. There are finitely many such subgroups, since \(H\) is finitely generated and each subgroup of given finite index is a point stabilizer in a coset action of bounded degree. We obtain a characteristic finite-index subgroup \(N\) with \(N\subset J\) and \(w\notin N\). In particular \(N\) is normal and invariant under every \(\lambda_a\).
+
+The two group laws descend to \(H/N\). For the second law, if \(a'=an\) with \(n\in N\), then \(a'=a\circ\lambda_a^{-1}(n)\) and \(\lambda_{\lambda_a^{-1}(n)}=\mathrm{id}\), so \(\lambda_{a'}=\lambda_a\). Changing \(b\) by an element of \(N\) likewise does not change the coset of \(a\lambda_a(b)\), by lambda-invariance of \(N\). Thus the quotient operation is well-defined, is a group law as the image of the original law, and the brace identity descends. The quotient is a finite brace detecting \(w\). Applying this to a difference of two elements separates them.
+\end{proof}
+
+\paragraph{Relation to finite-index results.}
+The preceding lemma also follows from Cascella, Properzi and Van Antwerpen \cite[Proposition~3.2]{CPVA} with one extra observation. Let \(A\) be the intersection of the separating additive subgroup with \(J=\ker\lambda\). This is a subbrace: the laws agree on \(J\). It has finite index in both groups, since \(J\) has finite index in both and the two indices of \(A\) in \(J\) coincide. The cited proposition gives a strong left ideal \(L\subseteq A\) of finite index, hence an additively normal, lambda-invariant subgroup. Here \(L\) is an ideal: for \(\ell\in L\) we have \(\lambda_\ell=\mathrm{id}\), so
+\[
+ b\circ\ell\circ b^{\circ-1}
+  = b\lambda_b(\ell)\lambda_b(b^{\circ-1})
+  = b\lambda_b(\ell)b^{-1}\in L.
+\]
+Thus \(H/L\) detects \(w\). The restriction to \(\ker\lambda\) matters: an arbitrary finite-index subbrace need not contain an ideal of finite index \cite[proof of Lemma~4.5 and Corollary~4.6]{DMF}.
+
+\begin{theorem}\label{free:resfinite}
+The free skew left brace and the free biquandle on any nonempty set \(X\) are residually finite in their respective categories. In particular any biquandle identity that holds in all finite biquandles holds in all biquandles.
+\end{theorem}
+\begin{proof}
+First suppose \(X\) is finite and nonempty. For two distinct elements of the brace \(H=F(S_X)\), choose a finite stage of the table construction containing all basis symbols in their reduced words. Its complete record of prescribed entries is a finite partial table. By Lemma~\ref{free:finitetable}, embed this finite record into a finite diagonal table \(T\). The free table map \(S_X\to T\) extending the inclusion of the original generators agrees with the prescribed symbol inclusion throughout the selected stage: in each of the three phases the value of the fresh symbol is forced by the corresponding table operation, and its designated image already satisfies that entry in \(T\). By Proposition~\ref{free:bracecomparison}, the resulting brace map \(H\to F(T)\) is the additive group homomorphism induced by this table map. The two reduced words remain distinct, since their basis symbols have distinct images in \(T\). Lemma~\ref{free:finitequotient} supplies a further finite brace quotient separating them.
+
+For the free biquandle take the same construction for the two distinct basis conjugates in \(H\). The composite brace map restricts to a morphism of biquandles into the canonical biquandle of the finite brace; distinctness is preserved. For arbitrary \(X\), each element of either free object is given by a term using finitely many generators: this follows from the table construction and the group-word descriptions (or the established universal properties). Two elements therefore come from a common finite nonempty subset \(Y\subset X\). The inclusion of the free object on \(Y\) has a retraction induced by any map \(X\to Y\) fixing \(Y\). Its distinct elements can be separated by a finite target as above; compose with the retraction. Empty-generator cases, when admitted, are trivial. Finally a failure of a biquandle identity gives distinct evaluations of its two terms in the free biquandle on its finitely many variables, and hence a finite counterexample.
+\end{proof}
+Residual finiteness of free quandles was established by Bardakov--Singh--Singh \cite{BSS19}; it alone does not give finite biquandle quotients preserving the additional operations. The finite approximation here is a direct consequence of the table and cocycle constructions plus ordinary residual finiteness of free groups. It does not assert residual finiteness of every brace or every biquandle, nor that the finite separating target lies in a fixed nilpotence class. In particular \cite[Theorem~5.4]{JLP26} concerns the free object in the class of skew braces of right nilpotency class at most a fixed \(n\), whereas Theorem~\ref{free:resfinite} concerns the unrestricted free brace. Residual finiteness of a restricted free object alone does not ensure that its quotient map detects a given pair of distinct elements of the unrestricted free object.
+
+\begin{corollary}
+On a finite nonempty generating set, the free skew left brace and the free biquandle are Hopfian.
+\end{corollary}
+\begin{proof}
+This is the standard finite-generation consequence of residual finiteness; see \cite[Theorem~2.12]{JLP26} for skew braces. Let \(\phi:M\to M\) be a surjective endomorphism of either object. For any finite target \(T\) in the same category, precomposition by \(\phi\) is injective on the finite set \(\operatorname{Hom}(M,T)\), hence bijective. If \(\phi(a)=\phi(b)\), every map to every finite target therefore identifies \(a,b\). Theorem~\ref{free:resfinite} gives \(a=b\).
+\end{proof}

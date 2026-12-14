@@ -1,0 +1,344 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[hmargin=27mm,vmargin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{
+  pdftitle={Biquandles and Switch Algebras: Progress on Problems 10 and 28 of Fenn, Ilyutko, Kauffman and Manturov},
+  pdfauthor={Danil Pokulevskii},
+  pdfsubject={Virtual links, set-theoretic braid solutions and free algebraic structures},
+  pdfkeywords={biquandles, virtual links, switch algebras, skew braces, Yang-Baxter equation, residual finiteness}
+}
+\setlength{\emergencystretch}{2em}
+\newcommand{\FB}{\mathrm{FB}}
+\newcommand{\FQ}{\mathrm{FQ}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Sym}{Sym}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Fix}{\operatorname{Fix}}
+\title{Biquandles and Switch Algebras:\\[3pt]
+  \Large Progress on Problems 10 and 28 of\\
+  Fenn, Ilyutko, Kauffman and Manturov}
+\author{Danil Pokulevskii\\[3pt]\small Novosibirsk State Technical University, Novosibirsk, Russia\\\small ORCID: \href{https://orcid.org/0009-0005-9873-1294}{0009-0005-9873-1294}}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We examine two multipart problems from the 2014 list of Fenn, Ilyutko, Kauffman and Manturov. An injective set-theoretic braid solution with surjective translations has bijective translations if its fixed pairs project onto either coordinate. Thus weak and strong biquandles coincide under the original axioms. The proposed counterexample in Stanovsk\'y's author manuscript fails injectivity. The obstruction to classifying split links follows from earlier work.
+
+For the fundamental switch algebra with \(A,B,A-1\) invertible, we give a skew Laurent presentation retaining a nonscalar parameter. Over any field the algebra is a domain with scalar center, is neither left nor right Noetherian, and has enough finite-dimensional simple modules to separate elements. Over algebraically closed fields we classify finite-dimensional simple representations with simple spectrum of \(B\) and recover the scalar-parameter case from quantum Weyl theory.
+
+A permutation table gives an explicit free biquandle with the universal property for all biquandle targets. Its associated quandle is free on the table, and word comparison is effective for finitely many generators. Finite table completions yield residual finiteness of unrestricted free skew left braces and free biquandles. We also give a marked path model in a lifted link exterior. For partial biquandles, existence of a free object depends on whether morphisms must reflect definedness.
+\end{abstract}
+\noindent\textbf{Keywords:} biquandles, virtual links, Yang--Baxter equation, switch algebras, skew braces, residual finiteness.\\
+\textbf{MSC 2020:} 57K12, 20N02, 16S35, 16T25.
+
+\section{Introduction}
+The two problems in the survey of Fenn, Ilyutko, Kauffman and Manturov \cite{FIKM} ask how much information biquandles retain about links, how their axioms are related, and how to construct them explicitly. A distinction made in the original axioms affects several of these questions. Fenn, Jordan-Santana and Kauffman \cite[Definitions~2.1, 4.2 and 4.8]{FJK} require a switch to be a permutation satisfying the braid equation. In a strong birack the translations are bijective, whereas in a weak birack they need only be surjective. A weak biquandle also has fixed pairs covering both coordinates. Stanovsk\'y \cite{Stanovsky} proposed an infinite example separating the weak and strong notions. We show why the example does not have a bijective switch and prove that, with these axioms, the two categories coincide. Consequently a single construction of the free biquandle suffices for both.
+
+The word \emph{free} leads to two different questions. For total biquandles the issue is to describe the free object, not simply to show that one exists. Our description separates the permutation data from free group reduction, an approach that also gives finite separating targets. For partial biquandles, even existence depends on which maps are allowed. A third question concerns the geometry of the fundamental biquandle. Here we retain a marking given by a diagram presentation; constructing the marking does not require knowing the underlying fundamental biquandle.
+
+\paragraph{Reading the original problems.}
+We label the three consecutive paragraphs of Problem~10 on pp.~25--26 and the three requests of Problem~28 on p.~31 of the arXiv version of \cite{FIKM} as A, B and C in their original order. These letters are not in the survey. In particular 10A refers to \emph{links}, not only knots; the survey lists 10B as answered, by reference to \cite{Stanovsky}; and 10C asks for more information about an algebra, not a yes/no verdict. Problem~28 specifies neither a geometric category in (B) nor a morphism convention in (C).
+
+\begin{description}
+\item[10A.] Does the fundamental biquandle classify virtual links up to the stated mirror symmetry? No, for split classical links, by an elementary consequence of prior results.
+\item[10B.] Can a historical weak biquandle fail to be strong? No, by the automatic non-degeneracy theorem below. We examine the example in the available author manuscript.
+\item[10C.] Study the two-generator fundamental switch algebra. We describe a nonscalar localization and separation by finite-dimensional simple modules. The scalar case follows from earlier work; a simple-spectrum description allows nonscalar parameters.
+\item[28A.] Describe the free biquandle. We give an explicit normal-form construction, distinguishing earlier free-object existence and the free post-group machinery from the particular associated-quandle model and universal-property proof.
+\item[28B.] Explain the fundamental biquandle of a knot topologically. Alongside Nikonov's earlier description by invariant colourings, we give a marked surface-cover path model. We do not obtain an unmarked model in the original exterior.
+\item[28C.] Determine whether a free partial biquandle exists. We give opposite answers for two precisely specified morphism categories.
+\end{description}
+The sections are ordered by these six labels. The weak--strong theorem also explains why the free and fundamental total objects in the historical weak category need no separate construction.
+
+\begingroup
+\setcounter{tocdepth}{1}
+\tableofcontents
+\endgroup
+
+\input{problem10a}
+
+\section{Problem 10B: automatic non-degeneracy}
+\subsection{Fixed-pair transport}
+Write \(R(a,b)=(\lambda_a(b),\rho_b(a))\) for a map \(R:X^2\to X^2\). Put \(R_1=R\times\mathrm{id}_X\) and \(R_2=\mathrm{id}_X\times R\). The braid equation is \(R_1R_2R_1=R_2R_1R_2\). Injectivity here means injectivity of \(R\) itself, not injectivity of the canonical map into the structure group.
+\begin{lemma}\label{lem:transport}
+If \(R\) satisfies the braid equation and
+\[
+ R(a,b)=(a,b),\quad R(b,z)=(y,w),\quad R(a,y)=(u,v),
+\]
+then \(R(v,w)=(v,w)\).
+\end{lemma}
+\begin{proof}
+The first braid word sends \((a,b,z)\) successively to
+\((a,b,z)\), \((a,y,w)\), and \((u,v,w)\). The second sends it to
+\((a,y,w)\), \((u,v,w)\), and \((u,R(v,w))\). Comparing the last triples proves the claim.
+\end{proof}
+The opposite solution \(\tau R\tau\), where \(\tau(a,b)=(b,a)\), satisfies the braid equation by conjugation by the reversal of three coordinates. Its left and right translations exchange roles.
+
+\subsection{The automatic non-degeneracy theorem}
+\begin{theorem}\label{thm:main}
+Let \(R:X^2\to X^2\) be an injective braid solution. Assume all translations \(\lambda_a,\rho_b\) are surjective and at least one coordinate projection \(\Fix(R)\to X\) is surjective. Then there exists a permutation \(k:X\to X\) such that
+\[
+ \Fix(R)=\{(a,k(a)):a\in X\}.
+\]
+All translations are bijective, and so is \(R\). In fact
+\begin{equation}\label{eq:transport}
+ \rho_z(b)=k\bigl(\rho_{\lambda_b(z)}(k^{-1}(b))\bigr).
+\end{equation}
+For \(y,w\in X\), set \(b=k\rho_y^{-1}k^{-1}(w)\). Then
+\begin{equation}\label{eq:inverse}
+ R^{-1}(y,w)=(b,\lambda_b^{-1}(y)).
+\end{equation}
+\end{theorem}
+\begin{proof}
+By passing to the opposite solution if needed, suppose the second projection is onto. For each \(b\) choose a fixed pair \((a,b)\). Choose \(z\) with \(\lambda_b(z)=b\), and write \(R(b,z)=(b,w)\). Lemma~\ref{lem:transport} gives \(R(b,w)=(b,w)\). Thus the first projection is onto as well.
+
+Suppose \((a,b)\) and \((a,c)\) are fixed. Choose \(z\) with \(\lambda_b(z)=c\), and write \(R(b,z)=(c,d)\). The lemma gives \(R(c,d)=(c,d)\). Since \(R(b,z)=R(c,d)\), injectivity gives \(b=c\). Applying the same argument to the opposite solution gives uniqueness in the other coordinate. The fixed pairs therefore form the graph of a permutation \(k\).
+
+Fix \(b,z\), put \(a=k^{-1}(b)\), and write \(y=\lambda_b(z)\), \(w=\rho_z(b)\). The lemma says \((\rho_y(a),w)\) is fixed. This proves \eqref{eq:transport}. If \(\lambda_b(z)=\lambda_b(z')\), equation \eqref{eq:transport} yields \(\rho_z(b)=\rho_{z'}(b)\), and injectivity gives \(z=z'\). Thus each \(\lambda_b\) is bijective. The opposite solution gives bijectivity of each \(\rho_y\).
+
+For any \(y,w\), choose \(b=k\rho_y^{-1}k^{-1}(w)\) and \(z=\lambda_b^{-1}(y)\). Equation \eqref{eq:transport} yields \(\rho_z(b)=w\). Hence \(R(b,z)=(y,w)\), proving surjectivity and \eqref{eq:inverse}.
+\end{proof}
+
+\subsection{Historical definitions and categorical consequences}
+\begin{corollary}
+Every weak biquandle in the sense of \cite{FJK}, Definitions 2.1, 4.2, 4.8, is strong. The same holds for the axioms of \cite{FIKM}, Section 5.1.
+\end{corollary}
+\begin{proof}
+For \cite{FJK}, write \(R(a,b)=(b_a,a^b)\). Definition 4.2 gives surjectivity of the translations and Definition 4.8 gives fixed pairs \((x,a)\), \((a,y)\) for every \(a\). Definition 2.1 makes the switch bijective. The theorem gives the strong conditions, including uniqueness of the fixed pairs (compare Definition 4.6).
+
+For \cite{FIKM}, use the same unbarred switch. In the four-axiom definition on p.~13 of the arXiv version, axiom 2 makes the barred switch its inverse, and axiom 4 gives the braid equation. The equations \(x_b=a,\ t^a=b\) in axiom 3 give surjectivity of both translations. Axiom 1 includes \(x=a_x,\ a=x^a\), so that \((x,a)\) is fixed. The second projection alone is sufficient by Theorem~\ref{thm:main}. Now \(x_b=a,\ t^a=b\) determine \(x,t\) uniquely, and \(y=b^x,\ z=a_t\) determine the remaining two witnesses. Existence was already assumed. This proves strength in the sense of axiom 3.
+\end{proof}
+\begin{corollary}
+The historical weak and strong categories with switch-preserving morphisms coincide. In particular a free strong biquandle is also free among historical weak biquandles.
+\end{corollary}
+\begin{proof}
+Every map preserving the switch preserves the binary operations, their divisions by uniqueness, the inverse switch by intertwining, and the kink by uniqueness of the fixed pairs. Thus the same maps occur in both categories.
+\end{proof}
+
+\begin{corollary}
+For every historical weak biquandle, transport of a coloring along a specified sequence of Reidemeister moves between virtual link diagrams is unique and bijective.
+\end{corollary}
+\begin{proof}
+Apply the strong-biquandle coloring theorem of \cite[Theorem 6.12]{FJK} after the preceding identification of categories. The weaker existence-only assertion in the discussion following that theorem can therefore be strengthened to uniqueness. No independence of the chosen sequence of moves is asserted.
+\end{proof}
+In particular the discussion of free and fundamental biquandles in \cite[pp.~171--172]{FJK} does not require arbitrary choices of witnesses for the simultaneous fixed-pair equations: the witness is unique. The usual strong signature with division operations gives the same category, hence the same free objects and presentations. This does not imply uniqueness of solutions of an isolated fixed-point equation without the other required equality, nor closure of arbitrary two-operation subsets under division.
+
+\subsection{The example in the available manuscript of Stanovsk\'y}
+The public author manuscript \cite{Stanovsky}, pp.~1 and 3, requires a switch to be a permutation of \(X^2\) and proposes on the Pr\"ufer \(p\)-group \(M=C_{p^\infty}\) the operations
+\[
+ a\circ b=(1-p)a+pb,\qquad a*b=b.
+\]
+In its switch convention the resulting map is
+\[
+ S(a,b)=(a\circ b,b*a)=((1-p)a+pb,a).
+\]
+Choose \(0\ne h\in M\) with \(ph=0\), for example \(1/p+\mathbb Z\) in the realization inside \(\mathbb Q/\mathbb Z\). Then \(S(a,b+h)=S(a,b)\), although \(b+h\ne b\). This is not a switch. The same objection applies to the proposed module construction whenever the indicated endomorphism has nontrivial kernel.
+
+Nevertheless the example establishes that global injectivity cannot be omitted from Theorem~\ref{thm:main}. Write \(A(a,b)=(1-p)a+pb\). The identity
+\[
+ A(A(a,b),A(a,c))=A(a,A(b,c))
+\]
+gives the braid equation for \(S(a,b)=(A(a,b),a)\). Its left translations are surjective because multiplication by \(p\) is onto, and its right translations are identities. Every diagonal pair is fixed. It is even globally surjective: \(S(a,b)=(u,v)\) reduces to \(a=v,\ pb=u-(1-p)v\). Thus among our hypotheses only global injectivity fails. Likewise, the identity map of \(X^2\) for \(|X|>1\) shows that local surjectivity cannot simply be dropped: it is bijective and satisfies the braid equation, with all pairs fixed, but has constant translations.
+
+The objection above concerns the author manuscript, not a separately verified copy of the final typeset journal article. The other theorem in \cite{Stanovsky}, on equivalence of the two strong-biquandle identities, is not challenged.
+
+\input{problem10c}
+\input{problem28a}
+\input{problem28b}
+\input{problem28c}
+
+\section{How the six answers fit together}
+\label{sec:question-status}
+The distinction between existence, description and classification is essential here. We give the following comparison to specify what each construction adds to earlier work.
+
+\paragraph{10A: split links versus knots.}
+The split trefoil family in Theorem~\ref{thm:split-counterexample} follows from the symmetry already noted in \cite[Problem~10]{FIKM} and the coproduct property. It also follows from Traldi's observation about split factors \cite[p.~5]{Traldi} and the reconstruction results in \cite{ish20,IT}. Neither argument decides the corresponding problem for nonsplit virtual links or the one-component conjecture discussed in \cite[Section~1]{NS25}.
+
+\paragraph{10B: from surjectivity to bijectivity.}
+Jedli\v{c}ka and Pilitowska \cite[Corollary~3.4]{JP} obtain bijectivity of the solution from bijective local translations. For related one-sided conditions see \cite{CCS,CJAV}. The equational treatments in \cite{JPZ,JPZ2} already include local divisions. Theorem~\ref{thm:main} deals with the preceding step: under global injectivity and one-sided coverage by fixed pairs, surjective translations are bijective, even for an infinite set. The example in \cite{Stanovsky} shows why global injectivity matters. This conclusion concerns the historical total axioms, not every use of the word \emph{weak} (compare \cite{Winter}), nor arbitrary biracks without the fixed-pair hypothesis.
+
+\paragraph{10C: a nonscalar parameter.}
+Budden and Fenn \cite{BF} introduced the relation. The affine change of variables and the scalar Weyl-algebra techniques occur in \cite{FennQ,FennTuraev}. Theorem~\ref{thm:scalar-reps} is the invertible-generator restriction of known Weyl and quantum Weyl results, as detailed in Section~\ref{sec:scalar}. The noncommuting two-by-two matrix cases in characteristic different from two were studied in \cite{BF,BFHyperbolic}; this includes overlap with Theorem~\ref{thm:simple-spectrum}. In the universal algebra we keep the parameter nonscalar. Theorem~\ref{thm:skewlaurent} identifies the exact localization; Cohn's criteria \cite[pp.~165, 447, 501]{CohnFIR} and finite matrix evaluations \cite{KVV12,Volcic18} enter at distinct stages. Theorem~\ref{thm:allchar} and Corollary~\ref{thm:allfield-simple} apply over arbitrary fields. These results do not classify all simple modules for repeated eigenvalues of \(B\), determine all prime or primitive ideals, or decide the completeness of linear knot invariants.
+
+\paragraph{28A: an explicit model and finite quotients.}
+Free biquandles already occur in \cite[Definition~2.5]{Horvat}; existence follows from Ishikawa's adjunction \cite{ish20} or from equational term models. Kim, Lee and Sheikh \cite[Section~4]{kls25} construct free dibiquandles. With matching signatures, imposing equality of the two compatible structures gives the ordinary free object by the universal property; this observation does not identify a basis of the associated quandle. Theorem~\ref{free:main} and Corollaries~\ref{free:associated} and~\ref{free:algorithm} give such a basis and a word algorithm, addressing the question after Proposition~4.24 of \cite{bns22}.
+
+Earlier constructions of free skew braces include \cite[Theorem~1.3]{Orza20} and \cite[Theorem~4.7]{Pompili22}. The passage from a diagonal table to two free group laws uses the post-group construction of \cite[Theorem~12 and Proposition~14]{post24}. The abstract description of the free injective solution by conjugates in a free brace is due to \cite[Theorems~3.7, 3.11 and Proposition~3.12]{JLP26}. Proposition~\ref{free:bracecomparison} relates our model to that description. The universal property in Theorem~\ref{free:main} allows \emph{all} biquandle targets.
+
+The group-freeness question in \cite[Section~1]{JLP26} thus has an answer by composition of earlier machinery with Lemma~\ref{free:table}: each group is free on \(S_X\), not on the original generators \(X\). For the residual-finiteness question the additional step is finite table completion, followed by separation in a finite brace quotient. Theorem~\ref{free:resfinite} applies without a bound on right nilpotency. We obtain neither a Nielsen--Schreier theorem for subbraces nor an explicit model of the unrestricted free non-degenerate bijective braid solution. The size of finite separating targets and the complexity of word comparison merit further study.
+
+\paragraph{28B: the role of the marking.}
+For ribbon surface knots see Ashihara \cite{Ashihara14}; reconstruction for classical and surface links is due to Ishikawa \cite{ish20}. Horvat's direct path model \cite[Corollary~4.2]{Horvat} yields a quotient that need not be isomorphic to the fundamental biquandle even for the unknot \cite[Appendix~A]{IT}. Nikonov's topological biquandloid represents invariant colourings \cite[Section~10.3, Theorem~22]{Nikonov}. For ordinary targets its completion modulo the surface-group action represents the same functor as our marked path model. Theorem~\ref{geom:main} uses a specific lifted exterior, deck action and meridian marking. It does not identify the two geometric spaces. Whether an analogous relative-path construction can dispense with the marking in the original exterior is a separate question.
+
+\paragraph{28C: partial operations.}
+The general framework of free models for partial Horn theories is due to Palmgren and Vickers \cite[Theorem~29]{PV}. With maps preserving defined values, one may use partial switches, inverse and sideways operations, total kink operations and conditional equations for the partial braid relation. Theorem~\ref{partial:free} and Corollary~\ref{partial:completion} give an explicit free object and its total completion. Theorem~\ref{partial:negative} changes the morphisms, which explains the opposite conclusion. The original survey does not require the objects to arise from a specified doubling construction. Freeness within such a subclass and the existence of total embeddings for arbitrary partial switches are not established here.
+
+\section*{Research provenance}
+AI systems, including OpenAI ChatGPT, assisted substantially with the mathematical arguments, literature searches, drafting, comparison with prior results and revision. The comparison with earlier work is not exhaustive. These are mathematical proofs, not formally verified certificates; no independent specialist review is claimed.
+
+\clearpage
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\setlength{\parsep}{0pt}
+\raggedright
+\bibitem{post24} M. J. H. Al-Kaabi, K. Ebrahimi-Fard, D. Manchon,
+\emph{Free post-groups, post-groups from group actions, and post-Lie algebras},
+\href{https://arxiv.org/abs/2306.08284v4}{arXiv:2306.08284v4}.
+\bibitem{Ashihara14}
+S. Ashihara, \emph{Fundamental biquandles of ribbon 2-knots and ribbon torus-knots with isomorphic fundamental quandles},
+J. Knot Theory Ramifications \textbf{23} (2014), 1450001.
+\bibitem{Bachiller} D. Bachiller, \emph{Solutions of the Yang--Baxter equation associated to skew left braces, with applications to racks},
+\href{https://arxiv.org/abs/1611.08138}{arXiv:1611.08138}.
+\bibitem{bns22} V. Bardakov, T. Nasybullov, M. Singh,
+\emph{General constructions of biquandles and their symmetries}, J. Pure Appl. Algebra \textbf{226} (2022), 106936.
+\href{https://doi.org/10.1016/j.jpaa.2021.106936}{doi:10.1016/j.jpaa.2021.106936};
+\href{https://arxiv.org/abs/1908.08301v1}{arXiv:1908.08301v1}.
+\bibitem{BSS19}
+V. G. Bardakov, Mahender Singh, Manpreet Singh, \emph{Free quandles and knot quandles are residually finite},
+Proc. Amer. Math. Soc. \textbf{147} (2019), 3621--3633.
+\href{https://doi.org/10.1090/proc/14488}{doi:10.1090/proc/14488}.
+\bibitem{BavulaGWA}
+V. V. Bavula, \emph{Generalized Weyl algebras and their representations},
+Algebra i Analiz \textbf{4} (1992), 75--97; English translation,
+St. Petersburg Math. J. \textbf{4} (1993), 71--92.
+\href{https://www.mathnet.ru/eng/aa300}{Math-Net.Ru}.
+\bibitem{BavulaQWA}
+V. V. Bavula, \emph{Classifications of prime ideals and simple modules of the quantum Weyl algebra \(A_1(q)\) (\(q\) is a root of unity)},
+\href{https://arxiv.org/abs/2312.17302}{arXiv:2312.17302} (2023).
+\bibitem{BKK} A. Belov-Kanel, M. Kontsevich,
+\emph{The Jacobian Conjecture is stably equivalent to the Dixmier Conjecture},
+\href{https://arxiv.org/abs/math/0512171v2}{arXiv:math/0512171v2} (2005).
+\bibitem{BF} S. Budden, R. Fenn, \emph{The equation \([B,(A-1)(A,B)]=0\) and virtual knots and links},
+Fund. Math. \textbf{184} (2004), 19--29.
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/89046}{Publisher PDF}.
+\bibitem{BFHyperbolic}
+S. Budden, R. Fenn, \emph{Quaternion algebras and invariants of virtual knots and links II: The hyperbolic case},
+\href{https://arxiv.org/abs/math/0610483}{arXiv:math/0610483} (2006).
+\bibitem{CPVA} R. Cascella, S. Properzi, A. Van Antwerpen,
+\emph{Finiteness conditions on skew braces and solutions of the Yang--Baxter equation},
+\href{https://arxiv.org/abs/2603.06177v2}{arXiv:2603.06177v2} (2026).
+\bibitem{CCS} M. Castelli, F. Catino, P. Stefanelli,
+\emph{Left non-degenerate set-theoretic solutions of the Yang--Baxter equation and dynamical extensions of \(q\)-cycle sets},
+J. Algebra Appl. \textbf{21} (2022).
+\href{https://arxiv.org/abs/2001.10774}{arXiv:2001.10774}.
+\bibitem{CohnFIR} P. M. Cohn, \emph{Free Ideal Rings and Localization in General Rings},
+New Mathematical Monographs, vol.~3, Cambridge University Press, 2006.
+\href{https://doi.org/10.1017/CBO9780511542794}{DOI};
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/cohnfr.pdf}{Monograph (PDF)}.
+\bibitem{CJAV} I. Colazzo, E. Jespers, A. Van Antwerpen, C. Verwimp,
+\emph{Left non-degenerate set-theoretic solutions of the Yang--Baxter equation and semitrusses},
+J. Algebra \textbf{610} (2022), 409--462.
+\href{https://doi.org/10.1016/j.jalgebra.2022.07.019}{doi:10.1016/j.jalgebra.2022.07.019}.
+\bibitem{CVA26}
+I. Colazzo, A. Van Antwerpen, \emph{On the cabling of non-involutive set-theoretic solutions of the Yang--Baxter equation}, J. Algebra \textbf{698} (2026), 473--492.
+\href{https://doi.org/10.1016/j.jalgebra.2026.03.013}{doi:10.1016/j.jalgebra.2026.03.013};
+\href{https://arxiv.org/abs/2410.23821v2}{arXiv:2410.23821v2}.
+\bibitem{DMF} M. Di Matteo, M. Ferrara,
+\emph{Finite-index problems in skew braces},
+\href{https://arxiv.org/abs/2607.20222v1}{arXiv:2607.20222v1} (2026).
+\bibitem{DGO96}
+Y. A. Drozd, B. L. Guzner, S. A. Ovsienko, \emph{Weight modules over generalized Weyl algebras},
+J. Algebra \textbf{184} (1996), 491--504.
+\href{https://www.imath.kiev.ua/~drozd/Guzner.pdf}{Author's copy}.
+\bibitem{FennQ} R. Fenn, \emph{Generalized quaternions and invariants of virtual knots and links},
+\href{https://arxiv.org/abs/math/0506393v2}{arXiv:math/0506393v2} (2006).
+\bibitem{FTrefoils} R. Fenn, \emph{Tackling the trefoils},
+J. Knot Theory Ramifications \textbf{21} (2012), 1240004.
+\href{https://doi.org/10.1142/S0218216512400044}{doi:10.1142/S0218216512400044}.
+\bibitem{FIKM} R. Fenn, D. P. Ilyutko, L. H. Kauffman, V. O. Manturov,
+\emph{Unsolved problems in virtual knot theory and combinatorial knot theory},
+Banach Center Publ. \textbf{103} (2014), 9--61.
+\href{https://doi.org/10.4064/bc103-0-1}{doi:10.4064/bc103-0-1};
+\href{https://arxiv.org/abs/1409.2823}{arXiv:1409.2823}.
+\bibitem{FJK} R. Fenn, M. Jordan-Santana, L. H. Kauffman,
+\emph{Biquandles and virtual links}, Topology Appl. \textbf{145} (2004), 157--175.
+\href{https://doi.org/10.1016/j.topol.2004.06.008}{doi:10.1016/j.topol.2004.06.008}.
+\bibitem{FennTuraev} R. Fenn, V. Turaev, \emph{Weyl algebras and knots},
+\href{https://arxiv.org/abs/math/0610481}{arXiv:math/0610481} (2006).
+\bibitem{Fukuda} N. Fukuda, \emph{Finite-dimensional simple modules over quantised Weyl algebras},
+Bull. Austral. Math. Soc. \textbf{57} (1998), 403--408.
+\href{https://doi.org/10.1017/S0004972700031816}{doi:10.1017/S0004972700031816}.
+\bibitem{HW} B. Heider, L. Wang,
+\emph{Irreducible representations of the quantum Weyl algebra at roots of unity given by matrices},
+\href{https://arxiv.org/abs/1203.1959v2}{arXiv:1203.1959v2} (2012).
+\bibitem{Horvat} E. Horvat, \emph{The topological biquandle of a link},
+Pacific J. Math. \textbf{302} (2019), 627--644.
+\href{https://doi.org/10.2140/pjm.2019.302.627}{doi:10.2140/pjm.2019.302.627}.
+\bibitem{ish20} K. Ishikawa, \emph{Knot quandles vs. knot biquandles},
+Int. J. Math. \textbf{31} (2020), 2050015.
+\href{https://doi.org/10.1142/S0129167X20500159}{doi:10.1142/S0129167X20500159}.
+\bibitem{IT} K. Ishikawa, K. Tanaka,
+\emph{Quandle colorings vs. biquandle colorings},
+\href{https://arxiv.org/abs/1912.12917}{arXiv:1912.12917}.
+\bibitem{JP} P. Jedli\v{c}ka, A. Pilitowska,
+\emph{Diagonals of solutions of the Yang--Baxter equation},
+Forum Math. \textbf{38} (2026), 321--338.
+\href{https://doi.org/10.1515/forum-2024-0409}{doi:10.1515/forum-2024-0409}.
+\bibitem{JPZ} P. Jedli\v{c}ka, A. Pilitowska, A. Zamojska-Dzienio,
+\emph{The retraction relation for biracks}, J. Pure Appl. Algebra \textbf{223} (2019), 3594--3610.
+\href{https://doi.org/10.1016/j.jpaa.2018.11.020}{doi:10.1016/j.jpaa.2018.11.020}.
+\bibitem{JPZ2} P. Jedli\v{c}ka, A. Pilitowska, A. Zamojska-Dzienio,
+\emph{Distributive biracks and solutions of the Yang--Baxter equation},
+Int. J. Algebra Comput. \textbf{30} (2020), 667--683.
+\href{https://doi.org/10.1142/S0218196720500150}{doi:10.1142/S0218196720500150}.
+\bibitem{JLP26}
+E. Jespers, T. Letourmy, S. Properzi, M. Trombetti, A. Van Antwerpen,
+\emph{Free skew braces and free solutions of the Yang--Baxter equation},
+\href{https://arxiv.org/abs/2606.27056v2}{arXiv:2606.27056v2} (2 July 2026).
+\bibitem{KVV12}
+D. S. Kaliuzhnyi-Verbovetskyi, V. Vinnikov,
+\emph{Noncommutative rational functions, their difference-differential calculus and realizations},
+Multidimensional Systems and Signal Processing \textbf{23} (2012), 49--77.
+\href{https://arxiv.org/abs/1003.0695}{arXiv:1003.0695}.
+\bibitem{kls25} J. Kim, S. Y. Lee, M. I. Sheikh,
+\emph{Dibiquandle coloring invariants for dichromatic links and associated di(bi)quandles},
+Topology Appl. \textbf{371} (2025), 109358.
+\href{https://doi.org/10.1016/j.topol.2025.109358}{doi:10.1016/j.topol.2025.109358}.
+\bibitem{LebedVendramin}
+V. Lebed, L. Vendramin, \emph{On structure groups of set-theoretic solutions to the Yang--Baxter equation},
+\href{https://arxiv.org/abs/1707.00633}{arXiv:1707.00633}, published in Proc. Edinburgh Math. Soc. (2019).
+\bibitem{LuYanZhu}
+J.-H. Lu, M. Yan, Y.-C. Zhu, \emph{On the set-theoretical Yang--Baxter equation},
+Duke Math. J. \textbf{104} (2000), no.~1.
+\href{https://hub.hku.hk/handle/10722/156085}{Bibliographic record}.
+\bibitem{NS25}
+S. Nelson, M. Sakurai, \emph{Categorification of biquandle arrow weight invariants via quivers}, J. Knot Theory Ramifications (2025).
+\href{https://arxiv.org/abs/2501.17307}{arXiv:2501.17307}.
+\bibitem{Nikonov} I. Nikonov, \emph{The crossing and the arc from the topological viewpoint},
+\href{https://arxiv.org/abs/2504.18836v1}{arXiv:2504.18836v1}.
+\bibitem{Orza20}
+J. Orza, \emph{A construction of the free skew-brace},
+\href{https://arxiv.org/abs/2002.12131}{arXiv:2002.12131} (2020).
+\bibitem{PV} E. Palmgren, S. J. Vickers, \emph{Partial Horn logic and cartesian categories},
+Ann. Pure Appl. Logic \textbf{145} (2007), 314--353.
+\bibitem{Pompili22}
+M. Pompili, \emph{Yang--Baxter equation and category of skew braces}, thesis, University of Padua, academic year 2021--2022.
+\href{https://thesis.unipd.it/handle/20.500.12608/32743}{Repository record}.
+\bibitem{Soloviev}
+A. Soloviev, \emph{Non-unitary set-theoretical solutions to the quantum Yang--Baxter equation},
+\href{https://arxiv.org/abs/math/0003194}{arXiv:math/0003194} (2000).
+\bibitem{Stanovsky} D. Stanovsk\'y, \emph{On axioms of biquandles},
+J. Knot Theory Ramifications \textbf{15} (2006), 931--933.
+\href{https://doi.org/10.1142/S021821650600483X}{doi:10.1142/S021821650600483X}.
+\href{https://www.karlin.mff.cuni.cz/~stanovsk/math/biquandle.pdf}{Public author manuscript}.
+\bibitem{Traldi} L. Traldi, \emph{Linking numbers, quandles and groups},
+\href{https://arxiv.org/abs/2102.11610}{arXiv:2102.11610} (2021).
+\bibitem{Volcic18}
+J. Vol\v{c}i\v{c}, \emph{Matrix coefficient realization theory of noncommutative rational functions},
+J. Algebra \textbf{499} (2018), 397--437.
+\href{https://doi.org/10.1016/j.jalgebra.2017.12.009}{DOI}.
+\bibitem{Winter} B. K. Winter, \emph{Virtual links in arbitrary dimensions},
+J. Knot Theory Ramifications \textbf{24} (2015).
+\href{https://arxiv.org/abs/1509.01174}{arXiv:1509.01174}.
+\end{thebibliography}
+\endgroup
+\end{document}
