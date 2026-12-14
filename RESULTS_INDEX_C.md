@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 185 (audit pass 183). **132 entries** (132 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 186 (audit pass 184). **133 entries** (133 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 Of the original 14 retained C entries from passes 1–2, 5 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, G-03, G-35, Q-05. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 
@@ -32,6 +32,8 @@ Of the original 14 retained C entries from passes 1–2, 5 remain C pending clos
 
 **Category-S re-audit, pass 183 (2026-12-15):** Seven entries (C-276, U-20261212-475, U-20261212-476, U-20261212-477, U-20261212-494, U-20261212-518, U-20261212-519) provisionally retained in S; no transfers. Replayed 423533 corank-four coset comparisons and independently recoded 111888 dimension-three mixed-rank comparisons. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_183.md).
 
+**Category-S re-audit, pass 184 (2026-12-15):** U-20261212-35 S→C; U-20261211-42, U-20261212-07, U-20261212-09, U-20261212-10, U-20261212-16 provisionally retained in S. Independent max-plus recurrence replay at d=5,7,9. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_184.md).
+
 ## Contents
 
 - [Quandles, racks and free biquandles](#quandles-racks-and-free-biquandles) — 13
@@ -42,7 +44,7 @@ Of the original 14 retained C entries from passes 1–2, 5 remain C pending clos
 - [Incremental mathematical results — 2026-12-11](#incremental-mathematical-results--2026-12-11) — 6
 - [Second statement extraction — 2026-12-11](#second-statement-extraction--2026-12-11) — 5
 - [Third statement extraction — 2026-12-12](#third-statement-extraction--2026-12-12) — 3
-- [Fourth statement extraction — 2026-12-12](#fourth-statement-extraction--2026-12-12) — 1
+- [Fourth statement extraction — 2026-12-12](#fourth-statement-extraction--2026-12-12) — 2
 
 - [Fifth statement extraction — 2026-12-12](#fifth-statement-extraction--2026-12-12) — 0
 
@@ -278,6 +280,7 @@ Of the original 14 retained C entries from passes 1–2, 5 remain C pending clos
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
+| U-20261212-35 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For a finite deep primary tOS quandle with source normal closures N_i=⟨a_i^G⟩ and M the product of factorials of multiplicities of identical full root profiles, put h₀=(p−1)/gcd(p−1,M). If h₀>max_i cl(N_i), the quandle is nonrecognizable. This uses Lazard correspondence on the source normal closures only, not the whole inner group. | Analytical sufficient criterion; arbitrary finite depth and global nilpotence class | **C — Priority unresolved** — [S re-audit pass 184](RESULTS_NOVELTY_S_REAUDIT_PASS_184.md#u-20261212-35): The local Lazard argument in log 75 is a substantial candidate: the m-torsion ideal bounds incident commutators and the additive product of deletion projectors kills m L_j, without requiring a global Lazard correspondence. However the assertion that the tagged power automorphisms supply simultaneous commuting retractions with precisely the source normal closures as kernels relies on the local descent and proper-support separator of log 59; their full proof chain was not replayed here. In particular the graded scalar action on gamma_k(N_j)/gamma_(k+1)(N_j), compatibility with all augmented stabilizers, and the ordinary separator for a non-full-support central element must be established before the subsequent local Lie proof applies. Preserve the stronger conditional separator when compatible deletions are supplied; no counterexample to the theorem found. [Log 75](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7610348121). Previous S rationale: Sourcewise rather than global Lazard descent, with the strict local class bound [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-35). Previous review: Log 75 §3; differs from U-20261211-40's global class hypothesis; strict inequality and prior tagged symmetry/deletion dependencies retained. | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7610348121) |
 | U-20261212-30 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For a linear hypergraph of marked primary tOS blocks, rootwise gluing multiplies branching factors and every localization on a label subset U is the gluing of corresponding block localizations. Common two-mark blocks also allow arbitrary overlaps when each block has private labels of both generating types. Proper-localization-invisible deep-block twins give ordinary nonrecognition under the stated gluing hypotheses. | Analytical reconstruction and separator; general block decomposition open | **C — Priority unresolved** — Log 71 §§2–4; no universal LNY solution. Linear hypergraph and private-generator gluing give a substantive construction and an ordinary localization-multiset separator. Closest prior art not fully compared. [Audit pass 136](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-30--c-pass-136). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7608690143) |
 
 ## Fifth statement extraction — 2026-12-12
