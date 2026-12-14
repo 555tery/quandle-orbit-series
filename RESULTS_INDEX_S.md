@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 208 (audit pass 206). **65 entries** (65 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 209 (audit pass 207). **65 entries** (65 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-S re-audit, pass 171 (2026-12-15):** four IDs transferred to C; Q-21 provisionally retained after rereading its finite-table separation argument. See [audit record](RESULTS_NOVELTY_S_REAUDIT_PASS_171.md).
 
@@ -75,6 +75,8 @@ Snapshot: 2026-12-15, methodology review 208 (audit pass 206). **65 entries** (6
 **Category-S third-cycle re-audit, pass 205 (2026-12-15):** C-09, C-10, C-31, C-63, C-69 provisionally retained; no transfers. Reviewed adaptive grouping, prefix continuation and charging, spectral counterexample, rough-cofactor sieve, adjacent-run compatibility and multiscale dual. Third-cycle coverage 39/68. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_205.md).
 
 **Category-S third-cycle re-audit, pass 206 (2026-12-15):** C-197 and C-203 S→C (missing reduced/minimal diagram hypotheses in indexed curvature inequalities); C-164, C-179, C-211 provisionally retained. Independent exact replay of 40 affine cells, boundary rank, 15 word/rank cases and 20 norm coefficient identities. Third-cycle coverage 44/68. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_206.md).
+
+**Category-S third-cycle re-audit, pass 207 (2026-12-15):** Q-10, C-219, C-228, C-235 provisionally retained; no transfers. Rechecked Pell parametrization, integral contraction, first-jet Koszul correction and scalar support degree. Independent direct evaluation-rank checks at seven parameter triples. Clarified the nonzero first-carry range b≥2 and the exponent-two recurrence exception. Third-cycle coverage 48/68. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_207.md).
 
 ## Scope of presumed novelty
 
