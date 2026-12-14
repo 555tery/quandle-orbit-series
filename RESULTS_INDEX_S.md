@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 180 (audit pass 178). **83 entries** (83 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 181 (audit pass 179). **81 entries** (81 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-S re-audit, pass 171 (2026-12-15):** four IDs transferred to C; Q-21 provisionally retained after rereading its finite-table separation argument. See [audit record](RESULTS_NOVELTY_S_REAUDIT_PASS_171.md).
 
@@ -19,6 +19,8 @@ Snapshot: 2026-12-15, methodology review 180 (audit pass 178). **83 entries** (8
 **Category-S re-audit, pass 177 (2026-12-15):** C-158 S→C; G-08, G-29, G-78, C-96, C-268, C-12 provisionally retained in S. C-96 external verification record updated. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_177.md).
 
 **Category-S re-audit, pass 178 (2026-12-15):** U-20261211-02, U-20261211-18 S→C; Q-43, C-106, C-109, U-20261211-07 provisionally retained in S. Exact independent C++ residue replay for U-20261211-07. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_178.md).
+
+**Category-S re-audit, pass 179 (2026-12-15):** U-20261211-11, U-20261211-12 S→C; U-20261211-10, U-20261211-33, U-20261211-40 provisionally retained in S. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_179.md).
 
 ## Scope of presumed novelty
 
@@ -44,7 +46,6 @@ These are provisional novelty candidates selected from the dated comparisons and
 | U-20261212-09 | Explicit unbounded primitive-lamp diameters for d=4,5,7,9 imply non-finite-presentability for every k=dm, m≥2. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-09) |
 | U-20261212-07 | Rank-two residually finite diagonal with intrinsically primitive orders dividing 120 and unbounded solvable index. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261212-07) |
 | U-20261211-42 | Correlated class-three realization of an unbounded graph-indexed exponent family at odd primes. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261211-42) |
-| U-20261211-11 | Binary-first height-three characterization for arbitrary root counts, subject to the source conditional wording. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261211-11) |
 | U-20261211-07 | Uniform order-11 rigidity in n ≡ 0,4 (mod 5), with the exact finite check independently rerun. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261211-07) |
 | C-276 | Fixed-edge-set quantitative shortening through block rank four, beyond the rank-two case. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#c-276) |
 | C-236 | Explicit top scalar and central-defect coefficients across all depths, with odd-prime boundary corrections. | [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#c-236) |
@@ -86,7 +87,6 @@ These are provisional novelty candidates selected from the dated comparisons and
 | U-20261211-33 | Arbitrary-height nonrecognition for orbit trees admitting finite medial realizations. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-33--c) |
 | U-20261211-40 | Multiplicity-sensitive primary-quandle nonrecognition via the class condition. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-40--c) |
 | U-20261211-10 | Arbitrary-height two-root nonrecognition with nonabelian metabelian inner group; complete internal argument, independent audit pending. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-10--s-pass-5-revision-of-pass-4) |
-| U-20261211-12 | Exact all-prime height≤3 two-root arithmetic and nonrecognition with all second exponents ≤2 for arbitrary primary root count. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-12--s-pass-5) |
 | G-82 | Exact integral word-width non-detection even with identical profinite and rational Malcev completions; classical ideal-class genus construction credited. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#g-82--s-pass-8-revisit-of-pass-7) |
 | Q-21 | Residual finiteness of unrestricted free skew braces and free strong biquandles; prior right-nilpotent theorem credited, free-table proof dependency retained. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#q-21--s-pass-11-revisit-of-pass-1) |
 | G-08 | Two-generator flat 2-group exceptional case without Hypothesis A; exact width one for k≥4; G-06 is its unrestricted two-generator nilpotence corollary. | [Comparison](RESULTS_NOVELTY_AUDIT_2026-12-11.md#g-08--s-pass-14) |
@@ -126,7 +126,7 @@ These are provisional novelty candidates selected from the dated comparisons and
 - [Groups, braces and operator series](#groups-braces-and-operator-series) — 9
 - [Braid groups and representations](#braid-groups-and-representations) — 4
 - [Combinatorics, Burnside groups, graphs and analysis](#combinatorics-burnside-groups-graphs-and-analysis) — 29
-- [Incremental mathematical results — 2026-12-11](#incremental-mathematical-results--2026-12-11) — 4
+- [Incremental mathematical results — 2026-12-11](#incremental-mathematical-results--2026-12-11) — 2
 - [Second statement extraction — 2026-12-11](#second-statement-extraction--2026-12-11) — 4
 
 - [Twenty-second statement extraction — 2026-12-12](#twenty-second-statement-extraction--2026-12-12) — 1
@@ -210,9 +210,7 @@ These are provisional novelty candidates selected from the dated comparisons and
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261211-10 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | Every finite tOS quandle with exactly two root orbits and nonabelian metabelian inner group is nonrecognizable, according to the marked Laurent relation-module argument; no height or prime bound. | Complete handwritten argument; internal reaudit, specialist audit pending | **S — Presumed novel** — Complete marked Laurent-module argument and shorter internal reaudit; unrestricted-height two-root metabelian theorem not covered by inspected prior art. [Audit pass 5](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-10--s-pass-5-revision-of-pass-4). | [Source](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7469379970) · [Shorter internal reaudit](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7551414322) |
-| U-20261211-12 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | Two primary height≤3 root profiles (pᵃ,pᵇ),(pᵈ,pᵉ), a,d≥1, b,e≥0, are realizable iff b,e≤2s and abs(b−e)≤s, s=min(a,d), now including p=2. The same log establishes nonrecognition for realizable height-three primary profiles with all second exponents ≤2, arbitrary root count. | Partial classification and nonrecognition theorem; not general LNY | **S — Presumed novel** — Exact all-prime arithmetic classification and restricted multi-root nonrecognition not covered by the inspected LNY and aiXiv results. [Audit pass 5](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-12--s-pass-5). | [Source](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7599051184) |
 | U-20261211-07 | [#100](https://github.com/555tery/quandle-orbit-series/issues/100) | Order-11 lens spaces have no function-isospectral non-isometric pair in dimensions 2n−1 with n≡0 or 4 mod 5, by the deficit-trace bound D≤144 and exact finite residue checks, independently rerun in C++ (pass 178). | Computer-assisted partial result; no general prime-order proof | **S — Presumed novel** — Uniform order-11 rigidity in n ≡ 0,4 (mod 5), with the exact finite check independently rerun; [pass 178](RESULTS_NOVELTY_S_REAUDIT_PASS_178.md#u-20261211-07) checks de Bondt's hypotheses and reproduces all 6,969,019 orbits [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261211-07). Previous review: Uniform dimension theorem with finite checks; fresh lens-space comparison and certificate replay pending. [Audit pass 5](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261211-07--c-pass-5). | [Source](https://github.com/555tery/quandle-orbit-series/issues/100#issuecomment-7478297543) |
-| U-20261211-11 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | A height-three profile with every deep root of type (2,bᵢ), bᵢ≥2, is realizable iff all bᵢ∈{2,4} and, if there is exactly one deep root, it has bᵢ=2 and at least one shallow root has even size. Every realizable such tree has at least two ordinary isomorphism classes. | Repository proof; binary-first class only | **S — Presumed novel** — Binary-first height-three characterization for arbitrary root counts, subject to the source conditional wording [Swarm audit 170](RESULTS_NOVELTY_FULL_PASS_170.md#u-20261211-11). | [Source](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7585063288) |
 
 ## Second statement extraction — 2026-12-11
 
