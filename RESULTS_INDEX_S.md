@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-15, methodology review 202 (audit pass 200). **67 entries** (67 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-15, methodology review 203 (audit pass 201). **67 entries** (67 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-S re-audit, pass 171 (2026-12-15):** four IDs transferred to C; Q-21 provisionally retained after rereading its finite-table separation argument. See [audit record](RESULTS_NOVELTY_S_REAUDIT_PASS_171.md).
 
@@ -63,6 +63,8 @@ Snapshot: 2026-12-15, methodology review 202 (audit pass 200). **67 entries** (6
 **Category-S third-cycle re-audit, pass 199 (2026-12-15):** Q-01, G-90, G-94, G-113, C-33, C-91 provisionally retained; no transfers. Focus on general antecedent theorems, full connected-base argument and pro-p dependency chains; fresh 11175 fractional-cover and 374490 anchored-AP parameter checks. Third-cycle coverage 6/68. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_199.md).
 
 **Category-S third-cycle re-audit, pass 200 (2026-12-15):** B-20 S→C (sharp kernel equality in index lacks generic-parameter qualification; root-of-unity counterexample to unrestricted equality); Q-21, U-20261212-10, U-20261212-16, B-03, B-23 provisionally retained. Third-cycle coverage 12/68. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_200.md).
+
+**Category-S third-cycle re-audit, pass 201 (2026-12-15):** G-08, G-10, G-21, G-29, G-78, G-82 provisionally retained; no transfers. Rechecked Yadav Lemma 7.1 scope, regular-affine/Macaulay dependencies, ideal-class local-global obstruction, and independently replayed six exact G-78 product-set diagnostics. Third-cycle coverage 18/68. [Findings](RESULTS_NOVELTY_S_REAUDIT_PASS_201.md).
 
 ## Scope of presumed novelty
 
