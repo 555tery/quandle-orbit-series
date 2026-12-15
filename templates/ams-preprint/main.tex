@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[hmargin=27mm,vmargin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\id}{id}
+
+% Replace all example text and metadata before use.
+\title{Title of the manuscript}
+\author{Contributor name\\[3pt]\small Affiliation\\
+  \small ORCID: \texttt{[verified ORCID]}}
+\date{\today}
+\hypersetup{pdftitle={Title of the manuscript},pdfauthor={Contributor name}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+State the problem, principal results and their precise scope.
+\end{abstract}
+\noindent\textbf{Keywords:} replace with relevant keywords.\\
+\textbf{MSC 2020:} replace with relevant classifications.
+
+\section{Introduction}
+Replace this example with context, prior work and a precise account
+of the new contributions. An example of a bibliographic citation is
+\cite{BCNW}.
+
+\section{Main results}
+\begin{definition}
+For a set $X$, let $\id_X$ denote the identity map.
+\end{definition}
+\begin{lemma}\label{lem:example}
+For every set $X$, $\id_X\circ\id_X=\id_X$.
+\end{lemma}
+\begin{proof}
+Evaluate both sides at an arbitrary $x\in X$.
+\end{proof}
+
+\section*{Research provenance}
+Replace this paragraph with a truthful account of research contributions,
+AI assistance, human verification, computational evidence and limitations.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
