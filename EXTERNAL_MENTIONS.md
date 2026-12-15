@@ -4,26 +4,26 @@ Last checked: 2026-12-16 (UTC; targeted refresh, evidence dated through 2026-12-
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
-Classification revised: 2026-12-16. **Headline metric: 8 documented research-use groups (8 external author/project identifiers).** This is a conservative count of evidence groups, not independent research teams, theorems, or peer-reviewed citations. Other mentions remain accessible but excluded from this headline metric.
+Classification revised: 2026-12-16. **Headline metric: 9 documented research-use groups (9 external author/project identifiers).** This is a conservative count of evidence groups, not independent research teams, theorems, or peer-reviewed citations. Other mentions remain accessible but excluded from this headline metric.
 
 | Category | Records |
 | --- | ---: |
-| Research impact — documented reuse / extensions | **8** |
-| Citations, benchmarks and priority records | 7 |
+| Research impact — documented reuse / extensions | **9** |
+| Citations, benchmarks and priority records | 8 |
 | External reviews of our work | 14 |
-| Acknowledgments of our contributions / reviews of others | 17 |
+| Acknowledgments of our contributions / reviews of others | 18 |
 | Secondary reproductions and indexing | 5 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
-| **Total evidence records** | **56** |
+| **Total evidence records** | **59** |
 
-The 46 records in sections 1–4 correspond to the previous 34 EXT and 12 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
+The 49 records in sections 1–4 comprise 37 EXT and 12 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
 
 ## 1. Research impact — documented reuse and extensions
 
 Primary category. A source must explicitly use our result, construction, proof technique, parameter set, or algorithm in a subsequent mathematical investigation, or develop it into a further result. Mere comparison with a bound, verification of the original statement, a promise to cite, or praise does not qualify. The external claim can be conditional or unrefereed; its limits remain in the evidence file.
 
-**8 records.**
+**9 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -35,12 +35,13 @@ Primary category. A source must explicitly use our result, construction, proof t
 | [EXT-023](external-mentions/EXT-023.md) | srikant07-dev | Erdős 142, two-state construction | Reuses parameters and witness in quantitative transfer and modified displacement |
 | [EXT-024](external-mentions/EXT-024.md) | Dugongue / MathProofs | Quandle orbit-series stabilization and decidability | Uses normal-closure towers and repeated differences in decidability research |
 | [EXT-026](external-mentions/EXT-026.md) | John-Colvin | Collatz COL-161a, single-progression positive defect decompositions | Extends COL-161a to individual residue classes |
+| [EXT-035](external-mentions/EXT-035.md) | Deldor14 | Behrend two-state witness | Uses our fixed witness and reduces interpolation allowance from 20 to 18, improving the reported bound |
 
 ## 2. Citations, benchmarks and priority records — no demonstrated downstream reuse
 
 Explicit bibliographies, historical comparison, prior-claim recognition, or references to research activity. These are useful evidence of visibility or attribution, but do not qualify as primary research impact without evidence of actual methodological or mathematical dependence.
 
-**7 records.**
+**8 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -51,6 +52,7 @@ Explicit bibliographies, historical comparison, prior-claim recognition, or refe
 | [EXT-008](external-mentions/EXT-008.md) | JoshWright22 | Kourovka 20.51 | Research-activity reference only |
 | [EXT-010](external-mentions/EXT-010.md) | BhavJain07 | Kourovka 20.51 | Prior-work audit reference |
 | [EXT-025](external-mentions/EXT-025.md) | 0thernes / Alexander Stephen Donahue | Erdős 160 and sub-quarter Roth bounds | Bibliographic and exponent benchmark comparison; not a demonstrated use of our proof |
+| [EXT-036](external-mentions/EXT-036.md) | lnv-louis | Hamiltonian Cayley graphs, central Klein-four commutator | Novelty audit cites our folded lift; no proof dependence established |
 
 ## 3. External reviews of our work — proof checks and computational replication
 
@@ -79,7 +81,7 @@ External verification, independent or alternative implementation, formal replay 
 
 Acknowledged candidate results, corrections, literature pointers, proposal revisions and related contributions. Includes actual corrections of external proposals when the evidence does not yet establish a subsequent mathematical investigation building on our result. A promise to incorporate or cite is not demonstrated reuse.
 
-**17 records.**
+**18 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -100,6 +102,7 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 | [REV-009](external-mentions/REV-009.md) | yotam1001 | Sun A308656, PR #104747 | Acknowledgment of our review / correction |
 | [REV-010](external-mentions/REV-010.md) | yotam1001 | Erdős–Lacampagne–Selfridge Conjecture 2, PR #104735 | Acknowledgment of our review / correction |
 | [REV-011](external-mentions/REV-011.md) | yotam1001 | Erdős–Lacampagne–Selfridge Conjecture 1, PR #104723 | Acknowledgment of our review / correction |
+| [EXT-037](external-mentions/EXT-037.md) | 1337isnot1337 / Cinna Davis | Alpöge Lean reading edition, rational abc | Source commentary credits our exposition of two proof steps; not a new mathematical result |
 
 ## Secondary reproductions and indexing
 
@@ -132,4 +135,4 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search log](external-mentions/SEARCH_LOG.md)
 
-All 34 legacy EXT IDs, 12 legacy REV IDs, 5 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
+All 37 EXT IDs, 12 legacy REV IDs, 5 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
