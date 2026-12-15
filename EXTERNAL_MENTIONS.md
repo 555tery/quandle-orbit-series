@@ -34,8 +34,16 @@ This is the root navigation index; follow each stable ID for its complete eviden
 | [EXT-024](external-mentions/EXT-024.md) | Dugongue / MathProofs | Quandle orbit-series stabilization and decidability | Explicit citation of preprint and reuse of constructions |
 | [EXT-025](external-mentions/EXT-025.md) | 0thernes / Alexander Stephen Donahue | Erdős 160 and sub-quarter Roth bounds | Bibliographic citation and comparison with proposed bounds |
 | [EXT-026](external-mentions/EXT-026.md) | John-Colvin | Collatz COL-161a, single-progression positive defect decompositions | Explicit reuse and reported AI-assisted extension with exact finite replay |
+| [EXT-027](external-mentions/EXT-027.md) | sturdy4days | BCNW Q5.7 — extension closure and orbit depth | Independent AI-assisted proof review of both parts |
+| [EXT-028](external-mentions/EXT-028.md) | sturdy4days | BCNW Q5.25 — local reductivity, orbit depth and reductivity | Independent AI-assisted checks of both constructions |
+| [EXT-029](external-mentions/EXT-029.md) | sturdy4days | BNS Problem 5.21 — arbitrarily large rigid finite biquandles | General argument review and finite checks |
+| [EXT-030](external-mentions/EXT-030.md) | sturdy4days | Darné — residual nilpotence of inner group versus quandle | Independent AI-assisted counterexample review |
+| [EXT-031](external-mentions/EXT-031.md) | sturdy4days | Metabelian Burnside group M(2,16) | Independent computational reproduction and archive replay |
+| [EXT-032](external-mentions/EXT-032.md) | sturdy4days | Skew braces of nilpotent type — Conjecture 6.1 | Independent AI-assisted order-96 counterexample review |
+| [EXT-033](external-mentions/EXT-033.md) | sturdy4days | Intersection of descending inner twisted commutator classes — Problem 2 | Independent AI-assisted reduced-product proof review |
+| [EXT-034](external-mentions/EXT-034.md) | sturdy4days | Freeness of the associated quandle of a free biquandle | Independent AI-assisted universal-property proof review |
 
-Twenty-six reference groups, twenty-two distinct external author/project identifiers in the EXT groups under the existing counting convention (several authors recur; EXT-014 contains two authors; sngbm87 is a distinct account in a previously indexed project, not necessarily an independent research team). Eleven additional mathematical review acknowledgments are listed separately. These counts concern identified sources, not independent peer-reviewed citations.
+Thirty-four reference groups, twenty-two distinct external author/project identifiers in the EXT groups under the existing counting convention (several authors recur; EXT-014 contains two authors; sngbm87 is a distinct account in a previously indexed project, not necessarily an independent research team). Twelve additional mathematical review acknowledgments are listed separately. These counts concern identified sources, not independent peer-reviewed citations.
 
 ## Mathematical review acknowledgments
 
@@ -54,6 +62,7 @@ These are kept separately from EXT entries: recognition of mathematical review, 
 | [REV-009](external-mentions/REV-009.md) | yotam1001 | Sun A308656, PR #104747 |
 | [REV-010](external-mentions/REV-010.md) | yotam1001 | Erdős–Lacampagne–Selfridge Conjecture 2, PR #104735 |
 | [REV-011](external-mentions/REV-011.md) | yotam1001 | Erdős–Lacampagne–Selfridge Conjecture 1, PR #104723 |
+| [REV-012](external-mentions/REV-012.md) | sturdy4days and hermitokatt | FIKM 28A: strong versus weak target scope (review of our proposal) |
 
 ## Secondary reproductions and indexing
 
@@ -86,4 +95,4 @@ These are kept separately from EXT entries: recognition of mathematical review, 
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search log](external-mentions/SEARCH_LOG.md)
 
-The 26 EXT groups, 11 REV records, 5 SEC records, 4 REL records and 1 TECH record have separate evidence files. IDs and historical source links are retained; the split does not change their classification or counts.
+The 34 EXT groups, 12 REV records, 5 SEC records, 4 REL records and 1 TECH record have separate evidence files. IDs and historical source links are retained; the split does not change their classification or counts.
