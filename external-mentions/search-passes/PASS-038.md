@@ -1,0 +1,7 @@
+# PASS-038 — packing, OEIS and non-GitHub search
+
+Date: 2026-12-16 (as recorded in the original log). Type: Search.
+
+- 2026-12-16 (packing, OEIS and non-GitHub search): 21 public keyword queries covered handle/name, packing radii, OEIS, Zenodo, social aggregation, MathOverflow, GitLab, Codeberg, Erdős Problems and Lean community. Exact OEIS A002067/A081556 pages unavailable; Codeberg and Erdős Problems blocked by robots. Gitwal's indexed full mentions page explicitly identifies the Nov 27 Behrend announcement as our own @EKapov post (item 27), not an independent citation. Existing aiXiv, Cairn, Delphi, Optimization Problems and 2024 journal entries reconfirmed. Six repository searches and eight code searches targeted circle packing, arc-chord-bench, original issue comment IDs, sequence IDs, preprint titles and ORCID. Direct reads of six candidate README files and two yuiseki research ledgers: LeanCirclePacking / LeanComputationalGeometry use Oler bounds and a different N=20 computer-assisted claim via monotonicity; no attribution to our N=21–23 proofs in the checked files. A PalomarArchive README request returned 404 on main. lean4human A002067 addresses Callan's hafnian and Dyck-path identities, not our modular period result. No new confirmed external mention or downstream use; matching packing radii alone cannot establish dependence. Existing EXT-021 and SEC-005 inspected. No proof replay; search incomplete. Registry counts unchanged.
+
+[Back to search-pass index](../SEARCH_LOG.md) · [External mentions index](../../EXTERNAL_MENTIONS.md)

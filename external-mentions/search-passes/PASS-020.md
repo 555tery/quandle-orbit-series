@@ -1,0 +1,7 @@
+# PASS-020 — acknowledgment-to-adoption audit
+
+Date: 2026-12-16 (as recorded in the original log). Type: Search.
+
+- 2026-12-16 (acknowledgment-to-adoption audit): participation search returned 37 LeftToSolve PRs; inspected 12 selected historical discussion timelines plus the full relevant quantum-capacity thread again, and six PR file diffs (#142682,155507,102611,149647,161126,163449). Twelve owner/repository scoped code queries returned no hits (not conclusive; direct reads recovered known text). Directly checked the research files for manolosake, rpinho, koolkao and alchemist2014, including the live quantum research branch and its pinned index, TeX and Python verifier. The quantum author's comment reproduces our smaller exponent 15300546/4194304; current research branch still uses 15300551/4194304. Moved REV-004 from acknowledgments to external reviews, not primary. EXT-012 and EXT-016 have actual proposal credit verified; EXT-020 remains acknowledgment without subsequent documented incorporation. Three public web searches returned already-indexed material or self-posts, no confirmed new external use. Primary remains 11 groups / 10 external identifiers, citations 6, external reviews 15, acknowledgments 17, secondary 5, related 4, technical 1 = 59. No new ID, new author, proof replay, or exhaustive coverage claimed.
+
+[Back to search-pass index](../SEARCH_LOG.md) · [External mentions index](../../EXTERNAL_MENTIONS.md)

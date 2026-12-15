@@ -1,0 +1,7 @@
+# PASS-022 — owner-exclusion and new-project pass
+
+Date: 2026-12-16 (as recorded in the original log). Type: Search.
+
+- 2026-12-16 (owner-exclusion and new-project pass): five public-web searches for name, handle, exact numerical bounds and preprint titles returned known sources and self-posts. Five global code searches including three with already-known owners excluded returned 13,9,32,13,6 hits. Exclusions exposed four previously unindexed external projects. Five scoped follow-up queries returned 18,1,10,1,1 hits. Directly inspected six pinned source files plus the discovery-data methods and figure-generation code. Added EXT-038 (Svyable survey), EXT-039 (pw referee benchmark), SEC-006 (ARR external repository entry for our Erdős 128 replay), SEC-007 (tecunningham empirical discovery dataset includes our historical 4c record as an AI-credited data point). Excluded unrelated numeric collisions with arXiv ID 2612.05045, Toolbloxindex path matches and unrelated techarena metadata. No primary mathematical dependency established, no proof or statistical replay. Primary 11 groups / 10 external identifiers unchanged; citations 8, reviews 15, acknowledgments 17, secondary 7, related 4, technical 1 = 63. Four new external project identifiers in the full registry. Historical entries newly found today, not necessarily new publications. Search remains incomplete.
+
+[Back to search-pass index](../SEARCH_LOG.md) · [External mentions index](../../EXTERNAL_MENTIONS.md)

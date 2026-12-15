@@ -1,0 +1,7 @@
+# PASS-029 — bibliographic and reviewer-profile pass
+
+Date: 2026-12-16 (as recorded in the original log). Type: Search.
+
+- 2026-12-16 (bibliographic and reviewer-profile pass): public web queries for surname, handle, repository, alternate bibliographic databases, Cairn claim and exact constants returned existing catalogue/preprint references plus a new reviewer-profile lead. Six GitHub code queries for COL-085a, COL-068a, QuandleResearch, quandle_orbit_series and exact issue links returned 3,3,2,0,0,0 hits; relevant external references already indexed. Direct retrieval of the kvnloo profile exposed C-58's December 8 review; following its claim/review links returned the freshly updated C-58 page twice, with two reviews and verified-via-review status. Stale indexed versions still displayed unverified/zero reviews. Added EXT-040 (devin, November 30) and EXT-041 (Kevin Rajan/kvnloo, December 8) as distinct external-review groups, with precise verification limitations; added status clarification to EXT-003. Neither reviewer ran the Lean compiler under Cairn's pinned environment; no local replay conducted. C-96 direct page belongs to another author's covering-design claim and is not a mention of our result. No new primary mathematical reuse found. Primary 12 groups / 11 identifiers, citations 8, reviews 16, acknowledgments 18, secondary 7, related 4, technical 1 = 66. Two newly identified reviewer accounts, historical review dates. Search not exhaustive.
+
+[Back to search-pass index](../SEARCH_LOG.md) · [External mentions index](../../EXTERNAL_MENTIONS.md)

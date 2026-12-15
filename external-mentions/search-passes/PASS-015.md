@@ -1,0 +1,7 @@
+# PASS-015 — third refresh, precise-phrase and corpus pass
+
+Date: 2026-12-16 (as recorded in the original log). Type: Search.
+
+- 2026-12-16 (third refresh, precise-phrase and corpus pass): five quoted GitHub code searches returned 17, 100 (cap), 67, 1 and 0 file hits respectively (exact Palomar repository link, main repository link, full name, Hexagon PDF URL, COL-161a); three scoped searches in John-Colvin, 1337isnot1337 and ricfulop returned no additional hits for their respective queries. Participation-based PR search returned six PRs outside the main repository and upstream Alpoge project; our Palomar PR #1 had no external comments in the returned timeline. Read selected pinned external files directly, confirmed closed status of Q5.25 citation request, and updated EXT-005, EXT-023 and EXT-025 with documentary evidence. Public web search found Delphi's Palomar catalogue and reconfirmed the live 4c page's verification annotation; original Palomar endpoint was inaccessible. Added SEC-004 (GigaLean directory and corpus mirror) and SEC-005 (Delphi catalogue). No new independent mathematical author or EXT group; 26 EXT groups, 22 distinct external author/project identifiers, 11 REV records, 5 SEC records. No mathematical proof replay or full coverage of all repositories, PRs and platforms. The earlier announced broad Collatz/PR sweep was limited to the exact scoped queries and returned participation results above, not a full comment census.
+
+[Back to search-pass index](../SEARCH_LOG.md) · [External mentions index](../../EXTERNAL_MENTIONS.md)

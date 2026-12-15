@@ -1,0 +1,7 @@
+# PASS-014 — second pass, own-issue census and verification status
+
+Date: 2026-12-16 (as recorded in the original log). Type: Search.
+
+- 2026-12-16 (second pass, own-issue census and verification status): directly fetched all 36 own-issue threads returned by the updated-since-2026-12-12 search (777 comments returned across all dates); two external comments in the date window, both by John-Colvin, one substantive (new EXT-026) and one social. Searched eight code queries (Hexagon numeric ID, title terms, Palomar repository/ID, full name and transliteration variants, and witness commit prefix), and three recent commit queries (3, 4 and 1 hits, four unique external commits); inspected the two previously unrecorded commits. Updated EXT-003 to record the actual merged verification-marker removal and EXT-005 for the machine-readable R116 credit. Public web search found aiXiv indexing and problem linkage (SEC-003); no new independent web citation confirmed. Some code queries reached the 100-result cap, and raw IDs matched unrelated arXiv records and data; these are excluded. Totals: 26 EXT groups, 22 distinct external author/project identifiers under the existing convention, 11 review acknowledgments, 3 secondary reproductions/indexing groups. No independent proof replay or complete census of all external branches and platforms.
+
+[Back to search-pass index](../SEARCH_LOG.md) · [External mentions index](../../EXTERNAL_MENTIONS.md)

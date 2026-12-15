@@ -1,0 +1,7 @@
+# PASS-030 — Cairn public-data and external-web follow-up
+
+Date: 2026-12-16 (as recorded in the original log). Type: Search.
+
+- 2026-12-16 (Cairn public-data and external-web follow-up): 13 public-web search queries for handle, surname, Cairn/Palomar, quandle, exact coefficient and rectangle area returned known references, self-posts and unrelated results. Directly confirmed C-58's two reviews, verified-via-review status and no listed downstream claim; problem page counts one verified claim and still marks problem open. Direct Palomar JSON endpoint inaccessible. The GitHot search snippets showed 2.665303*, but opening/finding the page failed to confirm that value or 555tery; not counted. Followed Cairn's data repository link to DominikVladar/cairn-commons-data at 099e996eae6c78b1d3d2211853174c527f31f4f8, inspected five JSONL datasets (claims, reviews, claim_settlements, open_questions, dashboards). Found C-58 claim row 56, the already-indexed reviewer rows 91 and 155, and three self-authored open questions Q-157–159; no C-58/555tery match in the settlements or dashboards files. Added immutable corroboration to EXT-003,040,041, no duplicate group for the same platform's automated export. No new confirmed external mathematical use, citation, author or independent review. Primary 12 groups / 11 external identifiers; citations 8, reviews 16, acknowledgments 18, secondary 7, related 4, technical 1 = 66. No proof replay or exhaustive coverage.
+
+[Back to search-pass index](../SEARCH_LOG.md) · [External mentions index](../../EXTERNAL_MENTIONS.md)

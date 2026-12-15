@@ -1,0 +1,7 @@
+# PASS-008 — external-issue sweep
+
+Date: 2026-12-09 (as recorded in the original log). Type: Search.
+
+- 2026-12-09 (external-issue sweep): global participation issue searches `involves:555tery` and `commenter:555tery`, excluding own main repository and Left to Solve, each returned the same one third-party issue (administrative reply only, excluded). Global search for issues authored by 555tery outside the main repository returned 16 issues, including own other repository; directly inspected eight external discussion threads. Three newly indexed substantive comments by alchemist2014 (EXT-015) document partial analytical review and conditional coefficient improvements, including a comment in the square-root-law manuscript repository. No reply in Donahue's Q5.25 citation request or three checked Kao issues. External-participation PR search excluding Left to Solve and main repository returned zero; search for issues by others in the main repository returned zero (not a direct scan of comments on our own issues). Three global code queries (nickname, full name, issue URL prefix) returned 190 hits before deduplication, with no new projects. Totals unchanged: 20 EXT groups, 17 distinct external authors/projects in those groups, 11 review acknowledgments. No new independent mathematical replay. Search coverage remains index-limited.
+
+[Back to search-pass index](../SEARCH_LOG.md) · [External mentions index](../../EXTERNAL_MENTIONS.md)

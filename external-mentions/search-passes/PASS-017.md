@@ -1,0 +1,7 @@
+# PASS-017 — strict research-use pass
+
+Date: 2026-12-16 (as recorded in the original log). Type: Search.
+
+- 2026-12-16 (strict research-use pass): seven global code queries (handle, surname, repo, C-58/Behrend, C-96/Behrend, construction and argument combinations; capped and noisy results), scoped code searches of lnv-louis/math, Toolbloxindex/solved-problems and the Alpöge reading edition, five pinned-file inspections and seven historical own-issue threads (#78,98,103,113,84,14,117; 392 returned comments). Directly confirmed Deldor14's 10 December numerical improvement using our witness (EXT-035, historical backfill, not a new publication); the separately indexed group meets the new research-use criterion. Added EXT-036 in citation/priority category (lnv-louis folded-lift audit; proof not shown to rely on ours), EXT-037 in acknowledgment category (Cinna Davis reading edition source commentary). Toolbloxindex matches were path/name collisions rather than confirmed citations; known Gillibert and packing reviews were not counted twice. Collatz prior-art source at ff8d53c5 includes explicit methodological links already represented by EXT-009; no distinct group added. Counts: primary 9, citations 8, external reviews 14, acknowledgments 18, secondary 5, related 4, technical 1 = 59. No independent mathematical replay, complete search coverage, or current-record claim.
+
+[Back to search-pass index](../SEARCH_LOG.md) · [External mentions index](../../EXTERNAL_MENTIONS.md)

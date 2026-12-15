@@ -1,0 +1,7 @@
+# PASS-016 — historical review backfill
+
+Date: 2026-12-16 (as recorded in the original log). Type: Search.
+
+- 2026-12-16 (historical review backfill): issue-comment searches for handle, surname and repository link plus involvement search; direct inspection of issue #1904 (self-post only) and all 18 comments in issue #16019 (attributions already in EXT-001). PR searches returned 13 handle matches, zero surname matches, seven repository-link matches and 37 participation hits in lefttosolve2/open-math-agents. Inspected 15 selected PR timelines, including reviews on our own submissions (re-read selected timelines for complete text). Eight distinct substantive mathematical review groups by existing author sturdy4days are newly indexed as EXT-027–034, with source review URLs and precise limits. REV-012 records strong/weak scope review of FIKM 28A by sturdy4days and hermitokatt; neither confirms the full question is solved. No credit for bot tallies, self-links, routine open-problem eligibility reviews or packing-30 checks of another author's certificate. These historical reviews were not necessarily posted today. Counts: 34 EXT, 22 distinct author/project identifiers in EXT, 12 REV, 5 SEC; no fresh proof replay. Search and selection are not exhaustive across all 37 PRs or all platforms.
+
+[Back to search-pass index](../SEARCH_LOG.md) · [External mentions index](../../EXTERNAL_MENTIONS.md)

@@ -1,0 +1,7 @@
+# PASS-036 — second-order citation chains
+
+Date: 2026-12-16 (as recorded in the original log). Type: Search.
+
+- 2026-12-16 (second-order citation chains): eleven public-web searches across handles, scholarly sites, new proof platforms, Russian sources and mathematical forums reconfirmed known entries and unrelated works. Eight GitHub code searches for CubeJerry, Bush Turkey Labs, Dugongue and inherited theorem names identified Donahue documents and unrelated citations of other Dugongue projects; result caps reached for two queries. Nine owner-scoped handle/surname searches returned zero, but direct source inspection found a citation missed by the code index. Six repository searches and targeted README/manuscript reads identified Zachary J. Lewis's signed-tower manuscript dated 13 December with a named direct link to our refined displacement; pinned main commit 8acc4d9f and verified manuscript/comparison/transcript blob contents. Added EXT-047 to citations, not primary research use: Lewis credits Deldor14 for geometry and explicitly excludes earlier numerical bounds from his proof. No independent replay or proof audit. dhrstrijker and other candidate repositories inspected without establishing attribution. Primary 14 groups / 13 identifiers, citations 12, reviews 16, acknowledgments 18, secondary 7, related 4, technical 1 = 72. Search remains incomplete.
+
+[Back to search-pass index](../SEARCH_LOG.md) · [External mentions index](../../EXTERNAL_MENTIONS.md)
