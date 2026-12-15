@@ -52,4 +52,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-038](search-passes/PASS-038.md) | 2026-12-16 | Search | packing, OEIS and non-GitHub search |
 | [PASS-039](search-passes/PASS-039.md) | 2026-12-16 | Search | bibliographic fingerprints and commit-history pass |
 
-Next search ID: PASS-040. Next maintenance ID: MAINT-003.
+| [PASS-040](search-passes/PASS-040.md) | 2026-12-16 | Search | AIRR downstream links, archive identifiers and binary-register witnesses |
+
+Next search ID: PASS-041. Next maintenance ID: MAINT-003.
