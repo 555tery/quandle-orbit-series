@@ -10,8 +10,8 @@ Classification revised: 2026-12-16. **Headline metric: 11 documented research-us
 | --- | ---: |
 | Research impact — documented reuse / extensions | **11** |
 | Citations, benchmarks and priority records | 6 |
-| External reviews of our work | 14 |
-| Acknowledgments of our contributions / reviews of others | 18 |
+| External reviews of our work | 15 |
+| Acknowledgments of our contributions / reviews of others | 17 |
 | Secondary reproductions and indexing | 5 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
@@ -58,7 +58,7 @@ Explicit bibliographies, historical comparison, prior-claim recognition, or refe
 
 External verification, independent or alternative implementation, formal replay and scope review of our own results or proposals. A review is valuable corroboration but not evidence of downstream research use by itself. If a review also produces a genuinely new derived result using our work, document the dependency explicitly before promotion to section 1. Mixed records assigned by the strongest qualifying evidence; they are counted once.
 
-**14 records.**
+**15 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -76,25 +76,25 @@ External verification, independent or alternative implementation, formal replay 
 | [EXT-033](external-mentions/EXT-033.md) | sturdy4days | Intersection of descending inner twisted commutator classes — Problem 2 | Independent AI-assisted reduced-product proof review |
 | [EXT-034](external-mentions/EXT-034.md) | sturdy4days | Freeness of the associated quandle of a free biquandle | Independent AI-assisted universal-property proof review |
 | [REV-012](external-mentions/REV-012.md) | sturdy4days and hermitokatt | FIKM 28A: strong versus weak target scope (review of our proposal) | Scope review of our proposal; not verification of full conjecture |
+| [REV-004](external-mentions/REV-004.md) | manolosake | Gaussian-channel quantum capacity near entanglement-breaking threshold | Independently reproduced our refined exponent and all 412 positive type balances; manuscript adoption not established |
 
 ## 4. Acknowledgments of our contributions and reviews of others' work
 
 Acknowledged candidate results, corrections, literature pointers, proposal revisions and related contributions. Includes actual corrections of external proposals when the evidence does not yet establish a subsequent mathematical investigation building on our result. A promise to incorporate or cite is not demonstrated reuse.
 
-**18 records.**
+**17 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
-| [EXT-012](external-mentions/EXT-012.md) | koolkao | Absolute-value variance inequality (MO 478393) | Acknowledged two extensions; actual incorporation beyond acknowledgment not independently established |
+| [EXT-012](external-mentions/EXT-012.md) | koolkao | Absolute-value variance inequality (MO 478393) | Two extensions credited in actual proposal diff; downstream mathematical use not established |
 | [EXT-013](external-mentions/EXT-013.md) | koolkao | Chordal non-Hamiltonian graphs of toughness 3/2 (MO 504792) | Credited deduction and proposal withdrawal; not a new downstream research result |
-| [EXT-016](external-mentions/EXT-016.md) | rpinho | Alsinai–Ahmed Conjecture 4.1 (detour different-distance sets) | Candidate proof credit, verification pending |
+| [EXT-016](external-mentions/EXT-016.md) | rpinho | Alsinai–Ahmed Conjecture 4.1 (detour different-distance sets) | Candidate proof cited in actual proposal diff; verification pending |
 | [EXT-018](external-mentions/EXT-018.md) | devos50 | PeerSwap quantitative mixing estimates | Correction and quantitative example acknowledged |
 | [EXT-019](external-mentions/EXT-019.md) | justinlyson | Kása's de Bruijn Hamiltonian packings | Alternative argument and literature review acknowledged |
 | [EXT-020](external-mentions/EXT-020.md) | rpinho | Zhao–Ge Conjecture 4.1, antichain shadows | Candidate partial results acknowledged; incorporation pending |
 | [REV-001](external-mentions/REV-001.md) | koolkao | Isospectral spherical space forms, PR #89918 | Acknowledgment of our review / correction |
 | [REV-002](external-mentions/REV-002.md) | RainRat | Giuga numbers, PR #93810 | Acknowledgment of our review / correction |
 | [REV-003](external-mentions/REV-003.md) | TimurAutomation | Hexagonal-grid identifying codes, PR #91055 | Acknowledgment of our review / correction |
-| [REV-004](external-mentions/REV-004.md) | manolosake | Quantum capacity near entanglement-breaking threshold, PR #142682 | Acknowledgment of our review / correction |
 | [REV-005](external-mentions/REV-005.md) | rpinho | DNA code, PR #153886 | Acknowledgment of our review / correction |
 | [REV-006](external-mentions/REV-006.md) | sturdy4days | Fuglede in Z/180Z, PR #89513 | Acknowledgment of our review / correction |
 | [REV-007](external-mentions/REV-007.md) | ultimatechris | Three cubes, statement PR #99850 | Acknowledgment of our review / correction |
