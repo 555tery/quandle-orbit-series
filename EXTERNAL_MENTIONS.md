@@ -9,15 +9,15 @@ Classification revised: 2026-12-16. **Headline metric: 14 documented research-us
 | Category | Records |
 | --- | ---: |
 | Research impact — documented reuse / extensions | **14** |
-| Citations, benchmarks and priority records | 11 |
+| Citations, benchmarks and priority records | 12 |
 | External reviews of our work | 16 |
 | Acknowledgments of our contributions / reviews of others | 18 |
 | Secondary reproductions and indexing | 7 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
-| **Total evidence records** | **71** |
+| **Total evidence records** | **72** |
 
-The 59 records in sections 1–4 comprise 46 EXT and 13 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
+The 60 records in sections 1–4 comprise 47 EXT and 13 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
 
 ## 1. Research impact — documented reuse and extensions
 
@@ -46,7 +46,7 @@ Primary category. A source must explicitly use our result, construction, proof t
 
 Explicit bibliographies, historical comparison, prior-claim recognition, or references to research activity. These are useful evidence of visibility or attribution, but do not qualify as primary research impact without evidence of actual methodological or mathematical dependence.
 
-**11 records.**
+**12 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -61,6 +61,7 @@ Explicit bibliographies, historical comparison, prior-claim recognition, or refe
 | [EXT-044](external-mentions/EXT-044.md) | vynet-ai / Vynet | Behrend historical chronology | Bibliography P6; C-58 identified as earliest public improvement of EHPS located by the team's bounded search |
 | [EXT-045](external-mentions/EXT-045.md) | grow-qb | Behrend transverse two-interval construction | Notes CubeJerry's attribution of earlier work to 555tery; own proof dependence not established |
 | [EXT-046](external-mentions/EXT-046.md) | M. A. Levashov | BMM 2023 ultimate tic-tac-toe note | 2024 journal bibliography and in-text use of rules; overlapping authorship, earlier research |
+| [EXT-047](external-mentions/EXT-047.md) | Zachary J. Lewis / ZachL111 | Behrend signed-displacement construction | Direct named citation of our refined displacement; numerical benchmark, no demonstrated proof dependence |
 
 ## 3. External reviews of our work — proof checks and computational replication
 
@@ -147,4 +148,4 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search log](external-mentions/SEARCH_LOG.md)
 
-All 46 EXT IDs, 13 REV IDs, 7 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
+All 47 EXT IDs, 13 REV IDs, 7 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
