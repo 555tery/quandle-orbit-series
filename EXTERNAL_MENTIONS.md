@@ -62,6 +62,8 @@ These are kept separately from EXT entries: recognition of mathematical review, 
 | [SEC-001](external-mentions/SEC-001.md) | u00dxk2/bounds-ledger | Mirror of the Optimization Problems catalogue |
 | [SEC-002](external-mentions/SEC-002.md) | GasStationManager/VibeRegistry | Palomar overlay registration metadata |
 | [SEC-003](external-mentions/SEC-003.md) | aiXiv indexing and problem catalogue | Article indexing and BCNW Q5.7 problem linkage |
+| [SEC-004](external-mentions/SEC-004.md) | ricfulop / MIT CBA GigaLean | Indexed Lean source and corpus archive |
+| [SEC-005](external-mentions/SEC-005.md) | Delphi.science | Palomar bibliographic indexing |
 
 ## Related projects — not confirmed citations
 
@@ -84,4 +86,4 @@ These are kept separately from EXT entries: recognition of mathematical review, 
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search log](external-mentions/SEARCH_LOG.md)
 
-The 26 EXT groups, 11 REV records, 3 SEC records, 4 REL records and 1 TECH record have separate evidence files. IDs and historical source links are retained; the split does not change their classification or counts.
+The 26 EXT groups, 11 REV records, 5 SEC records, 4 REL records and 1 TECH record have separate evidence files. IDs and historical source links are retained; the split does not change their classification or counts.
