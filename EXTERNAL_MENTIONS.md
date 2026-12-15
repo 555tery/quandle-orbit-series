@@ -9,15 +9,15 @@ Classification revised: 2026-12-16. **Headline metric: 14 documented research-us
 | Category | Records |
 | --- | ---: |
 | Research impact — documented reuse / extensions | **14** |
-| Citations, benchmarks and priority records | 8 |
+| Citations, benchmarks and priority records | 10 |
 | External reviews of our work | 16 |
 | Acknowledgments of our contributions / reviews of others | 18 |
 | Secondary reproductions and indexing | 7 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
-| **Total evidence records** | **68** |
+| **Total evidence records** | **70** |
 
-The 56 records in sections 1–4 comprise 43 EXT and 13 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
+The 58 records in sections 1–4 comprise 45 EXT and 13 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
 
 ## 1. Research impact — documented reuse and extensions
 
@@ -39,14 +39,14 @@ Primary category. A source must explicitly use our result, construction, proof t
 | [EXT-004](external-mentions/EXT-004.md) | 0thernes / Alexander Stephen Donahue | Erdős 142, Behrend leading constant and two-state operator | Uses our five-strip architecture in a modified operator with a reported strictly improved spectral bracket; conditional transfer |
 | [EXT-006](external-mentions/EXT-006.md) | mvanhorn / beat-alphaevolve | Behrend optimized two-band family | Generalizes our exact block and explicitly calibrates at k=3/5; same optimum as EXT-002, no separate discovery claim |
 | [EXT-015](external-mentions/EXT-015.md) | alchemist2014 | Pääkkönen binary-register degree discrepancy | Extends our Riesz-product argument by changing frequency cutoff, conditionally doubling the asymptotic coefficient; finite-instance replay separately documented |
-| [EXT-042](external-mentions/EXT-042.md) | CubeJerry | Erdős 142, six-width blocks | Explicitly adapts our C-58 finite-field, grid-counting and analytic transfer; reports Lean density 3/10 and stronger signed-profile area |
-| [EXT-043](external-mentions/EXT-043.md) | Bush Turkey Labs | Erdős 142, unshifted 38/125 grid | Extends CubeJerry's geometry and explicitly reuses our C-58-derived transfer; reported kernel replay of density 38/125 and eventual lower bound |
+| [EXT-042](external-mentions/EXT-042.md) | CubeJerry | Erdős 142, six-width blocks | Adapts our C-58 finite-field, grid-counting and analytic transfer; successive reported Lean densities 3/10 and 30409/100000, further ordinary-proof effective base 0.30411155 |
+| [EXT-043](external-mentions/EXT-043.md) | Bush Turkey Labs | Erdős 142, unshifted 38/125 grid | Extends CubeJerry's earlier geometry checkpoint and explicitly reuses our C-58-derived transfer; reported kernel replay of density 38/125 and eventual lower bound |
 
 ## 2. Citations, benchmarks and priority records — no demonstrated downstream reuse
 
 Explicit bibliographies, historical comparison, prior-claim recognition, or references to research activity. These are useful evidence of visibility or attribution, but do not qualify as primary research impact without evidence of actual methodological or mathematical dependence.
 
-**8 records.**
+**10 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -58,6 +58,8 @@ Explicit bibliographies, historical comparison, prior-claim recognition, or refe
 | [EXT-036](external-mentions/EXT-036.md) | lnv-louis | Hamiltonian Cayley graphs, central Klein-four commutator | Novelty audit cites our folded lift; no proof dependence established |
 | [EXT-038](external-mentions/EXT-038.md) | Svyable / unsolved-math-lab | Behrend formalization survey | Explicit historical reference to 555tery, Cairn C-58 and coefficient 2.665303 |
 | [EXT-039](external-mentions/EXT-039.md) | pw / erdosproblemaday-verification | Behrend historical benchmark | External Kawane referee report lists our earlier coefficient; no mathematical dependence |
+| [EXT-044](external-mentions/EXT-044.md) | vynet-ai / Vynet | Behrend historical chronology | Bibliography P6; C-58 identified as earliest public improvement of EHPS located by the team's bounded search |
+| [EXT-045](external-mentions/EXT-045.md) | grow-qb | Behrend transverse two-interval construction | Notes CubeJerry's attribution of earlier work to 555tery; own proof dependence not established |
 
 ## 3. External reviews of our work — proof checks and computational replication
 
@@ -144,4 +146,4 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search log](external-mentions/SEARCH_LOG.md)
 
-All 43 EXT IDs, 13 REV IDs, 7 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
+All 45 EXT IDs, 13 REV IDs, 7 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
