@@ -4,12 +4,12 @@ Last checked: 2026-12-16 (UTC; targeted refresh, evidence dated through 2026-12-
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
-Classification revised: 2026-12-16. **Headline metric: 9 documented research-use groups (9 external author/project identifiers).** This is a conservative count of evidence groups, not independent research teams, theorems, or peer-reviewed citations. Other mentions remain accessible but excluded from this headline metric.
+Classification revised: 2026-12-16. **Headline metric: 10 documented research-use groups (9 external author/project identifiers).** This is a conservative count of evidence groups, not independent research teams, theorems, or peer-reviewed citations. Other mentions remain accessible but excluded from this headline metric.
 
 | Category | Records |
 | --- | ---: |
-| Research impact — documented reuse / extensions | **9** |
-| Citations, benchmarks and priority records | 8 |
+| Research impact — documented reuse / extensions | **10** |
+| Citations, benchmarks and priority records | 7 |
 | External reviews of our work | 14 |
 | Acknowledgments of our contributions / reviews of others | 18 |
 | Secondary reproductions and indexing | 5 |
@@ -23,7 +23,7 @@ The 49 records in sections 1–4 comprise 37 EXT and 12 REV records; the former 
 
 Primary category. A source must explicitly use our result, construction, proof technique, parameter set, or algorithm in a subsequent mathematical investigation, or develop it into a further result. Mere comparison with a bound, verification of the original statement, a promise to cite, or praise does not qualify. The external claim can be conditional or unrefereed; its limits remain in the evidence file.
 
-**9 records.**
+**10 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -36,17 +36,17 @@ Primary category. A source must explicitly use our result, construction, proof t
 | [EXT-024](external-mentions/EXT-024.md) | Dugongue / MathProofs | Quandle orbit-series stabilization and decidability | Uses normal-closure towers and repeated differences in decidability research |
 | [EXT-026](external-mentions/EXT-026.md) | John-Colvin | Collatz COL-161a, single-progression positive defect decompositions | Extends COL-161a to individual residue classes |
 | [EXT-035](external-mentions/EXT-035.md) | Deldor14 | Behrend two-state witness | Uses our fixed witness and reduces interpolation allowance from 20 to 18, improving the reported bound |
+| [EXT-004](external-mentions/EXT-004.md) | 0thernes / Alexander Stephen Donahue | Erdős 142, Behrend leading constant and two-state operator | Uses our five-strip architecture in a modified operator with a reported strictly improved spectral bracket; conditional transfer |
 
 ## 2. Citations, benchmarks and priority records — no demonstrated downstream reuse
 
 Explicit bibliographies, historical comparison, prior-claim recognition, or references to research activity. These are useful evidence of visibility or attribution, but do not qualify as primary research impact without evidence of actual methodological or mathematical dependence.
 
-**8 records.**
+**7 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
 | [EXT-003](external-mentions/EXT-003.md) | teorth / Optimization Problems | Behrend leading constant | Historical bound and verification status in the Optimization Problems catalogue |
-| [EXT-004](external-mentions/EXT-004.md) | 0thernes / Alexander Stephen Donahue | Erdős 142, Behrend leading constant | Bibliographic and benchmark comparison plus replay; no further mathematical dependence established by this record |
 | [EXT-006](external-mentions/EXT-006.md) | mvanhorn / beat-alphaevolve | Behrend leading constant | Comparison with earlier coefficient |
 | [EXT-007](external-mentions/EXT-007.md) | lnv-louis | Gillibert fair traversal | Priority of public claim and corrected novelty scope, not proof dependence |
 | [EXT-008](external-mentions/EXT-008.md) | JoshWright22 | Kourovka 20.51 | Research-activity reference only |
