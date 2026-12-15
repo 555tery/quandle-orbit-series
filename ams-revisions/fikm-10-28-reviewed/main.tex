@@ -38,7 +38,7 @@ For the fundamental switch algebra with \(A,B,A-1\) invertible, we give a skew L
 A permutation table gives an explicit free biquandle with the universal property for all biquandle targets. Its associated quandle is free on the table, and word comparison is effective for finitely many generators. Finite table completions yield residual finiteness of unrestricted free skew left braces and free biquandles. We also give a marked path model in a lifted link exterior. For partial biquandles, existence of a free object depends on whether morphisms must reflect definedness.
 \end{abstract}
 \noindent\textbf{Keywords:} biquandles, virtual links, Yang--Baxter equation, switch algebras, skew braces, residual finiteness.\\
-\textbf{MSC 2020:} 57K12, 20N02, 16S35, 16T25.
+\textbf{MSC 2020:} 57K12, 20N02, 16T25, 16S36, 16S85.
 
 \section{Introduction}
 The two problems in the survey of Fenn, Ilyutko, Kauffman and Manturov \cite{FIKM} ask how much information biquandles retain about links, how their axioms are related, and how to construct them explicitly. A distinction made in the original axioms affects several of these questions. Fenn, Jordan-Santana and Kauffman \cite[Definitions~2.1, 4.2 and 4.8]{FJK} require a switch to be a permutation satisfying the braid equation. In a strong birack the translations are bijective, whereas in a weak birack they need only be surjective. A weak biquandle also has fixed pairs covering both coordinates. Stanovsk\'y \cite{Stanovsky} proposed an infinite example separating the weak and strong notions. We show why the example does not have a bijective switch and prove that, with these axioms, the two categories coincide. Consequently a single construction of the free biquandle suffices for both.
@@ -185,7 +185,9 @@ The general framework of free models for partial Horn theories is due to Palmgre
 AI systems, including OpenAI ChatGPT, assisted substantially with the mathematical arguments, literature searches, drafting, comparison with prior results and revision. The comparison with earlier work is not exhaustive. These are mathematical proofs, not formally verified certificates; no independent specialist review is claimed.
 
 \clearpage
-\begingroup\small
+\begingroup\small\raggedright
+\let\originalbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\originalbibliography{#1}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}}
 \bibliographystyle{amsplain}
 \bibliography{references}
 \endgroup

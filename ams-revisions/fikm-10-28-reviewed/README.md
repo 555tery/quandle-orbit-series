@@ -1,5 +1,3 @@
-# AMS migration candidate
+# FIKM 10/28 — AMS revision
 
-Original: https://github.com/555tery/quandle-orbit-series/blob/1c0804a257d7e3a88920ecfa9e289cf5b3c6dd30/research/weak-biquandles/hexagon-reviewed/main.tex
-
-45 bibliography entries migrated. Build: `latexmk -pdf -halt-on-error main.tex`. External metadata audit and PDF inspection pending. Original PDF and sources unchanged.
+Current source: recovered local audit pass 1. See [audit report](audit/pass-1.md) and [local artifact checksums](audit/pass-1.sha256). Compile main.tex with pdfLaTeX, BibTeX and two further pdfLaTeX passes. The older CI-generated paper.pdf, submission.zip and SHA256SUMS identify the historical build pinned by SOURCE_COMMIT, not necessarily this revision. No final Hexagon deposit is claimed.
