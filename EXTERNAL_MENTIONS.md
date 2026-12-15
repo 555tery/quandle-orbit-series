@@ -10,14 +10,14 @@ Classification revised: 2026-12-16. **Headline metric: 12 documented research-us
 | --- | ---: |
 | Research impact — documented reuse / extensions | **12** |
 | Citations, benchmarks and priority records | 8 |
-| External reviews of our work | 14 |
+| External reviews of our work | 16 |
 | Acknowledgments of our contributions / reviews of others | 18 |
 | Secondary reproductions and indexing | 7 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
-| **Total evidence records** | **64** |
+| **Total evidence records** | **66** |
 
-The 52 records in sections 1–4 comprise 39 EXT and 13 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
+The 54 records in sections 1–4 comprise 41 EXT and 13 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
 
 ## 1. Research impact — documented reuse and extensions
 
@@ -61,7 +61,7 @@ Explicit bibliographies, historical comparison, prior-claim recognition, or refe
 
 External verification, independent or alternative implementation, formal replay and scope review of our own results or proposals. A review is valuable corroboration but not evidence of downstream research use by itself. If a review also produces a genuinely new derived result using our work, document the dependency explicitly before promotion to section 1. Mixed records assigned by the strongest qualifying evidence; they are counted once.
 
-**14 records.**
+**16 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -79,6 +79,8 @@ External verification, independent or alternative implementation, formal replay 
 | [EXT-034](external-mentions/EXT-034.md) | sturdy4days | Freeness of the associated quandle of a free biquandle | Independent AI-assisted universal-property proof review |
 | [REV-012](external-mentions/REV-012.md) | sturdy4days and hermitokatt | FIKM 28A: strong versus weak target scope (review of our proposal) | Scope review of our proposal; not verification of full conjecture |
 | [REV-004](external-mentions/REV-004.md) | manolosake | Gaussian-channel quantum capacity near entanglement-breaking threshold | Independently reproduced our refined exponent and all 412 positive type balances; manuscript adoption not established |
+| [EXT-040](external-mentions/EXT-040.md) | devin / Cairn Commons | Behrend bound C-58 | Positive AI-assisted statement-fidelity, upstream CI and exact comparison review |
+| [EXT-041](external-mentions/EXT-041.md) | kvnloo / Kevin Rajan | Behrend bound C-58 | Positive AI-assisted proof audit and independent rational strip/density checks; no Lean replay |
 
 ## 4. Acknowledgments of our contributions and reviews of others' work
 
@@ -140,4 +142,4 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search log](external-mentions/SEARCH_LOG.md)
 
-All 39 EXT IDs, 13 REV IDs, 7 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
+All 41 EXT IDs, 13 REV IDs, 7 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
