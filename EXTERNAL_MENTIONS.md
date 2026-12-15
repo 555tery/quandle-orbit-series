@@ -60,7 +60,6 @@ Explicit bibliographies, historical comparison, prior-claim recognition, or refe
 | [EXT-039](external-mentions/EXT-039.md) | pw / erdosproblemaday-verification | Behrend historical benchmark | External Kawane referee report lists our earlier coefficient; no mathematical dependence |
 | [EXT-044](external-mentions/EXT-044.md) | vynet-ai / Vynet | Behrend historical chronology | Bibliography P6; C-58 identified as earliest public improvement of EHPS located by the team's bounded search |
 | [EXT-045](external-mentions/EXT-045.md) | grow-qb | Behrend transverse two-interval construction | Notes CubeJerry's attribution of earlier work to 555tery; own proof dependence not established |
-
 | [EXT-046](external-mentions/EXT-046.md) | M. A. Levashov | BMM 2023 ultimate tic-tac-toe note | 2024 journal bibliography and in-text use of rules; overlapping authorship, earlier research |
 
 ## 3. External reviews of our work — proof checks and computational replication
