@@ -4,36 +4,67 @@ Last checked: 2026-12-16 (UTC; targeted refresh, evidence dated through 2026-12-
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
-## 1. Confirmed external mathematical references
+Classification revised: 2026-12-16. **Headline metric: 8 documented research-use groups (8 external author/project identifiers).** This is a conservative count of evidence groups, not independent research teams, theorems, or peer-reviewed citations. Other mentions remain accessible but excluded from this headline metric.
 
-| ID | External author / project | Topic | Evidence category |
+| Category | Records |
+| --- | ---: |
+| Research impact — documented reuse / extensions | **8** |
+| Citations, benchmarks and priority records | 7 |
+| External reviews of our work | 14 |
+| Acknowledgments of our contributions / reviews of others | 17 |
+| Secondary reproductions and indexing | 5 |
+| Related projects without confirmed citations | 4 |
+| Non-mathematical contributions | 1 |
+| **Total evidence records** | **56** |
+
+The 46 records in sections 1–4 correspond to the previous 34 EXT and 12 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
+
+## 1. Research impact — documented reuse and extensions
+
+Primary category. A source must explicitly use our result, construction, proof technique, parameter set, or algorithm in a subsequent mathematical investigation, or develop it into a further result. Mere comparison with a bound, verification of the original statement, a promise to cite, or praise does not qualify. The external claim can be conditional or unrefereed; its limits remain in the evidence file.
+
+**8 records.**
+
+| ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
-| [EXT-001](external-mentions/EXT-001.md) | igor9silva | Erdős 142, first increase and prime-row arguments | Attribution, reuse, reported Lean verification |
-| [EXT-002](external-mentions/EXT-002.md) | ogawa-tdu | Erdős 142, planar reducible sets | Explicit extension of our construction |
-| [EXT-003](external-mentions/EXT-003.md) | teorth / Optimization Problems | Behrend leading constant | Bibliographic citation |
-| [EXT-004](external-mentions/EXT-004.md) | 0thernes / Alexander Stephen Donahue | Erdős 142, Behrend leading constant | Attribution, independent AI-assisted replay, bibliographic citation |
-| [EXT-005](external-mentions/EXT-005.md) | 0thernes / Alexander Stephen Donahue | Tropical packing, racks, quandle orbit questions | Named citation, formalization / research overlap |
-| [EXT-006](external-mentions/EXT-006.md) | mvanhorn / beat-alphaevolve | Behrend leading constant | Comparison with prior result |
-| [EXT-007](external-mentions/EXT-007.md) | lnv-louis | Gillibert fair traversal | Explicit priority of public claim, bibliography |
-| [EXT-008](external-mentions/EXT-008.md) | JoshWright22 | Kourovka 20.51 | Research-activity reference |
-| [EXT-009](external-mentions/EXT-009.md) | 1337isnot1337 / Cinna Davis | Collatz adjacent reduction, sparse generators and merger obstructions | Attribution, reuse and independent related derivations |
-| [EXT-010](external-mentions/EXT-010.md) | BhavJain07 | Kourovka 20.51 | Novelty-audit reference |
+| [EXT-001](external-mentions/EXT-001.md) | igor9silva | Erdős 142, first increase and prime-row arguments | Uses upper/lower strategies and shifted-progression arguments; develops prime-row results |
+| [EXT-002](external-mentions/EXT-002.md) | ogawa-tdu | Erdős 142, planar reducible sets | Varies our two-band construction to obtain a new area |
+| [EXT-005](external-mentions/EXT-005.md) | 0thernes / Alexander Stephen Donahue | Tropical packing, racks, quandle orbit questions | Uses rack/quandle/packing research as a starting point; not every cited theorem depends on ours |
+| [EXT-009](external-mentions/EXT-009.md) | 1337isnot1337 / Cinna Davis | Collatz adjacent reduction, sparse generators and merger obstructions | Uses adjacent-pair reductions and sparse generators in further Collatz investigations |
+| [EXT-022](external-mentions/EXT-022.md) | sngbm87 (Donahue project collaborator) | Behrend two-state displacement and witness | Reuses displacement/witness to derive conditional refinements |
+| [EXT-023](external-mentions/EXT-023.md) | srikant07-dev | Erdős 142, two-state construction | Reuses parameters and witness in quantitative transfer and modified displacement |
+| [EXT-024](external-mentions/EXT-024.md) | Dugongue / MathProofs | Quandle orbit-series stabilization and decidability | Uses normal-closure towers and repeated differences in decidability research |
+| [EXT-026](external-mentions/EXT-026.md) | John-Colvin | Collatz COL-161a, single-progression positive defect decompositions | Extends COL-161a to individual residue classes |
+
+## 2. Citations, benchmarks and priority records — no demonstrated downstream reuse
+
+Explicit bibliographies, historical comparison, prior-claim recognition, or references to research activity. These are useful evidence of visibility or attribution, but do not qualify as primary research impact without evidence of actual methodological or mathematical dependence.
+
+**7 records.**
+
+| ID | External author / project | Topic | Evidence / scope |
+| --- | --- | --- | --- |
+| [EXT-003](external-mentions/EXT-003.md) | teorth / Optimization Problems | Behrend leading constant | Historical bound and verification status in the Optimization Problems catalogue |
+| [EXT-004](external-mentions/EXT-004.md) | 0thernes / Alexander Stephen Donahue | Erdős 142, Behrend leading constant | Bibliographic and benchmark comparison plus replay; no further mathematical dependence established by this record |
+| [EXT-006](external-mentions/EXT-006.md) | mvanhorn / beat-alphaevolve | Behrend leading constant | Comparison with earlier coefficient |
+| [EXT-007](external-mentions/EXT-007.md) | lnv-louis | Gillibert fair traversal | Priority of public claim and corrected novelty scope, not proof dependence |
+| [EXT-008](external-mentions/EXT-008.md) | JoshWright22 | Kourovka 20.51 | Research-activity reference only |
+| [EXT-010](external-mentions/EXT-010.md) | BhavJain07 | Kourovka 20.51 | Prior-work audit reference |
+| [EXT-025](external-mentions/EXT-025.md) | 0thernes / Alexander Stephen Donahue | Erdős 160 and sub-quarter Roth bounds | Bibliographic and exponent benchmark comparison; not a demonstrated use of our proof |
+
+## 3. External reviews of our work — proof checks and computational replication
+
+External verification, independent or alternative implementation, formal replay and scope review of our own results or proposals. A review is valuable corroboration but not evidence of downstream research use by itself. If a review also produces a genuinely new derived result using our work, document the dependency explicitly before promotion to section 1. Mixed records assigned by the strongest qualifying evidence; they are counted once.
+
+**14 records.**
+
+| ID | External author / project | Topic | Evidence / scope |
+| --- | --- | --- | --- |
 | [EXT-011](external-mentions/EXT-011.md) | sturdy4days (Kao repository) | Lauret–Linowitz Q4.10, cubic relative-trace rigidity | Independent AI-assisted proof review |
-| [EXT-012](external-mentions/EXT-012.md) | koolkao | Absolute-value variance inequality (MO 478393) | Attribution and reported independent review of two extensions |
-| [EXT-013](external-mentions/EXT-013.md) | koolkao | Chordal non-Hamiltonian graphs of toughness 3/2 (MO 504792) | Checked deduction from prior literature; proposal withdrawal |
-| [EXT-014](external-mentions/EXT-014.md) | GuillaumeBAUD-coder and wangjinyuan | Exact periods of OEIS A002067 modulo odd primes | External AI-assisted general-proof review, numerical check and attribution |
-| [EXT-015](external-mentions/EXT-015.md) | alchemist2014 | Degree discrepancy of binary registers, Pääkkönen Q4 | Independent certificate replay; finite instance resolved; asymptotic review |
-| [EXT-016](external-mentions/EXT-016.md) | rpinho | Alsinai–Ahmed Conjecture 4.1 (detour different-distance sets) | Candidate proof credited; independent verification pending |
-| [EXT-017](external-mentions/EXT-017.md) | sturdy4days | OEIS A081556, infinite even exceptions | Independent AI-assisted verification of general family |
-| [EXT-018](external-mentions/EXT-018.md) | devos50 | PeerSwap quantitative mixing estimates | Correction acknowledged; quantitative example acknowledged |
-| [EXT-019](external-mentions/EXT-019.md) | justinlyson | Kása's de Bruijn Hamiltonian packings | Acknowledgment of alternative finite-field argument and literature review |
-| [EXT-020](external-mentions/EXT-020.md) | rpinho | Zhao–Ge Conjecture 4.1, antichain shadows | Proposed partial results acknowledged; verification pending |
-| [EXT-021](external-mentions/EXT-021.md) | BrandonHilde | Optimal circle packings for n=21 and n=22 | Explicit attribution, independent computational replay and alternative implementation |
-| [EXT-022](external-mentions/EXT-022.md) | sngbm87 (Donahue project collaborator) | Behrend two-state displacement and witness | Explicit attribution, reported AI-assisted arithmetic replay and conditional refinements |
-| [EXT-023](external-mentions/EXT-023.md) | srikant07-dev | Erdős 142, two-state construction | Bibliographic citation, reported replay and extension |
-| [EXT-024](external-mentions/EXT-024.md) | Dugongue / MathProofs | Quandle orbit-series stabilization and decidability | Explicit citation of preprint and reuse of constructions |
-| [EXT-025](external-mentions/EXT-025.md) | 0thernes / Alexander Stephen Donahue | Erdős 160 and sub-quarter Roth bounds | Bibliographic citation and comparison with proposed bounds |
-| [EXT-026](external-mentions/EXT-026.md) | John-Colvin | Collatz COL-161a, single-progression positive defect decompositions | Explicit reuse and reported AI-assisted extension with exact finite replay |
+| [EXT-014](external-mentions/EXT-014.md) | GuillaumeBAUD-coder and wangjinyuan | Exact periods of OEIS A002067 modulo odd primes | Attribution and general proof review, no downstream use established |
+| [EXT-015](external-mentions/EXT-015.md) | alchemist2014 | Degree discrepancy of binary registers, Pääkkönen Q4 | Independent certificate replay and closure of finite instance; treated conservatively as verification |
+| [EXT-017](external-mentions/EXT-017.md) | sturdy4days | OEIS A081556, infinite even exceptions | General proof check and shorter argument for same family |
+| [EXT-021](external-mentions/EXT-021.md) | BrandonHilde | Optimal circle packings for n=21 and n=22 | Independent verification implementations; no subsequent result dependent on the proof established |
 | [EXT-027](external-mentions/EXT-027.md) | sturdy4days | BCNW Q5.7 — extension closure and orbit depth | Independent AI-assisted proof review of both parts |
 | [EXT-028](external-mentions/EXT-028.md) | sturdy4days | BCNW Q5.25 — local reductivity, orbit depth and reductivity | Independent AI-assisted checks of both constructions |
 | [EXT-029](external-mentions/EXT-029.md) | sturdy4days | BNS Problem 5.21 — arbitrarily large rigid finite biquandles | General argument review and finite checks |
@@ -42,27 +73,33 @@ This is the root navigation index; follow each stable ID for its complete eviden
 | [EXT-032](external-mentions/EXT-032.md) | sturdy4days | Skew braces of nilpotent type — Conjecture 6.1 | Independent AI-assisted order-96 counterexample review |
 | [EXT-033](external-mentions/EXT-033.md) | sturdy4days | Intersection of descending inner twisted commutator classes — Problem 2 | Independent AI-assisted reduced-product proof review |
 | [EXT-034](external-mentions/EXT-034.md) | sturdy4days | Freeness of the associated quandle of a free biquandle | Independent AI-assisted universal-property proof review |
+| [REV-012](external-mentions/REV-012.md) | sturdy4days and hermitokatt | FIKM 28A: strong versus weak target scope (review of our proposal) | Scope review of our proposal; not verification of full conjecture |
 
-Thirty-four reference groups, twenty-two distinct external author/project identifiers in the EXT groups under the existing counting convention (several authors recur; EXT-014 contains two authors; sngbm87 is a distinct account in a previously indexed project, not necessarily an independent research team). Twelve additional mathematical review acknowledgments are listed separately. These counts concern identified sources, not independent peer-reviewed citations.
+## 4. Acknowledgments of our contributions and reviews of others' work
 
-## Mathematical review acknowledgments
+Acknowledged candidate results, corrections, literature pointers, proposal revisions and related contributions. Includes actual corrections of external proposals when the evidence does not yet establish a subsequent mathematical investigation building on our result. A promise to incorporate or cite is not demonstrated reuse.
 
-These are kept separately from EXT entries: recognition of mathematical review, literature pointers, or proposal corrections, rather than attribution of an original theorem.
+**17 records.**
 
-| ID | Author | Topic |
-| --- | --- | --- |
-| [REV-001](external-mentions/REV-001.md) | koolkao | Isospectral spherical space forms, PR #89918 |
-| [REV-002](external-mentions/REV-002.md) | RainRat | Giuga numbers, PR #93810 |
-| [REV-003](external-mentions/REV-003.md) | TimurAutomation | Hexagonal-grid identifying codes, PR #91055 |
-| [REV-004](external-mentions/REV-004.md) | manolosake | Quantum capacity near entanglement-breaking threshold, PR #142682 |
-| [REV-005](external-mentions/REV-005.md) | rpinho | DNA code, PR #153886 |
-| [REV-006](external-mentions/REV-006.md) | sturdy4days | Fuglede in Z/180Z, PR #89513 |
-| [REV-007](external-mentions/REV-007.md) | ultimatechris | Three cubes, statement PR #99850 |
-| [REV-008](external-mentions/REV-008.md) | yotam1001 | Sun restricted sumsets, PR #104709 |
-| [REV-009](external-mentions/REV-009.md) | yotam1001 | Sun A308656, PR #104747 |
-| [REV-010](external-mentions/REV-010.md) | yotam1001 | Erdős–Lacampagne–Selfridge Conjecture 2, PR #104735 |
-| [REV-011](external-mentions/REV-011.md) | yotam1001 | Erdős–Lacampagne–Selfridge Conjecture 1, PR #104723 |
-| [REV-012](external-mentions/REV-012.md) | sturdy4days and hermitokatt | FIKM 28A: strong versus weak target scope (review of our proposal) |
+| ID | External author / project | Topic | Evidence / scope |
+| --- | --- | --- | --- |
+| [EXT-012](external-mentions/EXT-012.md) | koolkao | Absolute-value variance inequality (MO 478393) | Acknowledged two extensions; actual incorporation beyond acknowledgment not independently established |
+| [EXT-013](external-mentions/EXT-013.md) | koolkao | Chordal non-Hamiltonian graphs of toughness 3/2 (MO 504792) | Credited deduction and proposal withdrawal; not a new downstream research result |
+| [EXT-016](external-mentions/EXT-016.md) | rpinho | Alsinai–Ahmed Conjecture 4.1 (detour different-distance sets) | Candidate proof credit, verification pending |
+| [EXT-018](external-mentions/EXT-018.md) | devos50 | PeerSwap quantitative mixing estimates | Correction and quantitative example acknowledged |
+| [EXT-019](external-mentions/EXT-019.md) | justinlyson | Kása's de Bruijn Hamiltonian packings | Alternative argument and literature review acknowledged |
+| [EXT-020](external-mentions/EXT-020.md) | rpinho | Zhao–Ge Conjecture 4.1, antichain shadows | Candidate partial results acknowledged; incorporation pending |
+| [REV-001](external-mentions/REV-001.md) | koolkao | Isospectral spherical space forms, PR #89918 | Acknowledgment of our review / correction |
+| [REV-002](external-mentions/REV-002.md) | RainRat | Giuga numbers, PR #93810 | Acknowledgment of our review / correction |
+| [REV-003](external-mentions/REV-003.md) | TimurAutomation | Hexagonal-grid identifying codes, PR #91055 | Acknowledgment of our review / correction |
+| [REV-004](external-mentions/REV-004.md) | manolosake | Quantum capacity near entanglement-breaking threshold, PR #142682 | Acknowledgment of our review / correction |
+| [REV-005](external-mentions/REV-005.md) | rpinho | DNA code, PR #153886 | Acknowledgment of our review / correction |
+| [REV-006](external-mentions/REV-006.md) | sturdy4days | Fuglede in Z/180Z, PR #89513 | Acknowledgment of our review / correction |
+| [REV-007](external-mentions/REV-007.md) | ultimatechris | Three cubes, statement PR #99850 | Acknowledgment of our review / correction |
+| [REV-008](external-mentions/REV-008.md) | yotam1001 | Sun restricted sumsets, PR #104709 | Acknowledgment of our review / correction |
+| [REV-009](external-mentions/REV-009.md) | yotam1001 | Sun A308656, PR #104747 | Acknowledgment of our review / correction |
+| [REV-010](external-mentions/REV-010.md) | yotam1001 | Erdős–Lacampagne–Selfridge Conjecture 2, PR #104735 | Acknowledgment of our review / correction |
+| [REV-011](external-mentions/REV-011.md) | yotam1001 | Erdős–Lacampagne–Selfridge Conjecture 1, PR #104723 | Acknowledgment of our review / correction |
 
 ## Secondary reproductions and indexing
 
@@ -95,4 +132,4 @@ These are kept separately from EXT entries: recognition of mathematical review, 
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search log](external-mentions/SEARCH_LOG.md)
 
-The 34 EXT groups, 12 REV records, 5 SEC records, 4 REL records and 1 TECH record have separate evidence files. IDs and historical source links are retained; the split does not change their classification or counts.
+All 34 legacy EXT IDs, 12 legacy REV IDs, 5 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
