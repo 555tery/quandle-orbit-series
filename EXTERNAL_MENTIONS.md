@@ -11,13 +11,13 @@ Classification revised: 2026-12-16. **Headline metric: 11 documented research-us
 | Research impact — documented reuse / extensions | **11** |
 | Citations, benchmarks and priority records | 8 |
 | External reviews of our work | 15 |
-| Acknowledgments of our contributions / reviews of others | 17 |
+| Acknowledgments of our contributions / reviews of others | 18 |
 | Secondary reproductions and indexing | 7 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
-| **Total evidence records** | **63** |
+| **Total evidence records** | **64** |
 
-The 51 records in sections 1–4 comprise 39 EXT and 12 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
+The 52 records in sections 1–4 comprise 39 EXT and 13 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
 
 ## 1. Research impact — documented reuse and extensions
 
@@ -84,7 +84,7 @@ External verification, independent or alternative implementation, formal replay 
 
 Acknowledged candidate results, corrections, literature pointers, proposal revisions and related contributions. Includes actual corrections of external proposals when the evidence does not yet establish a subsequent mathematical investigation building on our result. A promise to incorporate or cite is not demonstrated reuse.
 
-**17 records.**
+**18 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -105,6 +105,7 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 | [REV-010](external-mentions/REV-010.md) | yotam1001 | Erdős–Lacampagne–Selfridge Conjecture 2, PR #104735 | Acknowledgment of our review / correction |
 | [REV-011](external-mentions/REV-011.md) | yotam1001 | Erdős–Lacampagne–Selfridge Conjecture 1, PR #104723 | Acknowledgment of our review / correction |
 | [EXT-037](external-mentions/EXT-037.md) | 1337isnot1337 / Cinna Davis | Alpöge Lean reading edition, rational abc | Source commentary credits our exposition of two proof steps; not a new mathematical result |
+| [REV-013](external-mentions/REV-013.md) | daniel-munro / Leaps in Bounds | Circle-in-circle packings, n=21,22,23 | Catalogue maintainer response: closed without mathematical review; requires accepted literature or checkable certificate |
 
 ## Secondary reproductions and indexing
 
@@ -139,4 +140,4 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search log](external-mentions/SEARCH_LOG.md)
 
-All 39 EXT IDs, 12 legacy REV IDs, 7 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
+All 39 EXT IDs, 13 REV IDs, 7 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
