@@ -1,19 +1,14 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
+\documentclass{amsart}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage[hmargin=27mm,vmargin=25mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{microtype}
+\usepackage{amssymb}
 \usepackage[hidelinks]{hyperref}
 \usepackage[capitalise,noabbrev]{cleveref}
 \hypersetup{
-  pdftitle={Biquandles and Switch Algebras: Progress on Problems 10 and 28 of Fenn, Ilyutko, Kauffman and Manturov},
+  pdftitle={Biquandles and switch algebras: Progress on Problems 10 and 28 of Fenn, Ilyutko, Kauffman and Manturov},
   pdfauthor={Danil Pokulevskii},
   pdfsubject={Virtual links, set-theoretic braid solutions and free algebraic structures},
   pdfkeywords={biquandles, virtual links, switch algebras, skew braces, Yang-Baxter equation, residual finiteness}
 }
-\setlength{\emergencystretch}{2em}
 \newcommand{\FB}{\mathrm{FB}}
 \newcommand{\FQ}{\mathrm{FQ}}
 \DeclareMathOperator{\Aut}{Aut}
@@ -23,13 +18,14 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\Fix}{\operatorname{Fix}}
-\title{Biquandles and Switch Algebras:\\[3pt]
-  \Large Progress on Problems 10 and 28 of\\
-  Fenn, Ilyutko, Kauffman and Manturov}
-\author{Danil Pokulevskii\\[3pt]\small Novosibirsk State Technical University, Novosibirsk, Russia\\\small ORCID: \href{https://orcid.org/0009-0005-9873-1294}{0009-0005-9873-1294}}
-\date{December 13, 2026}
 \begin{document}
-\maketitle
+\title[Biquandles and switch algebras]{Biquandles and switch algebras: Progress on Problems 10 and 28 of Fenn, Ilyutko, Kauffman and Manturov}
+\author{Danil Pokulevskii}
+\address{Novosibirsk State Technical University, Novosibirsk, Russia}
+\urladdr{https://orcid.org/0009-0005-9873-1294}
+\date{December 13, 2026}
+\subjclass[2020]{Primary 57K12, 20N02; Secondary 16T25, 16S36, 16S85}
+\keywords{Biquandles, virtual links, Yang--Baxter equation, switch algebras, skew braces, residual finiteness}
 \begin{abstract}
 We examine two multipart problems from the 2014 list of Fenn, Ilyutko, Kauffman and Manturov. An injective set-theoretic braid solution with surjective translations has bijective translations if its fixed pairs project onto either coordinate. Thus weak and strong biquandles coincide under the original axioms. The proposed counterexample in Stanovsk\'y's author manuscript fails injectivity. The obstruction to classifying split links follows from earlier work.
 
@@ -37,8 +33,7 @@ For the fundamental switch algebra with \(A,B,A-1\) invertible, we give a skew L
 
 A permutation table gives an explicit free biquandle with the universal property for all biquandle targets. Its associated quandle is free on the table, and word comparison is effective for finitely many generators. Finite table completions yield residual finiteness of unrestricted free skew left braces and free biquandles. We also give a marked path model in a lifted link exterior. For partial biquandles, existence of a free object depends on whether morphisms must reflect definedness.
 \end{abstract}
-\noindent\textbf{Keywords:} biquandles, virtual links, Yang--Baxter equation, switch algebras, skew braces, residual finiteness.\\
-\textbf{MSC 2020:} 57K12, 20N02, 16T25, 16S36, 16S85.
+\maketitle
 
 \section{Introduction}
 The two problems in the survey of Fenn, Ilyutko, Kauffman and Manturov \cite{FIKM} ask how much information biquandles retain about links, how their axioms are related, and how to construct them explicitly. A distinction made in the original axioms affects several of these questions. Fenn, Jordan-Santana and Kauffman \cite[Definitions~2.1, 4.2 and 4.8]{FJK} require a switch to be a permutation satisfying the braid equation. In a strong birack the translations are bijective, whereas in a weak birack they need only be surjective. A weak biquandle also has fixed pairs covering both coordinates. Stanovsk\'y \cite{Stanovsky} proposed an infinite example separating the weak and strong notions. We show why the example does not have a bijective switch and prove that, with these axioms, the two categories coincide. Consequently a single construction of the free biquandle suffices for both.
@@ -184,11 +179,6 @@ The general framework of free models for partial Horn theories is due to Palmgre
 \section*{Research provenance}
 AI systems, including OpenAI ChatGPT, assisted substantially with the mathematical arguments, literature searches, drafting, comparison with prior results and revision. The comparison with earlier work is not exhaustive. These are mathematical proofs, not formally verified certificates; no independent specialist review is claimed.
 
-\clearpage
-\begingroup\normalsize\raggedright
-\let\originalbibliography\thebibliography
-\renewcommand{\thebibliography}[1]{\originalbibliography{#1}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}
 \bibliographystyle{amsplain}
 \bibliography{references}
-\endgroup
 \end{document}

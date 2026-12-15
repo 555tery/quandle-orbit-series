@@ -1,3 +1,3 @@
 # FIKM 10/28 — AMS revision
 
-Current source: audit pass 6. See [audit report](audit/pass-6.md), [local artifact checksums](audit/pass-6.sha256), and [earlier passes](audit/). Compile main.tex with pdfLaTeX, BibTeX and two further pdfLaTeX passes. Repository CI artifacts are identified separately by SOURCE_COMMIT and SHA256SUMS; do not confuse them with the exact local single-file upload. No final Hexagon deposit is claimed.
+Current source: audit pass 7, generic amsart with default class settings. See [Handbook conformance audit](audit/pass-7.md), [local artifact checksums](audit/pass-7.sha256), and [previous passes](audit/). Build with pdfLaTeX, BibTeX (amsplain), pdfLaTeX twice. CI artifacts are identified separately by SOURCE_COMMIT and SHA256SUMS. The exact local Hexagon ZIP contains the flattened source and embedded BBL; its companion PDF is compiled from that ZIP. No final Hexagon deposit, AMS acceptance, or exhaustive proof/priority certification claimed.
