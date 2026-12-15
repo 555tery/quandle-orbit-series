@@ -51,7 +51,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-037](search-passes/PASS-037.md) | 2026-12-16 | Search | ORCID, new preprint and quandle-repository pass |
 | [PASS-038](search-passes/PASS-038.md) | 2026-12-16 | Search | packing, OEIS and non-GitHub search |
 | [PASS-039](search-passes/PASS-039.md) | 2026-12-16 | Search | bibliographic fingerprints and commit-history pass |
-
 | [PASS-040](search-passes/PASS-040.md) | 2026-12-16 | Search | AIRR downstream links, archive identifiers and binary-register witnesses |
 
 Next search ID: PASS-041. Next maintenance ID: MAINT-003.
