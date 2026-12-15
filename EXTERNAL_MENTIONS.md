@@ -9,15 +9,15 @@ Classification revised: 2026-12-16. **Headline metric: 11 documented research-us
 | Category | Records |
 | --- | ---: |
 | Research impact — documented reuse / extensions | **11** |
-| Citations, benchmarks and priority records | 6 |
+| Citations, benchmarks and priority records | 8 |
 | External reviews of our work | 15 |
 | Acknowledgments of our contributions / reviews of others | 17 |
-| Secondary reproductions and indexing | 5 |
+| Secondary reproductions and indexing | 7 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
-| **Total evidence records** | **59** |
+| **Total evidence records** | **63** |
 
-The 49 records in sections 1–4 comprise 37 EXT and 12 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
+The 51 records in sections 1–4 comprise 39 EXT and 12 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
 
 ## 1. Research impact — documented reuse and extensions
 
@@ -43,7 +43,7 @@ Primary category. A source must explicitly use our result, construction, proof t
 
 Explicit bibliographies, historical comparison, prior-claim recognition, or references to research activity. These are useful evidence of visibility or attribution, but do not qualify as primary research impact without evidence of actual methodological or mathematical dependence.
 
-**6 records.**
+**8 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -53,6 +53,8 @@ Explicit bibliographies, historical comparison, prior-claim recognition, or refe
 | [EXT-010](external-mentions/EXT-010.md) | BhavJain07 | Kourovka 20.51 | Prior-work audit reference |
 | [EXT-025](external-mentions/EXT-025.md) | 0thernes / Alexander Stephen Donahue | Erdős 160 and sub-quarter Roth bounds | Bibliographic and exponent benchmark comparison; not a demonstrated use of our proof |
 | [EXT-036](external-mentions/EXT-036.md) | lnv-louis | Hamiltonian Cayley graphs, central Klein-four commutator | Novelty audit cites our folded lift; no proof dependence established |
+| [EXT-038](external-mentions/EXT-038.md) | Svyable / unsolved-math-lab | Behrend formalization survey | Explicit historical reference to 555tery, Cairn C-58 and coefficient 2.665303 |
+| [EXT-039](external-mentions/EXT-039.md) | pw / erdosproblemaday-verification | Behrend historical benchmark | External Kawane referee report lists our earlier coefficient; no mathematical dependence |
 
 ## 3. External reviews of our work — proof checks and computational replication
 
@@ -113,6 +115,8 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 | [SEC-003](external-mentions/SEC-003.md) | aiXiv indexing and problem catalogue | Article indexing and BCNW Q5.7 problem linkage |
 | [SEC-004](external-mentions/SEC-004.md) | ricfulop / MIT CBA GigaLean | Indexed Lean source and corpus archive |
 | [SEC-005](external-mentions/SEC-005.md) | Delphi.science | Palomar bibliographic indexing |
+| [SEC-006](external-mentions/SEC-006.md) | arr-research / AIRR | Registry links our Erdős 128 certificate replay to two papers |
+| [SEC-007](external-mentions/SEC-007.md) | tecunningham / ai-discovery-data | Uses historical Behrend bound as a data point in discovery-rate analysis |
 
 ## Related projects — not confirmed citations
 
@@ -135,4 +139,4 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search log](external-mentions/SEARCH_LOG.md)
 
-All 37 EXT IDs, 12 legacy REV IDs, 5 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
+All 39 EXT IDs, 12 legacy REV IDs, 7 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
