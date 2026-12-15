@@ -4,13 +4,13 @@ Last checked: 2026-12-16 (UTC; targeted refresh, evidence dated through 2026-12-
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
-Classification revised: 2026-12-16. **Headline metric: 11 documented research-use groups (10 external author/project identifiers).** This is a conservative count of evidence groups, not independent research teams, theorems, or peer-reviewed citations. Other mentions remain accessible but excluded from this headline metric.
+Classification revised: 2026-12-16. **Headline metric: 12 documented research-use groups (11 external author/project identifiers).** This is a conservative count of evidence groups, not independent research teams, theorems, or peer-reviewed citations. Other mentions remain accessible but excluded from this headline metric.
 
 | Category | Records |
 | --- | ---: |
-| Research impact — documented reuse / extensions | **11** |
+| Research impact — documented reuse / extensions | **12** |
 | Citations, benchmarks and priority records | 8 |
-| External reviews of our work | 15 |
+| External reviews of our work | 14 |
 | Acknowledgments of our contributions / reviews of others | 18 |
 | Secondary reproductions and indexing | 7 |
 | Related projects without confirmed citations | 4 |
@@ -23,7 +23,7 @@ The 52 records in sections 1–4 comprise 39 EXT and 13 REV records; the former 
 
 Primary category. A source must explicitly use our result, construction, proof technique, parameter set, or algorithm in a subsequent mathematical investigation, or develop it into a further result. Mere comparison with a bound, verification of the original statement, a promise to cite, or praise does not qualify. The external claim can be conditional or unrefereed; its limits remain in the evidence file.
 
-**11 records.**
+**12 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -38,6 +38,7 @@ Primary category. A source must explicitly use our result, construction, proof t
 | [EXT-035](external-mentions/EXT-035.md) | Deldor14 | Behrend two-state witness | Uses our fixed witness and reduces interpolation allowance from 20 to 18, improving the reported bound |
 | [EXT-004](external-mentions/EXT-004.md) | 0thernes / Alexander Stephen Donahue | Erdős 142, Behrend leading constant and two-state operator | Uses our five-strip architecture in a modified operator with a reported strictly improved spectral bracket; conditional transfer |
 | [EXT-006](external-mentions/EXT-006.md) | mvanhorn / beat-alphaevolve | Behrend optimized two-band family | Generalizes our exact block and explicitly calibrates at k=3/5; same optimum as EXT-002, no separate discovery claim |
+| [EXT-015](external-mentions/EXT-015.md) | alchemist2014 | Pääkkönen binary-register degree discrepancy | Extends our Riesz-product argument by changing frequency cutoff, conditionally doubling the asymptotic coefficient; finite-instance replay separately documented |
 
 ## 2. Citations, benchmarks and priority records — no demonstrated downstream reuse
 
@@ -60,13 +61,12 @@ Explicit bibliographies, historical comparison, prior-claim recognition, or refe
 
 External verification, independent or alternative implementation, formal replay and scope review of our own results or proposals. A review is valuable corroboration but not evidence of downstream research use by itself. If a review also produces a genuinely new derived result using our work, document the dependency explicitly before promotion to section 1. Mixed records assigned by the strongest qualifying evidence; they are counted once.
 
-**15 records.**
+**14 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
 | [EXT-011](external-mentions/EXT-011.md) | sturdy4days (Kao repository) | Lauret–Linowitz Q4.10, cubic relative-trace rigidity | Independent AI-assisted proof review |
 | [EXT-014](external-mentions/EXT-014.md) | GuillaumeBAUD-coder and wangjinyuan | Exact periods of OEIS A002067 modulo odd primes | Attribution and general proof review, no downstream use established |
-| [EXT-015](external-mentions/EXT-015.md) | alchemist2014 | Degree discrepancy of binary registers, Pääkkönen Q4 | Independent certificate replay and closure of finite instance; treated conservatively as verification |
 | [EXT-017](external-mentions/EXT-017.md) | sturdy4days | OEIS A081556, infinite even exceptions | General proof check and shorter argument for same family |
 | [EXT-021](external-mentions/EXT-021.md) | BrandonHilde | Optimal circle packings for n=21 and n=22 | Independent verification implementations; no subsequent result dependent on the proof established |
 | [EXT-027](external-mentions/EXT-027.md) | sturdy4days | BCNW Q5.7 — extension closure and orbit depth | Independent AI-assisted proof review of both parts |
