@@ -56,5 +56,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-042](search-passes/PASS-042.md) | 2026-12-16 | Search | Prime-row descendants, archive discovery and weighted progression constructions |
 | [PASS-043](search-passes/PASS-043.md) | 2026-12-16 | Search | Parallel abc reading editions, quantum and graph-theory leads |
 | [PASS-044](search-passes/PASS-044.md) | 2026-12-16 | Search | Orbit-series tree descendants, bibliographic reconciliation and fresh mentions |
+| [PASS-045](search-passes/PASS-045.md) | 2026-12-16 | Search | Metabelian Burnside orders, MacHale bibliography and Collatz leads |
 
-Next search ID: PASS-045. Next maintenance ID: MAINT-003.
+Next search ID: PASS-046. Next maintenance ID: MAINT-003.
