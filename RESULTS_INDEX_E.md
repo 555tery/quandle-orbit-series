@@ -2,7 +2,9 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-14, methodology review 167 (audit pass 165). **53 entries** (53 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-17, methodology review 212. **54 entries** (54 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+
+**Category-C re-audit, methodology review 212 (2026-12-17):** Q-38 and Q-40 C→B; U-20261212-534 C→E; U-20261212-477 retained C with new closest-prior leads. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_212.md).
 
 ## Contents
 
@@ -16,6 +18,8 @@ Snapshot: 2026-12-14, methodology review 167 (audit pass 165). **53 entries** (5
 - [Thirtieth statement extraction — 2026-12-12](#thirtieth-statement-extraction--2026-12-12) — 4
 
 - [Thirty-sixth statement extraction — 2026-12-12](#thirty-sixth-statement-extraction--2026-12-12) — 2
+
+- [Forty-fifth statement extraction — 2026-12-12](#forty-fifth-statement-extraction--2026-12-12) — 1
 
 ## Quandles, racks and free biquandles
 
@@ -111,3 +115,9 @@ Selected additional statements from #112 and #107. C-283 records the restricted 
 |---|---|---|---|---|---|
 | U-20261212-461 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For every connected finite graph with cycle rank b=\|E\|−\|V\|+1≤7, Δ=0 if b=0 and Δ≥3/8 if 1≤b≤7. The constant is sharp at the theta graph. The rank-seven extension uses exact Fourier coefficients together with earlier trivalent expansion and cut reductions. | Original quantitative claim; proof gap at rank seven; stronger bound unestablished | **E — Computational, auxiliary or open-proof record** — Proof only supplies 456871/2097152≈0.217853 for remaining rank-seven cores, below 3/8; original claim retained as unproved checkpoint. Auxiliary or open-proof status clarified. [Audit pass 109](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-461--e-pass-109). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7291728923) |
 | U-20261212-462 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | Over F₂ let M_a represent multiplication by a∈F₁₆ in the polynomial basis for t⁴+t+1, and take A_a=[[0,M_a],[M_aᵀ,0]] uniform in its four-dimensional alternating subspace. Then E null(A_a)=1/2, but for independent uniform binary diagonal D, E null(A_a+D)=3301/4096. The latter follows from exact nullity multiplicities (1956,1532,359,85,71,56,28,8,1) for nullities 0,…,8. | Exact diagonal-randomization counterexample; all 4096 matrices independently replayed | **E — Computational, auxiliary or open-proof record** — Not a graph-rotation ensemble or rank-one generated extension; not a counterexample to Conjecture 9.6. Auxiliary or open-proof status clarified. [Audit pass 109](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-462--e-pass-109). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7291728923) |
+
+## Forty-fifth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-534 | [#125](https://github.com/555tery/quandle-orbit-series/issues/125) | Full-scope proof candidate: every finite nonabelian simple group G admits a finite quandle Q with Aut(Q)=Inn(Q)≅G. The proposed CFSG proof uses Feit–Seitz for abelian Out, a regular unipotent marker to eliminate diagonal automorphisms, passive parabolic markers for split diagram automorphisms and rank-one root-torus markers for field automorphisms. Unitary groups use primitive prime divisors of p^(2mf)−1 for the largest odd m≤n; twisted D_n and E₆ use primitive prime divisors of q^(2n)−1 and q^18−1 respectively, together with the absence of the required Weyl actions. The source treats the small Zsigmondy exception and q=4 separately. | Full CFSG-based affirmative proof candidate; specialized inputs and completeness of case coverage pending independent audit | **E — Open-proof record** — The entry explicitly records a CFSG proof candidate rather than an established full theorem; specialized root embeddings, Weyl actions and small-family coverage remain unchecked. Jung's external announcement is retained, not converted into local proof certification. Established partial family results remain separately indexed. [Review 212](RESULTS_NOVELTY_C_REAUDIT_PASS_212.md#u-20261212-534). Previous classification and rationale: **C — Priority unresolved** — Not a certified new resolution: Jung externally announced the full affirmative answer. Small-parameter automorphism conventions, rational root embeddings, regular-unipotent centralizers and Weyl-group inputs must be checked. Earlier partial constructions -484, -488, -522, -523 retained. No Lean replay or priority claim. Pass 124: read the full CFSG candidate; Jung's announcement is not an independently inspected proof. Small-parameter rational root-group embeddings and the Weyl-group/automorphism inputs still require verification. Retain C; no priority or full proof certification. [Audit pass 124](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-534--retained-c-pass-124). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/125#issuecomment-7640050561) |
