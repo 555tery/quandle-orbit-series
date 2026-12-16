@@ -61,7 +61,7 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-047](search-passes/PASS-047.md) | 2026-12-16 | Search | Two-sided witness enclosure and bibliographic API checks |
 | [PASS-048](search-passes/PASS-048.md) | 2026-12-16 | Search | Second-order signed towers and independent reducible-set upper bounds |
 | [PASS-049](search-passes/PASS-049.md) | 2026-12-16 | Search | Rigid biquandles, skew-brace counterexamples and de Bruijn attribution |
-
 | [PASS-050](search-passes/PASS-050.md) | 2026-12-16 | Search | Manuscript-level witness attribution, social mirrors and recent project follow-up |
+| [PASS-051](search-passes/PASS-051.md) | 2026-12-16 | Search | Inherited certificate interfaces, algorithmic quandle applications and second-order scope |
 
-Next search ID: PASS-051. Next maintenance ID: MAINT-003.
+Next search ID: PASS-052. Next maintenance ID: MAINT-003.
