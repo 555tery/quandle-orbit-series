@@ -6,7 +6,7 @@ This is the root navigation index of recorded statements, **not** a collection o
 
 **Active index:** 1170 numbered entries (503 historical + 667 selected incremental entries); 13 retired IDs are preserved with complete original statements, proof links and reasons in [RESULTS_SUBSUMPTIONS.md](RESULTS_SUBSUMPTIONS.md). IDs are never reused. The historical audit still tracks all 516 earlier result IDs; the new incremental source ledger is linked below. This is a conservative statement-level implication pass, not a certified minimal independent axiom system.
 
-## Current novelty classification — methodology review 214 (2026-12-17)
+## Current novelty classification — methodology review 215 (2026-12-17)
 
 Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX.md) with category S (presumed novel). Classification is attached to each full statement ID, not to an issue, proof technique, evidence label, or prefix (e.g. original E-01 is not automatically category E). The 22 previously unnumbered literature entries are also classified, but counted separately so that the stable numbered inventory is 1170. Retired IDs remain in RESULTS_SUBSUMPTIONS.md and are excluded from these totals.
 
@@ -14,8 +14,8 @@ Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX
 |---|---:|---:|---:|---|
 | [A — Earlier result / stronger prior theorem](RESULTS_INDEX_A.md) | 4 | 10 | 14 | Earlier result covers the recorded statement; alternative proof and external evidence qualifications retained. |
 | [B — Direct established consequence](RESULTS_INDEX_B.md) | 599 | 12 | 611 | Direct specialization or routine implication, not necessarily earlier verbatim publication. |
-| **[S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)** | 65 | 0 | 65 | Substantive research statements whose recorded targeted literature comparison found no earlier explicit equivalent or complete established implication. Provisional, not certified priority. |
-| [C — Research result, priority unresolved](RESULTS_INDEX_C.md) | 133 | 0 | 133 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
+| **[S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)** | 67 | 0 | 67 | Substantive research statements whose recorded targeted literature comparison found no earlier explicit equivalent or complete established implication. Provisional, not certified priority. |
+| [C — Research result, priority unresolved](RESULTS_INDEX_C.md) | 131 | 0 | 131 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
 | [D — Internal consequence / consolidation](RESULTS_INDEX_D.md) | 314 | 0 | 314 | Internal dependency, intermediate/superseded route, repeated report, or cross-index navigation; not independent discovery or evidence of earlier external publication. |
 | [E — Computational, auxiliary or open-proof record](RESULTS_INDEX_E.md) | 55 | 0 | 55 | Finite checks, certificates, proof candidates and formalization checkpoints; proof limitations preserved. |
 | **Total** | **1170** | **22** | **1192** | Classified inventory entries, not a count of theorems, original contributions or independent discoveries. |
@@ -110,6 +110,8 @@ Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX
 
 **Category-C re-audit, methodology review 214 (2026-12-17):** Q-25 C→B; C-137 C→D; U-20261212-548 C→E; C-245, U-20261212-90 and U-20261212-511 retained C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_214.md).
 
+**Category-C re-audit, methodology review 215 (2026-12-17):** G-03 and G-35 C→S (provisional); G-68, G-77, Q-22, E-02 and E-03 retained C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_215.md).
+
 **Policy.** A/B classifications require explicit existing attribution or a complete direct implication at the stated scope; using standard tools (CRT, cohomology, graph theory, Smith form, compactness, etc.) is insufficient by itself. A composite row containing a potentially substantive new deduction remains C unless the entire row has a clear established implication or the audit isolates a substantive unmatched contribution suitable for S. S requires a dated statement-level comparison, a precise description of the unmatched contribution, and no identified earlier equivalent or complete direct implication. Absence of a search hit alone is insufficient. S is a working presumption, not proof of novelty or correctness; known components and external attribution remain credited, and later stronger results do not erase historical priority. S can be downgraded after new evidence. Unsearched rows, substantial unresolved overlaps and material gaps in the closest prior-art comparison remain C. D denotes internal dependency or consolidation, not lack of originality. E is reserved for records whose main contribution is a computation, auxiliary/candidate construction or open-proof checkpoint; an exact constructive or computer-assisted theorem is not automatically E. A paper-level conditional theorem may be C or S when the mathematical statement is substantive, with its hypotheses intact. External proof reports retain their original attribution and do not become repository achievements by inclusion. If uncertain, retain C and require a theorem-by-theorem prior-art audit. Cross-index entries in #116/#118 and the Collatz index must not be added as independent discoveries.
 
 **Scope of review 1.** Editorial classification of the existing full index rows and recorded attributions, including selected explicit dependency explanations. No new literature search, re-proving, certificate replay, or external priority verification was performed. C is a conservative default rather than a positive novelty finding; S is the separate provisional positive classification. Future changes require a dated source, precise statement and complete implication for A/B; a substantive new part of a mixed row should be kept or split under a new ID rather than discarded. Existing evidence labels and proof links are unchanged.
@@ -154,7 +156,7 @@ For compatibility with earlier section links, each topic below points to the cat
 
 ## Groups, braces and operator series
 
-[S (11)](RESULTS_INDEX_S.md#groups-braces-and-operator-series) · [B (86)](RESULTS_INDEX_B.md#groups-braces-and-operator-series) · [C (14)](RESULTS_INDEX_C.md#groups-braces-and-operator-series) · [D (13)](RESULTS_INDEX_D.md#groups-braces-and-operator-series) · [E (4)](RESULTS_INDEX_E.md#groups-braces-and-operator-series)
+[S (11)](RESULTS_INDEX_S.md#groups-braces-and-operator-series) · [B (86)](RESULTS_INDEX_B.md#groups-braces-and-operator-series) · [C (12)](RESULTS_INDEX_C.md#groups-braces-and-operator-series) · [D (13)](RESULTS_INDEX_D.md#groups-braces-and-operator-series) · [E (4)](RESULTS_INDEX_E.md#groups-braces-and-operator-series)
 
 ## Braid groups and representations
 
