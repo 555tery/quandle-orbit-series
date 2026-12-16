@@ -62,4 +62,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-048](search-passes/PASS-048.md) | 2026-12-16 | Search | Second-order signed towers and independent reducible-set upper bounds |
 | [PASS-049](search-passes/PASS-049.md) | 2026-12-16 | Search | Rigid biquandles, skew-brace counterexamples and de Bruijn attribution |
 
-Next search ID: PASS-050. Next maintenance ID: MAINT-003.
+| [PASS-050](search-passes/PASS-050.md) | 2026-12-16 | Search | Manuscript-level witness attribution, social mirrors and recent project follow-up |
+
+Next search ID: PASS-051. Next maintenance ID: MAINT-003.
