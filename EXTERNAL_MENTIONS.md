@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-17 (local date; targeted refresh through PASS-053, evidence dated through 2026-12-16). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-17 (local date; targeted refresh through PASS-054, evidence dated through 2026-12-16). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -121,7 +121,7 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 | --- | --- | --- |
 | [SEC-001](external-mentions/SEC-001.md) | u00dxk2/bounds-ledger | Mirror of the Optimization Problems catalogue |
 | [SEC-002](external-mentions/SEC-002.md) | GasStationManager/VibeRegistry | Palomar overlay registration metadata |
-| [SEC-003](external-mentions/SEC-003.md) | aiXiv indexing and problem catalogue | Article indexing and BCNW Q5.7 problem linkage |
+| [SEC-003](external-mentions/SEC-003.md) | aiXiv indexing and problem catalogue | Article indexing and BCNW Q5.7 / Q5.25 problem linkage |
 | [SEC-004](external-mentions/SEC-004.md) | ricfulop / MIT CBA GigaLean | Indexed Lean source and corpus archive |
 | [SEC-005](external-mentions/SEC-005.md) | Delphi.science | Palomar bibliographic indexing |
 | [SEC-006](external-mentions/SEC-006.md) | arr-research / AIRR | Registry links our Erdős 128 certificate replay to two papers |
