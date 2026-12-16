@@ -59,5 +59,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-045](search-passes/PASS-045.md) | 2026-12-16 | Search | Metabelian Burnside orders, MacHale bibliography and Collatz leads |
 | [PASS-046](search-passes/PASS-046.md) | 2026-12-16 | Search | Inherited two-state witnesses, remainder estimates and Collatz fingerprints |
 | [PASS-047](search-passes/PASS-047.md) | 2026-12-16 | Search | Two-sided witness enclosure and bibliographic API checks |
+| [PASS-048](search-passes/PASS-048.md) | 2026-12-16 | Search | Second-order signed towers and independent reducible-set upper bounds |
 
-Next search ID: PASS-048. Next maintenance ID: MAINT-003.
+Next search ID: PASS-049. Next maintenance ID: MAINT-003.
