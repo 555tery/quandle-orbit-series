@@ -6,7 +6,7 @@ This is the root navigation index of recorded statements, **not** a collection o
 
 **Active index:** 1170 numbered entries (503 historical + 667 selected incremental entries); 13 retired IDs are preserved with complete original statements, proof links and reasons in [RESULTS_SUBSUMPTIONS.md](RESULTS_SUBSUMPTIONS.md). IDs are never reused. The historical audit still tracks all 516 earlier result IDs; the new incremental source ledger is linked below. This is a conservative statement-level implication pass, not a certified minimal independent axiom system.
 
-## Current novelty classification — methodology review 215 (2026-12-17)
+## Current novelty classification — methodology review 216 (2026-12-17)
 
 Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX.md) with category S (presumed novel). Classification is attached to each full statement ID, not to an issue, proof technique, evidence label, or prefix (e.g. original E-01 is not automatically category E). The 22 previously unnumbered literature entries are also classified, but counted separately so that the stable numbered inventory is 1170. Retired IDs remain in RESULTS_SUBSUMPTIONS.md and are excluded from these totals.
 
@@ -15,8 +15,8 @@ Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX
 | [A — Earlier result / stronger prior theorem](RESULTS_INDEX_A.md) | 4 | 10 | 14 | Earlier result covers the recorded statement; alternative proof and external evidence qualifications retained. |
 | [B — Direct established consequence](RESULTS_INDEX_B.md) | 599 | 12 | 611 | Direct specialization or routine implication, not necessarily earlier verbatim publication. |
 | **[S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)** | 67 | 0 | 67 | Substantive research statements whose recorded targeted literature comparison found no earlier explicit equivalent or complete established implication. Provisional, not certified priority. |
-| [C — Research result, priority unresolved](RESULTS_INDEX_C.md) | 131 | 0 | 131 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
-| [D — Internal consequence / consolidation](RESULTS_INDEX_D.md) | 314 | 0 | 314 | Internal dependency, intermediate/superseded route, repeated report, or cross-index navigation; not independent discovery or evidence of earlier external publication. |
+| [C — Research result, priority unresolved](RESULTS_INDEX_C.md) | 129 | 0 | 129 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
+| [D — Internal consequence / consolidation](RESULTS_INDEX_D.md) | 316 | 0 | 316 | Internal dependency, intermediate/superseded route, repeated report, or cross-index navigation; not independent discovery or evidence of earlier external publication. |
 | [E — Computational, auxiliary or open-proof record](RESULTS_INDEX_E.md) | 55 | 0 | 55 | Finite checks, certificates, proof candidates and formalization checkpoints; proof limitations preserved. |
 | **Total** | **1170** | **22** | **1192** | Classified inventory entries, not a count of theorems, original contributions or independent discoveries. |
 
@@ -112,6 +112,8 @@ Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX
 
 **Category-C re-audit, methodology review 215 (2026-12-17):** G-03 and G-35 C→S (provisional); G-68, G-77, Q-22, E-02 and E-03 retained C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_215.md).
 
+**Category-C re-audit, methodology review 216 (2026-12-17):** U-20261211-34 and U-20261212-603 C→D; U-20261212-520, U-20261212-543, U-20261211-36 and U-20261211-37 retained C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_216.md).
+
 **Policy.** A/B classifications require explicit existing attribution or a complete direct implication at the stated scope; using standard tools (CRT, cohomology, graph theory, Smith form, compactness, etc.) is insufficient by itself. A composite row containing a potentially substantive new deduction remains C unless the entire row has a clear established implication or the audit isolates a substantive unmatched contribution suitable for S. S requires a dated statement-level comparison, a precise description of the unmatched contribution, and no identified earlier equivalent or complete direct implication. Absence of a search hit alone is insufficient. S is a working presumption, not proof of novelty or correctness; known components and external attribution remain credited, and later stronger results do not erase historical priority. S can be downgraded after new evidence. Unsearched rows, substantial unresolved overlaps and material gaps in the closest prior-art comparison remain C. D denotes internal dependency or consolidation, not lack of originality. E is reserved for records whose main contribution is a computation, auxiliary/candidate construction or open-proof checkpoint; an exact constructive or computer-assisted theorem is not automatically E. A paper-level conditional theorem may be C or S when the mathematical statement is substantive, with its hypotheses intact. External proof reports retain their original attribution and do not become repository achievements by inclusion. If uncertain, retain C and require a theorem-by-theorem prior-art audit. Cross-index entries in #116/#118 and the Collatz index must not be added as independent discoveries.
 
 **Scope of review 1.** Editorial classification of the existing full index rows and recorded attributions, including selected explicit dependency explanations. No new literature search, re-proving, certificate replay, or external priority verification was performed. C is a conservative default rather than a positive novelty finding; S is the separate provisional positive classification. Future changes require a dated source, precise statement and complete implication for A/B; a substantive new part of a mixed row should be kept or split under a new ID rather than discarded. Existing evidence labels and proof links are unchanged.
@@ -186,7 +188,7 @@ For compatibility with earlier section links, each topic below points to the cat
 
 ## Second statement extraction — 2026-12-11
 
-[S (3)](RESULTS_INDEX_S.md#second-statement-extraction--2026-12-11) · [B (12)](RESULTS_INDEX_B.md#second-statement-extraction--2026-12-11) · [C (8)](RESULTS_INDEX_C.md#second-statement-extraction--2026-12-11) · [D (1)](RESULTS_INDEX_D.md#second-statement-extraction--2026-12-11) · [E (1)](RESULTS_INDEX_E.md#second-statement-extraction--2026-12-11)
+[S (3)](RESULTS_INDEX_S.md#second-statement-extraction--2026-12-11) · [B (12)](RESULTS_INDEX_B.md#second-statement-extraction--2026-12-11) · [C (4)](RESULTS_INDEX_C.md#second-statement-extraction--2026-12-11) · [D (3)](RESULTS_INDEX_D.md#second-statement-extraction--2026-12-11) · [E (1)](RESULTS_INDEX_E.md#second-statement-extraction--2026-12-11)
 
 28 additional selected statements; all prior IDs retained. This pass emphasizes structural results that can be transferred across problems. No separate independent proof or priority audit. For #119, all nine AR logs now have statement-level links (AR-009 is U-20261211-32). For #116, the dedicated [Collatz index](COLLATZ_RESULTS_INDEX.md) now includes 432 entries and covers comments through ordinal 196; do not sum overlapping general and Collatz entries as independent discoveries.
 
@@ -510,7 +512,7 @@ Permanent IDs U-20261212-594–U-20261212-599. Six selected statements: cubic no
 
 ## Fifty-sixth statement extraction — 2026-12-12
 
-[B (4)](RESULTS_INDEX_B.md#fifty-sixth-statement-extraction--2026-12-12) · [C (2)](RESULTS_INDEX_C.md#fifty-sixth-statement-extraction--2026-12-12) · [D (2)](RESULTS_INDEX_D.md#fifty-sixth-statement-extraction--2026-12-12)
+[B (4)](RESULTS_INDEX_B.md#fifty-sixth-statement-extraction--2026-12-12) · [D (3)](RESULTS_INDEX_D.md#fifty-sixth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-600–U-20261212-607. Eight selected statements: small residual linear subgroups, rank-four transvection bound, identity-mark replacement, unbalanced kernel-orbit coding and simultaneous regular subsets (#126); a.e. stationary positivity/finite-level retention, harmonic cutset lemma and uniform positive harmonic mass on separated favorable layers (#122). External estimates and finite certificate limitations retained. No independent proof replay, priority verification, unrestricted Q4 solution or Collatz proof asserted.
 
