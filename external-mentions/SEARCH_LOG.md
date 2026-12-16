@@ -55,5 +55,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-041](search-passes/PASS-041.md) | 2026-12-16 | Search | Spectral geometry, algebraic descendants and m-sequence provenance |
 | [PASS-042](search-passes/PASS-042.md) | 2026-12-16 | Search | Prime-row descendants, archive discovery and weighted progression constructions |
 | [PASS-043](search-passes/PASS-043.md) | 2026-12-16 | Search | Parallel abc reading editions, quantum and graph-theory leads |
+| [PASS-044](search-passes/PASS-044.md) | 2026-12-16 | Search | Orbit-series tree descendants, bibliographic reconciliation and fresh mentions |
 
-Next search ID: PASS-044. Next maintenance ID: MAINT-003.
+Next search ID: PASS-045. Next maintenance ID: MAINT-003.
