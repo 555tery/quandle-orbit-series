@@ -2,9 +2,11 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-17, methodology review 212. **54 entries** (54 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-17, methodology review 214. **55 entries** (55 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-C re-audit, methodology review 212 (2026-12-17):** Q-38 and Q-40 C→B; U-20261212-534 C→E; U-20261212-477 retained C with new closest-prior leads. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_212.md).
+
+**Category-C re-audit, methodology review 214 (2026-12-17):** Q-25 C→B; C-137 C→D; U-20261212-548 C→E; C-245, U-20261212-90 and U-20261212-511 retained C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_214.md).
 
 ## Contents
 
@@ -20,6 +22,8 @@ Snapshot: 2026-12-17, methodology review 212. **54 entries** (54 numbered). Stab
 - [Thirty-sixth statement extraction — 2026-12-12](#thirty-sixth-statement-extraction--2026-12-12) — 2
 
 - [Forty-fifth statement extraction — 2026-12-12](#forty-fifth-statement-extraction--2026-12-12) — 1
+
+- [Forty-eighth statement extraction — 2026-12-12](#forty-eighth-statement-extraction--2026-12-12) — 1
 
 ## Quandles, racks and free biquandles
 
@@ -121,3 +125,9 @@ Selected additional statements from #112 and #107. C-283 records the restricted 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | U-20261212-534 | [#125](https://github.com/555tery/quandle-orbit-series/issues/125) | Full-scope proof candidate: every finite nonabelian simple group G admits a finite quandle Q with Aut(Q)=Inn(Q)≅G. The proposed CFSG proof uses Feit–Seitz for abelian Out, a regular unipotent marker to eliminate diagonal automorphisms, passive parabolic markers for split diagram automorphisms and rank-one root-torus markers for field automorphisms. Unitary groups use primitive prime divisors of p^(2mf)−1 for the largest odd m≤n; twisted D_n and E₆ use primitive prime divisors of q^(2n)−1 and q^18−1 respectively, together with the absence of the required Weyl actions. The source treats the small Zsigmondy exception and q=4 separately. | Full CFSG-based affirmative proof candidate; specialized inputs and completeness of case coverage pending independent audit | **E — Open-proof record** — The entry explicitly records a CFSG proof candidate rather than an established full theorem; specialized root embeddings, Weyl actions and small-family coverage remain unchecked. Jung's external announcement is retained, not converted into local proof certification. Established partial family results remain separately indexed. [Review 212](RESULTS_NOVELTY_C_REAUDIT_PASS_212.md#u-20261212-534). Previous classification and rationale: **C — Priority unresolved** — Not a certified new resolution: Jung externally announced the full affirmative answer. Small-parameter automorphism conventions, rational root embeddings, regular-unipotent centralizers and Weyl-group inputs must be checked. Earlier partial constructions -484, -488, -522, -523 retained. No Lean replay or priority claim. Pass 124: read the full CFSG candidate; Jung's announcement is not an independently inspected proof. Small-parameter rational root-group embeddings and the Weyl-group/automorphism inputs still require verification. Retain C; no priority or full proof certification. [Audit pass 124](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-534--retained-c-pass-124). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/125#issuecomment-7640050561) |
+
+## Forty-eighth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-548 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For connected simple triangle-free three-port tangles with three distinct degree-two port vertices and all others cubic, the source reports an exhaustive exact census for n=5,7,9: respectively 1,3,17 isomorphism types and minimum residual coordinates 3/32,19/128,3/16. In particular the K₂,₃ tangle has r=(3/8,3/16,3/16,3/16,3/32). Under the earlier small-cut reductions these certificates exclude connected three-edge cuts with smaller side of size 5,7,9 in a vertex-minimal cubic counterexample. | Computer-assisted finite local theorem; exhaustive enumeration independently replayed in pass 121 | **E — Computational or auxiliary record** — The main additional contribution is an exhaustive finite census at three specified orders, independently replayed in pass 121, and a direct application of the already recorded small-cut reduction. Retain the exact finite local theorem and its conditional structural consequence; no general cut theorem or new replay claimed. [Review 214](RESULTS_NOVELTY_C_REAUDIT_PASS_214.md#u-20261212-548). Previous rationale: **C — Priority unresolved** — Finite scope; structural consequence uses earlier cut reductions and minimality. Independent exact replay of all 1, 132, 34200 connected labelled tangles, yielding 1, 3, 17 isomorphism types and all 21 source minima; exact finite theorem retained C pending full comparison. [Audit pass 121](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-548--retained-c-pass-121). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7291317227) |

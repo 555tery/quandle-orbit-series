@@ -6,18 +6,18 @@ This is the root navigation index of recorded statements, **not** a collection o
 
 **Active index:** 1170 numbered entries (503 historical + 667 selected incremental entries); 13 retired IDs are preserved with complete original statements, proof links and reasons in [RESULTS_SUBSUMPTIONS.md](RESULTS_SUBSUMPTIONS.md). IDs are never reused. The historical audit still tracks all 516 earlier result IDs; the new incremental source ledger is linked below. This is a conservative statement-level implication pass, not a certified minimal independent axiom system.
 
-## Current novelty classification — methodology review 213 (2026-12-17)
+## Current novelty classification — methodology review 214 (2026-12-17)
 
 Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX.md) with category S (presumed novel). Classification is attached to each full statement ID, not to an issue, proof technique, evidence label, or prefix (e.g. original E-01 is not automatically category E). The 22 previously unnumbered literature entries are also classified, but counted separately so that the stable numbered inventory is 1170. Retired IDs remain in RESULTS_SUBSUMPTIONS.md and are excluded from these totals.
 
 | Category | Numbered IDs | Earlier unnumbered literature entries | Total classified entries | Meaning |
 |---|---:|---:|---:|---|
 | [A — Earlier result / stronger prior theorem](RESULTS_INDEX_A.md) | 4 | 10 | 14 | Earlier result covers the recorded statement; alternative proof and external evidence qualifications retained. |
-| [B — Direct established consequence](RESULTS_INDEX_B.md) | 598 | 12 | 610 | Direct specialization or routine implication, not necessarily earlier verbatim publication. |
+| [B — Direct established consequence](RESULTS_INDEX_B.md) | 599 | 12 | 611 | Direct specialization or routine implication, not necessarily earlier verbatim publication. |
 | **[S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)** | 65 | 0 | 65 | Substantive research statements whose recorded targeted literature comparison found no earlier explicit equivalent or complete established implication. Provisional, not certified priority. |
-| [C — Research result, priority unresolved](RESULTS_INDEX_C.md) | 136 | 0 | 136 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
-| [D — Internal consequence / consolidation](RESULTS_INDEX_D.md) | 313 | 0 | 313 | Internal dependency, intermediate/superseded route, repeated report, or cross-index navigation; not independent discovery or evidence of earlier external publication. |
-| [E — Computational, auxiliary or open-proof record](RESULTS_INDEX_E.md) | 54 | 0 | 54 | Finite checks, certificates, proof candidates and formalization checkpoints; proof limitations preserved. |
+| [C — Research result, priority unresolved](RESULTS_INDEX_C.md) | 133 | 0 | 133 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
+| [D — Internal consequence / consolidation](RESULTS_INDEX_D.md) | 314 | 0 | 314 | Internal dependency, intermediate/superseded route, repeated report, or cross-index navigation; not independent discovery or evidence of earlier external publication. |
+| [E — Computational, auxiliary or open-proof record](RESULTS_INDEX_E.md) | 55 | 0 | 55 | Finite checks, certificates, proof candidates and formalization checkpoints; proof limitations preserved. |
 | **Total** | **1170** | **22** | **1192** | Classified inventory entries, not a count of theorems, original contributions or independent discoveries. |
 
 **12 December intake.** The 28 newly extracted statement IDs U-20261212-01–28 were initially assigned to category C (priority unresolved), following the owner's corrected instruction. Through pass 153, 21 of them have been reclassified. Prior-art qualifications remain attached to their statements. Existing historical classifications are unchanged by this transfer. The batch covers selected recent external-problem manuscripts and linked research checkpoints, not every issue comment.
@@ -108,6 +108,8 @@ Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX
 
 **Category-C re-audit, methodology review 213 (2026-12-17):** G-05 and U-20261211-02 C→B; U-20261212-528 C→D; Q-41, C-257 and C-273 retained C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_213.md).
 
+**Category-C re-audit, methodology review 214 (2026-12-17):** Q-25 C→B; C-137 C→D; U-20261212-548 C→E; C-245, U-20261212-90 and U-20261212-511 retained C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_214.md).
+
 **Policy.** A/B classifications require explicit existing attribution or a complete direct implication at the stated scope; using standard tools (CRT, cohomology, graph theory, Smith form, compactness, etc.) is insufficient by itself. A composite row containing a potentially substantive new deduction remains C unless the entire row has a clear established implication or the audit isolates a substantive unmatched contribution suitable for S. S requires a dated statement-level comparison, a precise description of the unmatched contribution, and no identified earlier equivalent or complete direct implication. Absence of a search hit alone is insufficient. S is a working presumption, not proof of novelty or correctness; known components and external attribution remain credited, and later stronger results do not erase historical priority. S can be downgraded after new evidence. Unsearched rows, substantial unresolved overlaps and material gaps in the closest prior-art comparison remain C. D denotes internal dependency or consolidation, not lack of originality. E is reserved for records whose main contribution is a computation, auxiliary/candidate construction or open-proof checkpoint; an exact constructive or computer-assisted theorem is not automatically E. A paper-level conditional theorem may be C or S when the mathematical statement is substantive, with its hypotheses intact. External proof reports retain their original attribution and do not become repository achievements by inclusion. If uncertain, retain C and require a theorem-by-theorem prior-art audit. Cross-index entries in #116/#118 and the Collatz index must not be added as independent discoveries.
 
 **Scope of review 1.** Editorial classification of the existing full index rows and recorded attributions, including selected explicit dependency explanations. No new literature search, re-proving, certificate replay, or external priority verification was performed. C is a conservative default rather than a positive novelty finding; S is the separate provisional positive classification. Future changes require a dated source, precise statement and complete implication for A/B; a substantive new part of a mixed row should be kept or split under a new ID rather than discarded. Existing evidence labels and proof links are unchanged.
@@ -148,7 +150,7 @@ For compatibility with earlier section links, each topic below points to the cat
 
 ## Quandles, racks and free biquandles
 
-[S (7)](RESULTS_INDEX_S.md#quandles-racks-and-free-biquandles) · [B (17)](RESULTS_INDEX_B.md#quandles-racks-and-free-biquandles) · [C (11)](RESULTS_INDEX_C.md#quandles-racks-and-free-biquandles) · [D (11)](RESULTS_INDEX_D.md#quandles-racks-and-free-biquandles) · [E (5)](RESULTS_INDEX_E.md#quandles-racks-and-free-biquandles)
+[S (7)](RESULTS_INDEX_S.md#quandles-racks-and-free-biquandles) · [B (18)](RESULTS_INDEX_B.md#quandles-racks-and-free-biquandles) · [C (10)](RESULTS_INDEX_C.md#quandles-racks-and-free-biquandles) · [D (12)](RESULTS_INDEX_D.md#quandles-racks-and-free-biquandles) · [E (5)](RESULTS_INDEX_E.md#quandles-racks-and-free-biquandles)
 
 ## Groups, braces and operator series
 
@@ -160,7 +162,7 @@ For compatibility with earlier section links, each topic below points to the cat
 
 ## Combinatorics, Burnside groups, graphs and analysis
 
-[S (13)](RESULTS_INDEX_S.md#combinatorics-burnside-groups-graphs-and-analysis) · [B (120)](RESULTS_INDEX_B.md#combinatorics-burnside-groups-graphs-and-analysis) · [C (75)](RESULTS_INDEX_C.md#combinatorics-burnside-groups-graphs-and-analysis) · [D (40)](RESULTS_INDEX_D.md#combinatorics-burnside-groups-graphs-and-analysis) · [E (32)](RESULTS_INDEX_E.md#combinatorics-burnside-groups-graphs-and-analysis)
+[S (13)](RESULTS_INDEX_S.md#combinatorics-burnside-groups-graphs-and-analysis) · [B (122)](RESULTS_INDEX_B.md#combinatorics-burnside-groups-graphs-and-analysis) · [C (59)](RESULTS_INDEX_C.md#combinatorics-burnside-groups-graphs-and-analysis) · [D (46)](RESULTS_INDEX_D.md#combinatorics-burnside-groups-graphs-and-analysis) · [E (32)](RESULTS_INDEX_E.md#combinatorics-burnside-groups-graphs-and-analysis)
 
 ## External applications and acknowledgements
 
@@ -458,7 +460,7 @@ Permanent IDs U-20261212-543–U-20261212-546. Four selected statements: full in
 
 ## Forty-eighth statement extraction — 2026-12-12
 
-[C (1)](RESULTS_INDEX_C.md#forty-eighth-statement-extraction--2026-12-12) · [B (3)](RESULTS_INDEX_B.md#forty-eighth-statement-extraction--2026-12-12) · [D (2)](RESULTS_INDEX_D.md#forty-eighth-statement-extraction--2026-12-12)
+[B (3)](RESULTS_INDEX_B.md#forty-eighth-statement-extraction--2026-12-12) · [D (2)](RESULTS_INDEX_D.md#forty-eighth-statement-extraction--2026-12-12) · [E (1)](RESULTS_INDEX_E.md#forty-eighth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-547–U-20261212-552. Six selected #102 statements: one-sided three-terminal residual gluing, small-tangle exact certificates, shortened-code deficiency and weight-spectrum criterion, odd series-extension monotonicity, planar component/bicycle decomposition and exact coherent-walk weights with splitting surgery. All initially C pending statement-level classification, preserving classical inputs and limitations. No new proof, independent replay, priority verification, or unrestricted Conjecture 9.6 solution asserted.
 
