@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-17, methodology review 221. **59 entries** (59 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-17, methodology review 223. **60 entries** (60 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-C re-audit, methodology review 212 (2026-12-17):** Q-38 and Q-40 C→B; U-20261212-534 C→E; U-20261212-477 retained C with new closest-prior leads. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_212.md).
 
@@ -13,6 +13,8 @@ Snapshot: 2026-12-17, methodology review 221. **59 entries** (59 numbered). Stab
 **Category-C re-audit, methodology review 220 (2026-12-17):** C-223 C→E; U-20261212-410 C→B; C-248 and U-20261212-399 retained C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_220.md).
 
 **Category-C re-audit, methodology review 221 (2026-12-17):** C-196 and U-20261212-260 C→E; G-47, Q-34 and C-178 retained C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_221.md).
+
+**Category-C re-audit, methodology review 223 (2026-12-17):** C-97 C→D; U-20261212-529 C→E; U-20261212-219 and U-20261212-399 retained C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_223.md).
 
 ## Contents
 
@@ -28,6 +30,7 @@ Snapshot: 2026-12-17, methodology review 221. **59 entries** (59 numbered). Stab
 
 - [Thirty-sixth statement extraction — 2026-12-12](#thirty-sixth-statement-extraction--2026-12-12) — 2
 
+- [Forty-fourth statement extraction — 2026-12-12](#forty-fourth-statement-extraction--2026-12-12) — 1
 - [Forty-fifth statement extraction — 2026-12-12](#forty-fifth-statement-extraction--2026-12-12) — 1
 
 - [Forty-eighth statement extraction — 2026-12-12](#forty-eighth-statement-extraction--2026-12-12) — 1
@@ -135,6 +138,12 @@ Selected additional statements from #112 and #107. C-283 records the restricted 
 |---|---|---|---|---|---|
 | U-20261212-461 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For every connected finite graph with cycle rank b=\|E\|−\|V\|+1≤7, Δ=0 if b=0 and Δ≥3/8 if 1≤b≤7. The constant is sharp at the theta graph. The rank-seven extension uses exact Fourier coefficients together with earlier trivalent expansion and cut reductions. | Original quantitative claim; proof gap at rank seven; stronger bound unestablished | **E — Computational, auxiliary or open-proof record** — Proof only supplies 456871/2097152≈0.217853 for remaining rank-seven cores, below 3/8; original claim retained as unproved checkpoint. Auxiliary or open-proof status clarified. [Audit pass 109](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-461--e-pass-109). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7291728923) |
 | U-20261212-462 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | Over F₂ let M_a represent multiplication by a∈F₁₆ in the polynomial basis for t⁴+t+1, and take A_a=[[0,M_a],[M_aᵀ,0]] uniform in its four-dimensional alternating subspace. Then E null(A_a)=1/2, but for independent uniform binary diagonal D, E null(A_a+D)=3301/4096. The latter follows from exact nullity multiplicities (1956,1532,359,85,71,56,28,8,1) for nullities 0,…,8. | Exact diagonal-randomization counterexample; all 4096 matrices independently replayed | **E — Computational, auxiliary or open-proof record** — Not a graph-rotation ensemble or rank-one generated extension; not a counterexample to Conjecture 9.6. Auxiliary or open-proof status clarified. [Audit pass 109](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-462--e-pass-109). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7291728923) |
+
+## Forty-fourth statement extraction — 2026-12-12
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| U-20261212-529 | [#102](https://github.com/555tery/quandle-orbit-series/issues/102) | For two cubic three-terminal tangles let p_i,q_i be the unsigned and signed probability vectors on the five types A,B₁,B₂,B₃,C; a_i the internal-circle gaps; K_+,K_− the five-state gluing kernels in the source; d_i=a_i·1+K_+p_i−K_−q_i the closure-gap vectors and m_i=min d_i. Then Δ=a₁+a₂+p₁ᵀK_+p₂−q₁ᵀK_−q₂≥m₁+m₂−27/64. The loss is sharp over abstract probability vectors. If all ten closure gaps are at least 3/8, Δ≥21/64; if all are at least 27/64, that bound is preserved. | Sharp abstract three-terminal gluing bound; repository argument; independent audit pending | **E — Computational / auxiliary / open-proof record** — Exact auxiliary finite-dimensional polyhedral certificate for a local induction bound. Fresh rational replay reproduces 4585 systems, 81 vertices, 3321 unordered vertex pairs and minimum −27/64; the sharp witness need not be graph-realizable. E concerns the role of the result, not a denial of its exact sharp abstract theorem or possible originality. [Review 223](RESULTS_NOVELTY_C_REAUDIT_PASS_223.md#u-20261212-529). Previous rationale: **C — Priority unresolved** — Exact finite rational polyhedral certificate replayed on 2026-12-14 (4585 systems, 81 vertices, 3321 unordered vertex pairs, minimum −27/64). Retain C for the sharp abstract bound pending closest-prior comparison. [Audit pass 144](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-529--c-pass-144). Sharp abstract vectors need not arise from actual tangles; does not close induction at 3/8. | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/102#issuecomment-7292072714) |
 
 ## Forty-fifth statement extraction — 2026-12-12
 
