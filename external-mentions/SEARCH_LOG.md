@@ -68,5 +68,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-054](search-passes/PASS-054.md) | 2026-12-17 | Search | Recent descendant commits, algebraic fingerprints and adoption checks |
 | [PASS-055](search-passes/PASS-055.md) | 2026-12-17 | Search | Formal dependency surfaces, separate Roth input and registry checks |
 | [PASS-056](search-passes/PASS-056.md) | 2026-12-17 | Search | Numerical fingerprint exclusions, Collatz provenance and packing baselines |
+| [PASS-057](search-passes/PASS-057.md) | 2026-12-17 | Search | Inherited abc exposition, second-order quandle references and catalogue identifiers |
 
-Next search ID: PASS-057. Next maintenance ID: MAINT-003.
+Next search ID: PASS-058. Next maintenance ID: MAINT-003.
