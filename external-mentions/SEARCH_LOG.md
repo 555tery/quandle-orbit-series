@@ -77,5 +77,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-063](search-passes/PASS-063.md) | 2026-12-17 | Search | Direct web backlink search for three Hexagon papers |
 | [PASS-064](search-passes/PASS-064.md) | 2026-12-17 | Search | Bibliographic strings and direct Q5.25 catalogue confirmation |
 | [PASS-065](search-passes/PASS-065.md) | 2026-12-17 | Search | AI Proof Watch citation and fresh Hexagon backlink search |
+| [PASS-066](search-passes/PASS-066.md) | 2026-12-17 | Search | Hexagon citation variants, discussion links and adjacent undecidability leads |
 
-Next search ID: PASS-066. Next maintenance ID: MAINT-003.
+Next search ID: PASS-067. Next maintenance ID: MAINT-003.
