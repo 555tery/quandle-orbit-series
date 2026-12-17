@@ -70,5 +70,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-056](search-passes/PASS-056.md) | 2026-12-17 | Search | Numerical fingerprint exclusions, Collatz provenance and packing baselines |
 | [PASS-057](search-passes/PASS-057.md) | 2026-12-17 | Search | Inherited abc exposition, second-order quandle references and catalogue identifiers |
 | [PASS-058](search-passes/PASS-058.md) | 2026-12-17 | Search | Fresh proposal reviews and source-level incorporation checks |
+| [PASS-059](search-passes/PASS-059.md) | 2026-12-17 | Search | Exact exponential conversion and longer-progression descendant screening |
 
-Next search ID: PASS-059. Next maintenance ID: MAINT-003.
+Next search ID: PASS-060. Next maintenance ID: MAINT-003.
