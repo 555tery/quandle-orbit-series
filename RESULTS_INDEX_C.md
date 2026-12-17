@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-17, methodology review 221. **120 entries** (120 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-17, methodology review 222. **117 entries** (117 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 Of the original 14 retained C entries from passes 1–2, 3 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, Q-05. Review 215 moved G-03 and G-35 to S provisionally. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 
@@ -104,12 +104,14 @@ Of the original 14 retained C entries from passes 1–2, 3 remain C pending clos
 
 **Category-C re-audit, methodology review 221 (2026-12-17):** C-196 and U-20261212-260 C→E; G-47, Q-34 and C-178 retained C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_221.md).
 
+**Category-C re-audit, methodology review 222 (2026-12-17):** U-20261212-176 C→B; C-234 and U-20261212-183 C→D. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_222.md).
+
 ## Contents
 
 - [Quandles, racks and free biquandles](#quandles-racks-and-free-biquandles) — 8
 - [Groups, braces and operator series](#groups-braces-and-operator-series) — 10
 - [Braid groups and representations](#braid-groups-and-representations) — 2
-- [Combinatorics, Burnside groups, graphs and analysis](#combinatorics-burnside-groups-graphs-and-analysis) — 56
+- [Combinatorics, Burnside groups, graphs and analysis](#combinatorics-burnside-groups-graphs-and-analysis) — 55
 - [External applications and acknowledgements](#external-applications-and-acknowledgements) — 2
 - [Incremental mathematical results — 2026-12-11](#incremental-mathematical-results--2026-12-11) — 5
 - [Second statement extraction — 2026-12-11](#second-statement-extraction--2026-12-11) — 4
@@ -134,7 +136,7 @@ Of the original 14 retained C entries from passes 1–2, 3 remain C pending clos
 
 - [Thirteenth statement extraction — 2026-12-12](#thirteenth-statement-extraction--2026-12-12) — 0
 
-- [Fourteenth statement extraction — 2026-12-12](#fourteenth-statement-extraction--2026-12-12) — 2
+- [Fourteenth statement extraction — 2026-12-12](#fourteenth-statement-extraction--2026-12-12) — 0
 
 - [Fifteenth statement extraction — 2026-12-12](#fifteenth-statement-extraction--2026-12-12) — 0
 
@@ -276,7 +278,6 @@ Of the original 14 retained C entries from passes 1–2, 3 remain C pending clos
 | C-229 | [#80](https://github.com/555tery/quandle-orbit-series/issues/80) | Full graph maximal Smith layer at exponent8 is D_3=6binom(b,2)+8binom(b,3)+3binom(b,4), while the cyclotomic cycle image is smaller by binom(b,3). For N=min(φ(n),2p), general lower bound D_k≥(b−1)ρ_N+1−H_N−binom(b,2)1_{N≥p+1}. | Exact exponent-eight formula and counterexample to graph saturation | **C — Priority unresolved** | [Proof](https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7243706065) |
 | C-230 | [#80](https://github.com/555tery/quandle-orbit-series/issues/80) | At exponent9 scalar a=(b+1)3^b+1+7b+21C(b,2)+42C(b,3)+52C(b,4)+37C(b,5)+11C(b,6)+C(b,7), h=2b+8C(b,2)+14C(b,3)+18C(b,4)+20C(b,5)+17C(b,6)+7C(b,7)+C(b,8). Uniform prime-square annihilation pJ^e⊂I, J^eJ_top⊂I, e=p(p−1); top h coefficient 1 at C(b,p²−1). | Exact scalar and homology polynomials; C abbreviates binomial | **C — Priority unresolved** | [Proof](https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7243793589) |
 | C-233 | [#80](https://github.com/555tery/quandle-orbit-series/issues/80) | Norm coinvariants elementary abelian except trivial scalar part; h(b,p,k)=Σ_(j=0)^(p−2)binom(n−2,j)binom(b,n−1−j)+poly degree≤n−p. Orthogonality incidence rank ρ_h≤h+1, equality conjectural in general, proved in rank two where h=p(n−1)/(p−1). Tensor finite differences split incidence rank by supports≤n−1. | Exact high-support formula and conjecture | **C — Priority unresolved** | [Proof](https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7244208044) |
-| C-234 | [#80](https://github.com/555tery/quandle-orbit-series/issues/80) | For weighted cyclic transfer tree D=⊕_H Z_p[A/H], u_H=p·id−transfer to parent, torsion T=ker(u mod n), with V=n^b, c number of cyclic subgroups and M=sum nontrivial coset ranks: a=kV−M+length T and f=bk+(b−1)a+k+1−c+length T_A. Central defect Z_k=tors(K_A), length(p^j Z_k)≤d(b,p,k−j). Closed first transfer Smith layer given in log35. | Exact alternate module and torsion bound | **C — Priority unresolved** | [Proof](https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7244708934) · [Supplement 1](https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7244864470) |
 | C-237 | [#80](https://github.com/555tery/quandle-orbit-series/issues/80) | At exponent8, scalar a=4^b+2^b(2b+C(b,2)+1)+1+6b+15C(b,2)+25C(b,3)+30C(b,4)+26C(b,5)+10C(b,6); h=3b+8C(b,2)+12C(b,3)+12C(b,4)+6C(b,5)+2C(b,6)+C(b,7). Full d=17C(b,3)+46C(b,4)+60C(b,5)+70C(b,6)+76C(b,7)+34C(b,8); C-05 follows. | Exact special-case component formulas | **C — Priority unresolved** | [Proof](https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7245140249) · [Supplement 1](https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7259871972) |
 | C-238 | [#80](https://github.com/555tery/quandle-orbit-series/issues/80) | Dyadic symmetric-square bounds L(L+1)/2≤t_k≤U(U+1)/2 with L=Σ_(i≤m−1)binom(b,i), U=binom(b+m−1,m−1). Lower bound improves by Σ_s binom(b,s)max(0,min(m−2,2m−2−s)). Second top coefficient c_(n−3)=binom(s,m−1)+(s/2)binom(s−1,m−2)+ε_k, s=n−3, 1≤ε_k≤binom(s−1,m−4), k≥3. Odd p≥5 next coefficient ≥binom(n−2,u−1)+(u−1)(u−3), u=n−p. | Exact bounds and strict symmetric-square defect | **C — Priority unresolved** | [Proof](https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7245400600) · [Supplement 1](https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7245484095) |
 | C-239 | [#80](https://github.com/555tery/quandle-orbit-series/issues/80) | Minimal-degree multilinear incidence ranks g_s evaluated by reflection-principle binomial formula throughout no-cutoff band; first active cutoff correction −binom(s,m+p−2) for m+p−2≤s≤m+2p−4. For p≥5,k≥2, g_s=s when n−2p+3≤s≤n−p−1. Normalized character evaluations give further all-support coefficient bounds. | Exact rank bands and carry obstruction | **C — Priority unresolved** | [Proof](https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7245400600) · [Supplement 1](https://github.com/555tery/quandle-orbit-series/issues/80#issuecomment-7245484095) |
@@ -415,8 +416,6 @@ Selected previously unindexed results from #117 logs 3, 5, 7–14. The stronger 
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
-| U-20261212-176 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For a finite tOS realization with augmented group E=G×_(G/G′)ℤ^r, seed stabilizers K_i, lattices Λ_i=deg K_i and C=Z(G)∩G′, every central graph twist by θ_i:Λ_i/ℤe_i→C preserves the entire orbit tree and the faithful derived action. Put z_i=size(C/(C∩H_i)), w_i=[N_G(H_i)∩C_G(a_i):H_i], n_i=size(X_i), and M the profile multiplicity factorial product. The resulting family has ∏_i z_i^(r−1) distinct ordered-pointed classes and at least ceil(size(G/Z(G))∏_i(w_i z_i^(r−1))/(M∏_i n_i)) ordinary classes. | Arbitrary-class central deformation and pointed-to-ordinary counting bound; independent audit pending | **C — Priority unresolved** — Ordinary class count may be one; the later exact last-layer translation quotient is distinct and uses a narrower central subgroup. | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7469814620) |
-| U-20261212-183 | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | For an elementary cyclic cover of selected root Y of a primary base P, assume its base rows are pairwise distinct within Y. The lifted row-equality classes canonically recover the fibres on the distinguished expanded branch. With admissible gauge-quotiented flag V/B minus W/B of dimensions v>w, distinguished-branch classes are exactly Aut(P)_Y-orbits on the corresponding projective difference; Inn(P) acts trivially. Put N=(p^v−p^w)/(p−1), M=(∏_i size(Y_i)/size(Inn(P)))∏_τ m_τ! for multiplicities of OTHER base profiles. If M is a p-power, at least ceil((v−w)/t) ordinary classes occur, where t is the expanded-profile multiplicity in the lift. For t=1, N not dividing M suffices. | Canonical-fibre orbit classification and digit bound; independent audit pending | **C — Priority unresolved** — Requires the base row-injectivity hypothesis; the later complement peripheral classification avoids it. | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7540783980) |
 
 ## Fifteenth statement extraction — 2026-12-12
 
