@@ -85,5 +85,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-071](search-passes/PASS-071.md) | 2026-12-18 | Search | Binary-register follow-up, shared analytic references and bibliographic fingerprints |
 | [PASS-072](search-passes/PASS-072.md) | 2026-12-18 | Search | Updated formal corpus and sigma-asymmetric successor source checks |
 | [PASS-073](search-passes/PASS-073.md) | 2026-12-18 | Search | Recovered six-width formal endpoint and updated graph-theory manuscripts |
+| [PASS-074](search-passes/PASS-074.md) | 2026-12-18 | Search | Antichain statement refutation, detour adoption and publication screening |
 
-Next search ID: PASS-074. Next maintenance ID: MAINT-003.
+Next search ID: PASS-075. Next maintenance ID: MAINT-003.
