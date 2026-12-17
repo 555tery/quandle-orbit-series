@@ -6,7 +6,7 @@ This is the root navigation index of recorded statements, **not** a collection o
 
 **Active index:** 1170 numbered entries (503 historical + 667 selected incremental entries); 13 retired IDs are preserved with complete original statements, proof links and reasons in [RESULTS_SUBSUMPTIONS.md](RESULTS_SUBSUMPTIONS.md). IDs are never reused. The historical audit still tracks all 516 earlier result IDs; the new incremental source ledger is linked below. This is a conservative statement-level implication pass, not a certified minimal independent axiom system.
 
-## Current novelty classification — methodology review 225 (2026-12-17)
+## Current novelty classification — methodology review 226 (2026-12-17)
 
 Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX.md) with category S (presumed novel). Classification is attached to each full statement ID, not to an issue, proof technique, evidence label, or prefix (e.g. original E-01 is not automatically category E). The 22 previously unnumbered literature entries are also classified, but counted separately so that the stable numbered inventory is 1170. Retired IDs remain in RESULTS_SUBSUMPTIONS.md and are excluded from these totals.
 
@@ -15,8 +15,8 @@ Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX
 | [A — Earlier result / stronger prior theorem](RESULTS_INDEX_A.md) | 4 | 10 | 14 | Earlier result covers the recorded statement; alternative proof and external evidence qualifications retained. |
 | [B — Direct established consequence](RESULTS_INDEX_B.md) | 605 | 12 | 617 | Direct specialization or routine implication, not necessarily earlier verbatim publication. |
 | **[S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)** | 67 | 0 | 67 | Substantive research statements whose recorded targeted literature comparison found no earlier explicit equivalent or complete established implication. Provisional, not certified priority. |
-| [C — Research result, priority unresolved](RESULTS_INDEX_C.md) | 111 | 0 | 111 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
-| [D — Internal consequence / consolidation](RESULTS_INDEX_D.md) | 323 | 0 | 323 | Internal dependency, intermediate/superseded route, repeated report, or cross-index navigation; not independent discovery or evidence of earlier external publication. |
+| [C — Research result, priority unresolved](RESULTS_INDEX_C.md) | 109 | 0 | 109 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
+| [D — Internal consequence / consolidation](RESULTS_INDEX_D.md) | 325 | 0 | 325 | Internal dependency, intermediate/superseded route, repeated report, or cross-index navigation; not independent discovery or evidence of earlier external publication. |
 | [E — Computational, auxiliary or open-proof record](RESULTS_INDEX_E.md) | 60 | 0 | 60 | Finite checks, certificates, proof candidates and formalization checkpoints; proof limitations preserved. |
 | **Total** | **1170** | **22** | **1192** | Classified inventory entries, not a count of theorems, original contributions or independent discoveries. |
 
@@ -132,6 +132,8 @@ Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX
 
 **Category-C re-audit, methodology review 225 (2026-12-17):** C-226 and U-20261211-15 C→D; U-20261212-122 retained C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_225.md).
 
+**Category-C re-audit, methodology review 226 (2026-12-17):** C-72 and C-257 C→D; C-73 and C-221 retained C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_226.md).
+
 **Policy.** A/B classifications require explicit existing attribution or a complete direct implication at the stated scope; using standard tools (CRT, cohomology, graph theory, Smith form, compactness, etc.) is insufficient by itself. A composite row containing a potentially substantive new deduction remains C unless the entire row has a clear established implication or the audit isolates a substantive unmatched contribution suitable for S. S requires a dated statement-level comparison, a precise description of the unmatched contribution, and no identified earlier equivalent or complete direct implication. Absence of a search hit alone is insufficient. S is a working presumption, not proof of novelty or correctness; known components and external attribution remain credited, and later stronger results do not erase historical priority. S can be downgraded after new evidence. Unsearched rows, substantial unresolved overlaps and material gaps in the closest prior-art comparison remain C. D denotes internal dependency or consolidation, not lack of originality. E is reserved for records whose main contribution is a computation, auxiliary/candidate construction or open-proof checkpoint; an exact constructive or computer-assisted theorem is not automatically E. A paper-level conditional theorem may be C or S when the mathematical statement is substantive, with its hypotheses intact. External proof reports retain their original attribution and do not become repository achievements by inclusion. If uncertain, retain C and require a theorem-by-theorem prior-art audit. Cross-index entries in #116/#118 and the Collatz index must not be added as independent discoveries.
 
 **Scope of review 1.** Editorial classification of the existing full index rows and recorded attributions, including selected explicit dependency explanations. No new literature search, re-proving, certificate replay, or external priority verification was performed. C is a conservative default rather than a positive novelty finding; S is the separate provisional positive classification. Future changes require a dated source, precise statement and complete implication for A/B; a substantive new part of a mixed row should be kept or split under a new ID rather than discarded. Existing evidence labels and proof links are unchanged.
@@ -156,7 +158,7 @@ Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX
 - [Category E — Computational, auxiliary or open-proof record](RESULTS_INDEX_E.md)
 - [Principal-result novelty audit — passes 1–99](RESULTS_NOVELTY_AUDIT_2026-12-11.md)
 - [Incremental source ledger (440 comments)](RESULTS_INCREMENT_2026-12-11.md)
-- Third statement extraction — 2026-12-12 — 28 IDs: [B (11)](RESULTS_INDEX_B.md#third-statement-extraction--2026-12-12), [C (7)](RESULTS_INDEX_C.md#third-statement-extraction--2026-12-12), [D (10)](RESULTS_INDEX_D.md#third-statement-extraction--2026-12-12)
+- Third statement extraction — 2026-12-12 — 28 IDs: [B (11)](RESULTS_INDEX_B.md#third-statement-extraction--2026-12-12), [C (3)](RESULTS_INDEX_C.md#third-statement-extraction--2026-12-12), [D (10)](RESULTS_INDEX_D.md#third-statement-extraction--2026-12-12)
 - [External-problem index and proof files](POTENTIALLY_SOLVED_INDEX.md)
 - [Detailed Collatz results index](COLLATZ_RESULTS_INDEX.md)
 - [Historical audit ledger and comment links](RESULTS_AUDIT.md)
@@ -172,7 +174,7 @@ For compatibility with earlier section links, each topic below points to the cat
 
 ## Quandles, racks and free biquandles
 
-[S (7)](RESULTS_INDEX_S.md#quandles-racks-and-free-biquandles) · [B (20)](RESULTS_INDEX_B.md#quandles-racks-and-free-biquandles) · [C (8)](RESULTS_INDEX_C.md#quandles-racks-and-free-biquandles) · [D (12)](RESULTS_INDEX_D.md#quandles-racks-and-free-biquandles) · [E (5)](RESULTS_INDEX_E.md#quandles-racks-and-free-biquandles)
+[S (4)](RESULTS_INDEX_S.md#quandles-racks-and-free-biquandles) · [B (20)](RESULTS_INDEX_B.md#quandles-racks-and-free-biquandles) · [C (8)](RESULTS_INDEX_C.md#quandles-racks-and-free-biquandles) · [D (12)](RESULTS_INDEX_D.md#quandles-racks-and-free-biquandles) · [E (5)](RESULTS_INDEX_E.md#quandles-racks-and-free-biquandles)
 
 ## Groups, braces and operator series
 
@@ -180,11 +182,11 @@ For compatibility with earlier section links, each topic below points to the cat
 
 ## Braid groups and representations
 
-[S (3)](RESULTS_INDEX_S.md#braid-groups-and-representations) · [A (1)](RESULTS_INDEX_A.md#braid-groups-and-representations) · [B (13)](RESULTS_INDEX_B.md#braid-groups-and-representations) · [C (2)](RESULTS_INDEX_C.md#braid-groups-and-representations) · [D (7)](RESULTS_INDEX_D.md#braid-groups-and-representations)
+[S (4)](RESULTS_INDEX_S.md#braid-groups-and-representations) · [A (1)](RESULTS_INDEX_A.md#braid-groups-and-representations) · [B (13)](RESULTS_INDEX_B.md#braid-groups-and-representations) · [C (2)](RESULTS_INDEX_C.md#braid-groups-and-representations) · [D (7)](RESULTS_INDEX_D.md#braid-groups-and-representations)
 
 ## Combinatorics, Burnside groups, graphs and analysis
 
-[S (13)](RESULTS_INDEX_S.md#combinatorics-burnside-groups-graphs-and-analysis) · [B (122)](RESULTS_INDEX_B.md#combinatorics-burnside-groups-graphs-and-analysis) · [C (58)](RESULTS_INDEX_C.md#combinatorics-burnside-groups-graphs-and-analysis) · [D (46)](RESULTS_INDEX_D.md#combinatorics-burnside-groups-graphs-and-analysis) · [E (33)](RESULTS_INDEX_E.md#combinatorics-burnside-groups-graphs-and-analysis)
+[S (23)](RESULTS_INDEX_S.md#combinatorics-burnside-groups-graphs-and-analysis) · [B (122)](RESULTS_INDEX_B.md#combinatorics-burnside-groups-graphs-and-analysis) · [C (50)](RESULTS_INDEX_C.md#combinatorics-burnside-groups-graphs-and-analysis) · [D (52)](RESULTS_INDEX_D.md#combinatorics-burnside-groups-graphs-and-analysis) · [E (35)](RESULTS_INDEX_E.md#combinatorics-burnside-groups-graphs-and-analysis)
 
 ## External applications and acknowledgements
 
@@ -196,23 +198,23 @@ For compatibility with earlier section links, each topic below points to the cat
 
 ## Results from earlier literature
 
-[A (10)](RESULTS_INDEX_A.md#results-from-earlier-literature) · [B (12)](RESULTS_INDEX_B.md#results-from-earlier-literature)
+[A (10)](RESULTS_INDEX_A.md#results-from-earlier-literature) · [B (13)](RESULTS_INDEX_B.md#results-from-earlier-literature)
 
 ## Incremental mathematical results — 2026-12-11
 
-[S (4)](RESULTS_INDEX_S.md#incremental-mathematical-results--2026-12-11) · [B (12)](RESULTS_INDEX_B.md#incremental-mathematical-results--2026-12-11) · [C (5)](RESULTS_INDEX_C.md#incremental-mathematical-results--2026-12-11) · [D (6)](RESULTS_INDEX_D.md#incremental-mathematical-results--2026-12-11) · [E (4)](RESULTS_INDEX_E.md#incremental-mathematical-results--2026-12-11)
+[S (2)](RESULTS_INDEX_S.md#incremental-mathematical-results--2026-12-11) · [B (12)](RESULTS_INDEX_B.md#incremental-mathematical-results--2026-12-11) · [C (4)](RESULTS_INDEX_C.md#incremental-mathematical-results--2026-12-11) · [D (7)](RESULTS_INDEX_D.md#incremental-mathematical-results--2026-12-11) · [E (4)](RESULTS_INDEX_E.md#incremental-mathematical-results--2026-12-11)
 
 32 selected statement-level entries since the December 4 baseline. New IDs U-20261211-xx are permanent and do not replace old IDs. See the [complete incremental source navigation ledger](RESULTS_INCREMENT_2026-12-11.md) for all 440 newly created or updated comments across 17 returned threads; this selection is **not** an exhaustive theorem-by-theorem extraction of those comments. The dedicated [Collatz index](COLLATZ_RESULTS_INDEX.md) now covers #116 through ordinal 196 (432 statement IDs including #118); #119 is separately indexed below. Evidence labels record reported proofs or checks, not independent mathematical validation. No historical novelty count is asserted.
 
 ## Second statement extraction — 2026-12-11
 
-[S (3)](RESULTS_INDEX_S.md#second-statement-extraction--2026-12-11) · [B (12)](RESULTS_INDEX_B.md#second-statement-extraction--2026-12-11) · [C (4)](RESULTS_INDEX_C.md#second-statement-extraction--2026-12-11) · [D (3)](RESULTS_INDEX_D.md#second-statement-extraction--2026-12-11) · [E (1)](RESULTS_INDEX_E.md#second-statement-extraction--2026-12-11)
+[S (4)](RESULTS_INDEX_S.md#second-statement-extraction--2026-12-11) · [B (13)](RESULTS_INDEX_B.md#second-statement-extraction--2026-12-11) · [C (4)](RESULTS_INDEX_C.md#second-statement-extraction--2026-12-11) · [D (3)](RESULTS_INDEX_D.md#second-statement-extraction--2026-12-11) · [E (1)](RESULTS_INDEX_E.md#second-statement-extraction--2026-12-11)
 
 28 additional selected statements; all prior IDs retained. This pass emphasizes structural results that can be transferred across problems. No separate independent proof or priority audit. For #119, all nine AR logs now have statement-level links (AR-009 is U-20261211-32). For #116, the dedicated [Collatz index](COLLATZ_RESULTS_INDEX.md) now includes 432 entries and covers comments through ordinal 196; do not sum overlapping general and Collatz entries as independent discoveries.
 
 ## Third statement extraction — 2026-12-12
 
-[B (11)](RESULTS_INDEX_B.md#third-statement-extraction--2026-12-12) · [C (7)](RESULTS_INDEX_C.md#third-statement-extraction--2026-12-12) · [D (10)](RESULTS_INDEX_D.md#third-statement-extraction--2026-12-12) · [External problem overview](POTENTIALLY_SOLVED_INDEX.md)
+[B (11)](RESULTS_INDEX_B.md#third-statement-extraction--2026-12-12) · [C (3)](RESULTS_INDEX_C.md#third-statement-extraction--2026-12-12) · [D (10)](RESULTS_INDEX_D.md#third-statement-extraction--2026-12-12) · [External problem overview](POTENTIALLY_SOLVED_INDEX.md)
 
 Permanent IDs U-20261212-01 through U-20261212-28. New mathematical statements from the recent Carvalho, Bou-Rabee–Hooper, Jespers/Lebed, Van Name, Khodkar–Landman/Maran and Zelmanov files and associated issue checkpoints. The original classification of existing results is unchanged; no independent proof or priority verification in this extraction. Computational diagnostics accompany the relevant statements instead of being counted as new theorems.
 
@@ -224,7 +226,7 @@ Permanent IDs U-20261212-29–U-20261212-54. Selected statement extraction from 
 
 ## Fifth statement extraction — 2026-12-12
 
-[B (8)](RESULTS_INDEX_B.md#fifth-statement-extraction--2026-12-12) · [C (2)](RESULTS_INDEX_C.md#fifth-statement-extraction--2026-12-12) · [D (2)](RESULTS_INDEX_D.md#fifth-statement-extraction--2026-12-12)
+[B (10)](RESULTS_INDEX_B.md#fifth-statement-extraction--2026-12-12) · [C (0)](RESULTS_INDEX_C.md#fifth-statement-extraction--2026-12-12) · [D (2)](RESULTS_INDEX_D.md#fifth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-55–U-20261212-66. Five statements from #79 (group-algebra quotients, spectral projectors, cubic and quartic rank criteria) and seven from #115 (binomial/harmonic factoring reductions and symplectic quandle coverings). All are initially C pending statement-level classification, including explicitly elementary records. No new proof or experiment, no assertion of historical priority, and no solution of either parent problem. Prior rows are unchanged.
 
@@ -236,7 +238,7 @@ Permanent IDs U-20261212-67–U-20261212-78. Twelve selected statements from #11
 
 ## Seventh statement extraction — 2026-12-12
 
-[B (1)](RESULTS_INDEX_B.md#seventh-statement-extraction--2026-12-12) · [C (2)](RESULTS_INDEX_C.md#seventh-statement-extraction--2026-12-12) · [D (10)](RESULTS_INDEX_D.md#seventh-statement-extraction--2026-12-12)
+[B (2)](RESULTS_INDEX_B.md#seventh-statement-extraction--2026-12-12) · [C (1)](RESULTS_INDEX_C.md#seventh-statement-extraction--2026-12-12) · [D (10)](RESULTS_INDEX_D.md#seventh-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-79–U-20261212-91. Thirteen selected statements from #98 logs 45, 50–54 and 56: balanced repair and exchange laws, shortest-chain and extremal-factor obstructions, dual scale and absorption, endpoint potentials and orbit-polytope redundancy. All initially C pending statement-level classification; no new proof, experiment, priority verification, or full Fair Traversal solution. Earlier rows unchanged.
 
@@ -254,7 +256,7 @@ Permanent IDs U-20261212-103–U-20261212-115. Thirteen selected statements from
 
 ## Tenth statement extraction — 2026-12-12
 
-[C (5)](RESULTS_INDEX_C.md#tenth-statement-extraction--2026-12-12) · [B (3)](RESULTS_INDEX_B.md#tenth-statement-extraction--2026-12-12) · [D (5)](RESULTS_INDEX_D.md#tenth-statement-extraction--2026-12-12) · [A (1)](RESULTS_INDEX_A.md#tenth-statement-extraction--2026-12-12)
+[C (3)](RESULTS_INDEX_C.md#tenth-statement-extraction--2026-12-12) · [B (3)](RESULTS_INDEX_B.md#tenth-statement-extraction--2026-12-12) · [D (6)](RESULTS_INDEX_D.md#tenth-statement-extraction--2026-12-12) · [A (1)](RESULTS_INDEX_A.md#tenth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-116–U-20261212-129. Fourteen selected statements from #117 logs 54–57 and 60–62: covering and marked-group reflectors, independent pair capacity, deletion descent, full-support degree twists, cohomological image, exact local word/source orders and global gluing defect. All initially C pending statement-level classification; no new proof, experiment, priority verification, or unrestricted conjecture solution. Earlier rows unchanged.
 
@@ -272,73 +274,73 @@ Permanent IDs U-20261212-145–U-20261212-158. Fourteen selected statements from
 
 ## Thirteenth statement extraction — 2026-12-12
 
-[B (4)](RESULTS_INDEX_B.md#thirteenth-statement-extraction--2026-12-12) · [C (4)](RESULTS_INDEX_C.md#thirteenth-statement-extraction--2026-12-12) · [D (6)](RESULTS_INDEX_D.md#thirteenth-statement-extraction--2026-12-12)
+[B (5)](RESULTS_INDEX_B.md#thirteenth-statement-extraction--2026-12-12) · [C (0)](RESULTS_INDEX_C.md#thirteenth-statement-extraction--2026-12-12) · [D (6)](RESULTS_INDEX_D.md#thirteenth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-159–U-20261212-172. Fourteen selected statements from #117: exact deletion, Frattini and row-relation separation, triangular central factors, two-root class bounds and compression, elementary resolution, visibility arrangement, overlap defect, and cohomological descent. All initially C pending statement-level classification, preserving external attributions. No new proof, experiment, priority verification, or unrestricted conjecture solution. Earlier rows unchanged.
 
 ## Fourteenth statement extraction — 2026-12-12
 
-[C (10)](RESULTS_INDEX_C.md#fourteenth-statement-extraction--2026-12-12) · [D (2)](RESULTS_INDEX_D.md#fourteenth-statement-extraction--2026-12-12)
+[C (0)](RESULTS_INDEX_C.md#fourteenth-statement-extraction--2026-12-12) · [D (6)](RESULTS_INDEX_D.md#fourteenth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-173–U-20261212-184. Twelve selected statements from #117 logs 3, 5, 7–14: cyclic carry relation lattices, metabelian norm filtrations, pointed counts and Smith bounds, Schreier flags, central-direction transfer, noncentral mark surgery and matroid optimization, pair-visible separation and simultaneous cover rank extrema. All initially C pending statement-level classification, preserving classical attributions and proof dependencies. No new proof, experiment, priority verification, or unrestricted conjecture solution. Earlier rows unchanged.
 
 ## Fifteenth statement extraction — 2026-12-12
 
-[C (12)](RESULTS_INDEX_C.md#fifteenth-statement-extraction--2026-12-12)
+[C (0)](RESULTS_INDEX_C.md#fifteenth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-185–U-20261212-196. Twelve selected statements from #98 logs 41–44 and 48: sharp threshold reserve, uniform covers and paired exchanges, color-transfer obstruction, random-bridge surgery, strict optimum gap, dual closing inequalities, mixed-cover compensation and maximum-tier completion constraints. All initially C pending statement-level classification, preserving classical attributions and limitations. No new proof, experiment, priority verification, or unrestricted conjecture solution. Earlier rows unchanged.
 
 ## Sixteenth statement extraction — 2026-12-12
 
-[C (8)](RESULTS_INDEX_C.md#sixteenth-statement-extraction--2026-12-12)
+[C (0)](RESULTS_INDEX_C.md#sixteenth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-197–U-20261212-204. Eight selected additional statements from #98 logs 57–59: continuous and integer graded profiles, sharp parity threshold, invariant forest cuts, explicit arbitrary-law opening obstruction, canonical rank-defect contraction, ordered-price minimax certificates, exact pooled opening, and separation of fixed-grade and orbit-color obstructions. All initially C pending statement-level classification; earlier classifications retained. No new proof, experiment, priority verification, or unrestricted conjecture solution.
 
 ## Seventeenth statement extraction — 2026-12-12
 
-[C (10)](RESULTS_INDEX_C.md#seventeenth-statement-extraction--2026-12-12)
+[C (0)](RESULTS_INDEX_C.md#seventeenth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-205–U-20261212-214. Ten selected additional statements from #98 logs 60–62: exact pooled forest and multigraph lifts, transition-slot colouring, double-tree and coincident-endpoint criteria, uniform regular-factor laws, weighted projection loss, stable projection dominant, nonnegative congestion and conditional tree-spine bounds. All initially C pending statement-level classification, preserving classical inputs and proof dependencies. No new proof, experiment, priority verification, or unrestricted conjecture solution. Earlier rows unchanged.
 
 ## Eighteenth statement extraction — 2026-12-12
 
-[C (10)](RESULTS_INDEX_C.md#eighteenth-statement-extraction--2026-12-12)
+[C (1)](RESULTS_INDEX_C.md#eighteenth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-215–U-20261212-224. Ten selected additional statements from #98 logs 63–65: exact uniform walk realization, defect contraction, endpoint polyhedron and balanced duality, general harmonic bundle composition, endpoint repair and separator bounds, zero-cost and near-boundary exclusions, and capacity-only face certificates. All initially C pending statement-level classification, preserving classical inputs and proof dependencies. No new proof, experiment, priority verification, or unrestricted conjecture solution. Earlier rows unchanged.
 
 ## Nineteenth statement extraction — 2026-12-12
 
-[C (10)](RESULTS_INDEX_C.md#nineteenth-statement-extraction--2026-12-12) · [D (2)](RESULTS_INDEX_D.md#nineteenth-statement-extraction--2026-12-12)
+[C (0)](RESULTS_INDEX_C.md#nineteenth-statement-extraction--2026-12-12) · [D (9)](RESULTS_INDEX_D.md#nineteenth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-225–U-20261212-236. Twelve selected additional statements from #98 logs 66–69: arbitrary-capacity quotient exclusions, cyclic cheapest-port lifting, Kruskal excess and exact profile gluing, small quotient extension to q≤9, weighted port repair and directed pricing, exact Hall defect, integer chain budget, spectral transport bounds and minimal-counterexample constraints. All initially C pending statement-level classification, retaining classical inputs and proof dependencies. No new proof, experiment, priority verification, or unrestricted conjecture solution. Earlier rows unchanged.
 
 ## Twentieth statement extraction — 2026-12-12
 
-[C (9)](RESULTS_INDEX_C.md#twentieth-statement-extraction--2026-12-12) · [D (3)](RESULTS_INDEX_D.md#twentieth-statement-extraction--2026-12-12)
+[C (0)](RESULTS_INDEX_C.md#twentieth-statement-extraction--2026-12-12) · [D (5)](RESULTS_INDEX_D.md#twentieth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-237–U-20261212-248. Twelve selected additional statements from #98 logs 33–36: weighted port rotations, opposite-half fair laws, centered-dual cyclic/cubic/quartic exclusions, cross-cell transfer, regular quotient obstruction, majority/balanced port labels, half-degree and kernel-free endpoint avoidance. All initially C pending statement-level classification, retaining classical inputs and proof dependencies. No new proof, experiment, priority verification, or unrestricted conjecture solution. Earlier rows unchanged.
 
 ## Twenty-first statement extraction — 2026-12-12
 
-[C (11)](RESULTS_INDEX_C.md#twenty-first-statement-extraction--2026-12-12) · [D (4)](RESULTS_INDEX_D.md#twenty-first-statement-extraction--2026-12-12)
+[C (0)](RESULTS_INDEX_C.md#twenty-first-statement-extraction--2026-12-12) · [D (9)](RESULTS_INDEX_D.md#twenty-first-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-249–U-20261212-263. Fifteen selected additional statements from #98 logs 37–40: forbidden-union expansion, minority and majority ports, simultaneous deletion and coordinate rank, clipped endpoint filtration and one-step refinement, alternating reachability, explicit one-visit obstruction, exact multivisit budget, and balanced-Euler port-graph construction. All initially C pending statement-level classification, retaining classical inputs and proof dependencies. No new proof, experiment, priority verification, or unrestricted conjecture solution. Earlier rows unchanged.
 
 ## Twenty-second statement extraction — 2026-12-12
 
-[C (13)](RESULTS_INDEX_C.md#twenty-second-statement-extraction--2026-12-12)
+[C (0)](RESULTS_INDEX_C.md#twenty-second-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-264–U-20261212-276. Thirteen selected additional statements from #98 logs 22–25: odd-cycle defect matching, exact generalized Petersen all-spoke criterion and lattice obstruction, interval-reversal profile hull and support, multi-seed LP, fractional linear arboricity, super-edge-connectivity, uniform simple factors, inner box and weighted-median repair margin. All initially C pending statement-level classification, preserving classical inputs and external credit. No new proof, experiment, priority verification, or unrestricted conjecture solution. Earlier rows unchanged.
 
 ## Twenty-third statement extraction — 2026-12-12
 
-[C (14)](RESULTS_INDEX_C.md#twenty-third-statement-extraction--2026-12-12)
+[C (1)](RESULTS_INDEX_C.md#twenty-third-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-277–U-20261212-290. Fourteen selected additional statements from #98 logs 26–30: tree-and-spine repair, fixed-tree weighted DP and robust Hall conditions, one-cut optimization, signed loss and graphic rank penalty, uniform subcubic-tree law and margin, subtree repair packing, strict exchange obstruction, weighted leaf rotation and spectral bounds, simultaneous closure and rooted degree augmentation. All initially C pending statement-level classification, preserving classical inputs and proof dependencies. No new proof, experiment, priority verification, or unrestricted conjecture solution. Earlier rows unchanged.
 
 ## Twenty-fourth statement extraction — 2026-12-12
 
-[C (15)](RESULTS_INDEX_C.md#twenty-fourth-statement-extraction--2026-12-12)
+[C (0)](RESULTS_INDEX_C.md#twenty-fourth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-291–U-20261212-305. Fifteen selected additional statements from #98 logs 17–21: representation spectral criterion, full-port deletion, finite boundary states, deficient-port matching and spectral lifting, clique truncation and three-port detachment, interface matching and cell bounds, local turn criterion, unbounded raw interfaces and forbidden-transition reduction. All initially C pending statement-level classification, preserving classical inputs and proof dependencies. No new proof, experiment, priority verification, or unrestricted conjecture solution. Earlier rows unchanged.
 
@@ -350,13 +352,13 @@ Permanent IDs U-20261212-306–U-20261212-322. Seventeen selected additional sta
 
 ## Twenty-sixth statement extraction — 2026-12-12
 
-[C (17)](RESULTS_INDEX_C.md#twenty-sixth-statement-extraction--2026-12-12) · [B (1)](RESULTS_INDEX_B.md#twenty-sixth-statement-extraction--2026-12-12)
+[C (0)](RESULTS_INDEX_C.md#twenty-sixth-statement-extraction--2026-12-12) · [B (12)](RESULTS_INDEX_B.md#twenty-sixth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-323–U-20261212-340. Eighteen selected additional statements from #98 logs 31–32 (six) and #103 logs 3–6 (twelve): exact search bounds and column generation, Boolean block obstruction, bipartite weighted endpoints, coprime ports, Nakanishi proof-step counterexamples, Frattini and folded lifts, strong-edge quotient, thin covers, joint zero-voltage lifts and Hamilton-space obstruction. All initially C pending statement-level classification, preserving classical inputs and explicit external credit. No new proof, experiment, priority verification, or unrestricted conjecture solution. Earlier rows unchanged.
 
 ## Twenty-seventh statement extraction — 2026-12-12
 
-[B (8)](RESULTS_INDEX_B.md#twenty-seventh-statement-extraction--2026-12-12) · [C (4)](RESULTS_INDEX_C.md#twenty-seventh-statement-extraction--2026-12-12) · [D (4)](RESULTS_INDEX_D.md#twenty-seventh-statement-extraction--2026-12-12)
+[B (10)](RESULTS_INDEX_B.md#twenty-seventh-statement-extraction--2026-12-12) · [C (0)](RESULTS_INDEX_C.md#twenty-seventh-statement-extraction--2026-12-12) · [D (4)](RESULTS_INDEX_D.md#twenty-seventh-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-341–U-20261212-356. Sixteen statements from #103 logs 7–8 (six) and #108 logs 11–14 (ten): square-capacity and adaptive splicing, cyclic endpoint sums, odd-order Boolean rank, invariant-cycle obstruction, diameter-centered Leech profiles, rooted polynomial and signed moments, odd-edge restrictions, magnitude and truncated-ring rank, radial overlap and exact LCA reconstruction. All initially C pending statement-level classification, preserving classical inputs and explicit external credit. No new proof, experiment, priority verification, or unrestricted conjecture solution. Earlier rows unchanged.
 
@@ -368,19 +370,19 @@ Permanent IDs U-20261212-357–U-20261212-369. Thirteen additional exact search 
 
 ## Twenty-ninth statement extraction — 2026-12-12
 
-[C (14)](RESULTS_INDEX_C.md#twenty-ninth-statement-extraction--2026-12-12) · [B (2)](RESULTS_INDEX_B.md#twenty-ninth-statement-extraction--2026-12-12)
+[C (0)](RESULTS_INDEX_C.md#twenty-ninth-statement-extraction--2026-12-12) · [B (14)](RESULTS_INDEX_B.md#twenty-ninth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-370–U-20261212-385. Sixteen additional analytical statements from #107: sparse certificates, squareclass obstruction, reciprocal and complementary Jacobian doubling, cubic-field discriminant gluing, oriented Artin characters, local ramification cancellation, conductor support codes, genus/ramification bounds and exact Mestre interpolation obstructions. All initially C pending statement-level classification, preserving classical inputs and explicit external credit. No new proof, experiment, priority verification, rank-ten certificate or unrestricted conjecture solution. Earlier rows unchanged.
 
 ## Thirtieth statement extraction — 2026-12-12
 
-[B (8)](RESULTS_INDEX_B.md#thirtieth-statement-extraction--2026-12-12) · [C (2)](RESULTS_INDEX_C.md#thirtieth-statement-extraction--2026-12-12) · [D (1)](RESULTS_INDEX_D.md#thirtieth-statement-extraction--2026-12-12) · [E (4)](RESULTS_INDEX_E.md#thirtieth-statement-extraction--2026-12-12)
+[B (8)](RESULTS_INDEX_B.md#thirtieth-statement-extraction--2026-12-12) · [C (1)](RESULTS_INDEX_C.md#thirtieth-statement-extraction--2026-12-12) · [D (2)](RESULTS_INDEX_D.md#thirtieth-statement-extraction--2026-12-12) · [E (4)](RESULTS_INDEX_E.md#thirtieth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-386–U-20261212-400. Fifteen additional statements from #112 (eight) and #107 (seven): DNA geometry, Gram rank, orientation CSP, mask projection and defect counting/stabilization; paired Frobenius criteria, four computer-assisted local restrictions, explicit quadric norm-cube interpolation and cubic defect removal. All initially C pending statement-level classification, preserving classical inputs and explicit external credit. No new proof, experiment, independent replay, priority verification, rank-ten certificate or unrestricted conjecture solution. Earlier rows unchanged.
 
 ## Thirty-first statement extraction — 2026-12-12
 
-[C (14)](RESULTS_INDEX_C.md#thirty-first-statement-extraction--2026-12-12)
+[C (0)](RESULTS_INDEX_C.md#thirty-first-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-401–U-20261212-414. Fourteen exact statements from #114: coupled degree/codegree slack, spectral compression and rigidity, finite weighted approximation, extremal trace, exact template solver, cubic/quartic tail, Bernstein thresholds, moment body and polynomial-size sampling, Hankel constraints, degree-Krylov and mixed moment cuts. C-289 retained as historical summary. All initially C pending statement-level classification, preserving classical inputs and explicit external credit. No new proof, experiment, independent replay, priority verification, or unrestricted conjecture solution. Earlier rows unchanged.
 
@@ -416,7 +418,7 @@ Permanent IDs U-20261212-459–U-20261212-468. Ten selected #102 statements: tri
 
 ## Thirty-seventh statement extraction — 2026-12-12
 
-[S (1)](RESULTS_INDEX_S.md#thirty-seventh-statement-extraction--2026-12-12) · [B (6)](RESULTS_INDEX_B.md#thirty-seventh-statement-extraction--2026-12-12) · [C (3)](RESULTS_INDEX_C.md#thirty-seventh-statement-extraction--2026-12-12) · [D (2)](RESULTS_INDEX_D.md#thirty-seventh-statement-extraction--2026-12-12)
+[S (3)](RESULTS_INDEX_S.md#thirty-seventh-statement-extraction--2026-12-12) · [B (7)](RESULTS_INDEX_B.md#thirty-seventh-statement-extraction--2026-12-12) · [C (0)](RESULTS_INDEX_C.md#thirty-seventh-statement-extraction--2026-12-12) · [D (2)](RESULTS_INDEX_D.md#thirty-seventh-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-469–U-20261212-480. Twelve selected #102 statements: quadratic Fourier reduction, rank-zero/two positivity, all-rank generating polynomials and sign bounds, complementary diagonals and cut rank, disjoint-cycle radical thinning, binary matroid corank-four and mixed contraction dimension-three theorems, sharp component rank bound, primal deletion/percolation, dual Euler-genus identity, and fixed-sign two-loop majorants. All initially C pending statement-level classification, preserving known inputs and restrictions. No new proof, independent replay, priority verification, or unrestricted Conjecture 9.6 solution asserted.
 
@@ -428,7 +430,7 @@ Permanent IDs U-20261212-481–U-20261212-486. Six selected statements from #123
 
 ## Thirty-ninth statement extraction — 2026-12-12
 
-[B (5)](RESULTS_INDEX_B.md#thirty-ninth-statement-extraction--2026-12-12) · [C (2)](RESULTS_INDEX_C.md#thirty-ninth-statement-extraction--2026-12-12) · [D (2)](RESULTS_INDEX_D.md#thirty-ninth-statement-extraction--2026-12-12)
+[B (5)](RESULTS_INDEX_B.md#thirty-ninth-statement-extraction--2026-12-12) · [C (0)](RESULTS_INDEX_C.md#thirty-ninth-statement-extraction--2026-12-12) · [D (3)](RESULTS_INDEX_D.md#thirty-ninth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-487–U-20261212-495. Nine selected statements: three new rack/quandle automorphism follow-ups (exact subgroup recognition, PSL realization, infinite-order kink realization), and six #102 results (zero-centred row monotonicity, weighted rank comparison, almost-dominating duals, subdivision monotonicity, theta-block radical shortening, fixed-sign small-cut gluing). All initially C pending statement-level classification, preserving standard inputs, external attribution and exact limitations. No new proof, independent replay, priority verification, or unrestricted solution asserted.
 
@@ -440,37 +442,37 @@ Permanent IDs U-20261212-496–U-20261212-503. Eight selected #102 statements: r
 
 ## Forty-first statement extraction — 2026-12-12
 
-[C (8)](RESULTS_INDEX_C.md#forty-first-statement-extraction--2026-12-12)
+[C (2)](RESULTS_INDEX_C.md#forty-first-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-504–U-20261212-511. Eight selected #102 statements: face-boundary sectors, chromatic derivative expansion, local theta compensation, two-color compression, conditional low-degree parity transitions, articulation gluing/deletion, bouquet thinning with quantitative articulation closure, and tree-cotree percolation with cactus-support containment. All initially C pending statement-level classification, preserving classical inputs and limitations. No new proof, independent replay, priority verification, or unrestricted Conjecture 9.6 solution asserted.
 
 ## Forty-second statement extraction — 2026-12-12
 
-[B (1)](RESULTS_INDEX_B.md#forty-second-statement-extraction--2026-12-12) · [C (6)](RESULTS_INDEX_C.md#forty-second-statement-extraction--2026-12-12) · [D (1)](RESULTS_INDEX_D.md#forty-second-statement-extraction--2026-12-12)
+[B (3)](RESULTS_INDEX_B.md#forty-second-statement-extraction--2026-12-12) · [C (0)](RESULTS_INDEX_C.md#forty-second-statement-extraction--2026-12-12) · [D (3)](RESULTS_INDEX_D.md#forty-second-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-512–U-20261212-519. Eight selected #102 statements: quantitative row separation, simultaneous-sign dual-cycle rank formula, cut-generated alternating-noise compression, fixed-sign component domination, biased loop-model identity, dual local-connectivity criteria, independent-set rank bound, and universal small-p radical-shortening estimate. All initially C pending statement-level classification, preserving classical inputs and earlier dependencies. No new proof, independent replay, priority verification, or unrestricted Conjecture 9.6 solution asserted.
 
 ## Forty-third statement extraction — 2026-12-12
 
-[B (2)](RESULTS_INDEX_B.md#forty-third-statement-extraction--2026-12-12) · [C (2)](RESULTS_INDEX_C.md#forty-third-statement-extraction--2026-12-12) · [D (2)](RESULTS_INDEX_D.md#forty-third-statement-extraction--2026-12-12)
+[B (3)](RESULTS_INDEX_B.md#forty-third-statement-extraction--2026-12-12) · [C (1)](RESULTS_INDEX_C.md#forty-third-statement-extraction--2026-12-12) · [D (2)](RESULTS_INDEX_D.md#forty-third-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-520–U-20261212-525. Six selected statements from #123, #125 and #126: finite semisimple product closure, arbitrary cyclic direct products, passive parabolic graph elimination, unitary simple-group realizations in specified ranks, characteristic coset-orbit rack realization, and fixed-label order-marker realization. All initially C pending statement-level classification, preserving standard inputs, external attribution and exact limitations. No new proof, independent replay, priority verification, or unrestricted Q1/Q3/Q4 resolution asserted.
 
 ## Forty-fourth statement extraction — 2026-12-12
 
-[B (1)](RESULTS_INDEX_B.md#forty-fourth-statement-extraction--2026-12-12) · [C (1)](RESULTS_INDEX_C.md#forty-fourth-statement-extraction--2026-12-12) · [D (4)](RESULTS_INDEX_D.md#forty-fourth-statement-extraction--2026-12-12)
+[B (1)](RESULTS_INDEX_B.md#forty-fourth-statement-extraction--2026-12-12) · [C (0)](RESULTS_INDEX_C.md#forty-fourth-statement-extraction--2026-12-12) · [D (4)](RESULTS_INDEX_D.md#forty-fourth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-526–U-20261212-531. Six selected statements: three #117 results (exact-kernel stratified marked Burnside formula, local cardinality-vector digit bound, independent edge gluing), and three #102 results (sharp abstract three-terminal loss, nonbranching hypergraph chromatic realization, complete rank-two face-support sector). Earlier stronger two-root and split-base theorems not duplicated. All initially C pending statement-level classification, preserving classical inputs and exact limitations. No new proof, independent replay, priority verification, or unrestricted conjecture solution asserted.
 
 ## Forty-fifth statement extraction — 2026-12-12
 
-[D (4)](RESULTS_INDEX_D.md#forty-fifth-statement-extraction--2026-12-12) · [E (1)](RESULTS_INDEX_E.md#forty-fifth-statement-extraction--2026-12-12)
+[D (5)](RESULTS_INDEX_D.md#forty-fifth-statement-extraction--2026-12-12) · [E (1)](RESULTS_INDEX_E.md#forty-fifth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-532–U-20261212-537. Six selected statements: centerless normal-weight-one recognition criterion and directly indecomposable product closure (#123); full-scope CFSG proof candidate with explicit audit conditions and Jung attribution (#125); characteristic kink, singleton-fibre recycling and refined prime-signature cardinality criteria (#126). All initially C pending statement-level classification, preserving standard inputs, external attribution and exact limitations. No new proof, independent replay, priority verification, or unrestricted Q4 solution asserted.
 
 ## Forty-sixth statement extraction — 2026-12-12
 
-[C (3)](RESULTS_INDEX_C.md#forty-sixth-statement-extraction--2026-12-12) · [B (2)](RESULTS_INDEX_B.md#forty-sixth-statement-extraction--2026-12-12)
+[C (0)](RESULTS_INDEX_C.md#forty-sixth-statement-extraction--2026-12-12) · [B (3)](RESULTS_INDEX_B.md#forty-sixth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-538–U-20261212-542. Five selected #102 statements: simultaneous-radical feasibility and color-space formula, universal characteristic-vector evaluation at −2, quantitative incomplete alternating-noise criterion, two-edge exterior-connectivity comparison, and sharp finite-local cycle parity certificate. All initially C pending statement-level classification, preserving earlier dependencies, finite-certificate status and limitations. No new proof, independent replay, priority verification, or unrestricted conjecture solution asserted.
 
@@ -494,7 +496,7 @@ Permanent IDs U-20261212-553–U-20261212-558. Six selected statements: decompos
 
 ## Fiftieth statement extraction — 2026-12-12
 
-[C (3)](RESULTS_INDEX_C.md#fiftieth-statement-extraction--2026-12-12) · [D (4)](RESULTS_INDEX_D.md#fiftieth-statement-extraction--2026-12-12)
+[C (2)](RESULTS_INDEX_C.md#fiftieth-statement-extraction--2026-12-12) · [D (4)](RESULTS_INDEX_D.md#fiftieth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-559–U-20261212-565. Seven selected statements: relative characteristic marker/normalizer tower and central-shift fusion marker (#126), harmonic-normalized aggregate census, linear moving-layer count, harmonic packing, flexible-clock routing, and logarithmic-form separation (#122). All initially C pending statement-level classification; earlier conditional and external inputs credited. No independent proof replay, priority verification, unrestricted Q4 resolution or Collatz proof asserted.
 
@@ -506,13 +508,13 @@ Permanent IDs U-20261212-566–U-20261212-573. Eight selected #122 statements: e
 
 ## Fifty-second statement extraction — 2026-12-12
 
-[C (2)](RESULTS_INDEX_C.md#fifty-second-statement-extraction--2026-12-12) · [B (2)](RESULTS_INDEX_B.md#fifty-second-statement-extraction--2026-12-12) · [D (4)](RESULTS_INDEX_D.md#fifty-second-statement-extraction--2026-12-12)
+[C (0)](RESULTS_INDEX_C.md#fifty-second-statement-extraction--2026-12-12) · [B (2)](RESULTS_INDEX_B.md#fifty-second-statement-extraction--2026-12-12) · [D (6)](RESULTS_INDEX_D.md#fifty-second-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-574–U-20261212-581. Eight selected #122 statements: multiplicative exact-count rare-cylinder bound, quantified partial-admissibility obstruction, actual legal-prefix continuation, sharp length-13 universal inverse block, log-power CRT localization and subsequential variant, quantitative aggregate threshold/layer extension, and growing-depth favorable antichain census. Prior joint support, integer-fibre gap, routing/census and Diophantine inputs credited. No independent proof replay, priority verification, mesoscopic net or Collatz proof asserted.
 
 ## Fifty-third statement extraction — 2026-12-12
 
-[C (2)](RESULTS_INDEX_C.md#fifty-third-statement-extraction--2026-12-12) · [B (2)](RESULTS_INDEX_B.md#fifty-third-statement-extraction--2026-12-12) · [D (1)](RESULTS_INDEX_D.md#fifty-third-statement-extraction--2026-12-12)
+[C (1)](RESULTS_INDEX_C.md#fifty-third-statement-extraction--2026-12-12) · [B (2)](RESULTS_INDEX_B.md#fifty-third-statement-extraction--2026-12-12) · [D (2)](RESULTS_INDEX_D.md#fifty-third-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-582–U-20261212-586. Five selected #122 statements: central-clock integer census, localized and CRT-conditioned weighted census, large-seed affine lattice obstruction, pinned-offset moving-seed census, and elementary nested first-crossing unit cutsets. Earlier weaker moving-layer counts not duplicated; external Row B/Lau inputs credited. No independent proof replay, priority verification, mesoscopic net or Collatz proof asserted.
 
@@ -530,7 +532,7 @@ Permanent IDs U-20261212-594–U-20261212-599. Six selected statements: cubic no
 
 ## Fifty-sixth statement extraction — 2026-12-12
 
-[B (4)](RESULTS_INDEX_B.md#fifty-sixth-statement-extraction--2026-12-12) · [D (3)](RESULTS_INDEX_D.md#fifty-sixth-statement-extraction--2026-12-12)
+[B (5)](RESULTS_INDEX_B.md#fifty-sixth-statement-extraction--2026-12-12) · [D (3)](RESULTS_INDEX_D.md#fifty-sixth-statement-extraction--2026-12-12)
 
 Permanent IDs U-20261212-600–U-20261212-607. Eight selected statements: small residual linear subgroups, rank-four transvection bound, identity-mark replacement, unbalanced kernel-orbit coding and simultaneous regular subsets (#126); a.e. stationary positivity/finite-level retention, harmonic cutset lemma and uniform positive harmonic mass on separated favorable layers (#122). External estimates and finite certificate limitations retained. No independent proof replay, priority verification, unrestricted Q4 solution or Collatz proof asserted.
 
