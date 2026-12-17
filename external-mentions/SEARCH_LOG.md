@@ -80,5 +80,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-066](search-passes/PASS-066.md) | 2026-12-17 | Search | Hexagon citation variants, discussion links and adjacent undecidability leads |
 | [PASS-067](search-passes/PASS-067.md) | 2026-12-17 | Search | Fresh archive-qualified searches and commit-message backlinks |
 | [PASS-068](search-passes/PASS-068.md) | 2026-12-17 | Search | Separate AI Proof Watch assessment and source-history screening |
+| [PASS-069](search-passes/PASS-069.md) | 2026-12-18 | Search | MathWorld citation, Delphi impact-page mention and fresh source history |
 
-Next search ID: PASS-069. Next maintenance ID: MAINT-003.
+Next search ID: PASS-070. Next maintenance ID: MAINT-003.
