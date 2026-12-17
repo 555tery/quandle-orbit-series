@@ -74,5 +74,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-060](search-passes/PASS-060.md) | 2026-12-17 | Search | Mathfell catalogue, Burnside publication and Roth source checks |
 | [PASS-061](search-passes/PASS-061.md) | 2026-12-17 | Search | Scholarly citation-graph eligibility and exact quandle source checks |
 | [PASS-062](search-passes/PASS-062.md) | 2026-12-17 | Search | Hexagon-specific citation audit and third aiXiv indexing |
+| [PASS-063](search-passes/PASS-063.md) | 2026-12-17 | Search | Direct web backlink search for three Hexagon papers |
 
-Next search ID: PASS-063. Next maintenance ID: MAINT-003.
+Next search ID: PASS-064. Next maintenance ID: MAINT-003.
