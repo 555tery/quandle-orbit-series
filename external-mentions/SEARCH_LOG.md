@@ -84,5 +84,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-070](search-passes/PASS-070.md) | 2026-12-18 | Search | MathWorld access recheck, published Erdős 160 abstract and Delphi downstream registries |
 | [PASS-071](search-passes/PASS-071.md) | 2026-12-18 | Search | Binary-register follow-up, shared analytic references and bibliographic fingerprints |
 | [PASS-072](search-passes/PASS-072.md) | 2026-12-18 | Search | Updated formal corpus and sigma-asymmetric successor source checks |
+| [PASS-073](search-passes/PASS-073.md) | 2026-12-18 | Search | Recovered six-width formal endpoint and updated graph-theory manuscripts |
 
-Next search ID: PASS-073. Next maintenance ID: MAINT-003.
+Next search ID: PASS-074. Next maintenance ID: MAINT-003.
