@@ -82,5 +82,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-068](search-passes/PASS-068.md) | 2026-12-17 | Search | Separate AI Proof Watch assessment and source-history screening |
 | [PASS-069](search-passes/PASS-069.md) | 2026-12-18 | Search | MathWorld citation, Delphi impact-page mention and fresh source history |
 | [PASS-070](search-passes/PASS-070.md) | 2026-12-18 | Search | MathWorld access recheck, published Erdős 160 abstract and Delphi downstream registries |
+| [PASS-071](search-passes/PASS-071.md) | 2026-12-18 | Search | Binary-register follow-up, shared analytic references and bibliographic fingerprints |
 
-Next search ID: PASS-071. Next maintenance ID: MAINT-003.
+Next search ID: PASS-072. Next maintenance ID: MAINT-003.
