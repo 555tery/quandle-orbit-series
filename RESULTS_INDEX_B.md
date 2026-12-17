@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-17, methodology review 218. **614 entries** (602 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-17, methodology review 220. **615 entries** (603 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-C re-audit, methodology review 211 (2026-12-17):** B-07 C→B; B-04 C→D; B-20 and B-28 retained in C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_211.md).
 
@@ -15,6 +15,8 @@ Snapshot: 2026-12-17, methodology review 218. **614 entries** (602 numbered, 12 
 **Category-C re-audit, methodology review 217 (2026-12-17):** G-12 C→B; G-83 C→D; G-09, G-25 and C-204 retained C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_217.md).
 
 **Category-C re-audit, methodology review 218 (2026-12-17):** Q-02 and Q-28 C→B; U-20261212-498 and U-20261212-499 retained C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_218.md).
+
+**Category-C re-audit, methodology review 220 (2026-12-17):** C-223 C→E; U-20261212-410 C→B; C-248 and U-20261212-399 retained C. [Statement-level findings](RESULTS_NOVELTY_C_REAUDIT_PASS_220.md).
 
 ## Contents
 
@@ -77,7 +79,7 @@ Snapshot: 2026-12-17, methodology review 218. **614 entries** (602 numbered, 12 
 
 - [Thirtieth statement extraction — 2026-12-12](#thirtieth-statement-extraction--2026-12-12) — 8
 
-- [Thirty-first statement extraction — 2026-12-12](#thirty-first-statement-extraction--2026-12-12) — 10
+- [Thirty-first statement extraction — 2026-12-12](#thirty-first-statement-extraction--2026-12-12) — 11
 
 - [Thirty-second statement extraction — 2026-12-12](#thirty-second-statement-extraction--2026-12-12) — 12
 
@@ -792,6 +794,7 @@ Selected exact analytical statements from #114 on Erdős 128. C-289 is a coarse 
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
+| U-20261212-410 | [#114](https://github.com/555tery/quandle-orbit-series/issues/114) | With the preceding truncation r≤ρ/t², B=sqrt(1+1/t), d=r+1, for ε>0 choose even m≥(2B²/ε²)[log8+d log(1+8B/ε)]. There exists a genuine triangle-free m-vertex sample H with β(W)≤β(H)+t/4+(4t²τ_t+24(1+1/t)^4/m)^(1/4)/4+ε(1+1/sqrt(t))/(2sqrt(t)). The proof combines support-function concentration with a fourth-moment bound for the sampled residual operator. | Polynomial-size spectral-dependent sampling bound; independent audit pending | **B — Direct established consequence** — The explicit approximation follows directly from spectral truncation/Bessel, support functions of bounded moment bodies, a Euclidean net and Hoeffding, a fourth-moment trace estimate and Markov. Reconstructed each estimate and the fractional-half rounding. Requires the source's binary triangle-free graphon convention; no practical sample order or new unrestricted sparse-half bound. No claim of an earlier verbatim formula. [Review 220](RESULTS_NOVELTY_C_REAUDIT_PASS_220.md#u-20261212-410). Previous rationale: **C — Priority unresolved** — Classical sample testability credited; explicit finite error, not practical small template or exact equivalence. | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7411602888) |
 | U-20261212-401 | [#114](https://github.com/555tery/quandle-orbit-series/issues/114) | For a binary triangle-free graphon W let T be its kernel operator, d=T1, ρ=∫d, h=∫d², c=T²(x,y), C=∫c². Assume the minimum half edge mass β(W)≥b>0 and d&lt;1/2 a.e. Define I=∫ W(x,y)(d(x)−d(y))²/[(1−2d(x))(1−2d(y))], μ=h/(1−ρ), V=∫(1−W)(c−μ)². Then V+h²/(1−ρ)+4bI≤ρ²/2−4bρ. In particular β≤ρ/8−ρ³/[4(1−ρ)]. | Coupled degree/codegree/edge-imbalance inequality; independent audit pending | **B — Direct established consequence** — Retains the imbalance term in Razborov's edge-root argument; scalar corollary combines known inequalities. Direct retained slack in Razborov's edge-root inequality. [Audit pass 104](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-401--b-pass-104). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7410591870) |
 | U-20261212-402 | [#114](https://github.com/555tery/quandle-orbit-series/issues/114) | With the notation of the coupled inequality, K=T²+μT−μJ has squared Hilbert–Schmidt norm V, where J=1⊗1. For 0&lt;t&lt;μ retain all T-eigenvectors with \|λ\|≥t and if needed one additional eigenvector maximizing \|λ²+μλ\|. Their span E has dimension r≤ρ/t²+1, and discarded energy τ=Σ_(i outside E)λ_i² satisfies τ≤V/(μ−t)². | Codegree slack spectral compression; independent audit pending | **B — Direct established consequence** — Rank-one approximation and Hilbert–Schmidt energy; bound can be vacuous in middle densities. Direct Hilbert–Schmidt rank-one approximation. [Audit pass 104](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-402--b-pass-104). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7410591870) |
 | U-20261212-403 | [#114](https://github.com/555tery/quandle-orbit-series/issues/114) | For a binary triangle-free graphon of positive edge density, equality C=h²/(1−ρ) in the nonedge codegree Cauchy inequality forces ρ=1/2 and the balanced complete bipartite graphon. Indeed V=0 implies finite rank via T²+μT=μJ, a binary finite-rank graphon of rank r has at most 2^r row types a.e., and each independent twin class has codegree equal to its degree on its square. Thus d=μ a.e. and ρ=ρ²/(1−ρ). | Exact rigidity of codegree Cauchy equality; independent audit pending | **B — Direct established consequence** — Strictness for 0<ρ<1/2; not a quantitative uniform gap. Direct equality case of Cauchy and Mantel. [Audit pass 104](RESULTS_NOVELTY_AUDIT_2026-12-11.md#u-20261212-403--b-pass-104). | [Source / argument](https://github.com/555tery/quandle-orbit-series/issues/114#issuecomment-7410591870) |
