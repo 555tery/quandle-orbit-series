@@ -73,5 +73,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-059](search-passes/PASS-059.md) | 2026-12-17 | Search | Exact exponential conversion and longer-progression descendant screening |
 | [PASS-060](search-passes/PASS-060.md) | 2026-12-17 | Search | Mathfell catalogue, Burnside publication and Roth source checks |
 | [PASS-061](search-passes/PASS-061.md) | 2026-12-17 | Search | Scholarly citation-graph eligibility and exact quandle source checks |
+| [PASS-062](search-passes/PASS-062.md) | 2026-12-17 | Search | Hexagon-specific citation audit and third aiXiv indexing |
 
-Next search ID: PASS-062. Next maintenance ID: MAINT-003.
+Next search ID: PASS-063. Next maintenance ID: MAINT-003.
