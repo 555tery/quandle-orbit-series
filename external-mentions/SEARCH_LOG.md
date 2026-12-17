@@ -72,5 +72,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-058](search-passes/PASS-058.md) | 2026-12-17 | Search | Fresh proposal reviews and source-level incorporation checks |
 | [PASS-059](search-passes/PASS-059.md) | 2026-12-17 | Search | Exact exponential conversion and longer-progression descendant screening |
 | [PASS-060](search-passes/PASS-060.md) | 2026-12-17 | Search | Mathfell catalogue, Burnside publication and Roth source checks |
+| [PASS-061](search-passes/PASS-061.md) | 2026-12-17 | Search | Scholarly citation-graph eligibility and exact quandle source checks |
 
-Next search ID: PASS-061. Next maintenance ID: MAINT-003.
+Next search ID: PASS-062. Next maintenance ID: MAINT-003.
