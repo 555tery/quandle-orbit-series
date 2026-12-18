@@ -93,5 +93,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-079](search-passes/PASS-079.md) | 2026-12-18 | Search | Six independent search lanes, archive provenance and citation-graph screening |
 | [PASS-080](search-passes/PASS-080.md) | 2026-12-18 | Search | Proof-level reuse, archival byte checks and public review provenance |
 | [PASS-081](search-passes/PASS-081.md) | 2026-12-18 | Search | Versioned review proofs, correction uptake, and verification registry checks |
+| [PASS-082](search-passes/PASS-082.md) | 2026-12-18 | Search | Three Hexagon preprints: external citation and proof-use review |
 
-Next search ID: PASS-082. Next maintenance ID: MAINT-003.
+Next search ID: PASS-083. Next maintenance ID: MAINT-003.
