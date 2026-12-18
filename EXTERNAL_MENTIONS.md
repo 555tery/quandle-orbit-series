@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-18 (local date; targeted refresh through PASS-075, evidence dated through 2026-12-18). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-18 (local date; targeted refresh through PASS-076, evidence dated through 2026-12-18). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -9,15 +9,15 @@ Classification revised: 2026-12-16. **Headline metric: 14 documented research-us
 | Category | Records |
 | --- | ---: |
 | Research impact — documented reuse / extensions | **14** |
-| Citations, benchmarks and priority records | 12 |
+| Citations, benchmarks and priority records | 13 |
 | External reviews of our work | 16 |
 | Acknowledgments of our contributions / reviews of others | 18 |
 | Secondary reproductions and indexing | 9 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
-| **Total evidence records** | **74** |
+| **Total evidence records** | **75** |
 
-The 60 records in sections 1–4 comprise 47 EXT and 13 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
+The 61 records in sections 1–4 comprise 48 EXT and 13 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
 
 ## 1. Research impact — documented reuse and extensions
 
@@ -46,7 +46,7 @@ Primary category. A source must explicitly use our result, construction, proof t
 
 Explicit bibliographies, historical comparison, prior-claim recognition, or references to research activity. These are useful evidence of visibility or attribution, but do not qualify as primary research impact without evidence of actual methodological or mathematical dependence.
 
-**12 records.**
+**13 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -61,7 +61,8 @@ Explicit bibliographies, historical comparison, prior-claim recognition, or refe
 | [EXT-044](external-mentions/EXT-044.md) | vynet-ai / Vynet | Behrend historical chronology | Bibliography P6; C-58 identified as earliest public improvement of EHPS located by the team's bounded search |
 | [EXT-045](external-mentions/EXT-045.md) | grow-qb | Behrend transverse two-interval construction | Notes CubeJerry's attribution of earlier work to 555tery; own proof dependence not established |
 | [EXT-046](external-mentions/EXT-046.md) | M. A. Levashov | BMM 2023 ultimate tic-tac-toe note | 2024 journal bibliography and in-text use of rules; overlapping authorship, earlier research |
-| [EXT-047](external-mentions/EXT-047.md) | Zachary J. Lewis / ZachL111 | Behrend signed-displacement construction | Direct named citation of our refined displacement; numerical benchmark, no demonstrated proof dependence |
+| [EXT-047](external-mentions/EXT-047.md) | Zachary J. Lewis / ZachL111 | Behrend signed-displacement construction | Four manuscripts cite our refined displacement; Lewis–Donahue follow-on chain, no demonstrated dependence on our specific proof |
+| [EXT-048](external-mentions/EXT-048.md) | Ahraz Arifuddin / ahrazzle | Erdős 160 thin-shell coloring bound | Merged proof explicitly compares our proposed 3/4 exponent; independent block-energy derivation |
 
 ## 3. External reviews of our work — proof checks and computational replication
 
@@ -150,4 +151,4 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search-pass index](external-mentions/SEARCH_LOG.md)
 
-All 47 EXT IDs, 13 REV IDs, 9 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
+All 48 EXT IDs, 13 REV IDs, 9 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
