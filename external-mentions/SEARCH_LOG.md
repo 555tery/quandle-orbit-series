@@ -88,5 +88,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-074](search-passes/PASS-074.md) | 2026-12-18 | Search | Antichain statement refutation, detour adoption and publication screening |
 | [PASS-075](search-passes/PASS-075.md) | 2026-12-18 | Search | Quandle citation chronology, general packing formalization and OEIS proof provenance |
 | [PASS-076](search-passes/PASS-076.md) | 2026-12-18 | Search | Lewis–Donahue citation chain, merged Erdős 160 benchmark and Collatz acknowledgment |
+| [PASS-077](search-passes/PASS-077.md) | 2026-12-18 | Search | Recent Collatz and ProofAtlas descendant provenance |
 
-Next search ID: PASS-077. Next maintenance ID: MAINT-003.
+Next search ID: PASS-078. Next maintenance ID: MAINT-003.
