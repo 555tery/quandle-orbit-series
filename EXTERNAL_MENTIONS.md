@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-18 (local date; targeted refresh through PASS-077, evidence dated through 2026-12-18). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-18 (local date; targeted refresh through PASS-078, evidence dated through 2026-12-18). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -128,7 +128,7 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 | [SEC-006](external-mentions/SEC-006.md) | arr-research / AIRR | Registry links our Erdős 128 certificate replay to two papers |
 | [SEC-007](external-mentions/SEC-007.md) | tecunningham / ai-discovery-data | Uses historical Behrend bound as a data point in discovery-rate analysis |
 | [SEC-008](external-mentions/SEC-008.md) | AI Proof Watch | Named bibliographic citation and summary of Hexagon 2612.01373v1 |
-| [SEC-009](external-mentions/SEC-009.md) | Wolfram MathWorld | Quandle article attributes sharp additive depth bounds to Hexagon 2612.01373v1 |
+| [SEC-009](external-mentions/SEC-009.md) | Wolfram MathWorld | Quandle article attributes sharp additive depth bounds to Hexagon 2612.01373v1 (directly verified) |
 
 ## Related projects — not confirmed citations
 
