@@ -91,5 +91,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-077](search-passes/PASS-077.md) | 2026-12-18 | Search | Recent Collatz and ProofAtlas descendant provenance |
 | [PASS-078](search-passes/PASS-078.md) | 2026-12-18 | Search | Direct MathWorld citation verification and targeted external follow-up |
 | [PASS-079](search-passes/PASS-079.md) | 2026-12-18 | Search | Six independent search lanes, archive provenance and citation-graph screening |
+| [PASS-080](search-passes/PASS-080.md) | 2026-12-18 | Search | Proof-level reuse, archival byte checks and public review provenance |
 
-Next search ID: PASS-080. Next maintenance ID: MAINT-003.
+Next search ID: PASS-081. Next maintenance ID: MAINT-003.
