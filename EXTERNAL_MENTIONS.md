@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-18 (local date; targeted refresh through PASS-080, evidence dated through 2026-12-18). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-18 (local date; targeted refresh through PASS-081, evidence dated through 2026-12-18). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -80,8 +80,8 @@ External verification, independent or alternative implementation, formal replay 
 | [EXT-027](external-mentions/EXT-027.md) | sturdy4days | BCNW Q5.7 — extension closure and orbit depth | Independent AI-assisted proof review of both parts |
 | [EXT-028](external-mentions/EXT-028.md) | sturdy4days | BCNW Q5.25 — local reductivity, orbit depth and reductivity | Independent AI-assisted checks of both constructions |
 | [EXT-029](external-mentions/EXT-029.md) | sturdy4days | BNS Problem 5.21 — arbitrarily large rigid finite biquandles | General argument review and finite checks |
-| [EXT-030](external-mentions/EXT-030.md) | sturdy4days | Darné — residual nilpotence of inner group versus quandle | Independent AI-assisted counterexample review |
-| [EXT-031](external-mentions/EXT-031.md) | sturdy4days | Metabelian Burnside group M(2,16) | Independent computational reproduction and archive replay |
+| [EXT-030](external-mentions/EXT-030.md) | sturdy4days | Darné — residual nilpotence of inner group versus quandle | Independent AI-assisted review and pinned Lean formalization of the counterexample |
+| [EXT-031](external-mentions/EXT-031.md) | sturdy4days | Metabelian Burnside group M(2,16) | Independent computational reproduction and written check of the general argument |
 | [EXT-032](external-mentions/EXT-032.md) | sturdy4days | Skew braces of nilpotent type — Conjecture 6.1 | Independent AI-assisted order-96 counterexample review |
 | [EXT-033](external-mentions/EXT-033.md) | sturdy4days | Intersection of descending inner twisted commutator classes — Problem 2 | Independent AI-assisted reduced-product proof review |
 | [EXT-034](external-mentions/EXT-034.md) | sturdy4days | Freeness of the associated quandle of a free biquandle | Independent AI-assisted universal-property proof review |
