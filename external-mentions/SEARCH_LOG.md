@@ -94,5 +94,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-080](search-passes/PASS-080.md) | 2026-12-18 | Search | Proof-level reuse, archival byte checks and public review provenance |
 | [PASS-081](search-passes/PASS-081.md) | 2026-12-18 | Search | Versioned review proofs, correction uptake, and verification registry checks |
 | [PASS-082](search-passes/PASS-082.md) | 2026-12-18 | Search | Three Hexagon preprints: external citation and proof-use review |
+| [MAINT-003](search-passes/MAINT-003.md) | 2026-12-19 | Maintenance | Add verified Palomar registration of the Erdős #160 upper bound |
 
-Next search ID: PASS-083. Next maintenance ID: MAINT-003.
+Next search ID: PASS-083. Next maintenance ID: MAINT-004.

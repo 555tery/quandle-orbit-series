@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-18 (local date; targeted refresh through PASS-082, evidence dated through 2026-12-18). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-19 (local date; search through PASS-082, registry update MAINT-003). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -12,10 +12,10 @@ Classification revised: 2026-12-16. **Headline metric: 14 documented research-us
 | Citations, benchmarks and priority records | 14 |
 | External reviews of our work | 16 |
 | Acknowledgments of our contributions / reviews of others | 18 |
-| Secondary reproductions and indexing | 10 |
+| Secondary reproductions and indexing | 11 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
-| **Total evidence records** | **77** |
+| **Total evidence records** | **78** |
 
 The 62 records in sections 1–4 comprise 49 EXT and 13 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
 
@@ -132,6 +132,7 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 | [SEC-009](external-mentions/SEC-009.md) | Wolfram MathWorld | Quandle article attributes sharp additive depth bounds to Hexagon 2612.01373v1 (directly verified) |
 
 | [SEC-010](external-mentions/SEC-010.md) | Gona79 / C1a certified bounds | Spanish-language archival inventory links the Behrend catalogue proposal and its 2.665303 bound |
+| [SEC-011](external-mentions/SEC-011.md) | Palomar Registry | Registered Lean formalization of our Erdős #160 upper bound, PALOMAR-2026-12-18-000083 v1 |
 
 ## Related projects — not confirmed citations
 
