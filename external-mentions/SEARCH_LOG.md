@@ -95,5 +95,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-081](search-passes/PASS-081.md) | 2026-12-18 | Search | Versioned review proofs, correction uptake, and verification registry checks |
 | [PASS-082](search-passes/PASS-082.md) | 2026-12-18 | Search | Three Hexagon preprints: external citation and proof-use review |
 | [MAINT-003](search-passes/MAINT-003.md) | 2026-12-19 | Maintenance | Add verified Palomar registration of the Erdős #160 upper bound |
+| [PASS-083](search-passes/PASS-083.md) | 2026-12-19 | Search | Six independent lanes: Tao catalogue consolidation, Delphi Hexagon record and follow-up proof provenance |
 
-Next search ID: PASS-083. Next maintenance ID: MAINT-004.
+Next search ID: PASS-084. Next maintenance ID: MAINT-004.
