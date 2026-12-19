@@ -100,5 +100,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-085](search-passes/PASS-085.md) | 2026-12-19 | Search | Second-order statistical data lineage and non-Behrend adoption checks |
 | [PASS-086](search-passes/PASS-086.md) | 2026-12-19 | Search | Native Hexagon catalogue and three-preprint backlink chronology |
 | [PASS-087](search-passes/PASS-087.md) | 2026-12-19 | Search | Ogawa catalogue follow-up, external project history and certificate fingerprints |
+| [PASS-088](search-passes/PASS-088.md) | 2026-12-20 | Search | Hexagon identifier disambiguation and downstream project updates |
 
-Next search ID: PASS-088. Next maintenance ID: MAINT-004.
+Next search ID: PASS-089. Next maintenance ID: MAINT-004.
