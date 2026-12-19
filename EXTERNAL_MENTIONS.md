@@ -153,6 +153,6 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 
 - [Maintenance protocol](external-mentions/MAINTENANCE.md)
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
-- [Search-pass index](external-mentions/SEARCH_LOG.md)
+- [Search-pass reports](external-mentions/search-passes/)
 
 All 49 EXT IDs, 13 REV IDs, 11 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
