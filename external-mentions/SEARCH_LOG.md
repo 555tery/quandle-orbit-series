@@ -101,5 +101,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-086](search-passes/PASS-086.md) | 2026-12-19 | Search | Native Hexagon catalogue and three-preprint backlink chronology |
 | [PASS-087](search-passes/PASS-087.md) | 2026-12-19 | Search | Ogawa catalogue follow-up, external project history and certificate fingerprints |
 | [PASS-088](search-passes/PASS-088.md) | 2026-12-20 | Search | Hexagon identifier disambiguation and downstream project updates |
+| [PASS-089](search-passes/PASS-089.md) | 2026-12-20 | Search | Original C-58 continuum area, directed Collatz bibliography and non-Behrend fingerprints |
 
-Next search ID: PASS-089. Next maintenance ID: MAINT-004.
+Next search ID: PASS-090. Next maintenance ID: MAINT-004.
