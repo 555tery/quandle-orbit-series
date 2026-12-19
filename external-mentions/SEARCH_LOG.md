@@ -98,5 +98,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-083](search-passes/PASS-083.md) | 2026-12-19 | Search | Six independent lanes: Tao catalogue consolidation, Delphi Hexagon record and follow-up proof provenance |
 | [PASS-084](search-passes/PASS-084.md) | 2026-12-19 | Search | Six independent lanes: documented five-strip continuation, crossover model and external Behrend screening |
 | [PASS-085](search-passes/PASS-085.md) | 2026-12-19 | Search | Second-order statistical data lineage and non-Behrend adoption checks |
+| [PASS-086](search-passes/PASS-086.md) | 2026-12-19 | Search | Native Hexagon catalogue and three-preprint backlink chronology |
 
-Next search ID: PASS-086. Next maintenance ID: MAINT-004.
+Next search ID: PASS-087. Next maintenance ID: MAINT-004.
