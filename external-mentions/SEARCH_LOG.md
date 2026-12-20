@@ -107,5 +107,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-092](search-passes/PASS-092.md) | 2026-12-20 | Search | Proof-lineage fingerprints, branch-level follow-up and scholarly graph screening |
 | [PASS-093](search-passes/PASS-093.md) | 2026-12-20 | Search | Partial downstream Lean formalization, non-Behrend research and scholarly fingerprints |
 | [PASS-094](search-passes/PASS-094.md) | 2026-12-21 | Search | Targeted companion-repository and upper-bound chronology check: Pääkkönen |
+| [MAINT-004](search-passes/MAINT-004.md) | 2026-12-21 | Maintenance | Record I-Wei Tseng’s confirmed version-3 citations |
 
-Next search ID: PASS-095. Next maintenance ID: MAINT-004.
+Next search ID: PASS-095. Next maintenance ID: MAINT-005.
