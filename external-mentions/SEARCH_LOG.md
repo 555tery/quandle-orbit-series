@@ -113,4 +113,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-096](search-passes/PASS-096.md) | 2026-12-21 | Search | Complete Transoperability title and catalogue audit; external mathematical citation lineage |
 
-Next search ID: PASS-097. Next maintenance ID: MAINT-005.
+| [PASS-097](search-passes/PASS-097.md) | 2026-12-21 | Search | Gigel Militaru: academic identity, primary preprints and orbit-depth comparison |
+
+Next search ID: PASS-098. Next maintenance ID: MAINT-005.
