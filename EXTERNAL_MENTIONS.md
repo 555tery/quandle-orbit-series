@@ -1,29 +1,29 @@
 # External mentions and citations
 
-Last checked: 2026-12-20 (local date; search through PASS-089, registry update MAINT-003). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-20 (local date; search through PASS-090, registry update MAINT-003). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
-Classification revised: 2026-12-16. **Headline metric: 14 documented research-use groups (13 external author/project identifiers).** This is a conservative count of evidence groups, not independent research teams, theorems, or peer-reviewed citations. Other mentions remain accessible but excluded from this headline metric.
+Classification revised: 2026-12-16. **Headline metric: 15 documented research-use groups (14 external author/project identifiers).** This is a conservative count of evidence groups, not independent research teams, theorems, or peer-reviewed citations. Other mentions remain accessible but excluded from this headline metric.
 
 | Category | Records |
 | --- | ---: |
-| Research impact — documented reuse / extensions | **14** |
+| Research impact — documented reuse / extensions | **15** |
 | Citations, benchmarks and priority records | 14 |
 | External reviews of our work | 16 |
 | Acknowledgments of our contributions / reviews of others | 18 |
 | Secondary reproductions and indexing | 11 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
-| **Total evidence records** | **78** |
+| **Total evidence records** | **79** |
 
-The 62 records in sections 1–4 comprise 49 EXT and 13 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
+The 63 records in sections 1–4 comprise 50 EXT and 13 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
 
 ## 1. Research impact — documented reuse and extensions
 
 Primary category. A source must explicitly use our result, construction, proof technique, parameter set, or algorithm in a subsequent mathematical investigation, or develop it into a further result. Mere comparison with a bound, verification of the original statement, a promise to cite, or praise does not qualify. The external claim can be conditional or unrefereed; its limits remain in the evidence file.
 
-**14 records.**
+**15 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -41,6 +41,7 @@ Primary category. A source must explicitly use our result, construction, proof t
 | [EXT-015](external-mentions/EXT-015.md) | alchemist2014 | Pääkkönen binary-register degree discrepancy | Extends our Riesz-product argument by changing frequency cutoff, conditionally doubling the asymptotic coefficient; finite-instance replay separately documented |
 | [EXT-042](external-mentions/EXT-042.md) | CubeJerry | Erdős 142, six-width blocks | Adapts our C-58 finite-field, grid-counting and analytic transfer; successive reported Lean densities 3/10 and 30409/100000, further ordinary-proof effective base 0.30411155 |
 | [EXT-043](external-mentions/EXT-043.md) | Bush Turkey Labs | Erdős 142, unshifted 38/125 grid | Extends CubeJerry's earlier geometry checkpoint and explicitly reuses our C-58-derived transfer; reported kernel replay of density 38/125 and eventual lower bound |
+| [EXT-050](external-mentions/EXT-050.md) | autonomy414941 / Truth Mines | Erdős 160 thin-shell coloring | Adapts our Lean modules for two stronger exponents 32/43 and 23/31; both merged with compiled CI audits |
 
 ## 2. Citations, benchmarks and priority records — no demonstrated downstream reuse
 
@@ -155,4 +156,4 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search-pass reports](external-mentions/search-passes/)
 
-All 49 EXT IDs, 13 REV IDs, 11 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
+All 50 EXT IDs, 13 REV IDs, 11 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
