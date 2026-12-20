@@ -111,4 +111,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-095](search-passes/PASS-095.md) | 2026-12-21 | Search | Post-Tseng provenance, new quandle literature archive and late-day proof-source updates |
 
-Next search ID: PASS-096. Next maintenance ID: MAINT-005.
+| [PASS-096](search-passes/PASS-096.md) | 2026-12-21 | Search | Complete Transoperability title and catalogue audit; external mathematical citation lineage |
+
+Next search ID: PASS-097. Next maintenance ID: MAINT-005.
