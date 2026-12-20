@@ -121,4 +121,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-100](search-passes/PASS-100.md) | 2026-12-21 | Search | Militaru question-level opportunities, colimit and gluing constructions |
 
-Next search ID: PASS-101. Next maintenance ID: MAINT-005.
+| [PASS-101](search-passes/PASS-101.md) | 2026-12-21 | Search | Militaru Q1/Q4 versions and Saki primary-paper priority audit; no new mentions |
+
+Next search ID: PASS-102. Next maintenance ID: MAINT-005.
