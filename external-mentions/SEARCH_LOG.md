@@ -105,5 +105,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-090](search-passes/PASS-090.md) | 2026-12-20 | Search | Explicit Erdős 160 Lean reuse, fourth Hexagon manuscript and prime-plateau provenance |
 | [PASS-091](search-passes/PASS-091.md) | 2026-12-20 | Search | Native OpenAlex and Semantic Scholar records; downstream and community checks |
 | [PASS-092](search-passes/PASS-092.md) | 2026-12-20 | Search | Proof-lineage fingerprints, branch-level follow-up and scholarly graph screening |
+| [PASS-093](search-passes/PASS-093.md) | 2026-12-20 | Search | Partial downstream Lean formalization, non-Behrend research and scholarly fingerprints |
 
-Next search ID: PASS-093. Next maintenance ID: MAINT-004.
+Next search ID: PASS-094. Next maintenance ID: MAINT-004.
