@@ -103,5 +103,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 | [PASS-088](search-passes/PASS-088.md) | 2026-12-20 | Search | Hexagon identifier disambiguation and downstream project updates |
 | [PASS-089](search-passes/PASS-089.md) | 2026-12-20 | Search | Original C-58 continuum area, directed Collatz bibliography and non-Behrend fingerprints |
 | [PASS-090](search-passes/PASS-090.md) | 2026-12-20 | Search | Explicit Erdős 160 Lean reuse, fourth Hexagon manuscript and prime-plateau provenance |
+| [PASS-091](search-passes/PASS-091.md) | 2026-12-20 | Search | Native OpenAlex and Semantic Scholar records; downstream and community checks |
 
-Next search ID: PASS-091. Next maintenance ID: MAINT-004.
+Next search ID: PASS-092. Next maintenance ID: MAINT-004.
