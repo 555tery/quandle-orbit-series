@@ -119,4 +119,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-099](search-passes/PASS-099.md) | 2026-12-21 | Search | Exact question-level comparison of Militaru with the three published preprints |
 
-Next search ID: PASS-100. Next maintenance ID: MAINT-005.
+| [PASS-100](search-passes/PASS-100.md) | 2026-12-21 | Search | Militaru question-level opportunities, colimit and gluing constructions |
+
+Next search ID: PASS-101. Next maintenance ID: MAINT-005.
