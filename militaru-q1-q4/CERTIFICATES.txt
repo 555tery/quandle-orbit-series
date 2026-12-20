@@ -1,0 +1,18 @@
+block case 2, (1, 1): group order 2, marker stabilizer 1
+block case 2, (1, 1, 1): group order 6, marker stabilizer 1
+block case 2, (1, 2): group order 6, marker stabilizer 1
+block case 2, (1, 1, 1, 1): group order 24, marker stabilizer 1
+block case 2, (1, 1, 2): group order 12, marker stabilizer 1
+block case 2, (1, 3): group order 168, marker stabilizer 1
+block case 2, (2, 2): group order 72, marker stabilizer 1
+block case 3, (1, 1): group order 8, marker stabilizer 1
+GL(2,2): 6 subgroups; bad orders [6]
+GL(2,3): 55 subgroups; bad orders [48]
+GL(3,2): 179 subgroups; bad orders [24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 168]
+GL(4,2) subspace stabilizer 96; marker stabilizer 1
+GL(4,2) subspace stabilizer 48; marker stabilizer 1
+GL(4,2) subspace stabilizer 168; marker stabilizer 1
+GL(4,2) subspace stabilizer 36; marker stabilizer 1
+GL(4,2) subspace stabilizer 48; marker stabilizer 1
+GL(4,2) subspace stabilizer 96; marker stabilizer 1
+GL(4,2) subspace stabilizer 576; marker stabilizer 1
