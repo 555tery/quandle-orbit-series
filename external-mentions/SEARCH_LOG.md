@@ -117,4 +117,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-098](search-passes/PASS-098.md) | 2026-12-21 | Search | Militaru open questions and bidirectional theorem-level comparison |
 
-Next search ID: PASS-099. Next maintenance ID: MAINT-005.
+| [PASS-099](search-passes/PASS-099.md) | 2026-12-21 | Search | Exact question-level comparison of Militaru with the three published preprints |
+
+Next search ID: PASS-100. Next maintenance ID: MAINT-005.
