@@ -127,4 +127,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-103](search-passes/PASS-103.md) | 2026-12-21 | Search | Independent proof-dependency, packing history, and quandle source checks; no new attributable mentions |
 
-Next search ID: PASS-104. Next maintenance ID: MAINT-005.
+| [PASS-104](search-passes/PASS-104.md) | 2026-12-21 | Search | Literature chains, finite packing fingerprints, and direct 4-AP constructions; no new attributable mentions |
+
+Next search ID: PASS-105. Next maintenance ID: MAINT-005.
