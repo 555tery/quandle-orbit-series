@@ -133,4 +133,8 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [MAINT-005](search-passes/MAINT-005.md) | 2026-12-22 | Maintenance | Confirm the official Erdős Problems #160 citation and its displayed formula |
 
-Next search ID: PASS-106. Next maintenance ID: MAINT-006.
+| [PASS-106](search-passes/PASS-106.md) | 2026-12-22 | Search | Bloom, Pääkkönen and Properzi follow-up; recovered uncommitted pass, no new groups |
+
+| [PASS-107](search-passes/PASS-107.md) | 2026-12-23 | Search | Donahue Campaign v61/v63 final-Palomar citations; code and contemporary literature audit |
+
+Next search ID: PASS-108. Next maintenance ID: MAINT-006.

@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-22 (local date; search through PASS-105, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-23 (local date; search through PASS-107, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -55,7 +55,7 @@ Explicit bibliographies, historical comparison, prior-claim recognition, or refe
 | [EXT-007](external-mentions/EXT-007.md) | lnv-louis | Gillibert fair traversal | Priority of public claim and corrected novelty scope, not proof dependence |
 | [EXT-008](external-mentions/EXT-008.md) | JoshWright22 | Kourovka 20.51 | Research-activity reference only |
 | [EXT-010](external-mentions/EXT-010.md) | BhavJain07 | Kourovka 20.51 | Prior-work audit reference |
-| [EXT-025](external-mentions/EXT-025.md) | 0thernes / Alexander Stephen Donahue | Erdős 160 and sub-quarter Roth bounds | Bibliographic and exponent benchmark comparison; not a demonstrated use of our proof |
+| [EXT-025](external-mentions/EXT-025.md) | 0thernes / Alexander Stephen Donahue | Erdős 160 and sub-quarter Roth bounds | Bibliographic and exponent benchmarks; Campaign v61/v63 cite final Palomar #160 record; no demonstrated proof use |
 | [EXT-036](external-mentions/EXT-036.md) | lnv-louis | Hamiltonian Cayley graphs, central Klein-four commutator | Novelty audit cites our folded lift; no proof dependence established |
 | [EXT-038](external-mentions/EXT-038.md) | Svyable / unsolved-math-lab | Behrend formalization survey | Explicit historical reference to 555tery, Cairn C-58 and coefficient 2.665303 |
 | [EXT-039](external-mentions/EXT-039.md) | pw / erdosproblemaday-verification | Behrend historical benchmark | External Kawane referee report lists our earlier coefficient; no mathematical dependence |
