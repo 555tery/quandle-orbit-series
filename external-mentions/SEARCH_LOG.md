@@ -137,4 +137,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-107](search-passes/PASS-107.md) | 2026-12-23 | Search | Donahue Campaign v61/v63 final-Palomar citations; code and contemporary literature audit |
 
-Next search ID: PASS-108. Next maintenance ID: MAINT-006.
+| [PASS-108](search-passes/PASS-108.md) | 2026-12-23 | Search | Second-order geometry vs C-58 transfer, finite enumeration, and cross-disciplinary follow-up; no new attribution |
+
+Next search ID: PASS-109. Next maintenance ID: MAINT-006.
