@@ -131,4 +131,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-105](search-passes/PASS-105.md) | 2026-12-22 | Search | DEBRIEF candidate-list indexing, fresh formalization provenance, and degree-discrepancy follow-up |
 
-Next search ID: PASS-106. Next maintenance ID: MAINT-005.
+| [MAINT-005](search-passes/MAINT-005.md) | 2026-12-22 | Maintenance | Confirm the official Erdős Problems #160 citation and its displayed formula |
+
+Next search ID: PASS-106. Next maintenance ID: MAINT-006.
