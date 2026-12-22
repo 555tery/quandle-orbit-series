@@ -129,4 +129,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-104](search-passes/PASS-104.md) | 2026-12-21 | Search | Literature chains, finite packing fingerprints, and direct 4-AP constructions; no new attributable mentions |
 
-Next search ID: PASS-105. Next maintenance ID: MAINT-005.
+| [PASS-105](search-passes/PASS-105.md) | 2026-12-22 | Search | DEBRIEF candidate-list indexing, fresh formalization provenance, and degree-discrepancy follow-up |
+
+Next search ID: PASS-106. Next maintenance ID: MAINT-005.
