@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-23 (local date; search through PASS-108, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-23 (local date; search through PASS-109, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -10,14 +10,14 @@ Classification revised: 2026-12-16. **Headline metric: 15 documented research-us
 | --- | ---: |
 | Research impact — documented reuse / extensions | **15** |
 | Citations, benchmarks and priority records | 16 |
-| External reviews of our work | 16 |
+| External reviews of our work | 17 |
 | Acknowledgments of our contributions / reviews of others | 18 |
 | Secondary reproductions and indexing | 15 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
-| **Total evidence records** | **85** |
+| **Total evidence records** | **86** |
 
-The 65 records in sections 1–4 comprise 52 EXT and 13 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
+The 66 records in sections 1–4 comprise 52 EXT and 14 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
 
 ## 1. Research impact — documented reuse and extensions
 
@@ -55,7 +55,7 @@ Explicit bibliographies, historical comparison, prior-claim recognition, or refe
 | [EXT-007](external-mentions/EXT-007.md) | lnv-louis | Gillibert fair traversal | Priority of public claim and corrected novelty scope, not proof dependence |
 | [EXT-008](external-mentions/EXT-008.md) | JoshWright22 | Kourovka 20.51 | Research-activity reference only |
 | [EXT-010](external-mentions/EXT-010.md) | BhavJain07 | Kourovka 20.51 | Prior-work audit reference |
-| [EXT-025](external-mentions/EXT-025.md) | 0thernes / Alexander Stephen Donahue | Erdős 160 and sub-quarter Roth bounds | Bibliographic and exponent benchmarks; Campaign v61/v63 cite final Palomar #160 record; no demonstrated proof use |
+| [EXT-025](external-mentions/EXT-025.md) | 0thernes / Alexander Stephen Donahue | Erdős 160 and sub-quarter Roth bounds | Bibliographic and exponent benchmarks; Campaign v61/v63/v65 cite final Palomar #160 record; no demonstrated proof use |
 | [EXT-036](external-mentions/EXT-036.md) | lnv-louis | Hamiltonian Cayley graphs, central Klein-four commutator | Novelty audit cites our folded lift; no proof dependence established |
 | [EXT-038](external-mentions/EXT-038.md) | Svyable / unsolved-math-lab | Behrend formalization survey | Explicit historical reference to 555tery, Cairn C-58 and coefficient 2.665303 |
 | [EXT-039](external-mentions/EXT-039.md) | pw / erdosproblemaday-verification | Behrend historical benchmark | External Kawane referee report lists our earlier coefficient; no mathematical dependence |
@@ -72,7 +72,7 @@ Explicit bibliographies, historical comparison, prior-claim recognition, or refe
 
 External verification, independent or alternative implementation, formal replay and scope review of our own results or proposals. A review is valuable corroboration but not evidence of downstream research use by itself. If a review also produces a genuinely new derived result using our work, document the dependency explicitly before promotion to section 1. Mixed records assigned by the strongest qualifying evidence; they are counted once.
 
-**16 records.**
+**17 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -89,6 +89,7 @@ External verification, independent or alternative implementation, formal replay 
 | [EXT-033](external-mentions/EXT-033.md) | sturdy4days | Intersection of descending inner twisted commutator classes — Problem 2 | Independent AI-assisted reduced-product proof review |
 | [EXT-034](external-mentions/EXT-034.md) | sturdy4days | Freeness of the associated quandle of a free biquandle | Independent AI-assisted universal-property proof review |
 | [REV-012](external-mentions/REV-012.md) | sturdy4days and hermitokatt | FIKM 28A: strong versus weak target scope (review of our proposal) | Scope review of our proposal; not verification of full conjecture |
+| [REV-014](external-mentions/REV-014.md) | drdedge | Profinite quandle reconstruction, LTS PR #175376 | AI-assisted scope review; requests precise gluing data, not a proof audit |
 | [REV-004](external-mentions/REV-004.md) | manolosake | Gaussian-channel quantum capacity near entanglement-breaking threshold | Independently reproduced our refined exponent and all 412 positive type balances; manuscript adoption not established |
 | [EXT-040](external-mentions/EXT-040.md) | devin / Cairn Commons | Behrend bound C-58 | Positive AI-assisted statement-fidelity, upstream CI and exact comparison review |
 | [EXT-041](external-mentions/EXT-041.md) | kvnloo / Kevin Rajan | Behrend bound C-58 | Positive AI-assisted proof audit and independent rational strip/density checks; no Lean replay |
@@ -162,4 +163,4 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search-pass reports](external-mentions/search-passes/)
 
-All 52 EXT IDs, 13 REV IDs, 15 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
+All 52 EXT IDs, 14 REV IDs, 15 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
