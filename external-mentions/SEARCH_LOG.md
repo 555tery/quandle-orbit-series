@@ -143,4 +143,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-110](search-passes/PASS-110.md) | 2026-12-24 | Search | Plasma-to-Dugongue mathematical lineage, Donahue 094–105 and fresh source checks; no new attribution |
 
-Next search ID: PASS-111. Next maintenance ID: MAINT-006.
+| [PASS-111](search-passes/PASS-111.md) | 2026-12-25 | Search | Cameron-Lyons audit of our detour-set proof, merged Lean comparison, new Lewis/Donahue manuscripts |
+
+Next search ID: PASS-112. Next maintenance ID: MAINT-006.
