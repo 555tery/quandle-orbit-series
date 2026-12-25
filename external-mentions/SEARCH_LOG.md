@@ -157,4 +157,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-117](search-passes/PASS-117.md) | 2026-12-25 | Search | Tseng engineering self-citation chain, expanded OpenAlex/Delphi coverage and downstream-source checks |
 
-Next search ID: PASS-118. Next maintenance ID: MAINT-006.
+| [PASS-118](search-passes/PASS-118.md) | 2026-12-25 | Search | Historical Cairn C-10 acknowledgment, earlier graph-embedding methods, six independent source searches |
+
+Next search ID: PASS-119. Next maintenance ID: MAINT-006.
