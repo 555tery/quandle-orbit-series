@@ -145,4 +145,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-111](search-passes/PASS-111.md) | 2026-12-25 | Search | Cameron-Lyons audit of our detour-set proof, merged Lean comparison, new Lewis/Donahue manuscripts |
 
-Next search ID: PASS-112. Next maintenance ID: MAINT-006.
+| [PASS-112](search-passes/PASS-112.md) | 2026-12-25 | Search | Silva's historical logarithmic simultaneous-gain extension, downstream 4-AP source checks, fresh metadata and code searches; no new groups |
+
+Next search ID: PASS-113. Next maintenance ID: MAINT-006.
