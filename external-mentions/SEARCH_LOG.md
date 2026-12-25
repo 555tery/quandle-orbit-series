@@ -163,4 +163,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-120](search-passes/PASS-120.md) | 2026-12-25 | Search | RO-BURa adapts our coupled count–angle search for 24 disks; historical C-58 and native citation-chain corroboration |
 
-Next search ID: PASS-121. Next maintenance ID: MAINT-006.
+| [PASS-121](search-passes/PASS-121.md) | 2026-12-25 | Search | New packing lineage, prime-row and Collatz sources, fresh algebra RSS and community archives; no new groups |
+
+Next search ID: PASS-122. Next maintenance ID: MAINT-006.
