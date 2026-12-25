@@ -151,4 +151,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-114](search-passes/PASS-114.md) | 2026-12-25 | Search | Doan's Collatz automaticity prior-source recognition; mixed-radius theorem detail, native bibliographic and proof-network searches |
 
-Next search ID: PASS-115. Next maintenance ID: MAINT-006.
+| [PASS-115](search-passes/PASS-115.md) | 2026-12-25 | Search | Expanded second-order Collatz, packing and additive-combinatorics lineages; Ogawa catalogue scope closure |
+
+Next search ID: PASS-116. Next maintenance ID: MAINT-006.
