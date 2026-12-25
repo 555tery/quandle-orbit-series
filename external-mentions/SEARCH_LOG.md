@@ -161,4 +161,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-119](search-passes/PASS-119.md) | 2026-12-25 | Search | Alpöge native acknowledgments, downstream Erdős #128, algebra and historical community archives; no new groups |
 
-Next search ID: PASS-120. Next maintenance ID: MAINT-006.
+| [PASS-120](search-passes/PASS-120.md) | 2026-12-25 | Search | RO-BURa adapts our coupled count–angle search for 24 disks; historical C-58 and native citation-chain corroboration |
+
+Next search ID: PASS-121. Next maintenance ID: MAINT-006.
