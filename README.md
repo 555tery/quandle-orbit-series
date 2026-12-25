@@ -55,3 +55,7 @@ The manuscripts are working drafts. Independent specialist feedback is welcome; 
 Это портфель математических исследований, а не только репозиторий по орбитальным рядам квандлов. Здесь собраны рукописи, аналитические результаты, вычислительные проверки и рабочие журналы по алгебре, теории узлов и групп, графам, комбинаторике и теории чисел. Для обзора начните с [индекса результатов](RESULTS_INDEX.md), для деталей переходите в связанные ишью.
 
 В таблице выше собраны актуальные рукописи: две двуязычные работы о квандлах и англоязычная заметка о свободном сильном биквандле. Частичные результаты, вычислительные свидетельства и заимствованные из литературы теоремы отмечаются отдельно. Наличие рукописи или закрытого ишью не означает внешнего рецензирования или установленного приоритета.
+
+## License and citation
+
+Software and Lean formalizations are licensed under [Apache-2.0](LICENSE); original author-owned research prose, documentation and illustrations under [CC BY 4.0](LICENSES/CC-BY-4.0.txt), subject to existing file-specific terms and third-party/coauthor rights. See [LICENSING.md](LICENSING.md) and [CITATION.cff](CITATION.cff). Please cite the specific result and its authors when using mathematical results.

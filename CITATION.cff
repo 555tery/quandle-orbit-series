@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this repository, cite it using the metadata below; for a particular mathematical result, cite its original paper or precise revision and all actual authors."
+title: "Quandle Orbit Series"
+type: software
+authors:
+  - given-names: Danil
+    family-names: Pokulevskii
+repository-code: "https://github.com/555tery/quandle-orbit-series"
+url: "https://github.com/555tery/quandle-orbit-series"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
