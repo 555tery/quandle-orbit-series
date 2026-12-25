@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-25 (local date; search through PASS-112, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-25 (local date; search through PASS-113, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -12,10 +12,10 @@ Classification revised: 2026-12-16. **Headline metric: 15 documented research-us
 | Citations, benchmarks and priority records | 16 |
 | External reviews of our work | 18 |
 | Acknowledgments of our contributions / reviews of others | 18 |
-| Secondary reproductions and indexing | 15 |
+| Secondary reproductions and indexing | 17 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
-| **Total evidence records** | **87** |
+| **Total evidence records** | **89** |
 
 The 67 records in sections 1–4 comprise 53 EXT and 14 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
 
@@ -142,6 +142,9 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 | [SEC-013](external-mentions/SEC-013.md) | Semantic Scholar | Two Hexagon preprints indexed under the same author ID; no research reuse established |
 | [SEC-014](external-mentions/SEC-014.md) | arXiv++ & Hexagonmath Combinatorics | Secondary catalogue entry for the Pokulevskii–Silva prime-plateau preprint |
 | [SEC-015](external-mentions/SEC-015.md) | Nervous-Machine / DEBRIEF | Weekly automated triage lists our Palomar Erdős #160 formalization; not yet an audit |
+
+| [SEC-016](external-mentions/SEC-016.md) | dsj1984 / What's Settled | Automated provenance indexing of Palomar Behrend and Erdős #160 registrations |
+| [SEC-017](external-mentions/SEC-017.md) | weiyangzen / Awesome Theorems × X4S | Metadata indexing of BehrendCertificate.main_result; graph linkage qualified, no replay |
 
 ## Related projects — not confirmed citations
 

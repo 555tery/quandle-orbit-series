@@ -147,4 +147,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-112](search-passes/PASS-112.md) | 2026-12-25 | Search | Silva's historical logarithmic simultaneous-gain extension, downstream 4-AP source checks, fresh metadata and code searches; no new groups |
 
-Next search ID: PASS-113. Next maintenance ID: MAINT-006.
+| [PASS-113](search-passes/PASS-113.md) | 2026-12-25 | Search | Six SOL lanes: two new external metadata catalogues, LTS status, native citation APIs, downstream provenance |
+
+Next search ID: PASS-114. Next maintenance ID: MAINT-006.
