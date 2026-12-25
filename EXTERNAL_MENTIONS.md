@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-25 (local date; search through PASS-115, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-25 (local date; search through PASS-116, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -65,7 +65,7 @@ Explicit bibliographies, historical comparison, prior-claim recognition, or refe
 | [EXT-047](external-mentions/EXT-047.md) | Zachary J. Lewis / ZachL111 | Behrend signed-displacement construction | Four manuscripts cite our refined displacement; Lewis–Donahue follow-on chain, no demonstrated dependence on our specific proof |
 | [EXT-048](external-mentions/EXT-048.md) | Ahraz Arifuddin / ahrazzle | Erdős 160 thin-shell coloring bound | Merged proof explicitly compares our proposed 3/4 exponent; independent block-energy derivation |
 | [EXT-049](external-mentions/EXT-049.md) | ProofXiv / bay-operated AI novelty audit | Behrend historical benchmark | Explicit 555tery2026 comparison and an omission flagged in Donahue’s historical survey |
-| [EXT-051](external-mentions/EXT-051.md) | I-Wei Tseng | Pääkkönen degree-discrepancy preprint | Version 3 cites three earlier public reports in the text and bibliography; independent derivation stated |
+| [EXT-051](external-mentions/EXT-051.md) | I-Wei Tseng | Pääkkönen degree-discrepancy preprint | Version 3 cites three earlier public reports; Pääkkönen v5 cites Tseng v3, no further direct attribution |
 | [EXT-052](external-mentions/EXT-052.md) | Thomas Bloom / Erdős Problems | Erdős 160 upper bound | Official problem-page Recent developments links our exact Palomar registration; missing logarithm in displayed formula |
 | [EXT-054](external-mentions/EXT-054.md) | Ngoc Anh Khoa Doan / Collatz Walls | Collatz automaticity obstruction (COL-012a) | Explicit earlier-source recognition in public research ledger; independent rederivation, earlier Fourier Wren theorem |
 

@@ -153,4 +153,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-115](search-passes/PASS-115.md) | 2026-12-25 | Search | Expanded second-order Collatz, packing and additive-combinatorics lineages; Ogawa catalogue scope closure |
 
-Next search ID: PASS-116. Next maintenance ID: MAINT-006.
+| [PASS-116](search-passes/PASS-116.md) | 2026-12-25 | Search | Pääkkönen v5–Tseng–our reports second-order citation chain, additional scope and source checks |
+
+Next search ID: PASS-117. Next maintenance ID: MAINT-006.
