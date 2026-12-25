@@ -149,4 +149,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-113](search-passes/PASS-113.md) | 2026-12-25 | Search | Six SOL lanes: two new external metadata catalogues, LTS status, native citation APIs, downstream provenance |
 
-Next search ID: PASS-114. Next maintenance ID: MAINT-006.
+| [PASS-114](search-passes/PASS-114.md) | 2026-12-25 | Search | Doan's Collatz automaticity prior-source recognition; mixed-radius theorem detail, native bibliographic and proof-network searches |
+
+Next search ID: PASS-115. Next maintenance ID: MAINT-006.
