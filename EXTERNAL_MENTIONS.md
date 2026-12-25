@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-25 (local date; search through PASS-116, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-25 (local date; search through PASS-117, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -131,7 +131,7 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 | [SEC-002](external-mentions/SEC-002.md) | GasStationManager/VibeRegistry | Palomar overlay registration metadata |
 | [SEC-003](external-mentions/SEC-003.md) | aiXiv indexing and problem catalogue | Three articles indexed; BCNW Q5.7 / Q5.25 and FIKM Problems 10 / 28 linkage |
 | [SEC-004](external-mentions/SEC-004.md) | ricfulop / MIT CBA GigaLean | Indexed Lean source and corpus archive |
-| [SEC-005](external-mentions/SEC-005.md) | Delphi.science | Bibliographic indexing of Behrend (Palomar) and Additive Stabilization (Hexagon) |
+| [SEC-005](external-mentions/SEC-005.md) | Delphi.science | Bibliographic indexing of Behrend (Palomar) and all four Hexagon preprints |
 | [SEC-006](external-mentions/SEC-006.md) | arr-research / AIRR | Registry links our Erdős 128 certificate replay to two papers |
 | [SEC-007](external-mentions/SEC-007.md) | tecunningham / ai-discovery-data | Uses historical Behrend bound as a data point in discovery-rate analysis |
 | [SEC-008](external-mentions/SEC-008.md) | AI Proof Watch | Hexagon 2612.01373v1 citation and summary; Behrend Palomar screening status |
@@ -139,7 +139,7 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 
 | [SEC-010](external-mentions/SEC-010.md) | Gona79 / C1a certified bounds | Spanish-language archival inventory links the Behrend catalogue proposal and its 2.665303 bound |
 | [SEC-011](external-mentions/SEC-011.md) | Palomar Registry | Registered Lean formalization of our Erdős #160 upper bound, PALOMAR-2026-12-18-000083 v1 |
-| [SEC-012](external-mentions/SEC-012.md) | OpenAlex | Three Hexagon preprints indexed as separate Work records; no research reuse established |
+| [SEC-012](external-mentions/SEC-012.md) | OpenAlex | Four Hexagon preprints indexed as separate Work records; no research reuse established |
 | [SEC-013](external-mentions/SEC-013.md) | Semantic Scholar | Two Hexagon preprints indexed under the same author ID; no research reuse established |
 | [SEC-014](external-mentions/SEC-014.md) | arXiv++ & Hexagonmath Combinatorics | Secondary catalogue entry for the Pokulevskii–Silva prime-plateau preprint |
 | [SEC-015](external-mentions/SEC-015.md) | Nervous-Machine / DEBRIEF | Weekly automated triage lists our Palomar Erdős #160 formalization; not yet an audit |

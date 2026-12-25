@@ -155,4 +155,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-116](search-passes/PASS-116.md) | 2026-12-25 | Search | Pääkkönen v5–Tseng–our reports second-order citation chain, additional scope and source checks |
 
-Next search ID: PASS-117. Next maintenance ID: MAINT-006.
+| [PASS-117](search-passes/PASS-117.md) | 2026-12-25 | Search | Tseng engineering self-citation chain, expanded OpenAlex/Delphi coverage and downstream-source checks |
+
+Next search ID: PASS-118. Next maintenance ID: MAINT-006.
