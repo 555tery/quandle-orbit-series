@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-26 (local date; search through PASS-123, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-26 (local date; search through PASS-124, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -114,7 +114,7 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 | [EXT-018](external-mentions/EXT-018.md) | devos50 | PeerSwap quantitative mixing estimates | Correction and quantitative example acknowledged |
 | [EXT-019](external-mentions/EXT-019.md) | justinlyson | Kása's de Bruijn Hamiltonian packings | Alternative argument and literature review acknowledged |
 | [EXT-020](external-mentions/EXT-020.md) | rpinho | Zhao–Ge Conjecture 4.1, antichain shadows | Candidate partial results acknowledged; incorporation pending |
-| [REV-001](external-mentions/REV-001.md) | koolkao | Isospectral spherical space forms, PR #89918 | Acknowledgment of our review / correction |
+| [REV-001](external-mentions/REV-001.md) | koolkao | Isospectral spherical space forms, PR #89918 | Review correction explicitly credited in merged problem catalogue |
 | [REV-002](external-mentions/REV-002.md) | RainRat | Giuga numbers, PR #93810 | Acknowledgment of our review / correction |
 | [REV-003](external-mentions/REV-003.md) | TimurAutomation | Hexagonal-grid identifying codes, PR #91055 | Acknowledgment of our review / correction |
 | [REV-005](external-mentions/REV-005.md) | rpinho | DNA code, PR #153886 | Acknowledgment of our review / correction |

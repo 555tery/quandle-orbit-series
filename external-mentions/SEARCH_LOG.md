@@ -169,4 +169,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-123](search-passes/PASS-123.md) | 2026-12-26 | Search | New merged Lean reuse of FIKM 10B, Donahue source-stamp/center obstructions and independent replay; updated Pääkkönen second-order chain |
 
-Next search ID: PASS-124. Next maintenance ID: MAINT-006.
+| [PASS-124](search-passes/PASS-124.md) | 2026-12-26 | Search | Left to Solve-only census: 90,985 credit rows; B(2,5) statement, signed biquandle proof certificate and catalogue credit |
+
+Next search ID: PASS-125. Next maintenance ID: MAINT-006.
