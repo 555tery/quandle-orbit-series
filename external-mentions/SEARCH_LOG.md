@@ -171,4 +171,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-124](search-passes/PASS-124.md) | 2026-12-26 | Search | Left to Solve-only census: 90,985 credit rows; B(2,5) statement, signed biquandle proof certificate and catalogue credit |
 
-Next search ID: PASS-125. Next maintenance ID: MAINT-006.
+| [PASS-125](search-passes/PASS-125.md) | 2026-12-26 | Search | New Davis face-count contribution acknowledgment; six global source lanes |
+
+Next search ID: PASS-126. Next maintenance ID: MAINT-006.

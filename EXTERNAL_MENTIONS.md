@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-26 (local date; search through PASS-124, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-26 (local date; search through PASS-125, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -11,13 +11,13 @@ Classification revised: 2026-12-16. **Headline metric: 18 documented research-us
 | Research impact — documented reuse / extensions | **18** |
 | Citations, benchmarks and priority records | 18 |
 | External reviews of our work | 18 |
-| Acknowledgments of our contributions / reviews of others | 19 |
+| Acknowledgments of our contributions / reviews of others | 20 |
 | Secondary reproductions and indexing | 17 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
-| **Total evidence records** | **95** |
+| **Total evidence records** | **96** |
 
-The 73 records in sections 1–4 comprise 59 EXT and 14 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
+The 74 records in sections 1–4 comprise 60 EXT and 14 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
 
 ## 1. Research impact — documented reuse and extensions
 
@@ -104,7 +104,7 @@ External verification, independent or alternative implementation, formal replay 
 
 Acknowledged candidate results, corrections, literature pointers, proposal revisions and related contributions. Includes actual corrections of external proposals when the evidence does not yet establish a subsequent mathematical investigation building on our result. A promise to incorporate or cite is not demonstrated reuse.
 
-**19 records.**
+**20 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -127,6 +127,7 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 | [EXT-037](external-mentions/EXT-037.md) | 1337isnot1337 / Cinna Davis | Alpöge Lean reading edition, rational abc | Source commentary credits our exposition of two proof steps; not a new mathematical result |
 | [REV-013](external-mentions/REV-013.md) | daniel-munro / Leaps in Bounds | Circle-in-circle packings, n=21,22,23 | Catalogue maintainer response: closed without mathematical review; requires accepted literature or checkable certificate |
 | [EXT-055](external-mentions/EXT-055.md) | Devin Wright / Cairn C-10 | Erdős minimum overlap | Author acknowledges independent witness review and withdraws unverified two-sided bracket |
+| [EXT-060](external-mentions/EXT-060.md) | 1337isnot1337 / Cinna Davis | Random graph embeddings, face-count comparison | Public contributor ledger attributes our partial bridge-assembly argument; no downstream proof reuse established |
 
 ## Secondary reproductions and indexing
 
@@ -173,4 +174,4 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search-pass reports](external-mentions/search-passes/)
 
-All 59 EXT IDs, 14 REV IDs, 17 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
+All 60 EXT IDs, 14 REV IDs, 17 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
