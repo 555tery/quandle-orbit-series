@@ -1,29 +1,29 @@
 # External mentions and citations
 
-Last checked: 2026-12-26 (local date; search through PASS-122, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-26 (local date; search through PASS-123, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
-Classification revised: 2026-12-16. **Headline metric: 16 documented research-use groups (15 external author/project identifiers).** This is a conservative count of evidence groups, not independent research teams, theorems, or peer-reviewed citations. Other mentions remain accessible but excluded from this headline metric.
+Classification revised: 2026-12-16. **Headline metric: 18 documented research-use groups (16 external author/project identifiers).** This is a conservative count of evidence groups, not independent research teams, theorems, or peer-reviewed citations. Other mentions remain accessible but excluded from this headline metric.
 
 | Category | Records |
 | --- | ---: |
-| Research impact — documented reuse / extensions | **16** |
-| Citations, benchmarks and priority records | 19 |
+| Research impact — documented reuse / extensions | **18** |
+| Citations, benchmarks and priority records | 18 |
 | External reviews of our work | 18 |
 | Acknowledgments of our contributions / reviews of others | 19 |
 | Secondary reproductions and indexing | 17 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
-| **Total evidence records** | **94** |
+| **Total evidence records** | **95** |
 
-The 72 records in sections 1–4 comprise 58 EXT and 14 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
+The 73 records in sections 1–4 comprise 59 EXT and 14 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
 
 ## 1. Research impact — documented reuse and extensions
 
 Primary category. A source must explicitly use our result, construction, proof technique, parameter set, or algorithm in a subsequent mathematical investigation, or develop it into a further result. Mere comparison with a bound, verification of the original statement, a promise to cite, or praise does not qualify. The external claim can be conditional or unrefereed; its limits remain in the evidence file.
 
-**16 records.**
+**18 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -43,12 +43,14 @@ Primary category. A source must explicitly use our result, construction, proof t
 | [EXT-043](external-mentions/EXT-043.md) | Bush Turkey Labs | Erdős 142, unshifted 38/125 grid | Extends CubeJerry's earlier geometry checkpoint and explicitly reuses our C-58-derived transfer; reported kernel replay of density 38/125 and eventual lower bound |
 | [EXT-050](external-mentions/EXT-050.md) | autonomy414941 / Truth Mines | Erdős 160 thin-shell coloring | Adapts our Lean modules for two stronger exponents 32/43 and 23/31; both merged with compiled CI audits |
 | [EXT-056](external-mentions/EXT-056.md) | RO-BURa | Optimal packing of 24 disks | Explicitly adapts our 21–23 coupled count–angle–residual search for new n=24 candidate; implementation and logs checked, proof not replayed |
+| [EXT-025](external-mentions/EXT-025.md) | 0thernes / Alexander Stephen Donahue | Erdős 160 digit-stamp and center-selection structure | Uses registered proof ingredients for reflection/score and family-only compression obstructions; independent hosted Lean replay also recorded |
+| [EXT-059](external-mentions/EXT-059.md) | yhay81 / Left to Solve | Biquandle automatic nondegeneracy, FIKM 10B → free object | Uses our fixed-pair transport lemma for a different term-algebra quotient construction; merged Lean proof, statement/novelty review pending |
 
 ## 2. Citations, benchmarks and priority records — no demonstrated downstream reuse
 
 Explicit bibliographies, historical comparison, prior-claim recognition, or references to research activity. These are useful evidence of visibility or attribution, but do not qualify as primary research impact without evidence of actual methodological or mathematical dependence.
 
-**19 records.**
+**18 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -56,7 +58,6 @@ Explicit bibliographies, historical comparison, prior-claim recognition, or refe
 | [EXT-007](external-mentions/EXT-007.md) | lnv-louis | Gillibert fair traversal | Priority of public claim and corrected novelty scope, not proof dependence |
 | [EXT-008](external-mentions/EXT-008.md) | JoshWright22 | Kourovka 20.51 | Research-activity reference only |
 | [EXT-010](external-mentions/EXT-010.md) | BhavJain07 | Kourovka 20.51 | Prior-work audit reference |
-| [EXT-025](external-mentions/EXT-025.md) | 0thernes / Alexander Stephen Donahue | Erdős 160 and sub-quarter Roth bounds | Bibliographic and exponent benchmarks; Campaign v61/v63/v65 cite final Palomar #160 record; no demonstrated proof use |
 | [EXT-036](external-mentions/EXT-036.md) | lnv-louis | Hamiltonian Cayley graphs, central Klein-four commutator | Novelty audit cites our folded lift; no proof dependence established |
 | [EXT-038](external-mentions/EXT-038.md) | Svyable / unsolved-math-lab | Behrend formalization survey | Explicit historical reference to 555tery, Cairn C-58 and coefficient 2.665303 |
 | [EXT-039](external-mentions/EXT-039.md) | pw / erdosproblemaday-verification | Behrend historical benchmark | External Kawane referee report lists our earlier coefficient; no mathematical dependence |
@@ -172,4 +173,4 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search-pass reports](external-mentions/search-passes/)
 
-All 58 EXT IDs, 14 REV IDs, 17 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
+All 59 EXT IDs, 14 REV IDs, 17 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.

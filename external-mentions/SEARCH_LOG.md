@@ -167,4 +167,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-122](search-passes/PASS-122.md) | 2026-12-26 | Search | Two new Erdős 160 benchmark citations; ProofXiv #128 source-map update; independent finite witness checks |
 
-Next search ID: PASS-123. Next maintenance ID: MAINT-006.
+| [PASS-123](search-passes/PASS-123.md) | 2026-12-26 | Search | New merged Lean reuse of FIKM 10B, Donahue source-stamp/center obstructions and independent replay; updated Pääkkönen second-order chain |
+
+Next search ID: PASS-124. Next maintenance ID: MAINT-006.
