@@ -165,4 +165,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-121](search-passes/PASS-121.md) | 2026-12-25 | Search | New packing lineage, prime-row and Collatz sources, fresh algebra RSS and community archives; no new groups |
 
-Next search ID: PASS-122. Next maintenance ID: MAINT-006.
+| [PASS-122](search-passes/PASS-122.md) | 2026-12-26 | Search | Two new Erdős 160 benchmark citations; ProofXiv #128 source-map update; independent finite witness checks |
+
+Next search ID: PASS-123. Next maintenance ID: MAINT-006.
