@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-27 (local date; search through PASS-130, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-27 (local date; search through PASS-131, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -43,7 +43,7 @@ Primary category. A source must explicitly use our result, construction, proof t
 | [EXT-043](external-mentions/EXT-043.md) | Bush Turkey Labs | Erdős 142, unshifted 38/125 grid | Extends CubeJerry's earlier geometry checkpoint and explicitly reuses our C-58-derived transfer; reported kernel replay of density 38/125 and eventual lower bound |
 | [EXT-050](external-mentions/EXT-050.md) | autonomy414941 / Truth Mines | Erdős 160 thin-shell coloring | Adapts our Lean modules for two stronger exponents 32/43 and 23/31; both merged with compiled CI audits |
 | [EXT-056](external-mentions/EXT-056.md) | RO-BURa | Optimal packing of 24 disks | Explicitly adapts our 21–23 coupled count–angle–residual search for new n=24 candidate; implementation and logs checked, proof not replayed |
-| [EXT-025](external-mentions/EXT-025.md) | 0thernes / Alexander Stephen Donahue | Erdős 160 digit-stamp and center-selection structure | Uses registered proof ingredients for reflection/score and family-only compression obstructions; independent hosted Lean replay also recorded |
+| [EXT-025](external-mentions/EXT-025.md) | 0thernes / Alexander Stephen Donahue | Erdős 160 digit-stamp and center-selection structure | Uses registered proof ingredients for reflection/score, family-only and stamp/palette compression obstructions, plus finite witness development; independent hosted Lean replay recorded |
 | [EXT-059](external-mentions/EXT-059.md) | yhay81 / Left to Solve | Biquandle automatic nondegeneracy, FIKM 10B → free object | Uses our fixed-pair transport lemma for a different term-algebra quotient construction; merged Lean proof, statement/novelty review pending |
 | [EXT-062](external-mentions/EXT-062.md) | loning / Lean4Human | Weiss half-spanning graphs, odd prime-power circulants | Explicitly generalizes our prime-order modular orbit-counting argument; new necessary condition, source-reported Lean verification and independent finite replication |
 
