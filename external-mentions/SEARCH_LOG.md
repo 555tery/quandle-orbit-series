@@ -179,4 +179,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-128](search-passes/PASS-128.md) | 2026-12-26 | Search | Second profinite-quandle scope review, original Donahue #160 manuscript and native bibliometric reversal checks |
 
-Next search ID: PASS-129. Next maintenance ID: MAINT-006.
+| [PASS-129](search-passes/PASS-129.md) | 2026-12-26 | Search | RowMemory related-formalizations attribution; second-generation citation graph and six global checks |
+
+Next search ID: PASS-130. Next maintenance ID: MAINT-006.
