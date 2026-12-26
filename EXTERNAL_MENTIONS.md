@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-26 (local date; search through PASS-127, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-26 (local date; search through PASS-128, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -95,7 +95,7 @@ External verification, independent or alternative implementation, formal replay 
 | [EXT-033](external-mentions/EXT-033.md) | sturdy4days | Intersection of descending inner twisted commutator classes — Problem 2 | Independent AI-assisted reduced-product proof review |
 | [EXT-034](external-mentions/EXT-034.md) | sturdy4days | Freeness of the associated quandle of a free biquandle | Independent AI-assisted universal-property proof review |
 | [REV-012](external-mentions/REV-012.md) | sturdy4days and hermitokatt | FIKM 28A: strong versus weak target scope (review of our proposal) | Scope review of our proposal; not verification of full conjecture |
-| [REV-014](external-mentions/REV-014.md) | drdedge | Profinite quandle reconstruction, LTS PR #175376 | AI-assisted scope review; requests precise gluing data, not a proof audit |
+| [REV-014](external-mentions/REV-014.md) | drdedge and bigdegenenergy | Profinite quandle reconstruction, LTS PR #175376 | AI-assisted scope reviews; requests precise gluing data and nontrivial cross-actions, not proof audits |
 | [REV-004](external-mentions/REV-004.md) | manolosake | Gaussian-channel quantum capacity near entanglement-breaking threshold | Independently reproduced our refined exponent and all 412 positive type balances; manuscript adoption not established |
 | [EXT-040](external-mentions/EXT-040.md) | devin / Cairn Commons | Behrend bound C-58 | Positive AI-assisted statement-fidelity, upstream CI and exact comparison review |
 | [EXT-041](external-mentions/EXT-041.md) | kvnloo / Kevin Rajan | Behrend bound C-58 | Positive AI-assisted proof audit and independent rational strip/density checks; no Lean replay |

@@ -177,4 +177,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-127](search-passes/PASS-127.md) | 2026-12-26 | Search | Independent free-biquandle prior-proof review; Donahue C7 ledger and #160 manuscript; six global lanes |
 
-Next search ID: PASS-128. Next maintenance ID: MAINT-006.
+| [PASS-128](search-passes/PASS-128.md) | 2026-12-26 | Search | Second profinite-quandle scope review, original Donahue #160 manuscript and native bibliometric reversal checks |
+
+Next search ID: PASS-129. Next maintenance ID: MAINT-006.
