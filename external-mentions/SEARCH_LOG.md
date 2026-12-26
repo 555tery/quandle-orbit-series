@@ -173,4 +173,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-125](search-passes/PASS-125.md) | 2026-12-26 | Search | New Davis face-count contribution acknowledgment; six global source lanes |
 
-Next search ID: PASS-126. Next maintenance ID: MAINT-006.
+| [PASS-126](search-passes/PASS-126.md) | 2026-12-26 | Search | Semantic Scholar third work, native bibliometric refresh and MathWorld Burnside attribution chronology |
+
+Next search ID: PASS-127. Next maintenance ID: MAINT-006.
