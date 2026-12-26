@@ -1,29 +1,29 @@
 # External mentions and citations
 
-Last checked: 2026-12-26 (local date; search through PASS-129, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-27 (local date; search through PASS-130, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
-Classification revised: 2026-12-16. **Headline metric: 18 documented research-use groups (16 external author/project identifiers).** This is a conservative count of evidence groups, not independent research teams, theorems, or peer-reviewed citations. Other mentions remain accessible but excluded from this headline metric.
+Classification revised: 2026-12-16. **Headline metric: 19 documented research-use groups (17 external author/project identifiers).** This is a conservative count of evidence groups, not independent research teams, theorems, or peer-reviewed citations. Other mentions remain accessible but excluded from this headline metric.
 
 | Category | Records |
 | --- | ---: |
-| Research impact — documented reuse / extensions | **18** |
+| Research impact — documented reuse / extensions | **19** |
 | Citations, benchmarks and priority records | 19 |
 | External reviews of our work | 18 |
 | Acknowledgments of our contributions / reviews of others | 20 |
 | Secondary reproductions and indexing | 17 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
-| **Total evidence records** | **97** |
+| **Total evidence records** | **98** |
 
-The 75 records in sections 1–4 comprise 61 EXT and 14 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
+The 76 records in sections 1–4 comprise 62 EXT and 14 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
 
 ## 1. Research impact — documented reuse and extensions
 
 Primary category. A source must explicitly use our result, construction, proof technique, parameter set, or algorithm in a subsequent mathematical investigation, or develop it into a further result. Mere comparison with a bound, verification of the original statement, a promise to cite, or praise does not qualify. The external claim can be conditional or unrefereed; its limits remain in the evidence file.
 
-**18 records.**
+**19 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -45,6 +45,7 @@ Primary category. A source must explicitly use our result, construction, proof t
 | [EXT-056](external-mentions/EXT-056.md) | RO-BURa | Optimal packing of 24 disks | Explicitly adapts our 21–23 coupled count–angle–residual search for new n=24 candidate; implementation and logs checked, proof not replayed |
 | [EXT-025](external-mentions/EXT-025.md) | 0thernes / Alexander Stephen Donahue | Erdős 160 digit-stamp and center-selection structure | Uses registered proof ingredients for reflection/score and family-only compression obstructions; independent hosted Lean replay also recorded |
 | [EXT-059](external-mentions/EXT-059.md) | yhay81 / Left to Solve | Biquandle automatic nondegeneracy, FIKM 10B → free object | Uses our fixed-pair transport lemma for a different term-algebra quotient construction; merged Lean proof, statement/novelty review pending |
+| [EXT-062](external-mentions/EXT-062.md) | loning / Lean4Human | Weiss half-spanning graphs, odd prime-power circulants | Explicitly generalizes our prime-order modular orbit-counting argument; new necessary condition, source-reported Lean verification and independent finite replication |
 
 ## 2. Citations, benchmarks and priority records — no demonstrated downstream reuse
 
@@ -175,4 +176,4 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search-pass reports](external-mentions/search-passes/)
 
-All 61 EXT IDs, 14 REV IDs, 17 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
+All 62 EXT IDs, 14 REV IDs, 17 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.

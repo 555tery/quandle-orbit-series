@@ -181,4 +181,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-129](search-passes/PASS-129.md) | 2026-12-26 | Search | RowMemory related-formalizations attribution; second-generation citation graph and six global checks |
 
-Next search ID: PASS-130. Next maintenance ID: MAINT-006.
+| [PASS-130](search-passes/PASS-130.md) | 2026-12-27 | Search | Lean4Human extends our prime-order Weiss graph argument to prime-power circulants; six global source lanes |
+
+Next search ID: PASS-131. Next maintenance ID: MAINT-006.
