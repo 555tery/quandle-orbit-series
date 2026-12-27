@@ -1,5 +1,9 @@
-\documentclass[11pt,a4paper]{amsart}
-\usepackage[hmargin=28mm,vmargin=28mm]{geometry}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[hmargin=27mm,vmargin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
@@ -8,18 +12,17 @@
 \DeclareMathOperator{\Out}{Out}
 \DeclareMathOperator{\Stab}{Stab}
 \newcommand{\Z}{\mathrm Z}
-\title[A recognition criterion for rack automorphism groups]{A group-theoretic recognition criterion for rack and quandle automorphism groups}
-\author{Danil Pokulevskii}
+\title{A group-theoretic recognition criterion for rack and quandle automorphism groups}
+\author{Danil Pokulevskii\\[3pt]\small ORCID: \href{https://orcid.org/0009-0005-9873-1294}{0009-0005-9873-1294}}
 \date{December 27, 2026}
-\address{ORCID: \href{https://orcid.org/0009-0005-9873-1294}{0009-0005-9873-1294}}
-\subjclass[2020]{20N02, 20D45}
-\keywords{Rack, quandle, full automorphism group, recognition criterion}
 \hypersetup{pdftitle={A group-theoretic recognition criterion for rack and quandle automorphism groups},pdfauthor={Danil Pokulevskii}}
 \begin{document}
+\maketitle
 \begin{abstract}
 We give a necessary and sufficient condition for a group to be the full automorphism group of a rack or quandle, using only data internal to the group. For finite groups this yields a terminating recognition procedure and finite realizations for positive instances.
 \end{abstract}
-\maketitle
+\noindent\textbf{Keywords:} rack, quandle, full automorphism group, recognition criterion.\\
+\textbf{MSC 2020:} 20N02, 20D45.
 
 \section{Introduction}
 In \cite[Section~4, Question~1]{militaru}, Militaru asks which finite groups are represented by finite racks and which by finite quandles. A group is represented if it is isomorphic to the full automorphism group of an object of the indicated category.
@@ -220,7 +223,8 @@ For finite groups the rack and quandle tests agree by
 \cite[Theorem~1.1]{saki2}.
 
 
-\paragraph{Comparison with the parallel finite criterion.}
+\medskip
+\noindent\textit{Comparison with the parallel finite criterion.}
 Surjectivity of \(\delta_S\) forces each coordinate group to equal
 \(H\Z(G)/H\cong\Z(G)/(\Z(G)\cap H)\). Thus the selected types
 satisfy \(N_G(H)\cap C_G(z)=H\Z(G)\). Splitting \(S\) into
@@ -251,5 +255,6 @@ quandles up to isomorphism}, Math. Comp. \textbf{88} (2019), 2523--2540.
 \href{https://arxiv.org/abs/1911.04991}{arXiv:1911.04991}.
 \end{thebibliography}
 \end{document}
+
 
 
