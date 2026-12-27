@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-27 (local date; search through PASS-133, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-28 (local date; search through PASS-134, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -74,7 +74,7 @@ Explicit bibliographies, historical comparison, prior-claim recognition, or refe
 | [EXT-052](external-mentions/EXT-052.md) | Thomas Bloom / Erdős Problems | Erdős 160 upper bound | Official problem-page Recent developments links our exact Palomar registration; missing logarithm in displayed formula |
 | [EXT-057](external-mentions/EXT-057.md) | AccelerateHumanity / Open Math Swarm | Erdős 160 asymptotic upper bound | Explicit Pokulevskii and Palomar citation; separately proves a weaker known bound |
 | [EXT-058](external-mentions/EXT-058.md) | Juan Beltran / Mandrilsquad1441 | Erdős 160 finite colourings | Credits M(8) ≥ 98; independently finds M(8) ≥ 102, M(9) ≥ 130 and M(10) ≥ 155 |
-| [EXT-061](external-mentions/EXT-061.md) | luca-derosa-icarus / Left to Solve | Free biquandles in the historical weak category | Two independent AI-assisted prior-work confirmations cite our earlier Hexagon theorem; adjudication pending |
+| [EXT-061](external-mentions/EXT-061.md) | luca-derosa-icarus / Left to Solve | Free biquandles in the historical weak category | Three public prior-work reviews/confirmations cite our earlier Hexagon theorem; adjudication pending |
 
 ## 3. External reviews of our work — proof checks and computational replication
 
