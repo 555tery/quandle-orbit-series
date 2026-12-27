@@ -193,4 +193,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-135](search-passes/PASS-135.md) | 2026-12-28 | Search | Truth Mines canonical integration, earlier Green25 same exponent and diversified source checks |
 
-Next search ID: PASS-136. Next maintenance ID: MAINT-006.
+| [PASS-136](search-passes/PASS-136.md) | 2026-12-28 | Search | Peng acknowledges Weiss prime-order proof and independently formalizes; native bibliometric refresh |
+
+Next search ID: PASS-137. Next maintenance ID: MAINT-006.
