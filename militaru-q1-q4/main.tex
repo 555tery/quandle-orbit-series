@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathrm Z}
 \title{A recognition criterion for full rack automorphism groups and partial rack-to-quandle transfer}
 \author{Danil Pokulevskii\\[3pt]\small ORCID: \href{https://orcid.org/0009-0005-9873-1294}{0009-0005-9873-1294}}
-\date{December 21, 2026}
+\date{December 27, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -51,7 +51,7 @@ ingredients, including the centralizer-type complement trick. Our formulation
 organizes these ingredients as an explicit diagonal-product test, valid with
 nontrivial center and arbitrary set-sized target. Orbit presentations are
 also closely related to the connected envelopes of \cite{envelopes} and
-the enumeration method of \cite{enum}.
+the enumeration method of \cite{enum}. A parallel finite-group criterion appears in \cite[Theorem~1]{pomirleanu1}; Section~\ref{s:criterion} compares the two formulations.
 
 Saki established the negative answer to Question~4 for finite target groups,
 several infinite families, and the reduction to four exceptional centers
@@ -67,7 +67,7 @@ We use right translations \(r_y(x)=x*y\). In a rack they are bijective and
 satisfy \(r_{y*z}=r_zr_yr_z^{-1}\); in a quandle also \(r_y(y)=y\).
 All racks considered are nonempty, and \(\Inn(X)=\langle r_x:x\in X\rangle\).
 
-For a group \(G\), a rack type is a simultaneous \(G\)-conjugacy class
+For a set-sized group \(G\), a rack type is a simultaneous \(G\)-conjugacy class
 \(t=[(H,z)]\) with \(H\leq G\) and \(z\in C_G(H)\). A quandle type
 additionally requires \(z\in H\). Write \(\mathcal T_R,\mathcal T_Q\)
 for these sets and
@@ -77,9 +77,7 @@ D_t=(N_G(H)\cap C_G(z))/H,\qquad
 c\longmapsto (cH)_{t\in S}.
 \]
 Conjugate representatives identify the coordinates, and \(\Out(G)\)
-acts on types. Products include all coordinates, not just finite-support
-tuples. A regular subset of a group action is one with trivial setwise
-stabilizer.
+acts on types. Products include all coordinates, not just finite-support tuples. A regular subset of a group action is one with trivial setwise stabilizer.
 
 \begin{theorem}\label{thm:q1}
 For either type space \(\mathcal T\) above, the following are equivalent:
@@ -92,60 +90,181 @@ For either type space \(\mathcal T\) above, the following are equivalent:
 If \(G\) is finite, the realization in \textup{(2)} can be taken finite.
 \end{theorem}
 \begin{proof}
-Identify \(G=\Aut(X)\). At an orbit representative \(x\), set \(H=G_x\)
-and \(z=r_x\). The equivariance \(r_{gx}=gr_xg^{-1}\) gives the type and,
-for a quandle, \(z\in H\). Two orbits of the same type could be interchanged
-by a \(G\)-equivariant, label-preserving permutation. Such a permutation
-preserves the rack operation, but no element of \(G\) interchanges its own
-orbits. Thus the types form a set. Equivariant label-preserving permutations
-of the orbit \(G/H\) act by right multiplication by representatives in
-\(N_G(H)\cap C_G(z)\). With inverse representatives this is a homomorphism
-from \(D_t\); in this identification a central left multiplication by \(c\)
-corresponds to \(c^{-1}H\). The product of the orbit groups is exactly the
-centralizer of \(G\) in \(\Aut(X)\), hence is \(\Z(G)\). It follows that
-\(\delta_S\) is bijective, and its displayed formula is a homomorphism.
+We prove \textup{(1)} \(\Rightarrow\) \textup{(3)} and
+\textup{(3)} \(\Rightarrow\) \textup{(2)}. The implication
+\textup{(2)} \(\Rightarrow\) \textup{(1)} is immediate.
 
-If \(\alpha\in\Aut(G)\) preserves \(S\), match orbit \((H,z)\) to its
-\(\alpha\)-image and use the maps induced by \(g\mapsto\alpha(g)\) on
-the cosets, with the appropriate conjugate representative. Their union
-\(f\) satisfies \(f(gx)=\alpha(g)f(x)\) and
-\(r_{f(x)}=\alpha(r_x)\), so it is a rack automorphism. Faithfulness then
-gives \(\alpha(g)=fgf^{-1}\), proving triviality of the outer stabilizer.
+\medskip
+\noindent\textit{Necessity.}
+Identify \(G=\Aut(X)\). For \(x\in X\), put \(H_x=G_x\) and
+\(z_x=r_x\). For every \(g\in G\),
+\[
+r_{g x}(u)=g(r_x(g^{-1}u)),\qquad r_{g x}=g r_x g^{-1}.
+\]
+In particular, \(z_x\) commutes with \(H_x\), and in the quandle case
+\(z_x\in H_x\). The map \(gH_x\mapsto gx\) identifies the orbit of \(x\)
+with \(G/H_x\), on which the label of \(gH_x\) is \(gz_xg^{-1}\).
+Changing the orbit representative replaces \((H_x,z_x)\) by a
+simultaneous conjugate.
 
-Conversely, take such an \(S\). Let \(\mathcal U\) be the invariant family
-of types \([(C_G(z),z)]\); these are quandle types and have trivial
-\(D_t\). Toggling every type in \(\mathcal U\) changes neither condition
-in \textup{(3)}. The union of the conjugacy classes selected inside
-\(\mathcal U\), or its complement, generates \(G\): if the first
-generates a proper subgroup \(J\), then \(G\setminus J\) generates
-\(G\), since a group is not the union of two proper subgroups.
-Choose the toggling that guarantees generation.
+\smallskip
+\noindent\textit{Distinct types.}
+If two different orbits have the same type, choose representatives
+\(x,y\) with \(H_x=H_y\) and \(r_x=r_y\). Interchange \(gx\) with \(gy\)
+for every \(g\in G\), and fix the other points. The resulting bijection
+\(f\) commutes with \(G\) and satisfies \(r_{f(v)}=r_v\) for all \(v\in X\).
+Consequently
+\[
+f(u*v)=f(r_v(u))=r_v(f(u))=r_{f(v)}(f(u))=f(u)*f(v).
+\]
+Thus \(f\in G\), impossible because an element of \(G\) preserves each of
+its own orbits. Let \(S\) be the set of types of the orbits of \(X\).
 
-Form the union of the coset spaces \(G/H\) for the chosen pairs, with
-label \(r_{gH}\) given by left action by \(gzg^{-1}\).
-The labels are well defined and equivariant, hence give a rack; when
-\(z\in H\), they give a quandle. The action kernel centralizes all
-conjugates of the labels because it lies in every conjugate of each \(H\).
-Those conjugates generate \(G\), so the kernel is central and vanishes
-by injectivity of \(\delta_S\). Thus \(\Inn(X)=G\). Every rack
-automorphism normalizes \(G\) and induces an automorphism preserving
-the types. After composition with an element of \(G\) it centralizes
-\(G\). The orbit calculation and surjectivity of \(\delta_S\) then put
-it in \(G\). For \(G=1\), a singleton quandle is available if the
-construction would give the empty set. Finiteness follows from the
-finiteness of the type space for finite \(G\).
+\smallskip
+\noindent\textit{The diagonal map.}
+An equivariant permutation of \(G/H\) is determined by the image
+\(a^{-1}H\) of \(H\), and has the form
+\(gH\mapsto ga^{-1}H\), with \(a\in N_G(H)\).
+It preserves the label at \(H\) exactly when
+\(a^{-1}za=z\), and then preserves all labels by equivariance.
+The resulting group of permutations is \(D_t\): composition
+corresponds to multiplication of the classes \(aH\).
+A permutation commuting with \(G\) is a rack automorphism exactly
+when it preserves the labels, as follows from
+\(f r_v f^{-1}=r_{f(v)}\).
+Since the orbit types are distinct, such a permutation must preserve
+each orbit, so
+\[
+ C_{\Aut(X)}(G)\cong\prod_{t\in S}D_t.
+\]
+Under \(G=\Aut(X)\) the left-hand side is \(\Z(G)\).
+The action of \(c\in\Z(G)\) on \(G/H\) is
+\(gH\mapsto cgH=gcH\), which corresponds to \(c^{-1}H\) in the above
+identification. Hence \(c\mapsto (c^{-1}H)_{t\in S}\) is bijective,
+and so is \(\delta_S\). Its displayed formula is a group homomorphism
+because \(H\) is normal in \(N_G(H)\cap C_G(z)\).
+
+\smallskip
+\noindent\textit{The outer stabilizer.}
+Let \(\alpha\in\Aut(G)\) preserve \(S\). For each orbit representative
+\(x\), choose a representative \(y\) of the target orbit with
+\(G_y=\alpha(G_x)\) and \(r_y=\alpha(r_x)\); such a choice is possible
+by simultaneous conjugacy. Define
+\[
+ f(gx)=\alpha(g)y.
+\]
+If \(gx=g'x\), then \(g'^{-1}g\in G_x\), so
+\(\alpha(g'^{-1}g)\in G_y\) and the definition is well defined.
+The inverse is given on the target orbit by
+\(hy\mapsto\alpha^{-1}(h)x\), and \(\alpha\) permutes the distinct
+orbit types; thus their union is a bijection of \(X\).
+It satisfies
+\[
+ f(gv)=\alpha(g)f(v),\qquad
+ r_{f(v)}=\alpha(r_v).
+\]
+For the second identity, take \(v=gx\) and use
+\(r_{\alpha(g)y}=\alpha(g)r_y\alpha(g)^{-1}\).
+It now follows explicitly that
+\[
+ f(u*v)=f(r_v(u))=\alpha(r_v)f(u)=r_{f(v)}f(u)=f(u)*f(v).
+\]
+Therefore \(f\in\Aut(X)=G\). The first identity gives
+\(\alpha(g)=fgf^{-1}\), since \(G\) acts faithfully on \(X\).
+Thus \(\alpha\) is inner, proving \(\Stab_{\Out(G)}(S)=1\).
+
+\medskip
+\noindent\textit{Sufficiency.}
+Suppose \(S\) satisfies \textup{(3)}.
+
+\smallskip
+\noindent\textit{Ensuring generation.}
+Let \(\mathcal U=\{[(C_G(z),z)]:z\in G\}\).
+All members are quandle types, with \(D_t=1\), and
+\(\mathcal U\) is invariant under \(\Aut(G)\).
+Replacing \(S\) by its symmetric difference \(S\mathbin{\triangle}\mathcal U\)
+does not change either condition in \textup{(3)}: only trivial factors
+are added or removed, and every automorphism preserves \(\mathcal U\).
+The labels of \(S\cap\mathcal U\) are a union \(L\) of conjugacy classes
+of \(G\); the labels of \(\mathcal U\setminus S\) comprise
+\(G\setminus L\). The subgroups generated by these two sets have union
+\(G\), so at least one equals \(G\), since no group is the union of two
+proper subgroups. Choose the original or toggled \(S\) accordingly.
+The conjugates of all its labels then generate \(G\).
+
+\smallskip
+\noindent\textit{The rack construction and its faithfulness.}
+Take a disjoint union
+\[
+ X=\coprod_{t=[(H,z)]\in S}G/H,
+ \qquad \ell(gH)=gzg^{-1},
+ \qquad u*v=\ell(v)\cdot u,
+\]
+where the action is by left multiplication on each coset space, and
+each representative \((H,z)\) is chosen once.
+Because \(z\in C_G(H)\), the label does not depend on the coset
+representative. Moreover, for \(a\in G\),
+\(\ell(av)=a\ell(v)a^{-1}\), so
+\[
+ r_{v*w}=r_w r_v r_w^{-1},\qquad r_v(u)=\ell(v)\cdot u.
+\]
+Each \(r_v\) is bijective; this is the rack identity in right-translation
+form. If \(z\in H\) for every selected type, then
+\((gzg^{-1})gH=gH\) and the rack is a quandle.
+
+Write \(K=\bigcap_{t=[(H,z)]\in S}\bigcap_{g\in G}gHg^{-1}\)
+for the kernel of the action. Every element of \(K\) commutes with every
+\(gzg^{-1}\), because it lies in \(gHg^{-1}\) and \(z\) centralizes \(H\).
+As these labels generate \(G\), we have \(K\leq\Z(G)\).
+For \(c\in K\), all \(cH\) are trivial in \(D_t\), so
+\(\delta_S(c)=1\); injectivity gives \(c=1\).
+The faithful action identifies \(G\) with a subgroup of \(\Aut(X)\)
+(the label equivariance shows that each action map preserves \(*\)).
+Since the labels generate \(G\), this subgroup is exactly \(\Inn(X)\).
+
+\smallskip
+\noindent\textit{No additional automorphisms.}
+For any \(f\in\Aut(X)\), the identity
+\(f r_v f^{-1}=r_{f(v)}\) implies that \(f\) normalizes \(\Inn(X)=G\).
+Thus conjugation by \(f\) induces an automorphism
+\(\alpha\in\Aut(G)\), and
+\[
+ f(gv)=\alpha(g)f(v),\qquad r_{f(v)}=\alpha(r_v).
+\]
+It follows that \(G_{f(v)}=\alpha(G_v)\), and that \(f\) sends a
+type to its \(\alpha\)-image. Therefore \(\alpha(S)=S\).
+By the outer-stabilizer condition, \(\alpha\) is conjugation by
+some \(b\in G\). The automorphism \(b^{-1}f\) then commutes with \(G\).
+The orbit computation in the necessity proof applies to this constructed
+rack, so its equivariant label-preserving permutations form
+\(\prod_{t\in S}D_t\). Surjectivity of \(\delta_S\) says every such
+permutation is induced by a central element of \(G\).
+Hence \(b^{-1}f\in G\), and \(f\in G\). We conclude
+\(\Aut(X)=\Inn(X)\cong G\).
+
+For \(G=1\) a singleton quandle supplies a nonempty realization if the
+construction gives the empty set. Finally, if \(G\) is finite, the
+type space is finite and all selected coset spaces are finite.
 \end{proof}
 
-For a finite multiplication table, enumerate subgroups \(H\), their
-centralizing labels and the simultaneous conjugacy classes. Compute
-\(\Aut(G)\), then test each subset of types by comparing the diagonal
-image with the product and testing the outer stabilizer. This terminates
-and yields a witness by Theorem~\ref{thm:q1}. In the centerless case the
-only permitted types have \(N_G(H)\cap C_G(z)=H\); then automatically
-\(z\in H\). This recovers Saki's centerless regular-subset test without
-a separate generation hypothesis. In particular, a finite group is
-rack-realizable if and only if it is quandle-realizable by Saki's finite
-transfer theorem; a single quandle test suffices in that case.
+For finite \(G\), enumerate the decorated types and their subsets,
+compute \(\Aut(G)\), and test the two conditions in Theorem~\ref{thm:q1}.
+The construction gives a finite witness whenever the test succeeds.
+When \(\Z(G)=1\), all selected \(D_t\) are trivial and \(z\in H\),
+recovering Saki's centerless test without a generation hypothesis.
+For finite groups the rack and quandle tests agree by
+\cite[Theorem~1.1]{saki2}.
+
+
+\medskip
+\noindent\textit{Comparison with the parallel finite criterion.}
+Surjectivity of \(\delta_S\) forces each coordinate group to equal
+\(H\Z(G)/H\cong\Z(G)/(\Z(G)\cap H)\). Thus the selected types
+satisfy \(N_G(H)\cap C_G(z)=H\Z(G)\). Splitting \(S\) into
+types with \(\Z(G)\not\leq H\) and types with \(\Z(G)\leq H\)
+separates the nontrivial and trivial diagonal factors. The diagonal
+isomorphism and outer stabilizer condition are then precisely the
+two conditions of \cite[Theorem~1]{pomirleanu1}.
 
 \section{Transfer and central markers}\label{s:markers}
 Let \(S_R\) be the types of a rack with \(\Aut(X)=G\). Its kink
@@ -565,7 +684,7 @@ The recognition criterion is an answer to Question~1 in the precise
 sense of a necessary and sufficient group-theoretic test. The
 finite-case analysis and principal orbit and center constructions
 of Saki are prior work, not novelty claims of this note. Question~4
-as stated by Militaru is still open here. We have not proved an
+as stated by Militaru is still open here. A recent note by Pomirleanu \cite{pomirleanu4} gives a related one-point extension when the original rack has no common fixed point of its right translations (or when an order comparison distinguishes the new point); it also leaves the unrestricted question open. We have not proved an
 unconditional hypercentral transfer theorem or excluded all groups
 with exceptional centers. The arguments use ordinary set-sized
 groups and choice; no formal verification is claimed.
@@ -578,7 +697,7 @@ Generative AI (ChatGPT) was used to explore arguments, prepare and
 revise the proofs and manuscript, and independently replay the finite
 checks. This is not a statement of independent human or peer review.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{babai} L.~Babai, \emph{Infinite digraphs with given regular automorphism groups},
 J. Combin. Theory Ser. B \textbf{25} (1978), 26--46.
 \href{https://doi.org/10.1016/S0095-8956(78)80008-2}{doi:10.1016/S0095-8956(78)80008-2}.
@@ -593,6 +712,8 @@ J. Pure Appl. Algebra \textbf{220} (2016), 735--758.
 \href{https://arxiv.org/abs/1409.2249}{arXiv:1409.2249}.
 \bibitem{militaru} G.~Militaru, \emph{Which groups are automorphism groups of racks?},
 preprint, 2026. \href{https://arxiv.org/abs/2612.01235v4}{arXiv:2612.01235v4}.
+\bibitem{pomirleanu1} V.-A. Pomirleanu, \emph{ALGEBRA-69: which finite groups are automorphism groups of racks? (obstruction side)}, repository note, 2026, Theorem~1. \href{https://github.com/sparklesviii23/solved-conjectures/blob/814487a0d8d114dbf4e1b6aa806c48e5c7b551ea/results/abstract-algebra/bucharest-algebra-69-militaru-2026/obstruction.md#1-the-characterization}{GitHub, archived revision}.
+\bibitem{pomirleanu4} V.-A. Pomirleanu, \emph{A one-point extension from racks to quandles}, repository note, 2026. \href{https://github.com/sparklesviii23/solved-conjectures/blob/814487a0d8d114dbf4e1b6aa806c48e5c7b551ea/results/abstract-algebra/bucharest-algebra-72-militaru-2026/report/paper.md}{GitHub, archived revision}.
 \bibitem{saki1} A.~Saki, \emph{The smallest centerless group that is not the
 automorphism group of a rack}, preprint, 2026.
 \href{https://arxiv.org/abs/2611.35041v2}{arXiv:2611.35041v2}.
@@ -607,3 +728,4 @@ quandles up to isomorphism}, Math. Comp. \textbf{88} (2019), 2523--2540.
 \href{https://arxiv.org/abs/1911.04991}{arXiv:1911.04991}.
 \end{thebibliography}
 \end{document}
+
