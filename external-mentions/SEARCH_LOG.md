@@ -191,4 +191,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-134](search-passes/PASS-134.md) | 2026-12-28 | Search | Third free-biquandle prior-work confirmation; six source lanes and new adjacent bounds |
 
-Next search ID: PASS-135. Next maintenance ID: MAINT-006.
+| [PASS-135](search-passes/PASS-135.md) | 2026-12-28 | Search | Truth Mines canonical integration, earlier Green25 same exponent and diversified source checks |
+
+Next search ID: PASS-136. Next maintenance ID: MAINT-006.
