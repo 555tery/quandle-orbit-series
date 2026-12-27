@@ -1,29 +1,29 @@
 # External mentions and citations
 
-Last checked: 2026-12-27 (local date; search through PASS-131, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-27 (local date; search through PASS-132, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
-Classification revised: 2026-12-16. **Headline metric: 19 documented research-use groups (17 external author/project identifiers).** This is a conservative count of evidence groups, not independent research teams, theorems, or peer-reviewed citations. Other mentions remain accessible but excluded from this headline metric.
+Classification revised: 2026-12-16. **Headline metric: 21 documented research-use groups (19 external author/project identifiers).** This is a conservative count of evidence groups, not independent research teams, theorems, or peer-reviewed citations. Other mentions remain accessible but excluded from this headline metric.
 
 | Category | Records |
 | --- | ---: |
-| Research impact — documented reuse / extensions | **19** |
-| Citations, benchmarks and priority records | 19 |
+| Research impact — documented reuse / extensions | **21** |
+| Citations, benchmarks and priority records | 18 |
 | External reviews of our work | 18 |
 | Acknowledgments of our contributions / reviews of others | 20 |
 | Secondary reproductions and indexing | 17 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
-| **Total evidence records** | **98** |
+| **Total evidence records** | **99** |
 
-The 76 records in sections 1–4 comprise 62 EXT and 14 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
+The 77 records in sections 1–4 comprise 63 EXT and 14 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
 
 ## 1. Research impact — documented reuse and extensions
 
 Primary category. A source must explicitly use our result, construction, proof technique, parameter set, or algorithm in a subsequent mathematical investigation, or develop it into a further result. Mere comparison with a bound, verification of the original statement, a promise to cite, or praise does not qualify. The external claim can be conditional or unrefereed; its limits remain in the evidence file.
 
-**19 records.**
+**21 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -43,15 +43,17 @@ Primary category. A source must explicitly use our result, construction, proof t
 | [EXT-043](external-mentions/EXT-043.md) | Bush Turkey Labs | Erdős 142, unshifted 38/125 grid | Extends CubeJerry's earlier geometry checkpoint and explicitly reuses our C-58-derived transfer; reported kernel replay of density 38/125 and eventual lower bound |
 | [EXT-050](external-mentions/EXT-050.md) | autonomy414941 / Truth Mines | Erdős 160 thin-shell coloring | Adapts our Lean modules for two stronger exponents 32/43 and 23/31; both merged with compiled CI audits |
 | [EXT-056](external-mentions/EXT-056.md) | RO-BURa | Optimal packing of 24 disks | Explicitly adapts our 21–23 coupled count–angle–residual search for new n=24 candidate; implementation and logs checked, proof not replayed |
-| [EXT-025](external-mentions/EXT-025.md) | 0thernes / Alexander Stephen Donahue | Erdős 160 digit-stamp and center-selection structure | Uses registered proof ingredients for reflection/score, family-only and stamp/palette compression obstructions, plus finite witness development; independent hosted Lean replay recorded |
+| [EXT-025](external-mentions/EXT-025.md) | 0thernes / Alexander Stephen Donahue | Erdős 160 digit-stamp and center-selection structure | Uses registered proof ingredients for reflection/score, family-only and stamp/palette compression obstructions, plus finite witness lineage to 138/258 colors; independent hosted Lean replay recorded |
 | [EXT-059](external-mentions/EXT-059.md) | yhay81 / Left to Solve | Biquandle automatic nondegeneracy, FIKM 10B → free object | Uses our fixed-pair transport lemma for a different term-algebra quotient construction; merged Lean proof, statement/novelty review pending |
 | [EXT-062](external-mentions/EXT-062.md) | loning / Lean4Human | Weiss half-spanning graphs, odd prime-power circulants | Explicitly generalizes our prime-order modular orbit-counting argument; new necessary condition, source-reported Lean verification and independent finite replication |
+| [EXT-054](external-mentions/EXT-054.md) | Ngoc Anh Khoa Doan / Collatz Walls | Collatz barriers and rational-cycle construction | Published survey catalogues 276 statement rows; derives additional odd-run/valuation and asymptotic properties from our primitive rational-cycle family; earlier automaticity acknowledgment retained |
+| [EXT-063](external-mentions/EXT-063.md) | mkwatson / Mark Watson | Green Problem 25, restricted within-class sums | Explicitly adapts our #160 thin-shell multiscale geometry to a subpower upper bound; adds averaged two-cost centre selection; source-reported Lean/Nanoda checks |
 
 ## 2. Citations, benchmarks and priority records — no demonstrated downstream reuse
 
 Explicit bibliographies, historical comparison, prior-claim recognition, or references to research activity. These are useful evidence of visibility or attribution, but do not qualify as primary research impact without evidence of actual methodological or mathematical dependence.
 
-**19 records.**
+**18 records.**
 
 | ID | External author / project | Topic | Evidence / scope |
 | --- | --- | --- | --- |
@@ -70,10 +72,9 @@ Explicit bibliographies, historical comparison, prior-claim recognition, or refe
 | [EXT-049](external-mentions/EXT-049.md) | ProofXiv / bay-operated AI novelty audit | Behrend benchmark; Erdős 128 | Historical comparison and explicit citation of issue #114 in research map, no proof dependence |
 | [EXT-051](external-mentions/EXT-051.md) | I-Wei Tseng | Pääkkönen degree-discrepancy preprint | Version 3 cites three earlier public reports; Pääkkönen v5 cites Tseng v3, no further direct attribution |
 | [EXT-052](external-mentions/EXT-052.md) | Thomas Bloom / Erdős Problems | Erdős 160 upper bound | Official problem-page Recent developments links our exact Palomar registration; missing logarithm in displayed formula |
-| [EXT-054](external-mentions/EXT-054.md) | Ngoc Anh Khoa Doan / Collatz Walls | Collatz automaticity obstruction (COL-012a) | Explicit earlier-source recognition in public research ledger; independent rederivation, earlier Fourier Wren theorem |
 | [EXT-057](external-mentions/EXT-057.md) | AccelerateHumanity / Open Math Swarm | Erdős 160 asymptotic upper bound | Explicit Pokulevskii and Palomar citation; separately proves a weaker known bound |
 | [EXT-058](external-mentions/EXT-058.md) | Juan Beltran / Mandrilsquad1441 | Erdős 160 finite colourings | Credits M(8) ≥ 98; independently finds M(8) ≥ 102, M(9) ≥ 130 and M(10) ≥ 155 |
-| [EXT-061](external-mentions/EXT-061.md) | luca-derosa-icarus / Left to Solve | Free biquandles in the historical weak category | Independent novelty review cites our earlier Hexagon theorem; adjudication pending |
+| [EXT-061](external-mentions/EXT-061.md) | luca-derosa-icarus / Left to Solve | Free biquandles in the historical weak category | Two independent AI-assisted prior-work confirmations cite our earlier Hexagon theorem; adjudication pending |
 
 ## 3. External reviews of our work — proof checks and computational replication
 
@@ -176,4 +177,4 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search-pass reports](external-mentions/search-passes/)
 
-All 62 EXT IDs, 14 REV IDs, 17 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
+All 63 EXT IDs, 14 REV IDs, 17 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
