@@ -187,4 +187,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-132](search-passes/PASS-132.md) | 2026-12-27 | Search | Watson transfers #160 thin shells to Green 25; Doan rational-cycle extension; second free-biquandle confirmation; Donahue witness lineage |
 
-Next search ID: PASS-133. Next maintenance ID: MAINT-006.
+| [PASS-133](search-passes/PASS-133.md) | 2026-12-27 | Search | Independently verified Donahue 3AP-free repairs tracing to our stamp; Doan citation corpus and earlier Green25 comparison |
+
+Next search ID: PASS-134. Next maintenance ID: MAINT-006.
