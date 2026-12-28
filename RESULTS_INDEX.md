@@ -56,7 +56,7 @@ The six Terra passes extracted 278 additional statements from dense source logs;
 
 ## Category C consilia
 
-[Audit queue and protocols](audit/category-c-consilia/README.md): 16 of the original 973 entries reviewed; 10 moved out of C and 6 retained C. The original intake counts above are historical allocations; the live inventory below reflects the transfers. Stable IDs and total inventory are unchanged.
+[Audit queue and protocols](audit/category-c-consilia/README.md): 20 of the original 973 entries reviewed; 13 moved out of C and 7 retained C. The original intake counts above are historical allocations; the live inventory below reflects the transfers. Stable IDs and total inventory are unchanged.
 
 ## Current inventory — 28 December intake; historical novelty placement through methodology review 226 (2026-12-17)
 
@@ -65,9 +65,9 @@ Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX
 | Category | Numbered IDs | Earlier unnumbered literature entries | Total classified entries | Meaning |
 |---|---:|---:|---:|---|
 | [A — Earlier result / stronger prior theorem](RESULTS_INDEX_A.md) | 4 | 10 | 14 | Earlier result covers the recorded statement; alternative proof and external evidence qualifications retained. |
-| [B — Direct established consequence](RESULTS_INDEX_B.md) | 605 | 12 | 617 | Direct specialization or routine implication, not necessarily earlier verbatim publication. |
-| **[S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)** | 75 | 0 | 75 | Substantive research statements whose recorded targeted literature comparison found no earlier explicit equivalent or complete established implication. Provisional, not certified priority. |
-| [C — Research result, novelty/significance unresolved](RESULTS_INDEX_C.md) | 963 | 0 | 963 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
+| [B — Direct established consequence](RESULTS_INDEX_B.md) | 606 | 12 | 618 | Direct specialization or routine implication, not necessarily earlier verbatim publication. |
+| **[S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)** | 77 | 0 | 77 | Substantive research statements whose recorded targeted literature comparison found no earlier explicit equivalent or complete established implication. Provisional, not certified priority. |
+| [C — Research result, novelty/significance unresolved](RESULTS_INDEX_C.md) | 960 | 0 | 960 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
 | [D — Internal consequence / consolidation](RESULTS_INDEX_D.md) | 327 | 0 | 327 | Internal dependency, intermediate/superseded route, repeated report, or cross-index navigation; not independent discovery or evidence of earlier external publication. |
 | [E — Computational, auxiliary or open-proof record](RESULTS_INDEX_E.md) | 60 | 0 | 60 | Finite checks, certificates, proof candidates and formalization checkpoints; proof limitations preserved. |
 | **Total** | **2034** | **22** | **2056** | Classified inventory entries, not a count of theorems, original contributions or independent discoveries. |

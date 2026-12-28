@@ -74,7 +74,7 @@ issue	comment_id	created_utc	updated_utc	comment_url	coverage_status	linked_reco
 10	7145687316	2026-11-24T22:00:54Z	2026-11-24T22:00:54Z	https://github.com/555tery/quandle-orbit-series/issues/10#issuecomment-7145687316	numbered record reference	G-26	RESULTS_INDEX_C.md;RESULTS_INDEX_S.md
 10	7145842166	2026-11-24T22:07:49Z	2026-11-24T22:07:49Z	https://github.com/555tery/quandle-orbit-series/issues/10#issuecomment-7145842166	numbered record reference	G-08;G-73;G-74	RESULTS_INDEX_B.md;RESULTS_INDEX_S.md
 10	7145953596	2026-11-24T22:13:05Z	2026-11-24T22:13:05Z	https://github.com/555tery/quandle-orbit-series/issues/10#issuecomment-7145953596	numbered record reference	G-73;G-75;G-76	RESULTS_INDEX_B.md
-10	7146122363	2026-11-24T22:21:07Z	2026-11-24T22:21:07Z	https://github.com/555tery/quandle-orbit-series/issues/10#issuecomment-7146122363	numbered record reference	G-77	RESULTS_INDEX_C.md
+10	7146122363	2026-11-24T22:21:07Z	2026-11-24T22:21:07Z	https://github.com/555tery/quandle-orbit-series/issues/10#issuecomment-7146122363	numbered record reference	G-77	RESULTS_INDEX_C.md;RESULTS_INDEX_B.md
 10	7151697195	2026-11-25T03:12:39Z	2026-11-25T03:12:39Z	https://github.com/555tery/quandle-orbit-series/issues/10#issuecomment-7151697195	numbered record reference	G-77;G-78;G-79	RESULTS_INDEX_B.md;RESULTS_INDEX_C.md;RESULTS_INDEX_S.md
 10	7152029535	2026-11-25T03:33:45Z	2026-11-25T03:33:45Z	https://github.com/555tery/quandle-orbit-series/issues/10#issuecomment-7152029535	numbered record reference	G-29	RESULTS_INDEX_S.md
 10	7152365331	2026-11-25T03:55:25Z	2026-11-25T03:55:25Z	https://github.com/555tery/quandle-orbit-series/issues/10#issuecomment-7152365331	numbered record reference	G-75	RESULTS_INDEX_B.md
@@ -202,8 +202,8 @@ issue	comment_id	created_utc	updated_utc	comment_url	coverage_status	linked_reco
 38	7131742384	2026-11-24T12:39:28Z	2026-11-24T12:39:28Z	https://github.com/555tery/quandle-orbit-series/issues/38#issuecomment-7131742384	historical audit disposition		research/index-intake/2026-12-28/HISTORICAL_001_039.md
 38	7131832301	2026-11-24T12:43:28Z	2026-11-24T12:43:28Z	https://github.com/555tery/quandle-orbit-series/issues/38#issuecomment-7131832301	historical audit disposition		research/index-intake/2026-12-28/HISTORICAL_001_039.md
 38	7133834674	2026-11-24T14:05:52Z	2026-11-24T14:05:52Z	https://github.com/555tery/quandle-orbit-series/issues/38#issuecomment-7133834674	numbered record reference	G-42;G-43;G-44;G-45;G-46	RESULTS_INDEX_B.md
-38	7134051504	2026-11-24T14:14:14Z	2026-11-24T14:14:14Z	https://github.com/555tery/quandle-orbit-series/issues/38#issuecomment-7134051504	numbered record reference	G-47;G-48	RESULTS_INDEX_B.md;RESULTS_INDEX_C.md
-38	7134246261	2026-11-24T14:21:37Z	2026-11-24T14:21:37Z	https://github.com/555tery/quandle-orbit-series/issues/38#issuecomment-7134246261	numbered record reference	G-47;G-49;G-50;G-51	RESULTS_INDEX_B.md;RESULTS_INDEX_C.md
+38	7134051504	2026-11-24T14:14:14Z	2026-11-24T14:14:14Z	https://github.com/555tery/quandle-orbit-series/issues/38#issuecomment-7134051504	numbered record reference	G-47;G-48	RESULTS_INDEX_B.md;RESULTS_INDEX_C.md;RESULTS_INDEX_S.md
+38	7134246261	2026-11-24T14:21:37Z	2026-11-24T14:21:37Z	https://github.com/555tery/quandle-orbit-series/issues/38#issuecomment-7134246261	numbered record reference	G-47;G-49;G-50;G-51	RESULTS_INDEX_B.md;RESULTS_INDEX_C.md;RESULTS_INDEX_S.md
 38	7134359558	2026-11-24T14:25:46Z	2026-11-24T14:25:46Z	https://github.com/555tery/quandle-orbit-series/issues/38#issuecomment-7134359558	numbered record reference	G-52;G-53;G-54	RESULTS_INDEX_B.md;RESULTS_INDEX_D.md
 38	7134544011	2026-11-24T14:32:28Z	2026-11-24T14:32:28Z	https://github.com/555tery/quandle-orbit-series/issues/38#issuecomment-7134544011	numbered record reference	G-55;G-56;G-57	RESULTS_INDEX_B.md
 38	7134700731	2026-11-24T14:38:14Z	2026-11-24T14:38:14Z	https://github.com/555tery/quandle-orbit-series/issues/38#issuecomment-7134700731	numbered record reference	G-58;G-59	RESULTS_INDEX_B.md
@@ -424,7 +424,7 @@ issue	comment_id	created_utc	updated_utc	comment_url	coverage_status	linked_reco
 73	7271341095	2026-11-30T07:05:15Z	2026-11-30T07:05:15Z	https://github.com/555tery/quandle-orbit-series/issues/73#issuecomment-7271341095	numbered record reference	G-33;G-66	RESULTS_INDEX_B.md
 73	7271440408	2026-11-30T07:10:39Z	2026-11-30T07:10:39Z	https://github.com/555tery/quandle-orbit-series/issues/73#issuecomment-7271440408	numbered record reference	G-34;G-66	RESULTS_INDEX_B.md
 73	7271531503	2026-11-30T07:15:32Z	2026-11-30T07:15:32Z	https://github.com/555tery/quandle-orbit-series/issues/73#issuecomment-7271531503	numbered record reference	G-67	RESULTS_INDEX_B.md
-73	7271704907	2026-11-30T07:24:51Z	2026-11-30T07:24:51Z	https://github.com/555tery/quandle-orbit-series/issues/73#issuecomment-7271704907	numbered record reference	G-34;G-68	RESULTS_INDEX_B.md;RESULTS_INDEX_C.md
+73	7271704907	2026-11-30T07:24:51Z	2026-11-30T07:24:51Z	https://github.com/555tery/quandle-orbit-series/issues/73#issuecomment-7271704907	numbered record reference	G-34;G-68	RESULTS_INDEX_B.md;RESULTS_INDEX_C.md;RESULTS_INDEX_S.md
 73	7271832603	2026-11-30T07:31:40Z	2026-11-30T07:31:40Z	https://github.com/555tery/quandle-orbit-series/issues/73#issuecomment-7271832603	numbered record reference	G-20;G-69	RESULTS_INDEX_B.md
 78	7218527206	2026-11-27T12:39:59Z	2026-11-27T12:39:59Z	https://github.com/555tery/quandle-orbit-series/issues/78#issuecomment-7218527206	numbered record reference	C-85	RESULTS_INDEX_B.md
 78	7218590519	2026-11-27T12:43:08Z	2026-11-27T12:43:08Z	https://github.com/555tery/quandle-orbit-series/issues/78#issuecomment-7218590519	numbered record reference	C-86	RESULTS_INDEX_B.md

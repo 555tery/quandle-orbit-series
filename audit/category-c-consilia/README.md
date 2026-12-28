@@ -9,6 +9,10 @@ This is the review queue for the 973 stable IDs placed in category C at commit `
 - The reviewer recommendations are independent first passes; any reconciliation is recorded. The final decision follows the substantive evidence, not an automatic majority vote. No external contact or new proofs are part of this audit.
 - A transferred ID is moved to the destination's canonical table and linked from its earlier placement. Original proof/source links and statement/evidence fields are preserved. Counts distinguish the initial intake from the live categories.
 
+## Workflow after C-005
+
+At the owner's instruction (28 December 2026), switch from repeated councils to one independent reviewer per record: six Sol Max reviewers, three nonoverlapping pending records each, 18 results per pass. Root consolidates and checks source support, chronology and scope; retain C whenever data are insufficient. Novelty and significance only, not proof checking. The ledger and IDs stay continuous; previous councils remain documented.
+
 ## Completed batches
 
 | Batch | Reviewed | Moved out of C | Retained C | Protocol |
@@ -17,5 +21,6 @@ This is the review queue for the 973 stable IDs placed in category C at commit `
 | C-002 | 4 | 2 | 2 | [Protocol](C-002.md) |
 | C-003 | 4 | 2 | 2 | [Protocol](C-003.md) |
 | C-004 | 4 | 3 | 1 | [Protocol](C-004.md) |
+| C-005 | 4 | 3 | 1 | [Protocol](C-005.md) |
 
-**Progress:** 16/973 reviewed, 957 pending. Live C: 963.
+**Progress:** 20/973 reviewed, 953 pending. Live C: 960.
