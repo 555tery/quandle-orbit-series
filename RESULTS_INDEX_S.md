@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-17, methodology review 215. **71 entries** (71 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-17, methodology review 215. **72 entries** (72 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-S re-audit, pass 171 (2026-12-15):** four IDs transferred to C; Q-21 provisionally retained after rereading its finite-table separation argument. See [audit record](audit/novelty-passes/RESULTS_NOVELTY_S_REAUDIT_PASS_171.md).
 
@@ -374,3 +374,11 @@ These are provisional novelty candidates selected from the dated comparisons and
 |---|---|---|---|---|---|
 | Q-22 | [#64](https://github.com/555tery/quandle-orbit-series/issues/64) | The free table S is a free multiplicative free-group G-set with transversal X (S≅G×X); both group laws of the constructed free skew brace are ordinary free-group laws on S via the cocycle. The λ-action has no nonzero fixed pair: λ_a(b)=b implies a=0 or b=0, and H⋊G≅F(X)*G. | Supporting structural theorem; separate audit needed | **S — Presumed novel (provisional)** — Provisional novelty for unrestricted free-table full group action and fixed-point rigidity, not for known two free group laws; bounded-class antecedents distinguished. [C-002 review](audit/category-c-consilia/C-002.md). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/64#issuecomment-7164086376) |
 | Q-05 | [#65](https://github.com/555tery/quandle-orbit-series/issues/65) | The fundamental strong biquandle of a virtual link admits a geometric surface-cover / path-Wirtinger model compatible with stable surface equivalence; this is the standard strong-switch interpretation of Problem 28B, not a result for arbitrary weak biquandles. | Repository proof | **S — Presumed novel (provisional)** — Provisional novelty for total strong virtual fundamental biquandle via actual marked equivariant cover/path model; earlier classical quotients, partial biquandloids and ordinary quandles are distinct. [C-002 review](audit/category-c-consilia/C-002.md). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/65#issuecomment-7181506327) |
+
+## Category-C consilium C-003
+
+[Protocol](audit/category-c-consilia/C-003.md) (28 December 2026). Full original statements and evidence preserved.
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| Q-34 | [#65](https://github.com/555tery/quandle-orbit-series/issues/65) | The unbased virtual Reidemeister move graph of the unknot has a loop shifting constant-action ℤ colors by one; the biquandle colimit over this graph is the singleton. The marked-history construction avoids this obstruction and gives an effective countable graph whose connected components are the fundamental strong biquandle, providing finite equality certificates (not inequality decisions). | Repository proof; virtual-movie and local-template arguments | **S — Presumed novel (provisional)** — Presumed novel for the specific virtual unknot loop, singleton colimit and marked-history obstruction, not general monodromy/semidecision; original geometric caveats retained. [C-003 review](audit/category-c-consilia/C-003.md). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/65#issuecomment-7181185537) |
