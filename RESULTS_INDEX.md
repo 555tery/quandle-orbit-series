@@ -68,8 +68,8 @@ Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX
 |---|---:|---:|---:|---|
 | [A — Earlier result / stronger prior theorem](RESULTS_INDEX_A.md) | 4 | 10 | 14 | Earlier result covers the recorded statement; alternative proof and external evidence qualifications retained. |
 | [B — Direct established consequence](RESULTS_INDEX_B.md) | 608 | 12 | 620 | Direct specialization or routine implication, not necessarily earlier verbatim publication. |
-| **[S+ — Presumed novel and potentially highly significant](RESULTS_INDEX_S_PLUS.md)** | 3 | 0 | 3 | Ordinary S criteria plus a concrete major mathematical contribution (full open-problem answer or substantial broad structural advance); individual council required. Provisional. |
-| **[S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)** | 94 | 0 | 94 | Substantive research statements whose recorded targeted literature comparison found no earlier explicit equivalent or complete established implication. Provisional, not certified priority. |
+| **[S+ — Presumed novel and potentially highly significant](RESULTS_INDEX_S_PLUS.md)** | 4 | 0 | 4 | Ordinary S criteria plus a concrete major mathematical contribution (full open-problem answer or substantial broad structural advance); individual council required. Provisional. |
+| **[S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)** | 93 | 0 | 93 | Substantive research statements whose recorded targeted literature comparison found no earlier explicit equivalent or complete established implication. Provisional, not certified priority. |
 | [C — Research result, novelty/significance unresolved](RESULTS_INDEX_C.md) | 933 | 0 | 933 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
 | [D — Internal consequence / consolidation](RESULTS_INDEX_D.md) | 331 | 0 | 331 | Internal dependency, intermediate/superseded route, repeated report, or cross-index navigation; not independent discovery or evidence of earlier external publication. |
 | [E — Computational, auxiliary or open-proof record](RESULTS_INDEX_E.md) | 61 | 0 | 61 | Finite checks, certificates, proof candidates and formalization checkpoints; proof limitations preserved. |
@@ -230,7 +230,7 @@ For compatibility with earlier section links, each topic below points to the cat
 
 ## Quandles, racks and free biquandles
 
-[S (3)](RESULTS_INDEX_S.md#quandles-racks-and-free-biquandles) · [S+ (1)](RESULTS_INDEX_S_PLUS.md#q-21) · [B (20)](RESULTS_INDEX_B.md#quandles-racks-and-free-biquandles) · [C (8)](RESULTS_INDEX_C.md#quandles-racks-and-free-biquandles) · [D (12)](RESULTS_INDEX_D.md#quandles-racks-and-free-biquandles) · [E (5)](RESULTS_INDEX_E.md#quandles-racks-and-free-biquandles)
+[S (2)](RESULTS_INDEX_S.md#quandles-racks-and-free-biquandles) · [S+ (2)](RESULTS_INDEX_S_PLUS.md#q-21) · [B (20)](RESULTS_INDEX_B.md#quandles-racks-and-free-biquandles) · [C (8)](RESULTS_INDEX_C.md#quandles-racks-and-free-biquandles) · [D (12)](RESULTS_INDEX_D.md#quandles-racks-and-free-biquandles) · [E (5)](RESULTS_INDEX_E.md#quandles-racks-and-free-biquandles)
 
 ## Groups, braces and operator series
 
