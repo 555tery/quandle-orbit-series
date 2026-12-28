@@ -4,12 +4,15 @@ Research manuscript addressing questions in [Jespers et al., arXiv:2606.27056v2]
 
 ## Manuscript for the authors
 
-**Free skew braces and free Yang–Baxter solutions: explicit models and residual finiteness** — Danil Pokulevskii, 12 December 2026.
+**Free skew braces and free Yang–Baxter solutions: explicit models and residual finiteness** — Danil Pokulevskii, 12 December 2026; expanded revision 28 December 2026.
 
-- [Reviewed LaTeX source](free-braces-and-YBE.tex)
-- [Compiled PDF](free-braces-and-YBE.pdf), generated from this source by the [manuscript build workflow](../../.github/workflows/build-ybe-manuscript.yml).
+- [Current PDF (20 pages)](free-braces-and-YBE.pdf)
+- [Complete LaTeX source](free-braces-and-YBE.tex)
+- [Minimal source archive](free-braces-and-YBE-source.zip)
+- [Dated revision, audit and checksums](revisions/2026-12-28/)
+- [Previous 12 December PDF, archived at its original commit](https://github.com/555tery/quandle-orbit-series/blob/59fa726ac41b1566a85acab4438565bc07eb7657/research/free-skew-braces/free-braces-and-YBE.pdf)
 
-The manuscript contains self-contained proofs of residual finiteness and group freeness for unrestricted free skew braces; residual finiteness of free nondegenerate bijective solutions; the negative answer to Question 3.9; finite detection of identities in the full solution and injective-solution categories; a counterexample to the universal-subvariety interpretation of Conjecture (★); and the affirmative answer to Question 8.6. The general Nielsen–Schreier problem and its partial results are not included. No independent peer review or certified priority is claimed. Substantive AI assistance is disclosed in the manuscript. The revised 14-page version includes all eleven solution identities, a direct proof of the diagonal and derived rack properties, the structure-brace quotient construction and universal property, the injectivisation argument and its exact fibres, and the localization proof of the radical-ring model. These specialized ingredients are proved in the manuscript, with attribution to the literature. The second review revision expands the discussion of earlier constructions, clarifies the scope of the open questions and solution signature, and proves the precise ranks of the underlying free groups and the additive group of the free commutative radical ring.
+The expanded manuscript includes an explicit model of free bijective nondegenerate solutions and their product decomposition into the free injective solution and the integer shift solution. It gives a two-family finite-detection criterion, residual finiteness results, partial Nielsen–Schreier theorems, a negative answer to Question 3.9, a Burnside counterexample for arbitrary equational subvarieties and the additive-freeness answer to Question 8.6. The general Nielsen–Schreier problem remains open. The final provenance section distinguishes prior literature, the author's earlier results and additions in this revision. Substantive AI assistance is disclosed; neither independent peer review nor world priority is asserted.
 
 ## Earlier research notes
 
@@ -21,7 +24,8 @@ The manuscript contains self-contained proofs of residual finiteness and group f
 
 ## Build locally
 
-With a standard TeX Live installation, run twice from this directory:
+With a standard TeX Live installation, run three times from this directory:
 
-    pdflatex -halt-on-error free-braces-and-YBE.tex
-    pdflatex -halt-on-error free-braces-and-YBE.tex
+    pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error free-braces-and-YBE.tex
+
+The bibliography is embedded in the source. The [manuscript build workflow](../../.github/workflows/build-ybe-manuscript.yml) remains available.
