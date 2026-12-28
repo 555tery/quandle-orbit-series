@@ -19,24 +19,24 @@ sequence	stable_id	original_location	status	decision	current_location	patch
 18	G-68	RESULTS_INDEX_C.md	reviewed	S	wiki/results/G-68.md	C-005
 19	G-77	RESULTS_INDEX_C.md	reviewed	B	RESULTS_INDEX_B.md	C-005
 20	G-81	RESULTS_INDEX_C.md	reviewed	C	RESULTS_INDEX_C.md	C-005
-21	G-86	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-22	G-135	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-23	B-20	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-24	B-28	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-25	C-203	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-26	C-197	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-27	C-11	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-28	C-204	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-29	C-236	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-30	C-225	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-31	C-150	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-32	C-158	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-33	C-32	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-34	C-27	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-35	C-273	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-36	C-44	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-37	C-14	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-38	C-29	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
+21	G-86	RESULTS_INDEX_C.md	reviewed	S	wiki/results/G-86.md	C-006
+22	G-135	RESULTS_INDEX_C.md	reviewed	E	RESULTS_INDEX_E.md	C-006
+23	B-20	RESULTS_INDEX_C.md	reviewed	C	RESULTS_INDEX_C.md	C-006
+24	B-28	RESULTS_INDEX_C.md	reviewed	C	RESULTS_INDEX_C.md	C-006
+25	C-203	RESULTS_INDEX_C.md	reviewed	C	RESULTS_INDEX_C.md	C-006
+26	C-197	RESULTS_INDEX_C.md	reviewed	C	RESULTS_INDEX_C.md	C-006
+27	C-11	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-11.md	C-006
+28	C-204	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-204.md	C-006
+29	C-236	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-236.md	C-006
+30	C-225	RESULTS_INDEX_C.md	reviewed	C	RESULTS_INDEX_C.md	C-006
+31	C-150	RESULTS_INDEX_C.md	reviewed	B	RESULTS_INDEX_B.md	C-006
+32	C-158	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-158.md	C-006
+33	C-32	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-32.md	C-006
+34	C-27	RESULTS_INDEX_C.md	reviewed	C	RESULTS_INDEX_C.md	C-006
+35	C-273	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-273.md	C-006
+36	C-44	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-44.md	C-006
+37	C-14	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-14.md	C-006
+38	C-29	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-29.md	C-006
 39	C-66	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
 40	C-71	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
 41	C-73	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	

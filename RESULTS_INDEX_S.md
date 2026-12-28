@@ -1,6 +1,6 @@
 # Category S — Presumed novel results
 
-**77 entries** (77 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification.
+**87 entries** (87 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification.
 
 [All results](RESULTS_INDEX.md) · [Audit queue](audit/category-c-consilia/README.md) · [Wiki format](wiki/results/README.md) · [Full pre-wiki index and historical audit navigation](https://github.com/555tery/quandle-orbit-series/blob/3af210c1014ba4a66be529550a93c078be02637d/RESULTS_INDEX_S.md)
 
@@ -76,6 +76,7 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 | <a id="g-28"></a>[G-28](wiki/results/G-28.md) | Linear width and strict deficit for mixed-torsion/infinite scalar-affine flat groups |
 | <a id="g-47"></a>[G-47](wiki/results/G-47.md) | Chief-chain equalizer criterion and all-endomorphism local/global obstruction |
 | <a id="g-68"></a>[G-68](wiki/results/G-68.md) | Prime-class-count asymptotic separation from prescribed finite complement families |
+| <a id="g-86"></a>[G-86](wiki/results/G-86.md) | Weight-independent width bound for split abelian-by-abelian flat groups |
 
 ## Braid groups and representations
 
@@ -97,6 +98,9 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 | <a id="c-235"></a>[C-235](wiki/results/C-235.md) | Binomial-polynomial scalar increments and finite interpolation for Burnside orders |
 | <a id="u-20261212-07"></a>[U-20261212-07](wiki/results/U-20261212-07.md) | Residually finite primitive-torsion nonvirtually-solvable two-generator group |
 | <a id="u-20261212-09"></a>[U-20261212-09](wiki/results/U-20261212-09.md) | Non-finite presentability of specified primitive-power quotient families |
+| <a id="c-204"></a>[C-204](wiki/results/C-204.md) | Exact exponent-16 metabelian Burnside order and derived cyclic factors |
+| <a id="c-236"></a>[C-236](wiki/results/C-236.md) | Top scalar and central-defect coefficients at prime-power depths |
+| <a id="c-158"></a>[C-158](wiki/results/C-158.md) | Exact odd supernilpotence degree for exponent-five inverted-set loops |
 
 ## Additive combinatorics and number theory
 
@@ -114,6 +118,8 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 | <a id="c-63"></a>[C-63](wiki/results/C-63.md) | Rigidity of neighboring singleton runs and effective affine threshold |
 | <a id="c-106"></a>[C-106](wiki/results/C-106.md) | Digit-additive-check obstruction for squared-norm shell constructions |
 | <a id="c-109"></a>[C-109](wiki/results/C-109.md) | AP-free carry-automaton cost classes and short-memory certificate barrier |
+| <a id="c-32"></a>[C-32](wiki/results/C-32.md) | Prime plateau interval approximation and concentration/dispersion dichotomy |
+| <a id="c-29"></a>[C-29](wiki/results/C-29.md) | Explicit upper and lower coefficient bounds for the prime plateau |
 
 ## Graph theory, geometry and binary matrix invariants
 
@@ -138,4 +144,8 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 | <a id="u-20261212-494"></a>[U-20261212-494](wiki/results/U-20261212-494.md) | Signed/unsigned radical comparison for cubic cyclic blocks of rank≤2 |
 | <a id="u-20261212-541"></a>[U-20261212-541](wiki/results/U-20261212-541.md) | Exact local face comparison over all eight-port exterior permutations |
 | <a id="u-20261212-542"></a>[U-20261212-542](wiki/results/U-20261212-542.md) | Sharp conditional cycle-parity face bounds through length six |
+| <a id="c-11"></a>[C-11](wiki/results/C-11.md) | Single-wave uniqueness for smooth visible-tangent sound-soft obstacles |
+| <a id="c-273"></a>[C-273](wiki/results/C-273.md) | Orbit-profile polytope equality for transitive odd class-two p-groups |
+| <a id="c-44"></a>[C-44](wiki/results/C-44.md) | Fair Cayley graphs of exponent-p groups with commutator of order p |
+| <a id="c-14"></a>[C-14](wiki/results/C-14.md) | Fairness of connected Cayley graphs on groups of order p³ |
 

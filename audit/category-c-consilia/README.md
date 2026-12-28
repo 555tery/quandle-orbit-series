@@ -26,5 +26,6 @@ From 28 December 2026, the [S index](../../RESULTS_INDEX_S.md) contains compact 
 | C-003 | 4 | 2 | 2 | [Protocol](C-003.md) |
 | C-004 | 4 | 3 | 1 | [Protocol](C-004.md) |
 | C-005 | 4 | 3 | 1 | [Protocol](C-005.md) |
+| C-006 | 18 | 12 | 6 | [Protocol](C-006.md) |
 
-**Progress:** 20/973 reviewed, 953 pending. Live C: 960.
+**Progress:** 38/973 reviewed, 935 pending. Live C: 948.
