@@ -201,4 +201,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-139](search-passes/PASS-139.md) | 2026-12-28 | Search | Watson and Donahue archive attribution; audited second-generation links in Collatz, additive and packing work; no new groups |
 
-Next search ID: PASS-140. Next maintenance ID: MAINT-006.
+| [PASS-140](search-passes/PASS-140.md) | 2026-12-28 | Search | Targeted 21–23 disk packing audit: exact MinMax rational feasibility, same-core geometry, pending submission disambiguation; no competing proof or new groups |
+
+Next search ID: PASS-141. Next maintenance ID: MAINT-006.
