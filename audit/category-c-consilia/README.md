@@ -1,5 +1,7 @@
 # Category C consilia — 28 December 2026
 
+**Status (2026-12-28): paused by owner.** C-008 was interrupted before any classification or commit; C remains unchanged at 56/973 reviewed. Do not resume C without explicit owner direction. Current priority is individual S/S+ councils.
+
 This is the review queue for the 973 stable IDs placed in category C at commit `6ca8646e369b238bd07cbf77528b3345e77283e9`. It does not add new research statements or establish mathematical correctness. The owner requested batches of four entries, with the same batch read independently by six Sol reviewers for C-001; at the owner's request, three Sol Max reviewers for subsequent batches. The task focuses on novelty and significance rather than rechecking proofs; existing proof status is recorded separately. Every reviewed ID has one current decision, including a decision to retain C; previously reviewed entries are not recycled automatically. The last batch may contain fewer than four IDs.
 
 - [Queue and decisions](QUEUE.tsv) (one line per initial stable ID; original and current canonical location are recorded).
