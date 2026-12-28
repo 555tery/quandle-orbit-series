@@ -1,6 +1,6 @@
 # P02, n = 23: computer-assisted optimality proof candidate for the classical Reis packing
 
-**Claim.** I submit for independent review a computer-assisted proof candidate for the global optimum of 23 equal disks in a disk. The known configuration is credited to George E. Reis (1975) by [Packomania](https://packomania.com/cci/cci.html). The original numerical seed in my certificate is the MinMax layout (Sigmoid with Codex); the current site record is held by joegun, building on Joost de Winter. I claim a proof of its optimality, not the discovery of the layout or the numerical leaderboard record.
+**Claim.** I submit for independent review a computer-assisted proof candidate for the global optimum of 23 equal disks in a disk. The known configuration is credited to George E. Reis (1975) by [Packomania](https://packomania.com/cci/cci.html). The original numerical seed in my certificate is the MinMax layout (Sigmoid with Codex); the current site record is held by joegun, building on Joost de Winter. I claim global optimality of the classical configuration, not discovery of the layout or the numerical leaderboard record.
 
 ### Normalization and exact proposed optimum
 
@@ -36,7 +36,7 @@ Put $b=R-1$ and let $P_0=(b,0)$ be a distinguished boundary center. The variable
 
 The other 12 residuals are $b^2-\|P_i\|^2$ with $i=1,2,3,6,7,11,12,16,17,20,21,22$. All 45 residuals are nonnegative for any feasible anchored packing; contact equalities are required only for the exact candidate.
 
-The archive's rational local23_data.json gives the nominal vector and proposed inverse Jacobian $M$, with closed sup-norm root ball radius $10^{-90}$. Exact rational bounds show that $x\mapsto x-Mg(x)$ maps this ball into itself and contracts it (Lipschitz upper bound approximately $1.055\cdot10^{-88}$; nominal residual $<4.814\cdot10^{-96}$). The verified approximate-inverse norm condition implies $M$ is invertible. Therefore its fixed point is a zero of $g$, and the root is unique within this ball. The verifier checks every remaining inequality strictly: 220 inactive pair constraints (minimum squared-distance gap $>0.451$), 10 inactive wall constraints (minimum squared gap $>10.068$). There are 33 inter-disk contacts and 13 wall contacts at the root. Thus $R_{23}\le R_*$. No uniqueness of the global optimal configuration is claimed.
+The archive's rational local23_data.json gives the nominal vector and proposed inverse Jacobian $M$, with closed sup-norm root ball radius $10^{-90}$. Exact rational bounds show that $x\mapsto x-Mg(x)$ maps this ball into itself and contracts it (Lipschitz upper bound approximately $1.055\cdot10^{-88}$; preconditioned nominal residual $\|Mg(x_0)\|_\infty<4.814\cdot10^{-96}$). The verified approximate-inverse norm condition implies $M$ is invertible. Therefore its fixed point is a zero of $g$, and the root is unique within this ball. The verifier checks every remaining inequality strictly: 220 inactive pair constraints (minimum squared-distance gap $>0.451$), 10 inactive wall constraints (minimum squared gap $>10.068$). There are 33 inter-disk contacts and 13 wall contacts at the root. Thus $R_{23}\le R_*$. No uniqueness of the global optimal configuration is claimed.
 
 ### 2. Normalization of a hypothetical better packing and geometry
 
@@ -48,7 +48,7 @@ At $B$, [Oler's finite packing inequality](https://doi.org/10.4153/CMB-1961-018-
 
 ### 3. Certified global search
 
-Let $\theta_i$ be the increasing unwrapped core angles, $p_i$ prefix wall counts, $k=23-m$; for an arc $i\to j$ use wrap indicator $w=[j<i]$ and intervening wall count $c=p_j-p_i+wm$. Write $D(r,s)$ for the necessary pair-angle lower bound by cosine law; let $h(r)=D(r,B)$. Every feasible arrangement obeys
+Let $\theta_i$ be the nondecreasing unwrapped core angles, $p_i$ prefix wall counts, $k=23-m$; for an arc $i\to j$ use wrap indicator $w=[j<i]$ and intervening wall count $c=p_j-p_i+wm$. Reject $r+s<2$; otherwise $D(r,s)=0$ if $|r-s|\ge2$ (including admissible origin pairs), and $D(r,s)=\arccos((r^2+s^2-4)/(2rs))$ otherwise. Let $h(r)=D(r,B)$. Every feasible arrangement obeys
 
 $$
 \theta_j-\theta_i+w2\pi\ge D(r_i,r_j),
@@ -70,9 +70,9 @@ These are necessary boxes, not feasible packings. No pending branch counts as ex
 
 ### 4. Exact affine exclusions and final branch closure
 
-A fixed count word determines the interleaving of core and wall centers. Mean-value and second-order Taylor bounds give certified lower affine planes for angular constraints on a closed radial box. For instance,
+A fixed count word determines the interleaving of core and wall centers. Mean-value and second-order Taylor bounds give certified lower affine planes for angular constraints on a closed radial box. On $r,s>0$ and $|r-s|<2<r+s$,
 
-$$
+$
 \partial_r D(r,s)=
 \frac{s^2-r^2-4}{r\sqrt{((r+s)^2-4)(4-(r-s)^2)}}.
 $$
@@ -123,11 +123,11 @@ The guide gives eight **independent ZIPs**, not raw chunks, and checks all 1,118
 
 ### Scope and current review
 
-The original audit reports a complete same-source replay of 123,501,444 C++ visits and subsequent exact certificates, not an independent proof. Small-order bounds depend on published results of Pirl (through 10), Melissen (11), Fodor (12,13), and [Ekanayake–LaFountain, Theorem 4.1 (2024)](https://ijpam.uniud.it/online_issue/202451/10%20Ekanayake-LaFountain.pdf) (14); related angular methods appear in [nor's work on 15–20](https://nor-blog.pages.dev/posts/2026-10-11-circle-in-circle-packing-15-20/).
+The original audit reports a complete same-source replay of 123,501,444 C++ visits and subsequent exact certificates, not an independent proof. Small-order bounds depend on published results of Pirl (through 10), Melissen (11), Fodor (12,13, [14 (2003)](https://www.math.u-szeged.hu/~fodorf/publikaciok.htm)), and [Ekanayake–LaFountain, Theorem 4.1 (2024)](https://ijpam.uniud.it/online_issue/202451/10%20Ekanayake-LaFountain.pdf) (14); related angular methods appear in [nor's work on 15–20](https://nor-blog.pages.dev/posts/2026-10-11-circle-in-circle-packing-15-20/).
 
-Fresh same-source checks passed archive integrity, local root, exact tables, provenance, partitions and **all 24,520 final-round records including 978 lower-radius certificates**, with zero final pending. Seven fresh root profiles and round 6 passed; earlier C++ reruns remain ongoing. [Dated audit](https://github.com/555tery/quandle-orbit-series/blob/4dd3e0f8f74c60f1378ee8555ec964a586cea9b5/circle-packing/minmax/N23-preparation-audit-2026-12-28.md).
+Fresh same-source checks passed archive integrity, local root, exact tables, provenance, partitions and **all 24,520 final-round records including 978 lower-radius certificates**, with zero final pending. Seven fresh root profiles and round 6 passed; the remaining fresh early-stage reruns were interrupted and their completion could not be confirmed. The complete earlier same-source replay is documented in the original archive. [Dated audit](https://github.com/555tery/quandle-orbit-series/blob/4dd3e0f8f74c60f1378ee8555ec964a586cea9b5/circle-packing/minmax/N23-preparation-audit-2026-12-28.md).
 
-Six AI-assisted reviewers found no blocking error. Separate exact implementations validated the root, local Neumann margin and all 978 final secant majorants. [Council report](https://github.com/555tery/quandle-orbit-series/blob/936e7f76516e2a5d6132bee0dc5958715d92f1ca/circle-packing/minmax/N23-council-review-2026-12-28.md) documents scope and defensive checker improvements.
+Two review passes by six AI-assisted reviewers found no blocking error. The local independent checker was rerun successfully in the second pass. Separate exact implementations validated the root, local Neumann margin and all 978 final secant majorants. [Council report](https://github.com/555tery/quandle-orbit-series/blob/936e7f76516e2a5d6132bee0dc5958715d92f1ca/circle-packing/minmax/N23-council-review-2026-12-28.md) documents scope and defensive checker improvements; [second adversarial review](https://github.com/555tery/quandle-orbit-series/blob/344a4d2cec9f9fe2ff43feb5d521a7815950508c/circle-packing/minmax/N23-second-council-2026-12-28.md) documents the follow-up and interruption.
 
 This is an AI-assisted proof candidate, not an externally accepted or Lean-verified result. I request proof recognition only if independent mathematical and computational review verifies it.
 
