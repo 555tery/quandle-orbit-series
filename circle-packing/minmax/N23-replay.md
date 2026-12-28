@@ -26,9 +26,13 @@ python -B verify_unpack_n23.py parts n23-review
 
 The original README, PROOF.md, AUDIT.md and all historical source files are in that tree. Keep the untouched extraction; work on a new copy.
 
+## Quick exact local check (independent implementation)
+
+The council's [standard-library verifier](https://github.com/555tery/quandle-orbit-series/blob/d40c53db223f35153786ac8342caa12239fe36f6/circle-packing/certificates/n23/verify_n23_root_independent.py) reconstructs the quadratic forms independently, verifies the exact 90-digit root interval and reciprocal endpoints, all inactive constraints and the weighted Neumann bound on radius 7/200. It needs only the frozen `n23_focus/portable/local23_data.json` from part 04 (hash checked inside script), not the full global archive. After downloading verified part 04 and this script, extract that one file and run `python3 -B verify_n23_root_independent.py n23_focus/portable/local23_data.json`. This is a local check, not a proof of global coverage.
+
 ## Full replay
 
-The archived shell script uses /mnt/data; mount or copy the tree into that path in an isolated Linux environment, rather than overriding the original archive. Install the pinned requirements (Python 3; NumPy 2.3.5, SciPy 1.17.0, Numba 0.65.1, compatible llvmlite; C++17). Use assertions enabled (no `python -O` or fast-math). The current preparation used Python 3.12.16, GCC 14.2.0 and llvmlite 0.47.0. For a separate directory, change only the literal /mnt/data prefix in the .py and .sh files of a verified *copy*; this does not change mathematics, data or original ZIP files.
+The archived shell script uses /mnt/data; mount or copy the tree into that path in an isolated Linux environment, rather than overriding the original archive. Install the pinned requirements (Python 3; NumPy 2.3.5, SciPy 1.17.0, Numba 0.65.1, compatible llvmlite; C++17). Use assertions enabled (no `python -O` or fast-math). The current preparation used Python 3.12.16, GCC 14.2.0 and llvmlite 0.47.0. For a separate writable directory, first check the original manifest in the untouched tree. Then change only the literal /mnt/data prefix in the .py and .sh files of a verified *copy*; this does not change mathematics, data or original ZIP files. Original code hashes should be checked before path substitution, not afterwards. Install dependencies in an isolated Python environment (e.g., a venv).
 
 ```sh
 cd /mnt/data
