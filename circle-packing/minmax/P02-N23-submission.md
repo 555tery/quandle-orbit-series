@@ -72,7 +72,7 @@ These are necessary boxes, not feasible packings. No pending branch counts as ex
 
 A fixed count word determines the interleaving of core and wall centers. Mean-value and second-order Taylor bounds give certified lower affine planes for angular constraints on a closed radial box. On $r,s>0$ and $|r-s|<2<r+s$,
 
-$
+$$
 \partial_r D(r,s)=
 \frac{s^2-r^2-4}{r\sqrt{((r+s)^2-4)(4-(r-s)^2)}}.
 $$
