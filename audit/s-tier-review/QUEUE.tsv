@@ -25,7 +25,7 @@ sequence	stable_id	current_category	card_path	status	decision	review
 24	G-08	S+	wiki/results/G-08.md	reviewed	S+	S-024
 25	G-10	S	wiki/results/G-10.md	reviewed	S	S-025
 26	G-21	S	wiki/results/G-21.md	reviewed	S	S-026
-27	G-82	S	wiki/results/G-82.md	pending		
+27	G-82	S	wiki/results/G-82.md	reviewed	S	S-027
 28	G-90	S	wiki/results/G-90.md	pending		
 29	G-94	S	wiki/results/G-94.md	pending		
 30	G-113	S	wiki/results/G-113.md	pending		
