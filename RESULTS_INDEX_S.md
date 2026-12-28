@@ -1,6 +1,6 @@
 # Category S — Presumed novel results
 
-**91 entries** (91 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
+**90 entries** (90 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
 
 [All results](RESULTS_INDEX.md) · [Audit queue](audit/category-c-consilia/README.md) · [Wiki format](wiki/results/README.md) · [Full pre-wiki index and historical audit navigation](https://github.com/555tery/quandle-orbit-series/blob/3af210c1014ba4a66be529550a93c078be02637d/RESULTS_INDEX_S.md)
 
@@ -56,7 +56,6 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 |---|---|
 | <a id="g-35"></a>[G-35](wiki/results/G-35.md) | Additive stabilization bound for the normal-closure tower |
 | <a id="g-03"></a>[G-03](wiki/results/G-03.md) | Absorption identity for operator series of endomorphism monoids |
-| <a id="g-08"></a>[G-08](wiki/results/G-08.md) | Weight-k width one for two-generated flat groups (k≥4) |
 | <a id="g-10"></a>[G-10](wiki/results/G-10.md) | Asymptotic width of finite regular-affine flat groups; quadratic W₄ lower bound |
 | <a id="g-21"></a>[G-21](wiki/results/G-21.md) | GN Problem 2 counterexample in a locally finite metabelian 2-group |
 | <a id="g-82"></a>[G-82](wiki/results/G-82.md) | Equal profinite and rational completions, different word widths in flat groups |
@@ -154,3 +153,5 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 | <a id="c-14"></a>[C-14](wiki/results/C-14.md) | Fairness of connected Cayley graphs on groups of order p³ |
 
 <a id="u-20261211-33"></a> Former S entry [U-20261211-33](wiki/results/U-20261211-33.md) moved to [A](RESULTS_INDEX_A.md#u-20261211-33) after S-013; preserved link, not counted in S.
+
+<a id="g-08"></a> Former S entry [G-08](wiki/results/G-08.md) moved to [S+](RESULTS_INDEX_S_PLUS.md#g-08) after S-024; preserved link, not counted in S.

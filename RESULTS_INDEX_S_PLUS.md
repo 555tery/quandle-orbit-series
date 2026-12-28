@@ -1,6 +1,6 @@
 # Category S+ — Presumed novel and potentially highly significant results
 
-**5 entries** (5 numbered). S+ is a stricter rank than [ordinary S](RESULTS_INDEX_S.md); categories are mutually exclusive for inventory counts. It requires plausible novelty and a substantive, clearly demonstrated reason for high potential significance: a full answer to an explicitly posed open problem in its exact scope, a major broadly meaningful structural advance, or comparable breakthrough. A new technical lemma, a narrow routine extension, an isolated computation or a small numerical improvement does not suffice by itself.
+**6 entries** (6 numbered). S+ is a stricter rank than [ordinary S](RESULTS_INDEX_S.md); categories are mutually exclusive for inventory counts. It requires plausible novelty and a substantive, clearly demonstrated reason for high potential significance: a full answer to an explicitly posed open problem in its exact scope, a major broadly meaningful structural advance, or comparable breakthrough. A new technical lemma, a narrow routine extension, an isolated computation or a small numerical improvement does not suffice by itself.
 
 All S and S+ entries undergo [deep individual comparative review](audit/s-tier-review/README.md), focusing on novelty and significance, not rechecking proofs. Promotion/demotion between S and S+ requires that individual council. From S-002, six independent initial votes are followed by argument exchange and a second adversarial discussion round. Promotion to S+ requires at least five of six final votes; two or more objections retain ordinary S. S+ is a provisional mathematical judgment, not proof verification, certified priority or external acceptance.
 
@@ -13,5 +13,6 @@ All S and S+ entries undergo [deep individual comparative review](audit/s-tier-r
 | <a id="c-273"></a>[C-273](wiki/results/C-273.md) | Orbit-profile polytope equality for transitive odd class-two p-groups |
 | <a id="q-01"></a>[Q-01](wiki/results/Q-01.md) | Quandle extension bound (sharp) and failure of OSω extension closure |
 | <a id="u-20261212-10"></a>[U-20261212-10](wiki/results/U-20261212-10.md) | Twisted free-rack model of unrestricted free YBE solutions and residual finiteness |
+| <a id="g-08"></a>[G-08](wiki/results/G-08.md) | Weight-k width one for two-generated flat groups (k≥4) |
 
 The two brace entries are related milestones in one research programme, not two independent answers to ordinary residual finiteness. U-20261212-10 extends the same research programme to the full unrestricted free birack, a distinct target rather than another brace result.
