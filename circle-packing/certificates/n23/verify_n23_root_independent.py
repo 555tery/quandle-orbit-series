@@ -65,3 +65,28 @@ assert F('0.18033600925443650034925219325188380535842775893794047650795598069824
 assert 1/Rlo < F('0.1803360092544365003492521932518838053584277589379404765079559806982428351539270274922024662663')
 print('PASS exact locally unique root, feasible packing, strict 90-digit R interval and reciprocal bracket')
 print('Diagnostic contraction, residual, inactive gaps:', *(float(v) for v in (q,res,gap_pairs,gap_walls)))
+
+from math import ceil
+h,T = (F(7,200)+r)/2,10**45
+E=[]
+for i,(Q,_) in enumerate([pair(a,b) for a,b in edges]+[boundary(a) for a in wall]):
+    row=[]
+    for j in range(n):
+        c=[F(0)]*n
+        for (k,l),v in Q.items():
+            c[k]+=2*v*M[l][j]
+        bound=abs((i==j)-sum(c[k]*x[k] for k in range(n)))+h*sum(map(abs,c))
+        row.append(ceil(T*bound))
+    E.append(row)
+w=M[-1]
+W=[ceil(T*v) for v in w]
+Z=[0]*n
+for k in range(1000):
+    H=[sum((W[i]+Z[i])*E[i][j] for i in range(n)) for j in range(n)]
+    if all(v<=T*z for v,z in zip(H,Z)):
+        break
+    Z=[(1001*v+1000*T-1)//(1000*T) for v in H]
+else:
+    raise AssertionError('no row-majorant certificate')
+assert all(0<F(z,T)<v for z,v in zip(Z,w))
+print('PASS exact weighted Neumann bound on the 7/200 box')
