@@ -33,7 +33,7 @@ sequence	stable_id	original_location	status	decision	current_location	patch
 32	C-158	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-158.md	C-006
 33	C-32	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-32.md	C-006
 34	C-27	RESULTS_INDEX_C.md	reviewed	C	RESULTS_INDEX_C.md	C-006
-35	C-273	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-273.md	C-006
+35	C-273	RESULTS_INDEX_C.md	reviewed	S+	wiki/results/C-273.md	C-006
 36	C-44	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-44.md	C-006
 37	C-14	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-14.md	C-006
 38	C-29	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-29.md	C-006

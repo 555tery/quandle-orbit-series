@@ -4,7 +4,7 @@ sequence	stable_id	current_category	card_path	status	decision	review
 3	Q-05	S	wiki/results/Q-05.md	reviewed	S	S-003
 4	G-09	S	wiki/results/G-09.md	reviewed	S	S-004
 5	C-11	S	wiki/results/C-11.md	reviewed	S	S-005
-6	C-273	S	wiki/results/C-273.md	pending		
+6	C-273	S+	wiki/results/C-273.md	reviewed	S+	S-006
 7	Q-01	S	wiki/results/Q-01.md	pending		
 8	Q-10	S	wiki/results/Q-10.md	pending		
 9	Q-43	S	wiki/results/Q-43.md	pending		

@@ -1,6 +1,6 @@
 # Category S — Presumed novel results
 
-**95 entries** (95 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
+**94 entries** (94 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
 
 [All results](RESULTS_INDEX.md) · [Audit queue](audit/category-c-consilia/README.md) · [Wiki format](wiki/results/README.md) · [Full pre-wiki index and historical audit navigation](https://github.com/555tery/quandle-orbit-series/blob/3af210c1014ba4a66be529550a93c078be02637d/RESULTS_INDEX_S.md)
 
@@ -153,7 +153,6 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 | <a id="u-20261212-541"></a>[U-20261212-541](wiki/results/U-20261212-541.md) | Exact local face comparison over all eight-port exterior permutations |
 | <a id="u-20261212-542"></a>[U-20261212-542](wiki/results/U-20261212-542.md) | Sharp conditional cycle-parity face bounds through length six |
 | <a id="c-11"></a>[C-11](wiki/results/C-11.md) | Single-wave uniqueness for smooth visible-tangent sound-soft obstacles |
-| <a id="c-273"></a>[C-273](wiki/results/C-273.md) | Orbit-profile polytope equality for transitive odd class-two p-groups |
 | <a id="c-44"></a>[C-44](wiki/results/C-44.md) | Fair Cayley graphs of exponent-p groups with commutator of order p |
 | <a id="c-14"></a>[C-14](wiki/results/C-14.md) | Fairness of connected Cayley graphs on groups of order p³ |
 
