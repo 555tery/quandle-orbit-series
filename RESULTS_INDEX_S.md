@@ -1,6 +1,6 @@
 # Category S — Presumed novel results
 
-**93 entries** (93 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
+**92 entries** (92 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
 
 [All results](RESULTS_INDEX.md) · [Audit queue](audit/category-c-consilia/README.md) · [Wiki format](wiki/results/README.md) · [Full pre-wiki index and historical audit navigation](https://github.com/555tery/quandle-orbit-series/blob/3af210c1014ba4a66be529550a93c078be02637d/RESULTS_INDEX_S.md)
 
@@ -42,7 +42,6 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 | <a id="q-05"></a>[Q-05](wiki/results/Q-05.md) | Marked stable-surface covering model of fundamental strong virtual biquandles |
 | <a id="q-34"></a>[Q-34](wiki/results/Q-34.md) | Virtual unknot coloring-translation loop and marked-history obstruction |
 | <a id="u-20261211-10"></a>[U-20261211-10](wiki/results/U-20261211-10.md) | Nonrecognition of two-root tOS trees with nonabelian metabelian inner group |
-| <a id="u-20261211-33"></a>[U-20261211-33](wiki/results/U-20261211-33.md) | Nonrecognition of deep orbit trees admitting finite medial realizations |
 | <a id="u-20261211-40"></a>[U-20261211-40](wiki/results/U-20261211-40.md) | Multiplicity-sensitive class criterion for nonrecognition of deep primary tOS trees |
 | <a id="u-20261211-42"></a>[U-20261211-42](wiki/results/U-20261211-42.md) | Realization and nonrecognition of height-three helper-graph orbit profiles |
 | <a id="u-20261212-162"></a>[U-20261212-162](wiki/results/U-20261212-162.md) | Weighted-edge and triple criterion for realizing height-three primary orbit profiles |
@@ -155,3 +154,4 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 | <a id="c-44"></a>[C-44](wiki/results/C-44.md) | Fair Cayley graphs of exponent-p groups with commutator of order p |
 | <a id="c-14"></a>[C-14](wiki/results/C-14.md) | Fairness of connected Cayley graphs on groups of order p³ |
 
+<a id="u-20261211-33"></a> Former S entry [U-20261211-33](wiki/results/U-20261211-33.md) moved to [A](RESULTS_INDEX_A.md#u-20261211-33) after S-013; preserved link, not counted in S.

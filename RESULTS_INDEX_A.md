@@ -2,12 +2,12 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-14, methodology review 129 (audit pass 127). **14 entries** (4 numbered, 10 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-14, methodology review 129 (audit pass 127). **15 entries** (5 numbered, 10 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## Contents
 
 - [Braid groups and representations](#braid-groups-and-representations) — 1
-- [Known earlier — numbered results (A/B)](#known-earlier--numbered-results-ab) — 1
+- [Known earlier — numbered results (A/B)](#known-earlier--numbered-results-ab) — 2
 - [Results from earlier literature](#results-from-earlier-literature) — 10
 
 - [Twenty-ninth statement extraction — 2026-12-12](#twenty-ninth-statement-extraction--2026-12-12) — 1
@@ -27,6 +27,7 @@ Stable numbered IDs moved here from their original thematic sections; the full s
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | Q-37 | [#65](https://github.com/555tery/quandle-orbit-series/issues/65) | The ordinary structure group of a strong biquandle has a bijective 1-cocycle onto the associated group of its derived quandle, given on generators by g_a↦m_a. The recorded labelled-path proof lifts defining relators and does not require injectivity of the canonical generator maps. | Alternative proof of known structure/derived group cocycle | **A — Earlier result** — The statement is explicitly attributed to the known structure/derived-group bijective cocycle theorem. The repository's labelled-path proof is retained as an alternative proof, not treated as earlier art itself. | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/65#issuecomment-7186140424) |
+| <a id="u-20261211-33"></a>[U-20261211-33](wiki/results/U-20261211-33.md) | [#117](https://github.com/555tery/quandle-orbit-series/issues/117) | Every realizable orbit tree of height≥3 admitting a finite medial realization has at least two ordinary nonisomorphic finite tOS realizations, by graded normalization and a displacement-exponent separator. | Repository proof; unrestricted height, medial hypothesis | **A — Earlier result / stronger prior theorem** — [Sniper, Dec4 2026](https://github.com/FlareZ123/sniper/blob/72832a548ec60a860c1c9f5f975d56cc741246d0/problems/quandle-orbit-series-recognition/im-results/medial-tree-agent1.md) explicitly states ≥n_{i,d}≥2 distinct medial realizations for every such tree, earlier than Dec7. Our alternative proof is retained; both proofs' independent review status unchanged. [S-013](audit/s-tier-review/S-013.md). | [Source](https://github.com/555tery/quandle-orbit-series/issues/117#issuecomment-7469134912) |
 
 ## Results from earlier literature
 
