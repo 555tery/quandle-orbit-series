@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-28 (local date; search through PASS-140, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-29 (local date; search through PASS-141, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -12,10 +12,10 @@ Classification revised: 2026-12-16. **Headline metric: 21 documented research-us
 | Citations, benchmarks and priority records | 20 |
 | External reviews of our work | 18 |
 | Acknowledgments of our contributions / reviews of others | 20 |
-| Secondary reproductions and indexing | 17 |
+| Secondary reproductions and indexing | 18 |
 | Related projects without confirmed citations | 4 |
 | Non-mathematical contributions | 1 |
-| **Total evidence records** | **101** |
+| **Total evidence records** | **102** |
 
 The 79 records in sections 1–4 comprise 65 EXT and 14 REV records; the former 22 distinct author/project identifiers within EXT are a historical aggregate, not the headline impact count. A mixed record belongs to only one section.
 
@@ -158,6 +158,8 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 | [SEC-016](external-mentions/SEC-016.md) | dsj1984 / What's Settled | Automated provenance indexing of Palomar Behrend and Erdős #160 registrations |
 | [SEC-017](external-mentions/SEC-017.md) | weiyangzen / Awesome Theorems × X4S | Metadata indexing of BehrendCertificate.main_result; graph linkage qualified, no replay |
 
+| [SEC-018](external-mentions/SEC-018.md) | Polik9000 / erdos-ai | Palomar-to-Erdős index records our #160 registration; no mathematical reuse established |
+
 ## Related projects — not confirmed citations
 
 | ID | External project | Topic |
@@ -179,4 +181,4 @@ Acknowledged candidate results, corrections, literature pointers, proposal revis
 - [Commit-level evidence](external-mentions/COMMIT_EVIDENCE.md)
 - [Search-pass reports](external-mentions/search-passes/)
 
-All 65 EXT IDs, 14 REV IDs, 17 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
+All 65 EXT IDs, 14 REV IDs, 18 SEC IDs, 4 REL IDs and 1 TECH ID retain their original evidence files and paths. The EXT and REV prefixes are historical identifiers, not category labels. The current section assignment controls classification. No records deleted, duplicated or renumbered.
