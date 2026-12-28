@@ -205,4 +205,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-141](search-passes/PASS-141.md) | 2026-12-29 | Search | Polik9000 Palomar-to-Erdős index records our #160 registration; fresh backlink and source-history search; no new research-use groups |
 
-Next search ID: PASS-142. Next maintenance ID: MAINT-006.
+| [PASS-142](search-passes/PASS-142.md) | 2026-12-29 | Search | BSD Lean mathematical simplification: three external merged integration PRs and contributor ledger; native issue/PR split and theorem fingerprint checks; no new primary research-use groups |
+
+Next search ID: PASS-143. Next maintenance ID: MAINT-006.
