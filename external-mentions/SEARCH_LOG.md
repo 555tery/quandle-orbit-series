@@ -199,4 +199,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-138](search-passes/PASS-138.md) | 2026-12-28 | Search | Second external Alsinai–Ahmed proof confirmation; verified Zenodo archive for Guastella citation; six global lanes, no new groups |
 
-Next search ID: PASS-139. Next maintenance ID: MAINT-006.
+| [PASS-139](search-passes/PASS-139.md) | 2026-12-28 | Search | Watson and Donahue archive attribution; audited second-generation links in Collatz, additive and packing work; no new groups |
+
+Next search ID: PASS-140. Next maintenance ID: MAINT-006.
