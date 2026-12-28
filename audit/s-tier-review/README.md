@@ -12,5 +12,6 @@ A reviewed S or S+ may remain, move between ranks, or move to an appropriate oth
 
 | Review | ID | Decision | Protocol |
 |---|---|---|---|
+| S-001 | [U-20261228-1803](../../wiki/results/U-20261228-1803.md) | S+ | [Protocol](S-001.md) |
 
-**Progress:** 0/87 initial entries individually reviewed. New S records are added as pending. First: U-20261228-1803 (potential S+).
+**Progress:** 1/87 queued records individually reviewed. Newly transferred S records await deep individual council.
