@@ -16,5 +16,6 @@ This is the review queue for the 973 stable IDs placed in category C at commit `
 | C-001 | 4 | 3 | 1 | [Protocol](C-001.md) |
 | C-002 | 4 | 2 | 2 | [Protocol](C-002.md) |
 | C-003 | 4 | 2 | 2 | [Protocol](C-003.md) |
+| C-004 | 4 | 3 | 1 | [Protocol](C-004.md) |
 
-**Progress:** 12/973 reviewed, 961 pending. Live C: 966.
+**Progress:** 16/973 reviewed, 957 pending. Live C: 963.

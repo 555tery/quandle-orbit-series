@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-17, methodology review 215. **72 entries** (72 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-17, methodology review 215. **75 entries** (75 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-S re-audit, pass 171 (2026-12-15):** four IDs transferred to C; Q-21 provisionally retained after rereading its finite-table separation argument. See [audit record](audit/novelty-passes/RESULTS_NOVELTY_S_REAUDIT_PASS_171.md).
 
@@ -382,3 +382,13 @@ These are provisional novelty candidates selected from the dated comparisons and
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | Q-34 | [#65](https://github.com/555tery/quandle-orbit-series/issues/65) | The unbased virtual Reidemeister move graph of the unknot has a loop shifting constant-action ℤ colors by one; the biquandle colimit over this graph is the singleton. The marked-history construction avoids this obstruction and gives an effective countable graph whose connected components are the fundamental strong biquandle, providing finite equality certificates (not inequality decisions). | Repository proof; virtual-movie and local-template arguments | **S — Presumed novel (provisional)** — Presumed novel for the specific virtual unknot loop, singleton colimit and marked-history obstruction, not general monodromy/semidecision; original geometric caveats retained. [C-003 review](audit/category-c-consilia/C-003.md). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/65#issuecomment-7181185537) |
+
+## Category-C consilium C-004
+
+[Protocol](audit/category-c-consilia/C-004.md) (28 December 2026). Full original statements and evidence preserved.
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| G-09 | [#10](https://github.com/555tery/quandle-orbit-series/issues/10) | For every prime p≥5 there exists a 3-generated flat group of order p⁹, exponent p, nilpotency class 4 and derived length 3; thus flatness does not imply metabelianity. | Partial theorem | **S — Presumed novel (provisional)** — Exact exponent-p, rank-three, order-p^9, class-four, derived-length-three family distinguished from Nenciu/Lewis metabelian families by 2021 and 2025 primary comparisons. [C-004 review](audit/category-c-consilia/C-004.md). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/10#issuecomment-7152663221) |
+| G-26 | [#10](https://github.com/555tery/quandle-orbit-series/issues/10) | For an n-generated metabelian flat group with elementary abelian derived group of characteristic p, k≥4, r=k−2 and s=r−floor(r/p), γ_k=1 if n<s; width ≤1 if n≤2s−1. Otherwise width ≤floor(pd/(p−1))² with d=max(1,n−2s+2), using 1 for d=1. | Partial theorem | **S — Presumed novel (provisional)** — Explicit characteristic-dependent high-weight vanishing and width bounds in elementary-abelian derived-group subclass not covered by GN general estimates. [C-004 review](audit/category-c-consilia/C-004.md). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/10#issuecomment-7145687316) |
+| G-28 | [#10](https://github.com/555tery/quandle-orbit-series/issues/10) | For every finitely generated scalar-affine flat group A⋊(1+J), with J nilpotent in a commutative unital ring and ≤n generators, weight-k width (k≥4) is ≤floor(n/2); for large n it is ≤floor(n/2)−floor(n^(1/(k−1))/64). Applies to mixed torsion and infinite groups in this subclass only. | Partial theorem | **S — Presumed novel (provisional)** — Global mixed-torsion/infinite commutative scalar-affine width bound and strict deficit extend earlier finite equal-characteristic result; supporting CRT is not new independently. [C-004 review](audit/category-c-consilia/C-004.md). | [Proof / audit](https://github.com/555tery/quandle-orbit-series/issues/10#issuecomment-7153037183) |
