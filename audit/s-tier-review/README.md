@@ -17,5 +17,6 @@ A reviewed S or S+ may remain, move between ranks, or move to an appropriate oth
 | S-001 | [U-20261228-1803](../../wiki/results/U-20261228-1803.md) | S+ | [Protocol](S-001.md) |
 | S-002 | [Q-21](../../wiki/results/Q-21.md) | S+ | [Protocol](S-002.md) |
 | S-003 | [Q-05](../../wiki/results/Q-05.md) | S | [Protocol](S-003.md) |
+| S-004 | [G-09](../../wiki/results/G-09.md) | S | [Protocol](S-004.md) |
 
-**Progress:** 3/97 queued records individually reviewed. Newly transferred S records await deep individual council.
+**Progress:** 4/97 queued records individually reviewed. Newly transferred S records await deep individual council.
