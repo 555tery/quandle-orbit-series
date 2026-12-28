@@ -20,7 +20,23 @@ This is the supplemental **category C — novelty and significance unresolved** 
 - **138** visible issues, 102 open and 36 closed on GitHub (not mathematical status); 1,979 total comments reported in source metadata.
 - **44** issues updated in the inclusive intake window from December 12 UTC; all paginated reads returned successfully. **578** comments were created/updated, **30** directly linked before intake and **548** initially lacked direct old index links.
 - **490** of the formerly unlinked comment IDs now occur in supplemental source references. The other **58** are source-only in [SOURCE_REGISTER.md](SOURCE_REGISTER.md): 53 external correctness/statement-audit notes, one citation, one ZIP pointer and three conversational/administrative comments. An included source may contain several separate claims; source-link coverage is not a full statement or proof audit.
-- **1651** active numbered records in master inventory (1170 previous + 481 provisional); category C **590** (109 historical + 481 new). The 22 separately counted earlier literature entries and 13 retired IDs are unchanged. The older 441 Collatz-specific records are preserved; the new Collatz U IDs are counted once here.
+- **1744** active numbered records in master inventory (1170 previous + 574 provisional); category C **683** (109 historical + 574 new). The 22 separately counted earlier literature entries and 13 retired IDs are unchanged. The older 441 Collatz-specific records are preserved; the new Collatz U IDs are counted once here.
+
+## Historical-source reconciliation (second wave)
+
+| Historical source audit | Previously unlinked sources disposed | New C records |
+|---|---:|---:|
+| [#1–39](HISTORICAL_001_039.md) | 82 | 11 |
+| [#40–69](HISTORICAL_040_069.md) | 52 | 4 |
+| [#70–84](HISTORICAL_070_084.md) | 99 | 31 |
+| [#85–112](HISTORICAL_085_112.md) | 41 | 24 |
+| [#113 (packing)](HISTORICAL_113.md) | 57 | 9 |
+| [#114–143](HISTORICAL_114_143.md) | 25 | 14 |
+| **Total** | **356** | **93** |
+
+Six read-only Terra passes reviewed the 356 pre-12 December sources that had no direct reference. Added 93 C records; prior-art, duplications, evidence-only, administrative and superseded sources have explicit dispositions. [Full comment-level mapping](SOURCE_MAP.tsv) accounts for every one of the 1979 source comments in the 138 issues at the snapshot. The remaining task is claim-level granularity: one grouped log entry is not necessarily every independent mathematical statement within that source, and issue bodies or manuscript proofs may contain additional detail. No claim of exhaustive theorem-level verification or exact novelty follows.
+
+**Combined intake:** 481 first-wave + 93 second-wave = **574** records.
 
 ## Reading and maintaining these shards
 

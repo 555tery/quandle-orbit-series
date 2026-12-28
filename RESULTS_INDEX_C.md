@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Historical main table: 2026-12-17, methodology review 226, **109** numbered records. Current category C inventory: **590** numbered records, including **481** new provisional records in the supplemental files below. The historical table itself is preserved. Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Historical main table: 2026-12-17, methodology review 226, **109** numbered records. Current category C inventory: **683** numbered records, including **574** new provisional records in the supplemental files below. The historical table itself is preserved. Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## 28 December 2026 supplemental C shards
 
@@ -18,6 +18,20 @@ All new statements and evidence checkpoints are provisional C (novelty and signi
 | [Other algebra, topology and combinatorics issues](research/index-intake/2026-12-28/OTHER.md) | 56 | U-20261228-701–756 |
 | [Manuscripts and formalization checkpoints](research/index-intake/2026-12-28/MANUSCRIPTS.md) | 15 | U-20261228-1801–1815 |
 | Total | **481** | |
+
+## Historical-source reconciliation — second wave
+
+| Historical source audit | Previously unlinked sources disposed | New C records |
+|---|---:|---:|
+| [#1–39](research/index-intake/2026-12-28/HISTORICAL_001_039.md) | 82 | 11 |
+| [#40–69](research/index-intake/2026-12-28/HISTORICAL_040_069.md) | 52 | 4 |
+| [#70–84](research/index-intake/2026-12-28/HISTORICAL_070_084.md) | 99 | 31 |
+| [#85–112](research/index-intake/2026-12-28/HISTORICAL_085_112.md) | 41 | 24 |
+| [#113 (packing)](research/index-intake/2026-12-28/HISTORICAL_113.md) | 57 | 9 |
+| [#114–143](research/index-intake/2026-12-28/HISTORICAL_114_143.md) | 25 | 14 |
+| **Total** | **356** | **93** |
+
+All newly assigned rows remain C; dispositions retain the links for comments not counted as new records. [Complete source map](research/index-intake/2026-12-28/SOURCE_MAP.tsv).
 
 ## Historical category-C table and audit history
 

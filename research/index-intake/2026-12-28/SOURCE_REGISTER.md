@@ -8,6 +8,10 @@ Snapshot: GitHub API, 28 December 2026, approximately 06:07 UTC. Repository issu
 
 The seven supplemental C shards now assign 481 stable U-20261228 IDs. Of the 548 comments without a prior direct index URL, 490 are now linked in the supplemental files; the remaining 58 are retained as source-only records (53 external correctness/statement-audit notes in #127, a citation in #78, an archive ZIP in #135, the 'Keep Going' note in #116, and two conversational posts in #128). This demonstrates source-link coverage, not that every independent claim inside each comment has been extracted or independently verified. [Intake navigation](README.md).
 
+## Historical-source follow-up
+
+A second six-pass audit dispositioned all 356 older comments without direct index references and assigned 93 further provisional C records. The [full source map](SOURCE_MAP.tsv) covers all 1979 comments reported by the repository API at this snapshot; it records old/new index references or explicit source/disposition records. [Intake navigation](README.md#historical-source-reconciliation-second-wave) points to the six detailed audit files. Source-accounting completeness does not establish claim-level completeness.
+
 ## All issue metadata
 
 | Issue | GitHub state | Comments | Last update (UTC) | Comments in intake window |
