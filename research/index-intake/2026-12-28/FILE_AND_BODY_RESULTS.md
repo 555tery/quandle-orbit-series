@@ -20,4 +20,4 @@ Snapshot: 2026-12-28. These are source-level mathematical and computational find
 
 Issue #97's prime-order vertex-transitive half-reliability theorem is already C-12 (source #96); its issue-body proof is a second source, not a counted new result. Issues #85, #86, #109, #110, #111 and #142 bodies are problem statements, plans, known reductions or third-party claims; no separate new result in those bodies.
 
-- U-20261228-4812: moved to [category S](../../../RESULTS_INDEX_S.md#category-c-consilium-c-001) after [C-001 review](../../../audit/category-c-consilia/C-001.md). Original statement and evidence preserved in the destination.
+- U-20261228-4812: moved to [category S card](../../../wiki/results/U-20261228-4812.md) after [C-001 review](../../../audit/category-c-consilia/C-001.md). Original statement and evidence preserved in the destination.

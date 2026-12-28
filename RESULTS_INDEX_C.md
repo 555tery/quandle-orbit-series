@@ -709,22 +709,22 @@ Eight selected statements from #126 and #122, retaining witness hypotheses, exac
 
 ## Transfers after C-002
 
-- Q-22: [category S](RESULTS_INDEX_S.md#category-c-consilium-c-002) · [protocol](audit/category-c-consilia/C-002.md).
-- Q-05: [category S](RESULTS_INDEX_S.md#category-c-consilium-c-002) · [protocol](audit/category-c-consilia/C-002.md).
+- Q-22: [category S card](wiki/results/Q-22.md) · [protocol](audit/category-c-consilia/C-002.md).
+- Q-05: [category S card](wiki/results/Q-05.md) · [protocol](audit/category-c-consilia/C-002.md).
 
 ## Transfers after C-003
 
-- Q-34: [category S](RESULTS_INDEX_S.md#category-c-consilium-c-003) · [protocol](audit/category-c-consilia/C-003.md).
+- Q-34: [category S card](wiki/results/Q-34.md) · [protocol](audit/category-c-consilia/C-003.md).
 - Q-36: [category D](RESULTS_INDEX_D.md#category-c-consilium-c-003) · [protocol](audit/category-c-consilia/C-003.md).
 
 ## Transfers after C-004
 
-- G-09: [category S](RESULTS_INDEX_S.md#category-c-consilium-c-004) · [protocol](audit/category-c-consilia/C-004.md).
-- G-26: [category S](RESULTS_INDEX_S.md#category-c-consilium-c-004) · [protocol](audit/category-c-consilia/C-004.md).
-- G-28: [category S](RESULTS_INDEX_S.md#category-c-consilium-c-004) · [protocol](audit/category-c-consilia/C-004.md).
+- G-09: [category S card](wiki/results/G-09.md) · [protocol](audit/category-c-consilia/C-004.md).
+- G-26: [category S card](wiki/results/G-26.md) · [protocol](audit/category-c-consilia/C-004.md).
+- G-28: [category S card](wiki/results/G-28.md) · [protocol](audit/category-c-consilia/C-004.md).
 
 ## Transfers after C-005
 
-- G-47: [category S](RESULTS_INDEX_S.md#category-c-consilium-c-005) · [protocol](audit/category-c-consilia/C-005.md).
-- G-68: [category S](RESULTS_INDEX_S.md#category-c-consilium-c-005) · [protocol](audit/category-c-consilia/C-005.md).
+- G-47: [category S card](wiki/results/G-47.md) · [protocol](audit/category-c-consilia/C-005.md).
+- G-68: [category S card](wiki/results/G-68.md) · [protocol](audit/category-c-consilia/C-005.md).
 - G-77: [category B](RESULTS_INDEX_B.md#category-c-consilium-c-005) · [protocol](audit/category-c-consilia/C-005.md).

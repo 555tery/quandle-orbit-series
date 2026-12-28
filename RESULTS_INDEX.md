@@ -54,6 +54,8 @@ The six Terra passes extracted 278 additional statements from dense source logs;
 | [File/issue-body results (root audit)](research/index-intake/2026-12-28/FILE_AND_BODY_RESULTS.md) | 12 | U-20261228-4801–4812 |
 | **Total** | **290** | |
 
+The [category S index](RESULTS_INDEX_S.md) is now a compact wiki directory: click a stable ID for its [individual result card](wiki/results/README.md), including the full statement, evidence, sources and classification history.
+
 ## Category C consilia
 
 [Audit queue and protocols](audit/category-c-consilia/README.md): 20 of the original 973 entries reviewed; 13 moved out of C and 7 retained C. The original intake counts above are historical allocations; the live inventory below reflects the transfers. Stable IDs and total inventory are unchanged.

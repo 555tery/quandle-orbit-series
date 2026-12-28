@@ -13,6 +13,10 @@ This is the review queue for the 973 stable IDs placed in category C at commit `
 
 At the owner's instruction (28 December 2026), switch from repeated councils to one independent reviewer per record: six Sol Max reviewers, three nonoverlapping pending records each, 18 results per pass. Root consolidates and checks source support, chronology and scope; retain C whenever data are insufficient. Novelty and significance only, not proof checking. The ledger and IDs stay continuous; previous councils remain documented.
 
+## Wiki-format category S
+
+From 28 December 2026, the [S index](../../RESULTS_INDEX_S.md) contains compact ID-to-card links and each full statement lives at `wiki/results/<ID>.md` (see [format](../../wiki/results/README.md)). For transfers to S, write the exact statement/evidence/history to its stable card and add a short index link rather than a full statement row. Queue `current_location` refers to the card, not the short category index. Retained-C and other category records are unaffected by this migration.
+
 ## Completed batches
 
 | Batch | Reviewed | Moved out of C | Retained C | Protocol |
