@@ -56,7 +56,7 @@ The six Terra passes extracted 278 additional statements from dense source logs;
 
 ## Category C consilia
 
-[Audit queue and protocols](audit/category-c-consilia/README.md): 12 of the original 973 entries reviewed; 8 moved out of C and 4 retained C. The original intake counts above are historical allocations; the live inventory below reflects the transfers. Stable IDs and total inventory are unchanged.
+[Audit queue and protocols](audit/category-c-consilia/README.md): 12 of the original 973 entries reviewed; 7 moved out of C and 5 retained C. The original intake counts above are historical allocations; the live inventory below reflects the transfers. Stable IDs and total inventory are unchanged.
 
 ## Current inventory — 28 December intake; historical novelty placement through methodology review 226 (2026-12-17)
 

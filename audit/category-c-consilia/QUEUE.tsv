@@ -1,8 +1,8 @@
 sequence	stable_id	original_location	status	decision	current_location	patch
-1	C-214	RESULTS_INDEX_C.md	reviewed	S	RESULTS_INDEX_S.md	C-001
-2	U-20261228-1803	research/index-intake/2026-12-28/MANUSCRIPTS.md	reviewed	D	RESULTS_INDEX_D.md	C-001
-3	U-20261228-1811	research/index-intake/2026-12-28/MANUSCRIPTS.md	reviewed	S	RESULTS_INDEX_S.md	C-001
-4	U-20261228-4812	research/index-intake/2026-12-28/FILE_AND_BODY_RESULTS.md	reviewed		RESULTS_INDEX_undefined.md	C-001
+1	C-214	RESULTS_INDEX_C.md	reviewed	C	RESULTS_INDEX_C.md	C-001
+2	U-20261228-1803	research/index-intake/2026-12-28/MANUSCRIPTS.md	reviewed	S	RESULTS_INDEX_S.md	C-001
+3	U-20261228-1811	research/index-intake/2026-12-28/MANUSCRIPTS.md	reviewed	D	RESULTS_INDEX_D.md	C-001
+4	U-20261228-4812	research/index-intake/2026-12-28/FILE_AND_BODY_RESULTS.md	reviewed	S	RESULTS_INDEX_S.md	C-001
 5	Q-22	RESULTS_INDEX_C.md	reviewed	S	RESULTS_INDEX_S.md	C-002
 6	Q-04	RESULTS_INDEX_C.md	reviewed	C	RESULTS_INDEX_C.md	C-002
 7	Q-05	RESULTS_INDEX_C.md	reviewed	S	RESULTS_INDEX_S.md	C-002
