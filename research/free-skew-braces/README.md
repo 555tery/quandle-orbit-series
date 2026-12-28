@@ -22,6 +22,15 @@ The expanded manuscript includes an explicit model of free bijective nondegenera
 | Q-38: negative answer to Question 3.9 | [Markdown](Q-38-free-YBE-injectivity.md) | [Source](Q-38-free-YBE-injectivity.tex) |
 | Unrestricted free solutions: rack model and residual finiteness | [Markdown](free-YBE-residual-finiteness.md) | Included in manuscript |
 
+## Follow-up research and updated literature (28 December 2026)
+
+The following dated notes record the fresh author/literature audit and AI-assisted proof candidates, separately from the frozen 20-page revision. They have undergone Astra mathematical checks but not independent scientific peer review.
+
+- [Literature and open-question inventory](LITERATURE-QUESTIONS-2026-12-28.md)
+- [Full right-nilpotent free solutions, including noninjective ones](RNS-FULL-2026-12-28.md)
+- [Residual right nilpotence of unrestricted free skew braces](RESIDUAL-RIGHT-NILPOTENCE-2026-12-28.md)
+- [Fixed-prime finite separation and multipermutation solutions](FIXED-PRIME-SEPARATION-2026-12-28.md)
+
 ## Build locally
 
 With a standard TeX Live installation, run three times from this directory:
