@@ -1,0 +1,18 @@
+# Category C consilia — 28 December 2026
+
+This is the review queue for the 973 stable IDs placed in category C at commit `6ca8646e369b238bd07cbf77528b3345e77283e9`. It does not add new research statements or establish mathematical correctness. The owner requested batches of four entries, with the same batch read independently by six Sol reviewers for C-001; at the owner's request, three Sol Max reviewers for subsequent batches. The task focuses on novelty and significance rather than rechecking proofs; existing proof status is recorded separately. Every reviewed ID has one current decision, including a decision to retain C; previously reviewed entries are not recycled automatically. The last batch may contain fewer than four IDs.
+
+- [Queue and decisions](QUEUE.tsv) (one line per initial stable ID; original and current canonical location are recorded).
+- [Root inventory](../../RESULTS_INDEX.md) and [classification definitions](../../RESULTS_INDEX.md#current-inventory--28-december-intake-historical-novelty-placement-through-methodology-review-226-2026-12-17).
+- A: exact earlier theorem; B: direct established consequence; S: presumed novel after concrete source comparison, not priority certification; D: internal consequence/duplicate/consolidation; E: computational, auxiliary or open-proof record; C: unresolved novelty and/or significance.
+- Review the *whole* indexed statement, source evidence, exact hypotheses and chronology. A partial match or later corroboration is not earlier priority. Significant uncertainty, unavailable indispensable source, mathematical scope dispute or unresolved disagreement warrants C. Correctness, novelty, significance and independent verification are recorded separately.
+- The reviewer recommendations are independent first passes; any reconciliation is recorded. The final decision follows the substantive evidence, not an automatic majority vote. No external contact or new proofs are part of this audit.
+- A transferred ID is moved to the destination's canonical table and linked from its earlier placement. Original proof/source links and statement/evidence fields are preserved. Counts distinguish the initial intake from the live categories.
+
+## Completed batches
+
+| Batch | Reviewed | Moved out of C | Retained C | Protocol |
+|---|---:|---:|---:|---|
+| C-001 | 4 | 3 | 1 | [Protocol](C-001.md) |
+
+**Progress:** 4/973 reviewed, 969 pending. Live C: 970.

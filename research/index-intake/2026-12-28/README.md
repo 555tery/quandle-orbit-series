@@ -20,7 +20,7 @@ This is the supplemental **category C — novelty and significance unresolved** 
 - **138** visible issues, 102 open and 36 closed on GitHub (not mathematical status); 1,979 total comments reported in source metadata.
 - **44** issues updated in the inclusive intake window from December 12 UTC; all paginated reads returned successfully. **578** comments were created/updated, **30** directly linked before intake and **548** initially lacked direct old index links.
 - **490** of the formerly unlinked comment IDs now occur in supplemental source references. The other **58** are source-only in [SOURCE_REGISTER.md](SOURCE_REGISTER.md): 53 external correctness/statement-audit notes, one citation, one ZIP pointer and three conversational/administrative comments. An included source may contain several separate claims; source-link coverage is not a full statement or proof audit.
-- **2034** active numbered records in master inventory (1170 previous + 864 provisional); category C **973** (109 historical + 864 new). The 22 separately counted earlier literature entries and 13 retired IDs are unchanged. The older 441 Collatz-specific records are preserved; the new Collatz U IDs are counted once here.
+- **2034** active numbered records in master inventory (1170 previous + 864 provisional); category C **970** (109 historical + 861 currently C supplemental; three transferred from original 864). The 22 separately counted earlier literature entries and 13 retired IDs are unchanged. The older 441 Collatz-specific records are preserved; the new Collatz U IDs are counted once here.
 
 ## Historical-source reconciliation (second wave)
 
@@ -53,7 +53,7 @@ The six Terra passes extracted 278 additional statements from dense source logs;
 | [File/issue-body results (root audit)](FILE_AND_BODY_RESULTS.md) | 12 | U-20261228-4801–4812 |
 | **Total** | **290** | |
 
-**Combined intake:** 481 + 93 + 290 = **864** provisional records.
+**Combined intake:** 481 + 93 + 290 = **864** initially provisional records. Live placements are recorded in the [consilium queue](../../../audit/category-c-consilia/README.md).
 
 ## Reading and maintaining these shards
 
