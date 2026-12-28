@@ -1,6 +1,6 @@
 # Category S — Presumed novel results
 
-**86 entries** (86 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
+**96 entries** (96 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
 
 [All results](RESULTS_INDEX.md) · [Audit queue](audit/category-c-consilia/README.md) · [Wiki format](wiki/results/README.md) · [Full pre-wiki index and historical audit navigation](https://github.com/555tery/quandle-orbit-series/blob/3af210c1014ba4a66be529550a93c078be02637d/RESULTS_INDEX_S.md)
 
@@ -100,6 +100,13 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 | <a id="c-204"></a>[C-204](wiki/results/C-204.md) | Exact exponent-16 metabelian Burnside order and derived cyclic factors |
 | <a id="c-236"></a>[C-236](wiki/results/C-236.md) | Top scalar and central-defect coefficients at prime-power depths |
 | <a id="c-158"></a>[C-158](wiki/results/C-158.md) | Exact odd supernilpotence degree for exponent-five inverted-set loops |
+| <a id="c-172"></a>[C-172](wiki/results/C-172.md) | Refined overlap bounds and mixed-rank necessity in exponent-five diagrams |
+| <a id="c-173"></a>[C-173](wiki/results/C-173.md) | Simultaneous active-period deficit and three-overlap bounds |
+| <a id="c-178"></a>[C-178](wiki/results/C-178.md) | Strict rank-four five-arc maximum and planar incidence graph restriction |
+| <a id="c-199"></a>[C-199](wiki/results/C-199.md) | Affine-language growth, metric embedding and bounded no-return in U₂ |
+| <a id="c-221"></a>[C-221](wiki/results/C-221.md) | Bounded-support lattice presentation and rational rank series for Burnside orders |
+| <a id="c-230"></a>[C-230](wiki/results/C-230.md) | Exact scalar and homological polynomials at exponent nine |
+| <a id="c-233"></a>[C-233](wiki/results/C-233.md) | Norm-coinvariant top coefficients and incidence-rank relation |
 
 ## Additive combinatorics and number theory
 
@@ -119,6 +126,9 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 | <a id="c-109"></a>[C-109](wiki/results/C-109.md) | AP-free carry-automaton cost classes and short-memory certificate barrier |
 | <a id="c-32"></a>[C-32](wiki/results/C-32.md) | Prime plateau interval approximation and concentration/dispersion dichotomy |
 | <a id="c-29"></a>[C-29](wiki/results/C-29.md) | Explicit upper and lower coefficient bounds for the prime plateau |
+| <a id="c-71"></a>[C-71](wiki/results/C-71.md) | Restricted prime-plateau port LP with exact values in two cutoff ranges |
+| <a id="c-73"></a>[C-73](wiki/results/C-73.md) | Conditional coprime-component plateau LP and divergent coefficient obstruction |
+| <a id="c-77"></a>[C-77](wiki/results/C-77.md) | Conditional arbitrary-column and arbitrary-point prime plateau recovery |
 
 ## Graph theory, geometry and binary matrix invariants
 

@@ -58,7 +58,7 @@ The [category S index](RESULTS_INDEX_S.md) is now a compact wiki directory: clic
 
 ## Category C consilia
 
-[Audit queue and protocols](audit/category-c-consilia/README.md): 38 of the original 973 entries reviewed; 25 moved out of C and 13 retained C. The original intake counts above are historical allocations; the live inventory below reflects the transfers. Stable IDs and total inventory are unchanged.
+[Audit queue and protocols](audit/category-c-consilia/README.md): 56 of the original 973 entries reviewed; 40 moved out of C and 16 retained C. The original intake counts above are historical allocations; the live inventory below reflects the transfers. Stable IDs and total inventory are unchanged.
 
 ## Current inventory — 28 December intake; historical novelty placement through methodology review 226 (2026-12-17)
 
@@ -67,11 +67,11 @@ Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX
 | Category | Numbered IDs | Earlier unnumbered literature entries | Total classified entries | Meaning |
 |---|---:|---:|---:|---|
 | [A — Earlier result / stronger prior theorem](RESULTS_INDEX_A.md) | 4 | 10 | 14 | Earlier result covers the recorded statement; alternative proof and external evidence qualifications retained. |
-| [B — Direct established consequence](RESULTS_INDEX_B.md) | 607 | 12 | 619 | Direct specialization or routine implication, not necessarily earlier verbatim publication. |
+| [B — Direct established consequence](RESULTS_INDEX_B.md) | 608 | 12 | 620 | Direct specialization or routine implication, not necessarily earlier verbatim publication. |
 | **[S+ — Presumed novel and potentially highly significant](RESULTS_INDEX_S_PLUS.md)** | 1 | 0 | 1 | Ordinary S criteria plus a concrete major mathematical contribution (full open-problem answer or substantial broad structural advance); individual council required. Provisional. |
-| **[S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)** | 86 | 0 | 86 | Substantive research statements whose recorded targeted literature comparison found no earlier explicit equivalent or complete established implication. Provisional, not certified priority. |
-| [C — Research result, novelty/significance unresolved](RESULTS_INDEX_C.md) | 948 | 0 | 948 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
-| [D — Internal consequence / consolidation](RESULTS_INDEX_D.md) | 327 | 0 | 327 | Internal dependency, intermediate/superseded route, repeated report, or cross-index navigation; not independent discovery or evidence of earlier external publication. |
+| **[S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)** | 96 | 0 | 96 | Substantive research statements whose recorded targeted literature comparison found no earlier explicit equivalent or complete established implication. Provisional, not certified priority. |
+| [C — Research result, novelty/significance unresolved](RESULTS_INDEX_C.md) | 933 | 0 | 933 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
+| [D — Internal consequence / consolidation](RESULTS_INDEX_D.md) | 331 | 0 | 331 | Internal dependency, intermediate/superseded route, repeated report, or cross-index navigation; not independent discovery or evidence of earlier external publication. |
 | [E — Computational, auxiliary or open-proof record](RESULTS_INDEX_E.md) | 61 | 0 | 61 | Finite checks, certificates, proof candidates and formalization checkpoints; proof limitations preserved. |
 | **Total** | **2034** | **22** | **2056** | Classified inventory entries, not a count of theorems, original contributions or independent discoveries. |
 

@@ -37,24 +37,24 @@ sequence	stable_id	original_location	status	decision	current_location	patch
 36	C-44	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-44.md	C-006
 37	C-14	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-14.md	C-006
 38	C-29	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-29.md	C-006
-39	C-66	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-40	C-71	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-41	C-73	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-42	C-77	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-43	C-129	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-44	C-172	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-45	C-173	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-46	C-178	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-47	C-180	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-48	C-194	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-49	C-199	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-50	C-200	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-51	C-201	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-52	C-221	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-53	C-227	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-54	C-229	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-55	C-230	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
-56	C-233	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
+39	C-66	RESULTS_INDEX_C.md	reviewed	D	RESULTS_INDEX_D.md	C-007
+40	C-71	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-71.md	C-007
+41	C-73	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-73.md	C-007
+42	C-77	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-77.md	C-007
+43	C-129	RESULTS_INDEX_C.md	reviewed	C	RESULTS_INDEX_C.md	C-007
+44	C-172	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-172.md	C-007
+45	C-173	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-173.md	C-007
+46	C-178	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-178.md	C-007
+47	C-180	RESULTS_INDEX_C.md	reviewed	D	RESULTS_INDEX_D.md	C-007
+48	C-194	RESULTS_INDEX_C.md	reviewed	B	RESULTS_INDEX_B.md	C-007
+49	C-199	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-199.md	C-007
+50	C-200	RESULTS_INDEX_C.md	reviewed	D	RESULTS_INDEX_D.md	C-007
+51	C-201	RESULTS_INDEX_C.md	reviewed	D	RESULTS_INDEX_D.md	C-007
+52	C-221	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-221.md	C-007
+53	C-227	RESULTS_INDEX_C.md	reviewed	C	RESULTS_INDEX_C.md	C-007
+54	C-229	RESULTS_INDEX_C.md	reviewed	C	RESULTS_INDEX_C.md	C-007
+55	C-230	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-230.md	C-007
+56	C-233	RESULTS_INDEX_C.md	reviewed	S	wiki/results/C-233.md	C-007
 57	C-237	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
 58	C-238	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
 59	C-239	RESULTS_INDEX_C.md	pending	C	RESULTS_INDEX_C.md	
