@@ -1,8 +1,25 @@
-# Category C — Research results — priority unresolved
+# Category C — Research records — novelty and significance unresolved
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-17, methodology review 226. **109 entries** (109 numbered). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Historical main table: 2026-12-17, methodology review 226, **109** numbered records. Current category C inventory: **590** numbered records, including **481** new provisional records in the supplemental files below. The historical table itself is preserved. Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+
+## 28 December 2026 supplemental C shards
+
+All new statements and evidence checkpoints are provisional C (novelty and significance unresolved), regardless of recorded proof status. Do not silently promote or count a grouped record as a separate discovery. These shards are canonical placements of their new IDs, not copied into the historical table. [Intake navigation](research/index-intake/2026-12-28/README.md) · [Source register](research/index-intake/2026-12-28/SOURCE_REGISTER.md).
+
+| Category C supplemental file | New records | ID suffixes |
+|---|---:|---|
+| [Grothendieck–Teichmüller (#143)](research/index-intake/2026-12-28/GT.md) | 56 | U-20261228-001–056 |
+| [Militaru Q4 (#126)](research/index-intake/2026-12-28/MILITARU.md) | 109 | U-20261228-201–309 |
+| [Erdős #142 and Behrend constants (#78)](research/index-intake/2026-12-28/BEHREND.md) | 79 | U-20261228-101–179 |
+| [Collatz and nonstandard arithmetic (#116, #134)](research/index-intake/2026-12-28/COLLATZ.md) | 102 | U-20261228-401–502 |
+| [Orbit-tree recognition and Erdős #160 (#117, #135)](research/index-intake/2026-12-28/LNY_ERDOS160.md) | 64 | U-20261228-601–664 |
+| [Other algebra, topology and combinatorics issues](research/index-intake/2026-12-28/OTHER.md) | 56 | U-20261228-701–756 |
+| [Manuscripts and formalization checkpoints](research/index-intake/2026-12-28/MANUSCRIPTS.md) | 15 | U-20261228-1801–1815 |
+| Total | **481** | |
+
+## Historical category-C table and audit history
 
 Of the original 14 retained C entries from passes 1–2, 3 remain C pending closer prior-art comparison or separation of substantial known components: Q-04, C-214, Q-05. Review 215 moved G-03 and G-35 to S provisionally. Pass 55 moved G-12 to S; pass 11 moved Q-21 to S and Q-39 to D; pass 37 moved B-01 and B-02 to B. Other C entries are not presumed new merely because an explicit source has not yet been recorded.
 

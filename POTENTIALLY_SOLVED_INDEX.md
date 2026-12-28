@@ -2,6 +2,16 @@
 
 Updated 12 December 2026. This is a problem-oriented index, complementary to the [S-result index](RESULTS_INDEX_S.md) and [novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md). It starts with the external problems examined in the recent research discussion. It is not an exhaustive catalogue of the repository.
 
+## 28 December 2026 — status addendum (not a new solved-problem count)
+
+- [Militaru Q1/Q4 manuscript](https://github.com/555tery/quandle-orbit-series/blob/12548a32dc99dc1fffe2d01667a84f32330e2698/militaru-q1-q4/paper.pdf): Q1 has an arbitrary-group recognition criterion recorded with proof; Q4 is still open, with transfer for specific infinite nilpotent families and residual restrictions. [C intake](research/index-intake/2026-12-28/MILITARU.md).
+- [Jespers et al. manuscript and new follow-up notes](research/free-skew-braces/README.md): new proof candidates for full relative right-nilpotent free solutions, residual right nilpotence and fixed-prime finite separation. Unrestricted Nielsen–Schreier remains open. See [manuscript checkpoint index](research/index-intake/2026-12-28/MANUSCRIPTS.md).
+- [Grothendieck–Teichmüller](research/index-intake/2026-12-28/GT.md): the candidate TKND⇒ZZISC lemma implies an exact core nontriviality criterion when combined with the cited theorems; no nontrivial core has been established, hence the full conjecture remains open.
+- [Erdős #160](research/index-intake/2026-12-28/LNY_ERDOS160.md) and [#142](research/index-intake/2026-12-28/BEHREND.md): candidate estimates, registered proof evidence where identified, and method-specific obstructions remain separated; neither priority nor full resolution follows from indexing.
+- [Circle packing 21–23](https://github.com/555tery/quandle-orbit-series/blob/c7ab7390c240902eaa965d2e331dbdb4ca3c7790/circle-packing/README.md): proposed exact optima with archived global-cover and local certificates; see evidence limitations in [manuscript checkpoint index](research/index-intake/2026-12-28/MANUSCRIPTS.md).
+
+All new records are provisionally C. The historical external-problem table below is preserved; status of an open question must not be inferred simply from a theorem or candidate being included in the repository. [New intake](research/index-intake/2026-12-28/README.md).
+
 The statement-level extraction of the new results in this overview is now in [the December 12 category C batch of the full results index](RESULTS_INDEX_C.md#third-statement-extraction--2026-12-12), with permanent IDs U-20261212-01–28. Problem-index sections A–D describe mathematical coverage, not the A–E/S novelty categories of the main index.
 
 **Inclusion rule.** An entry needs an identifiable external formulation and a proof file that addresses its literal scope. A full mathematical argument in a repository draft is not independent peer review, machine certification, or proof of historical priority. Keep these questions separate. Do not count several equivalent formulations or immediate corollaries as independent discoveries. Use links to existing proof files rather than duplicating manuscripts.

@@ -4,6 +4,10 @@
 
 Snapshot: GitHub API, 28 December 2026, approximately 06:07 UTC. Repository issues (not PRs): **138** (102 open, 36 closed); reported overall comment count **1979**. Direct-source intake window: comments created **or updated** since 2026-12-12 00:00 UTC, inclusive, in the 44 updated issues. Complete returned pages for each of those issues: **578** comments, of which **30** have a direct URL occurring in the pre-intake category/Collatz files and **548** did not. This is a source inventory, NOT a count of theorems, novel claims, fully extracted statements or proof reviews. A comment without a direct index URL may still overlap an older entry. The issue's GitHub open/closed state is not its mathematical status. Titles below are taken from the source first line; their wording is not an endorsement.
 
+## Extraction outcome
+
+The seven supplemental C shards now assign 481 stable U-20261228 IDs. Of the 548 comments without a prior direct index URL, 490 are now linked in the supplemental files; the remaining 58 are retained as source-only records (53 external correctness/statement-audit notes in #127, a citation in #78, an archive ZIP in #135, the 'Keep Going' note in #116, and two conversational posts in #128). This demonstrates source-link coverage, not that every independent claim inside each comment has been extracted or independently verified. [Intake navigation](README.md).
+
 ## All issue metadata
 
 | Issue | GitHub state | Comments | Last update (UTC) | Comments in intake window |

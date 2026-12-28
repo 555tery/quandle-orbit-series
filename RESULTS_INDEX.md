@@ -2,25 +2,42 @@
 
 [Novelty audit pass archive](audit/novelty-passes/) · [External mentions](EXTERNAL_MENTIONS.md)
 
-Snapshot: 2026-12-12 (incremental update; historical audit dated 2026-12-04) · [All public issues](https://github.com/555tery/quandle-orbit-series/issues)
+Snapshot: 2026-12-28 (new provisional intake; prior statement snapshot 2026-12-12, historical audit dated 2026-12-04) · [All public issues](https://github.com/555tery/quandle-orbit-series/issues)
 
-This is the root navigation index of recorded statements, **not** a collection of proofs or an independent certification of correctness or priority. The complete statements are stored in the separate category files below. Each stable ID identifies a result, not a claim of novelty. Follow the linked proof for exact definitions, hypotheses, conventions, dependencies and limitations. "Repository proof" means a proof is recorded in the repository; it does not imply independent expert review. "External proof report" means the external author reports a proof or formal verification; it does not imply a local kernel replay. Earlier literature and direct established consequences are separated from research candidates; the category does not certify originality. Partial theorems do not close the parent question.
+This is the root navigation index of recorded statements, **not** a collection of proofs or an independent certification of correctness or priority. Statements and explicitly qualified research checkpoints are stored in the separate category files and supplemental category-C thematic shards below. Each stable ID identifies a result, not a claim of novelty. Follow the linked proof for exact definitions, hypotheses, conventions, dependencies and limitations. "Repository proof" means a proof is recorded in the repository; it does not imply independent expert review. "External proof report" means the external author reports a proof or formal verification; it does not imply a local kernel replay. Earlier literature and direct established consequences are separated from research candidates; the category does not certify originality. Partial theorems do not close the parent question.
 
-**Active index:** 1170 numbered entries (503 historical + 667 selected incremental entries); 13 retired IDs are preserved with complete original statements, proof links and reasons in [RESULTS_SUBSUMPTIONS.md](RESULTS_SUBSUMPTIONS.md). IDs are never reused. The historical audit still tracks all 516 earlier result IDs; the new incremental source ledger is linked below. This is a conservative statement-level implication pass, not a certified minimal independent axiom system.
+**Active index:** 1651 numbered records (1170 previously indexed + 481 newly assigned provisional intake IDs); 13 retired IDs are preserved with complete original statements, proof links and reasons in [RESULTS_SUBSUMPTIONS.md](RESULTS_SUBSUMPTIONS.md). IDs are never reused. The historical audit still tracks all 516 earlier result IDs; the new incremental source ledger is linked below. This is a conservative statement-level implication pass, not a certified minimal independent axiom system.
 
-## Current novelty classification — methodology review 226 (2026-12-17)
+## 28 December 2026 — current research intake
 
-Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX.md) with category S (presumed novel). Classification is attached to each full statement ID, not to an issue, proof technique, evidence label, or prefix (e.g. original E-01 is not automatically category E). The 22 previously unnumbered literature entries are also classified, but counted separately so that the stable numbered inventory is 1170. Retired IDs remain in RESULTS_SUBSUMPTIONS.md and are excluded from these totals.
+The owner directed that **all new records start in C, with both novelty and significance unresolved**. No previous classification or ID was changed. The refreshed [source register](research/index-intake/2026-12-28/SOURCE_REGISTER.md) covers 138 visible issues and 578 created/updated comments since 12 December UTC; 548 lacked a direct old index link, of which 490 now have direct supplemental references. The other 58 are preserved in the source register: 53 external statement-audit notes in #127, one citation, one ZIP pointer and three conversational/administrative comments. This is coverage of sources, not proof completeness. The new IDs include grouped, conditional, superseded and evidence-only records; do not treat their count as a count of theorems, solved problems, or original contributions. The earlier 441 COL IDs stay separate and unchanged; the latest Collatz U IDs are counted once in this intake.
+
+[Full intake navigation and coverage](research/index-intake/2026-12-28/README.md)
+
+| Category C supplemental file | New records | ID suffixes |
+|---|---:|---|
+| [Grothendieck–Teichmüller (#143)](research/index-intake/2026-12-28/GT.md) | 56 | U-20261228-001–056 |
+| [Militaru Q4 (#126)](research/index-intake/2026-12-28/MILITARU.md) | 109 | U-20261228-201–309 |
+| [Erdős #142 and Behrend constants (#78)](research/index-intake/2026-12-28/BEHREND.md) | 79 | U-20261228-101–179 |
+| [Collatz and nonstandard arithmetic (#116, #134)](research/index-intake/2026-12-28/COLLATZ.md) | 102 | U-20261228-401–502 |
+| [Orbit-tree recognition and Erdős #160 (#117, #135)](research/index-intake/2026-12-28/LNY_ERDOS160.md) | 64 | U-20261228-601–664 |
+| [Other algebra, topology and combinatorics issues](research/index-intake/2026-12-28/OTHER.md) | 56 | U-20261228-701–756 |
+| [Manuscripts and formalization checkpoints](research/index-intake/2026-12-28/MANUSCRIPTS.md) | 15 | U-20261228-1801–1815 |
+| Total | **481** | |
+
+## Current inventory — 28 December intake; historical novelty placement through methodology review 226 (2026-12-17)
+
+Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX.md) with category S (presumed novel). Classification is attached to each full statement ID, not to an issue, proof technique, evidence label, or prefix (e.g. original E-01 is not automatically category E). The 22 previously unnumbered literature entries are also classified, but counted separately so that the pre-intake stable numbered inventory was 1170; the new total is 1651. Retired IDs remain in RESULTS_SUBSUMPTIONS.md and are excluded from these totals.
 
 | Category | Numbered IDs | Earlier unnumbered literature entries | Total classified entries | Meaning |
 |---|---:|---:|---:|---|
 | [A — Earlier result / stronger prior theorem](RESULTS_INDEX_A.md) | 4 | 10 | 14 | Earlier result covers the recorded statement; alternative proof and external evidence qualifications retained. |
 | [B — Direct established consequence](RESULTS_INDEX_B.md) | 605 | 12 | 617 | Direct specialization or routine implication, not necessarily earlier verbatim publication. |
 | **[S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)** | 67 | 0 | 67 | Substantive research statements whose recorded targeted literature comparison found no earlier explicit equivalent or complete established implication. Provisional, not certified priority. |
-| [C — Research result, priority unresolved](RESULTS_INDEX_C.md) | 109 | 0 | 109 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
+| [C — Research result, novelty/significance unresolved](RESULTS_INDEX_C.md) | 590 | 0 | 590 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
 | [D — Internal consequence / consolidation](RESULTS_INDEX_D.md) | 325 | 0 | 325 | Internal dependency, intermediate/superseded route, repeated report, or cross-index navigation; not independent discovery or evidence of earlier external publication. |
 | [E — Computational, auxiliary or open-proof record](RESULTS_INDEX_E.md) | 60 | 0 | 60 | Finite checks, certificates, proof candidates and formalization checkpoints; proof limitations preserved. |
-| **Total** | **1170** | **22** | **1192** | Classified inventory entries, not a count of theorems, original contributions or independent discoveries. |
+| **Total** | **1651** | **22** | **1673** | Classified inventory entries, not a count of theorems, original contributions or independent discoveries. |
 
 **12 December intake.** The 28 newly extracted statement IDs U-20261212-01–28 were initially assigned to category C (priority unresolved), following the owner's corrected instruction. Through pass 153, 21 of them have been reclassified. Prior-art qualifications remain attached to their statements. Existing historical classifications are unchanged by this transfer. The batch covers selected recent external-problem manuscripts and linked research checkpoints, not every issue comment.
 
@@ -146,8 +163,8 @@ Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX
 
 - Load this root file for the category definitions, inventory counts and navigation. Load only the relevant category file for full statements and evidence.
 - For a novelty audit, start with [category C](RESULTS_INDEX_C.md) and fetch only the relevant thematic section or line range when possible. Use [category S](RESULTS_INDEX_S.md) for publication candidates. Consult other category files or the audit ledger only when needed.
-- Every numbered statement has exactly one canonical row, in its current category file. The category is independent of the ID prefix. Earlier unnumbered literature entries are kept in A or B and counted separately. The scope summary in S is navigation, not extra inventory.
-- When changing a category, move the entire original row to its destination file, preserve its stable ID, statement, evidence and source links, append the comparison in the audit ledger, and update the counts in this root file and both affected category files. Do not copy full statements into the root index or duplicate rows across categories.
+- Every numbered record has exactly one canonical row, in its current category file or a thematic supplemental shard linked from that category. Evidence checkpoints and internal consolidations are marked as such. The category is independent of the ID prefix. Earlier unnumbered literature entries are kept in A or B and counted separately. The scope summary in S is navigation, not extra inventory.
+- When changing a category, move the entire original row to its destination file, preserve its stable ID, statement, evidence and source links, append the comparison in the audit ledger, and update the counts in this root file, both affected category files, and the supplemental intake navigation when a row is moved out of a shard. Do not copy full statements into the root index or duplicate rows across categories.
 - Category files preserve the original thematic grouping and order within each section. Historical research logs and links are retained; the [pre-split snapshot](https://github.com/555tery/quandle-orbit-series/blob/9d1a0541e523098d6835c38ec0a6dae092d8b52c/RESULTS_INDEX.md) is immutable. The migration itself changes no novelty classification or proof status.
 
 ## Contents
