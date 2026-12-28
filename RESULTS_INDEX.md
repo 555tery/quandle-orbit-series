@@ -62,12 +62,13 @@ The [category S index](RESULTS_INDEX_S.md) is now a compact wiki directory: clic
 
 ## Current inventory — 28 December intake; historical novelty placement through methodology review 226 (2026-12-17)
 
-Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX.md) with category S (presumed novel). Classification is attached to each full statement ID, not to an issue, proof technique, evidence label, or prefix (e.g. original E-01 is not automatically category E). The 22 previously unnumbered literature entries are also classified, but counted separately so that the pre-intake stable numbered inventory was 1170; the new total is 2034. Retired IDs remain in RESULTS_SUBSUMPTIONS.md and are excluded from these totals.
+Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX.md) with category S (presumed novel) and S+ (presumed novel, potentially highly significant; separate deep individual review). Classification is attached to each full statement ID, not to an issue, proof technique, evidence label, or prefix (e.g. original E-01 is not automatically category E). The 22 previously unnumbered literature entries are also classified, but counted separately so that the pre-intake stable numbered inventory was 1170; the new total is 2034. Retired IDs remain in RESULTS_SUBSUMPTIONS.md and are excluded from these totals.
 
 | Category | Numbered IDs | Earlier unnumbered literature entries | Total classified entries | Meaning |
 |---|---:|---:|---:|---|
 | [A — Earlier result / stronger prior theorem](RESULTS_INDEX_A.md) | 4 | 10 | 14 | Earlier result covers the recorded statement; alternative proof and external evidence qualifications retained. |
 | [B — Direct established consequence](RESULTS_INDEX_B.md) | 607 | 12 | 619 | Direct specialization or routine implication, not necessarily earlier verbatim publication. |
+| **[S+ — Presumed novel and potentially highly significant](RESULTS_INDEX_S_PLUS.md)** | 0 | 0 | 0 | Ordinary S criteria plus a concrete major mathematical contribution (full open-problem answer or substantial broad structural advance); individual council required. Provisional. |
 | **[S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)** | 87 | 0 | 87 | Substantive research statements whose recorded targeted literature comparison found no earlier explicit equivalent or complete established implication. Provisional, not certified priority. |
 | [C — Research result, novelty/significance unresolved](RESULTS_INDEX_C.md) | 948 | 0 | 948 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
 | [D — Internal consequence / consolidation](RESULTS_INDEX_D.md) | 327 | 0 | 327 | Internal dependency, intermediate/superseded route, repeated report, or cross-index navigation; not independent discovery or evidence of earlier external publication. |
@@ -204,6 +205,7 @@ Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX
 
 ## Contents
 
+- [Category S+ — Presumed novel and potentially highly significant](RESULTS_INDEX_S_PLUS.md)
 - [Category S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)
 - [Category A — Earlier result / stronger prior theorem](RESULTS_INDEX_A.md)
 - [Category B — Direct established consequence](RESULTS_INDEX_B.md)
@@ -220,7 +222,7 @@ Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX
 
 ## S — Presumed novel results
 
-[Open category S, including the scope summaries and full statements](RESULTS_INDEX_S.md).
+[S — concise directory](RESULTS_INDEX_S.md) · [S+ — potentially highly significant](RESULTS_INDEX_S_PLUS.md) · [Deep S/S+ review queue](audit/s-tier-review/README.md). Individual stable-ID wiki cards preserve exact statements, sources and complete review history.
 
 ## Topic navigation
 

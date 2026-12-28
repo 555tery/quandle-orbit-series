@@ -6,8 +6,9 @@ The repository started with quandle orbit series and has grown into a broader ma
 
 ## Where to start
 
-- [Results index](RESULTS_INDEX.md): category definitions, inventory counts and navigation to separate statement files [S](RESULTS_INDEX_S.md), [A](RESULTS_INDEX_A.md), [B](RESULTS_INDEX_B.md), [C](RESULTS_INDEX_C.md), [D](RESULTS_INDEX_D.md) and [E](RESULTS_INDEX_E.md), with evidence labels and proof/source links.
+- [Results index](RESULTS_INDEX.md): category definitions, inventory counts and navigation to separate statement files [S+](RESULTS_INDEX_S_PLUS.md), [S](RESULTS_INDEX_S.md), [A](RESULTS_INDEX_A.md), [B](RESULTS_INDEX_B.md), [C](RESULTS_INDEX_C.md), [D](RESULTS_INDEX_D.md) and [E](RESULTS_INDEX_E.md), with evidence labels and proof/source links.
 - **[28 December research intake](research/index-intake/2026-12-28/README.md)**: 864 records initially placed in C, with [source coverage of all 138 issues and 1979 comments](research/index-intake/2026-12-28/SOURCE_MAP.tsv); novelty and significance have not been adjudicated. Old IDs remain intact.
+- [Deep S/S+ review](audit/s-tier-review/README.md): individual research of novelty and mathematical significance.
 - [Category C consilia](audit/category-c-consilia/README.md): independent novelty/significance comparisons and current classifications.
 - [Research issues](https://github.com/555tery/quandle-orbit-series/issues): problem statements, proof attempts, counterexamples, experiments, and open steps.
 - [Audit ledger](RESULTS_AUDIT.md) and [dependencies between results](RESULTS_SUBSUMPTIONS.md): context for interpreting individual entries.

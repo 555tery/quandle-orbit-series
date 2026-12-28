@@ -1,0 +1,16 @@
+# Individual deep S/S+ reviews
+
+The owner requested one deep consilium per result in both S and S+, in addition to the fast distributed audit of C. Each individual council uses six Sol Max reviewers on the same exact stable ID for independent primary-source comparison and significance evaluation. Focus on novelty and significance only; prior proof status is preserved and not rechecked.
+
+- [Queue](QUEUE.tsv) — 87 existing S records at startup, added S/S+ records enter the queue. One row per stable ID, no duplicate canonical result cards.
+- [S/S+ threshold and calibration](../category-c-consilia/S_PLUS_CALIBRATION_2026-12-28.md).
+- [S index](../../RESULTS_INDEX_S.md) · [S+ index](../../RESULTS_INDEX_S_PLUS.md) · [C audit](../category-c-consilia/README.md).
+
+A reviewed S or S+ may remain, move between ranks, or move to an appropriate other category if exact primary comparison establishes earlier result, routine implication or internal consolidation; C remains available when insufficient information. Record source dates, earlier theorem scope, specific novelty, mathematical significance, limitations, six reviewer recommendations and root decision in an individual protocol. Changes between S and S+ require this review, not the rapid C pass. Retain the original card path and append decision history. Root checks all counts and current queue locations before committing. A stronger later result does not by itself prove earlier priority or remove a historical contribution.
+
+## Completed reviews
+
+| Review | ID | Decision | Protocol |
+|---|---|---|---|
+
+**Progress:** 0/87 initial entries individually reviewed. New S records are added as pending. First: U-20261228-1803 (potential S+).
