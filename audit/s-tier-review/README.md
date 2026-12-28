@@ -1,6 +1,6 @@
 # Individual deep S/S+ reviews
 
-The owner requested one deep consilium per result in both S and S+, in addition to the fast distributed audit of C. Each individual council uses six Sol Max reviewers on the same exact stable ID for independent primary-source comparison and significance evaluation. Focus on novelty and significance only; prior proof status is preserved and not rechecked.
+The owner requested one deep consilium per result in both S and S+, in addition to the fast distributed audit of C. Each individual council uses six Sol Max reviewers on the same exact stable ID for independent primary-source comparison and significance evaluation. From S-002 (owner's revised method): first collect six independent initial votes and strongest objections; then present all six reviewers' arguments and ask each to critique the others, resolve source disagreements and submit a final vote. Record both rounds. Promotion to S+ requires ≥5 of 6 final votes; ≥2 opposed means stay S (a documented exact earlier result is separately handled under the ordinary classification rules). Focus on novelty and significance only; prior proof status is preserved and not rechecked.
 
 - [Queue](QUEUE.tsv) — 87 existing S records at startup, added S/S+ records enter the queue. One row per stable ID, no duplicate canonical result cards.
 - [S/S+ threshold and calibration](../category-c-consilia/S_PLUS_CALIBRATION_2026-12-28.md).
