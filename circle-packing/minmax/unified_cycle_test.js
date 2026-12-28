@@ -3,7 +3,7 @@ const rand=n=>{seed=(1664525*seed+1013904223)>>>0;return seed%n};
 function feasible(W){
   let a=W.map(r=>r.slice());
   for(let k=0;k<a.length;k++)for(let i=0;i<a.length;i++)for(let j=0;j<a.length;j++)
-    a[i][j]=Math.max(a[i][j],a[i][k]+a[k][j]);
+    {const x=a[i][k]+a[k][j];if(!Number.isSafeInteger(x))throw Error('unsafe integer');a[i][j]=Math.max(a[i][j],x);if(i===j&&a[i][j]>0)return false;}
   return a.every((r,i)=>r[i]<=0);
 }
 let cases=0,yes=0,no=0,mismatch=0,examples=[];
