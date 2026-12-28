@@ -1,5 +1,7 @@
 # Category C supplemental intake — Grothendieck–Teichmüller (#143)
 
+See the [claim-level follow-up](GT_DEEP.md) for additional statements and scope-revision notes. The original stable IDs remain in this table.
+
 Snapshot: 2026-12-28. This shard indexes statements recorded in issue #143 logs 1–54 and related addenda; it is not an independent proof or priority audit. C is provisional: both novelty and significance are unresolved. Evidence descriptions report the source, not a mathematical endorsement. The full GT conjecture remains open; in particular a nontrivial residual subgroup is not a nontrivial normal core. Superseded or conditional claims are labelled. The prior 1170-ID snapshot is not silently recounted.
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |

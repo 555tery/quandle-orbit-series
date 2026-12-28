@@ -12,6 +12,10 @@ The seven supplemental C shards now assign 481 stable U-20261228 IDs. Of the 548
 
 A second six-pass audit dispositioned all 356 older comments without direct index references and assigned 93 further provisional C records. The [full source map](SOURCE_MAP.tsv) covers all 1979 comments reported by the repository API at this snapshot; it records old/new index references or explicit source/disposition records. [Intake navigation](README.md#historical-source-reconciliation-second-wave) points to the six detailed audit files. Source-accounting completeness does not establish claim-level completeness.
 
+## Claim-level follow-up
+
+The third six-pass audit added 278 additional statement-level entries and 12 root-reviewed file/body entries, maintaining all earlier IDs. [Intake navigation](README.md#claim-level-reconciliation-third-wave) lists seven extra shards with exact claims, limitations and revision notes. [Source map](SOURCE_MAP.tsv) includes direct references to the new numbered claims while retaining the same 1979 comment rows. Issue bodies and file-only evidence appear in the relevant statement tables, not as comment IDs.
+
 ## All issue metadata
 
 | Issue | GitHub state | Comments | Last update (UTC) | Comments in intake window |

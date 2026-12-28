@@ -1,5 +1,7 @@
 # Intake: other issue updates, 2026-12-28
 
+See the [claim-level follow-up](OTHER_DEEP.md) for additional statements and scope-revision notes. The original stable IDs remain in this table.
+
 Supplemental snapshot of the selected issues and unindexed direct comment links. All entries are provisional category C: novelty and significance unresolved. A source's assertion, numerical check or manuscript is not independent verification. This shard is not a completeness or priority audit. For #131 U is the odd Collatz map U(n)=(3n+1)/2^v₂(3n+1).
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |

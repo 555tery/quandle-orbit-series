@@ -6,7 +6,7 @@ Snapshot: 2026-12-28 (new provisional intake; prior statement snapshot 2026-12-1
 
 This is the root navigation index of recorded statements, **not** a collection of proofs or an independent certification of correctness or priority. Statements and explicitly qualified research checkpoints are stored in the separate category files and supplemental category-C thematic shards below. Each stable ID identifies a result, not a claim of novelty. Follow the linked proof for exact definitions, hypotheses, conventions, dependencies and limitations. "Repository proof" means a proof is recorded in the repository; it does not imply independent expert review. "External proof report" means the external author reports a proof or formal verification; it does not imply a local kernel replay. Earlier literature and direct established consequences are separated from research candidates; the category does not certify originality. Partial theorems do not close the parent question.
 
-**Active index:** 1744 numbered records (1170 previously indexed + 574 newly assigned provisional intake IDs); 13 retired IDs are preserved with complete original statements, proof links and reasons in [RESULTS_SUBSUMPTIONS.md](RESULTS_SUBSUMPTIONS.md). IDs are never reused. The historical audit still tracks all 516 earlier result IDs; the new incremental source ledger is linked below. This is a conservative statement-level implication pass, not a certified minimal independent axiom system.
+**Active index:** 2034 numbered records (1170 previously indexed + 864 newly assigned provisional intake IDs); 13 retired IDs are preserved with complete original statements, proof links and reasons in [RESULTS_SUBSUMPTIONS.md](RESULTS_SUBSUMPTIONS.md). IDs are never reused. The historical audit still tracks all 516 earlier result IDs; the new incremental source ledger is linked below. This is a conservative statement-level implication pass, not a certified minimal independent axiom system.
 
 ## 28 December 2026 — current research intake
 
@@ -27,7 +27,7 @@ The owner directed that **all new records start in C, with both novelty and sign
 
 ## 28 December 2026 — historical-source reconciliation (second six-pass wave)
 
-The follow-up Terra wave read and dispositioned all **356** pre-12 December comments previously lacking direct index references. Result: **93** further provisional C records; the rest are attached to existing stable IDs, superseded/source-only research, external attribution, or administrative material. No old novelty placement changed. The [complete source map](research/index-intake/2026-12-28/SOURCE_MAP.tsv) accounts for **1979/1979** repository comments through this snapshot, not an assurance of independent theorem completeness or correctness. Combined new C count is **574**.
+The follow-up Terra wave read and dispositioned all **356** pre-12 December comments previously lacking direct index references. Result: **93** further provisional C records; the rest are attached to existing stable IDs, superseded/source-only research, external attribution, or administrative material. No old novelty placement changed. The [complete source map](research/index-intake/2026-12-28/SOURCE_MAP.tsv) accounts for **1979/1979** repository comments through this snapshot, not an assurance of independent theorem completeness or correctness. Combined new C count after the second wave was **574**.
 
 | Historical source audit | Previously unlinked sources disposed | New C records |
 |---|---:|---:|
@@ -39,19 +39,34 @@ The follow-up Terra wave read and dispositioned all **356** pre-12 December comm
 | [#114–143](research/index-intake/2026-12-28/HISTORICAL_114_143.md) | 25 | 14 |
 | **Total** | **356** | **93** |
 
+## Claim-level reconciliation (third six-pass wave)
+
+The six Terra passes extracted 278 additional statements from dense source logs; root inspection added 12 file/issue-body findings. These are indexing units, not 290 independent discoveries. Existing proof status and novelty categories are unchanged, with precise-scope revision notes in the deep shards. The source map is extended with the additional direct references, without increasing the number of source comments.
+
+| Deep audit file | Additional C records | ID suffixes |
+|---|---:|---|
+| [Grothendieck–Teichmüller (#143)](research/index-intake/2026-12-28/GT_DEEP.md) | 39 | U-20261228-3301–3339 |
+| [Erdős #142 and Behrend (#78)](research/index-intake/2026-12-28/BEHREND_DEEP.md) | 70 | U-20261228-3501–3570 |
+| [Militaru Q4 (#126)](research/index-intake/2026-12-28/MILITARU_DEEP.md) | 41 | U-20261228-3701–3741 |
+| [Collatz and nonstandard arithmetic](research/index-intake/2026-12-28/COLLATZ_DEEP.md) | 47 | U-20261228-4001–4047 |
+| [Orbit trees and Erdős #160](research/index-intake/2026-12-28/LNY_ERDOS160_DEEP.md) | 60 | U-20261228-4401–4460 |
+| [Other issues and manuscripts](research/index-intake/2026-12-28/OTHER_DEEP.md) | 21 | U-20261228-4601–4621 |
+| [File/issue-body results (root audit)](research/index-intake/2026-12-28/FILE_AND_BODY_RESULTS.md) | 12 | U-20261228-4801–4812 |
+| **Total** | **290** | |
+
 ## Current inventory — 28 December intake; historical novelty placement through methodology review 226 (2026-12-17)
 
-Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX.md) with category S (presumed novel). Classification is attached to each full statement ID, not to an issue, proof technique, evidence label, or prefix (e.g. original E-01 is not automatically category E). The 22 previously unnumbered literature entries are also classified, but counted separately so that the pre-intake stable numbered inventory was 1170; the new total is 1744. Retired IDs remain in RESULTS_SUBSUMPTIONS.md and are excluded from these totals.
+Extends the A–E convention of [COLLATZ_RESULTS_INDEX.md](COLLATZ_RESULTS_INDEX.md) with category S (presumed novel). Classification is attached to each full statement ID, not to an issue, proof technique, evidence label, or prefix (e.g. original E-01 is not automatically category E). The 22 previously unnumbered literature entries are also classified, but counted separately so that the pre-intake stable numbered inventory was 1170; the new total is 2034. Retired IDs remain in RESULTS_SUBSUMPTIONS.md and are excluded from these totals.
 
 | Category | Numbered IDs | Earlier unnumbered literature entries | Total classified entries | Meaning |
 |---|---:|---:|---:|---|
 | [A — Earlier result / stronger prior theorem](RESULTS_INDEX_A.md) | 4 | 10 | 14 | Earlier result covers the recorded statement; alternative proof and external evidence qualifications retained. |
 | [B — Direct established consequence](RESULTS_INDEX_B.md) | 605 | 12 | 617 | Direct specialization or routine implication, not necessarily earlier verbatim publication. |
 | **[S — Presumed novel / no explicit prior match located](RESULTS_INDEX_S.md)** | 67 | 0 | 67 | Substantive research statements whose recorded targeted literature comparison found no earlier explicit equivalent or complete established implication. Provisional, not certified priority. |
-| [C — Research result, novelty/significance unresolved](RESULTS_INDEX_C.md) | 683 | 0 | 683 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
+| [C — Research result, novelty/significance unresolved](RESULTS_INDEX_C.md) | 973 | 0 | 973 | Research content not yet sufficiently compared, mixed statements with substantial unresolved overlap, or externally attributed results without a priority determination. |
 | [D — Internal consequence / consolidation](RESULTS_INDEX_D.md) | 325 | 0 | 325 | Internal dependency, intermediate/superseded route, repeated report, or cross-index navigation; not independent discovery or evidence of earlier external publication. |
 | [E — Computational, auxiliary or open-proof record](RESULTS_INDEX_E.md) | 60 | 0 | 60 | Finite checks, certificates, proof candidates and formalization checkpoints; proof limitations preserved. |
-| **Total** | **1744** | **22** | **1766** | Classified inventory entries, not a count of theorems, original contributions or independent discoveries. |
+| **Total** | **2034** | **22** | **2056** | Classified inventory entries, not a count of theorems, original contributions or independent discoveries. |
 
 **12 December intake.** The 28 newly extracted statement IDs U-20261212-01–28 were initially assigned to category C (priority unresolved), following the owner's corrected instruction. Through pass 153, 21 of them have been reclassified. Prior-art qualifications remain attached to their statements. Existing historical classifications are unchanged by this transfer. The batch covers selected recent external-problem manuscripts and linked research checkpoints, not every issue comment.
 

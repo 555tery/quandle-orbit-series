@@ -1,5 +1,7 @@
 # 2026-12-28 intake: Erdős #142 and Behrend research
 
+See the [claim-level follow-up](BEHREND_DEEP.md) for additional statements and scope-revision notes. The original stable IDs remain in this table.
+
 [Main results index](../../../RESULTS_INDEX.md) · [Issue #78](https://github.com/555tery/quandle-orbit-series/issues/78)
 
 Snapshot: 2026-12-28; 79 supplemental statement entries derived from substantive post-2026-12-12 comments through research step 146. This is a conservative source-level intake, not a full verification or a definitive independent-results count. Multiple dependent claims in one row are grouped; no assertion of correctness, priority or impact is implied. Every newly assigned ID is provisional category C as requested, including computational or open research records: the evidence column retains their actual nature and unresolved assumptions. The ordinary 3-AP Behrend constant C4c and the fixed-length C5,C6,C7 coefficients for Erdős #142 are distinct. These entries do not replace earlier stable IDs; do not deduplicate before comparing full statements and scope. Social/citation-only material is excluded.

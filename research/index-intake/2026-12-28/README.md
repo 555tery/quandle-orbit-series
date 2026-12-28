@@ -20,7 +20,7 @@ This is the supplemental **category C — novelty and significance unresolved** 
 - **138** visible issues, 102 open and 36 closed on GitHub (not mathematical status); 1,979 total comments reported in source metadata.
 - **44** issues updated in the inclusive intake window from December 12 UTC; all paginated reads returned successfully. **578** comments were created/updated, **30** directly linked before intake and **548** initially lacked direct old index links.
 - **490** of the formerly unlinked comment IDs now occur in supplemental source references. The other **58** are source-only in [SOURCE_REGISTER.md](SOURCE_REGISTER.md): 53 external correctness/statement-audit notes, one citation, one ZIP pointer and three conversational/administrative comments. An included source may contain several separate claims; source-link coverage is not a full statement or proof audit.
-- **1744** active numbered records in master inventory (1170 previous + 574 provisional); category C **683** (109 historical + 574 new). The 22 separately counted earlier literature entries and 13 retired IDs are unchanged. The older 441 Collatz-specific records are preserved; the new Collatz U IDs are counted once here.
+- **2034** active numbered records in master inventory (1170 previous + 864 provisional); category C **973** (109 historical + 864 new). The 22 separately counted earlier literature entries and 13 retired IDs are unchanged. The older 441 Collatz-specific records are preserved; the new Collatz U IDs are counted once here.
 
 ## Historical-source reconciliation (second wave)
 
@@ -36,7 +36,24 @@ This is the supplemental **category C — novelty and significance unresolved** 
 
 Six read-only Terra passes reviewed the 356 pre-12 December sources that had no direct reference. Added 93 C records; prior-art, duplications, evidence-only, administrative and superseded sources have explicit dispositions. [Full comment-level mapping](SOURCE_MAP.tsv) accounts for every one of the 1979 source comments in the 138 issues at the snapshot. The remaining task is claim-level granularity: one grouped log entry is not necessarily every independent mathematical statement within that source, and issue bodies or manuscript proofs may contain additional detail. No claim of exhaustive theorem-level verification or exact novelty follows.
 
-**Combined intake:** 481 first-wave + 93 second-wave = **574** records.
+**After two waves:** 481 first-wave + 93 second-wave = **574** records.
+
+## Claim-level reconciliation (third wave)
+
+The six Terra passes extracted 278 additional statements from dense source logs; root inspection added 12 file/issue-body findings. These are indexing units, not 290 independent discoveries. Existing proof status and novelty categories are unchanged, with precise-scope revision notes in the deep shards. The source map is extended with the additional direct references, without increasing the number of source comments.
+
+| Deep audit file | Additional C records | ID suffixes |
+|---|---:|---|
+| [Grothendieck–Teichmüller (#143)](GT_DEEP.md) | 39 | U-20261228-3301–3339 |
+| [Erdős #142 and Behrend (#78)](BEHREND_DEEP.md) | 70 | U-20261228-3501–3570 |
+| [Militaru Q4 (#126)](MILITARU_DEEP.md) | 41 | U-20261228-3701–3741 |
+| [Collatz and nonstandard arithmetic](COLLATZ_DEEP.md) | 47 | U-20261228-4001–4047 |
+| [Orbit trees and Erdős #160](LNY_ERDOS160_DEEP.md) | 60 | U-20261228-4401–4460 |
+| [Other issues and manuscripts](OTHER_DEEP.md) | 21 | U-20261228-4601–4621 |
+| [File/issue-body results (root audit)](FILE_AND_BODY_RESULTS.md) | 12 | U-20261228-4801–4812 |
+| **Total** | **290** | |
+
+**Combined intake:** 481 + 93 + 290 = **864** provisional records.
 
 ## Reading and maintaining these shards
 

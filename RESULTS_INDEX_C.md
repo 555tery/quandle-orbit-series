@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Historical main table: 2026-12-17, methodology review 226, **109** numbered records. Current category C inventory: **683** numbered records, including **574** new provisional records in the supplemental files below. The historical table itself is preserved. Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Historical main table: 2026-12-17, methodology review 226, **109** numbered records. Current category C inventory: **973** numbered records, including **864** new provisional records in the supplemental files below. The historical table itself is preserved. Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 ## 28 December 2026 supplemental C shards
 
@@ -32,6 +32,21 @@ All new statements and evidence checkpoints are provisional C (novelty and signi
 | **Total** | **356** | **93** |
 
 All newly assigned rows remain C; dispositions retain the links for comments not counted as new records. [Complete source map](research/index-intake/2026-12-28/SOURCE_MAP.tsv).
+
+## Claim-level reconciliation — third wave
+
+The six Terra passes extracted 278 additional statements from dense source logs; root inspection added 12 file/issue-body findings. These are indexing units, not 290 independent discoveries. Existing proof status and novelty categories are unchanged, with precise-scope revision notes in the deep shards. The source map is extended with the additional direct references, without increasing the number of source comments.
+
+| Deep audit file | Additional C records | ID suffixes |
+|---|---:|---|
+| [Grothendieck–Teichmüller (#143)](research/index-intake/2026-12-28/GT_DEEP.md) | 39 | U-20261228-3301–3339 |
+| [Erdős #142 and Behrend (#78)](research/index-intake/2026-12-28/BEHREND_DEEP.md) | 70 | U-20261228-3501–3570 |
+| [Militaru Q4 (#126)](research/index-intake/2026-12-28/MILITARU_DEEP.md) | 41 | U-20261228-3701–3741 |
+| [Collatz and nonstandard arithmetic](research/index-intake/2026-12-28/COLLATZ_DEEP.md) | 47 | U-20261228-4001–4047 |
+| [Orbit trees and Erdős #160](research/index-intake/2026-12-28/LNY_ERDOS160_DEEP.md) | 60 | U-20261228-4401–4460 |
+| [Other issues and manuscripts](research/index-intake/2026-12-28/OTHER_DEEP.md) | 21 | U-20261228-4601–4621 |
+| [File/issue-body results (root audit)](research/index-intake/2026-12-28/FILE_AND_BODY_RESULTS.md) | 12 | U-20261228-4801–4812 |
+| **Total** | **290** | |
 
 ## Historical category-C table and audit history
 

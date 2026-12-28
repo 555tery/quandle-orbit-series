@@ -1,5 +1,7 @@
 # LNY orbit-tree recognition and Erdős 160 — category C intake
 
+See the [claim-level follow-up](LNY_ERDOS160_DEEP.md) for additional statements and scope-revision notes. The original stable IDs remain in this table.
+
 Source cutoff: 2026-12-12 UTC. Each entry is a source-specific result candidate or scope record, not a certification of correctness, novelty, significance, or priority. Historical bounds and proof candidates are retained with their status; later logs may supersede them. `h(N)` is defined in U-20261228-601. All entries use the source's notation and hypotheses; consult the linked proof for exact parameter regimes. The attachment-only comment in #135 (7682770411) is not a separate mathematical claim.
 
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
