@@ -52,4 +52,6 @@ A reviewed S or S+ may remain, move between ranks, or move to an appropriate oth
 
 | S-034 | [G-26](../../wiki/results/G-26.md) | S | [Protocol](S-034.md) |
 
-**Progress:** 34/97 queued records individually reviewed. Newly transferred S records await deep individual council.
+| S-035 | [G-28](../../wiki/results/G-28.md) | S | [Protocol](S-035.md) |
+
+**Progress:** 35/97 queued records individually reviewed. Newly transferred S records await deep individual council.
