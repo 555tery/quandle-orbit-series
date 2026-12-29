@@ -1,6 +1,6 @@
 # Category S — Presumed novel results
 
-**89 entries** (89 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
+**88 entries** (88 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
 
 [All results](RESULTS_INDEX.md) · [Audit queue](audit/category-c-consilia/README.md) · [Wiki format](wiki/results/README.md) · [Full pre-wiki index and historical audit navigation](https://github.com/555tery/quandle-orbit-series/blob/3af210c1014ba4a66be529550a93c078be02637d/RESULTS_INDEX_S.md)
 
@@ -77,7 +77,6 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 | ID | Short statement |
 |---|---|
 | <a id="b-03"></a>[B-03](wiki/results/B-03.md) | Faithfulness classification of equal-parameter extended Artin representations |
-| <a id="b-06"></a>[B-06](wiki/results/B-06.md) | Image and finite kernel generators of the indicated braid representation |
 
 ## Burnside groups and primitive-power quotients
 
@@ -156,3 +155,5 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 <a id="g-08"></a> Former S entry [G-08](wiki/results/G-08.md) moved to [S+](RESULTS_INDEX_S_PLUS.md#g-08) after S-024; preserved link, not counted in S.
 
 <a id="b-23"></a> Former S entry [B-23](wiki/results/B-23.md) moved to [S+](RESULTS_INDEX_S_PLUS.md#b-23) after S-040; preserved link, not counted in S.
+
+<a id="b-06"></a> Former S entry [B-06](wiki/results/B-06.md) moved to [S+](RESULTS_INDEX_S_PLUS.md#b-06) after S-041; preserved link, not counted in S.
