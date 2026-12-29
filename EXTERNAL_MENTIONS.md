@@ -1,6 +1,6 @@
 # External mentions and citations
 
-Last checked: 2026-12-29 (local date; search through PASS-143, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
+Last checked: 2026-12-29 (local date; search through PASS-144, registry update MAINT-005). Maintained registry of external references to Danil Pokulevskii / @555tery and the mathematical research in this repository, including separately qualified earlier coauthored publications.
 
 This is the root navigation index; follow each stable ID for its complete evidence and qualifications. This is an evidence index, **not a claim of peer-reviewed priority or correctness**. Entries distinguish explicit attribution, reported independent checking, reuse, bibliographic citation, priority of a public claim, and mere topic overlap. AI-assisted external checks are identified as such. Pinned GitHub links preserve the observed version; a new commit is not a new independent citation. Self-authored posts, mirrors, and multiple repositories by one author are not counted as additional independent authors. Search is incomplete (GitHub indexing, result caps, and intermittent API limits).
 
@@ -103,7 +103,7 @@ External verification, independent or alternative implementation, formal replay 
 | [REV-004](external-mentions/REV-004.md) | manolosake | Gaussian-channel quantum capacity near entanglement-breaking threshold | Independently reproduced our refined exponent and all 412 positive type balances; manuscript adoption not established |
 | [EXT-040](external-mentions/EXT-040.md) | devin / Cairn Commons | Behrend bound C-58 | Positive AI-assisted statement-fidelity, upstream CI and exact comparison review |
 | [EXT-041](external-mentions/EXT-041.md) | kvnloo / Kevin Rajan | Behrend bound C-58 | Positive AI-assisted proof audit and independent rational strip/density checks; no Lean replay |
-| [EXT-053](external-mentions/EXT-053.md) | Cameron-Lyons | Alsinai–Ahmed Conjecture 4.1, Hamiltonian detour sets | AI-assisted audit reports no gaps in our December 1 proof and identifies its priority over a merged Lean proof of the same bound; dependence unestablished |
+| [EXT-053](external-mentions/EXT-053.md) | Cameron-Lyons | Alsinai–Ahmed Conjecture 4.1, Hamiltonian detour sets | Three AI-assisted external reviewers report no gaps in our December 1 proof and recognize it predates the merged Lean proof; dependence unestablished |
 | [REV-015](external-mentions/REV-015.md) | MinMax Arena | Circle packing, n=21–23 | Official reports independently reproduce local contact solutions at all three radii; global proof reviews pending |
 
 ## 4. Acknowledgments of our contributions and reviews of others' work

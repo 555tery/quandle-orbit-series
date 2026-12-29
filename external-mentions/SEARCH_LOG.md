@@ -209,4 +209,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-143](search-passes/PASS-143.md) | 2026-12-29 | Targeted monitoring | MinMax official local verification, LTS proposal/statement follow-ups; no new downstream mathematical use |
 
-Next search ID: PASS-144. Next maintenance ID: MAINT-006.
+| [PASS-144](search-passes/PASS-144.md) | 2026-12-29 | Search | Third Alsinai–Ahmed external proof confirmation; new adjacent Collatz and Weiss source checks; no new research-use groups |
+
+Next search ID: PASS-145. Next maintenance ID: MAINT-006.
