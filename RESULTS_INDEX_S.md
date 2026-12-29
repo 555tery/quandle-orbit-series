@@ -1,6 +1,6 @@
 # Category S — Presumed novel results
 
-**88 entries** (88 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
+**87 entries** (87 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
 
 [All results](RESULTS_INDEX.md) · [Audit queue](audit/category-c-consilia/README.md) · [Wiki format](wiki/results/README.md) · [Full pre-wiki index and historical audit navigation](https://github.com/555tery/quandle-orbit-series/blob/3af210c1014ba4a66be529550a93c078be02637d/RESULTS_INDEX_S.md)
 
@@ -89,7 +89,6 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 | <a id="c-228"></a>[C-228](wiki/results/C-228.md) | Cyclotomic evaluation rank through the first carry cutoff |
 | <a id="c-235"></a>[C-235](wiki/results/C-235.md) | Binomial-polynomial scalar increments and finite interpolation for Burnside orders |
 | <a id="u-20261212-07"></a>[U-20261212-07](wiki/results/U-20261212-07.md) | Residually finite primitive-torsion nonvirtually-solvable two-generator group |
-| <a id="u-20261212-09"></a>[U-20261212-09](wiki/results/U-20261212-09.md) | Non-finite presentability of specified primitive-power quotient families |
 | <a id="c-204"></a>[C-204](wiki/results/C-204.md) | Exact exponent-16 metabelian Burnside order and derived cyclic factors |
 | <a id="c-236"></a>[C-236](wiki/results/C-236.md) | Top scalar and central-defect coefficients at prime-power depths |
 | <a id="c-158"></a>[C-158](wiki/results/C-158.md) | Exact odd supernilpotence degree for exponent-five inverted-set loops |
@@ -157,3 +156,5 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 <a id="b-23"></a> Former S entry [B-23](wiki/results/B-23.md) moved to [S+](RESULTS_INDEX_S_PLUS.md#b-23) after S-040; preserved link, not counted in S.
 
 <a id="b-06"></a> Former S entry [B-06](wiki/results/B-06.md) moved to [S+](RESULTS_INDEX_S_PLUS.md#b-06) after S-041; preserved link, not counted in S.
+
+<a id="u-20261212-09"></a> Former S entry [U-20261212-09](wiki/results/U-20261212-09.md) moved to [S+](RESULTS_INDEX_S_PLUS.md#u-20261212-09) after S-049; preserved link, not counted in S.
