@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-17, methodology review 224. **620 entries** (608 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-17, methodology review 224. **621 entries** (609 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-C re-audit, methodology review 211 (2026-12-17):** B-07 C→B; B-04 C→D; B-20 and B-28 retained in C. [Statement-level findings](audit/novelty-passes/RESULTS_NOVELTY_C_REAUDIT_PASS_211.md).
 
@@ -1094,3 +1094,9 @@ Selected previously unindexed structural statements from the early #115 logs. Cl
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | C-194 | [#79](https://github.com/555tery/quandle-orbit-series/issues/79) | If K≠1, either it contains an infinite elementary abelian subgroup or the fixed group of the monomial automorphism 2-group of order 32 contains an infinite at-most-three-generated proper nonnormal subgroup. With no infinite abelian subgroup the fixed-group chain through single and joint involution centralizers is nonlocally finite. Finite joint centralizer C of the Klein four group forces three infinite elementary abelian sign sectors in K and each simple quotient; if \|C\|=5^c at most c simple factors have nontrivial joint fixed points. In this case G also has an infinite abelian subgroup outside K. | Conditional restrictions on the residual | **B — Direct established consequence** — Standard prior centralizer/fixed-point and stronger two-generator alternatives; conditional synthesis. [C-007 review](audit/category-c-consilia/C-007.md). | [Proof](https://github.com/555tery/quandle-orbit-series/issues/79#issuecomment-7239939401) · [Supplement 1](https://github.com/555tery/quandle-orbit-series/issues/79#issuecomment-7239996340) |
+
+## Individual S/S+ review S-052
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| <a id="c-158"></a>[C-158](wiki/results/C-158.md) | [#79](https://github.com/555tery/quandle-orbit-series/issues/79) | Exact odd supernilpotence degree and central-series/radical formulas for exponent-five inverted-set loops. | Recorded deduction; explicit witness unaudited | **B — Direct established consequence** — Known group-envelope and supernilpotence comparison, parity and normal-subloop correspondence. [S-052](audit/s-tier-review/S-052.md). | [Logs 63–64](wiki/results/C-158.md#original-proof-and-sources) |

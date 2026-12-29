@@ -1,6 +1,6 @@
 # Category S — Presumed novel results
 
-**87 entries** (87 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
+**86 entries** (86 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
 
 [All results](RESULTS_INDEX.md) · [Audit queue](audit/category-c-consilia/README.md) · [Wiki format](wiki/results/README.md) · [Full pre-wiki index and historical audit navigation](https://github.com/555tery/quandle-orbit-series/blob/3af210c1014ba4a66be529550a93c078be02637d/RESULTS_INDEX_S.md)
 
@@ -91,7 +91,6 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 | <a id="u-20261212-07"></a>[U-20261212-07](wiki/results/U-20261212-07.md) | Residually finite primitive-torsion nonvirtually-solvable two-generator group |
 | <a id="c-204"></a>[C-204](wiki/results/C-204.md) | Exact exponent-16 metabelian Burnside order and derived cyclic factors |
 | <a id="c-236"></a>[C-236](wiki/results/C-236.md) | Top scalar and central-defect coefficients at prime-power depths |
-| <a id="c-158"></a>[C-158](wiki/results/C-158.md) | Exact odd supernilpotence degree for exponent-five inverted-set loops |
 | <a id="c-172"></a>[C-172](wiki/results/C-172.md) | Refined overlap bounds and mixed-rank necessity in exponent-five diagrams |
 | <a id="c-173"></a>[C-173](wiki/results/C-173.md) | Simultaneous active-period deficit and three-overlap bounds |
 | <a id="c-178"></a>[C-178](wiki/results/C-178.md) | Strict rank-four five-arc maximum and planar incidence graph restriction |
@@ -158,3 +157,5 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 <a id="b-06"></a> Former S entry [B-06](wiki/results/B-06.md) moved to [S+](RESULTS_INDEX_S_PLUS.md#b-06) after S-041; preserved link, not counted in S.
 
 <a id="u-20261212-09"></a> Former S entry [U-20261212-09](wiki/results/U-20261212-09.md) moved to [S+](RESULTS_INDEX_S_PLUS.md#u-20261212-09) after S-049; preserved link, not counted in S.
+
+<a id="c-158"></a> Former S entry [C-158](wiki/results/C-158.md) moved to [B](RESULTS_INDEX_B.md#c-158) after S-052; preserved link, not counted in S.
