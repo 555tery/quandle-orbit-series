@@ -1,6 +1,6 @@
 # Category S — Presumed novel results
 
-**83 entries** (83 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
+**82 entries** (82 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
 
 [All results](RESULTS_INDEX.md) · [Audit queue](audit/category-c-consilia/README.md) · [Wiki format](wiki/results/README.md) · [Full pre-wiki index and historical audit navigation](https://github.com/555tery/quandle-orbit-series/blob/3af210c1014ba4a66be529550a93c078be02637d/RESULTS_INDEX_S.md)
 
@@ -122,7 +122,6 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 
 | ID | Short statement |
 |---|---|
-| <a id="c-12"></a>[C-12](wiki/results/C-12.md) | Prime-order vertex-transitive half-reliability exclusion except K₂ and K₃ |
 | <a id="c-37"></a>[C-37](wiki/results/C-37.md) | Fair Hamilton-path lifting criterion for central Cayley graph extensions |
 | <a id="c-276"></a>[C-276](wiki/results/C-276.md) | Cubic rotation-switch shortening comparison for cyclic blocks of rank ≤4 |
 | <a id="u-20261211-07"></a>[U-20261211-07](wiki/results/U-20261211-07.md) | Order-11 lens-space isospectrality exclusions in two dimension classes |
