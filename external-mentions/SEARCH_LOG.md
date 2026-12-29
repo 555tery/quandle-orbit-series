@@ -213,4 +213,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-145](search-passes/PASS-145.md) | 2026-12-29 | Search | Fresh late-day source and exact-title backlink checks; no new confirmed evidence |
 
-Next search ID: PASS-146. Next maintenance ID: MAINT-006.
+| [PASS-146](search-passes/PASS-146.md) | 2026-12-29 | Search | Six independent Sol 6.2 lanes; new MinMax feasible refinements and adjacent research, no new confirmed citations or research use |
+
+Next search ID: PASS-147. Next maintenance ID: MAINT-006.
