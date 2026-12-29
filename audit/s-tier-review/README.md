@@ -144,4 +144,6 @@ A reviewed S or S+ may remain, move between ranks, or move to an appropriate oth
 
 | S-080 | [U-20261212-519](../../wiki/results/U-20261212-519.md) | D | [Protocol](S-080.md) |
 
-**Progress:** 80/97 queued records individually reviewed. Newly transferred S records await deep individual council.
+| S-081 | [U-20261212-350](../../wiki/results/U-20261212-350.md) | B | [Protocol](S-081.md) |
+
+**Progress:** 81/97 queued records individually reviewed. Newly transferred S records await deep individual council.
