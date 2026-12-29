@@ -1,6 +1,6 @@
 # Category S — Presumed novel results
 
-**84 entries** (84 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
+**83 entries** (83 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
 
 [All results](RESULTS_INDEX.md) · [Audit queue](audit/category-c-consilia/README.md) · [Wiki format](wiki/results/README.md) · [Full pre-wiki index and historical audit navigation](https://github.com/555tery/quandle-orbit-series/blob/3af210c1014ba4a66be529550a93c078be02637d/RESULTS_INDEX_S.md)
 
@@ -106,7 +106,6 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 | <a id="c-02"></a>[C-02](wiki/results/C-02.md) | AP-free union of two complete central energy shells iff energies differ by one |
 | <a id="c-09"></a>[C-09](wiki/results/C-09.md) | Prime plateau order of growth D(p)=Θ(p/log p) |
 | <a id="c-96"></a>[C-96](wiki/results/C-96.md) | Behrend-type lower bound with constant 2√ln(250/73) |
-| <a id="c-268"></a>[C-268](wiki/results/C-268.md) | Cyclotomic-root polynomials form a B₃ set; order-three trace uniqueness |
 | <a id="c-31"></a>[C-31](wiki/results/C-31.md) | Near-full column deficiency estimates for affordable prime transversals |
 | <a id="c-10"></a>[C-10](wiki/results/C-10.md) | Fourier-uniformity counterexample to affordable-transversal inference |
 | <a id="c-69"></a>[C-69](wiki/results/C-69.md) | One-restoration prime plateau lower coefficient exceeding 1.12444 |
