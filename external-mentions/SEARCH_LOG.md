@@ -207,4 +207,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-142](search-passes/PASS-142.md) | 2026-12-29 | Search | BSD Lean mathematical simplification: three external merged integration PRs and contributor ledger; native issue/PR split and theorem fingerprint checks; no new primary research-use groups |
 
-Next search ID: PASS-143. Next maintenance ID: MAINT-006.
+| [PASS-143](search-passes/PASS-143.md) | 2026-12-29 | Targeted monitoring | MinMax official local verification, LTS proposal/statement follow-ups; no new downstream mathematical use |
+
+Next search ID: PASS-144. Next maintenance ID: MAINT-006.
