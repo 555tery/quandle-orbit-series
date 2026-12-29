@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-17, methodology review 224. **624 entries** (612 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-17, methodology review 224. **625 entries** (613 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-C re-audit, methodology review 211 (2026-12-17):** B-07 C→B; B-04 C→D; B-20 and B-28 retained in C. [Statement-level findings](audit/novelty-passes/RESULTS_NOVELTY_C_REAUDIT_PASS_211.md).
 
@@ -1118,3 +1118,9 @@ Selected previously unindexed structural statements from the early #115 logs. Cl
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | <a id="c-12"></a>[C-12](wiki/results/C-12.md) | [#96](https://github.com/555tery/quandle-orbit-series/issues/96) | Prime-order vertex-transitive half-reliability precisely K2 and K3. | Partial theorem; two proof approaches | **B — Direct established consequence** — Chbili fixed-edge orbit counting and Lomonosov–Polesskii even-mincut extremal reliability bound; six final B votes. [S-067](audit/s-tier-review/S-067.md). | [#96](https://github.com/555tery/quandle-orbit-series/issues/96) · [#97](https://github.com/555tery/quandle-orbit-series/issues/97) |
+
+## Individual S/S+ review S-068
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| <a id="c-37"></a>[C-37](wiki/results/C-37.md) | [#98](https://github.com/555tery/quandle-orbit-series/issues/98) | Fair Hamilton-path lifting criterion for central extensions with equal projection fibres and ah(q−1)≥b(h−1). | Partial central-extension theorem | **B — Direct established consequence** — Exact tree/path-bundle triviality and Kao’s two snakes; routine label-preserving transport and equal-fibre rescaling. [S-068](audit/s-tier-review/S-068.md). | [Log4](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7273062770) |
