@@ -31,7 +31,7 @@ sequence	stable_id	current_category	card_path	status	decision	review
 30	G-113	S	wiki/results/G-113.md	reviewed	S	S-030
 31	G-29	S	wiki/results/G-29.md	reviewed	S	S-031
 32	G-78	S	wiki/results/G-78.md	reviewed	S	S-032
-33	U-20261228-4812	S	wiki/results/U-20261228-4812.md	pending		
+33	U-20261228-4812	S	wiki/results/U-20261228-4812.md	reviewed	S	S-033
 34	G-26	S	wiki/results/G-26.md	pending		
 35	G-28	S	wiki/results/G-28.md	pending		
 36	G-47	S	wiki/results/G-47.md	pending		
