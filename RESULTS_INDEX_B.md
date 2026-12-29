@@ -2,7 +2,7 @@
 
 [Main results index](RESULTS_INDEX.md) · [Novelty audit](RESULTS_NOVELTY_AUDIT_2026-12-11.md) · [Retired IDs](RESULTS_SUBSUMPTIONS.md)
 
-Snapshot: 2026-12-17, methodology review 224. **622 entries** (610 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
+Snapshot: 2026-12-17, methodology review 224. **623 entries** (611 numbered, 12 earlier unnumbered literature entries). Stable IDs are not category prefixes. The evidence status, exact statement, attribution, limitations, and original proof/source links are retained. The classification is not independent proof or priority certification. See the root index for the complete policy.
 
 **Category-C re-audit, methodology review 211 (2026-12-17):** B-07 C→B; B-04 C→D; B-20 and B-28 retained in C. [Statement-level findings](audit/novelty-passes/RESULTS_NOVELTY_C_REAUDIT_PASS_211.md).
 
@@ -1106,3 +1106,9 @@ Selected previously unindexed structural statements from the early #115 logs. Cl
 | ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
 |---|---|---|---|---|---|
 | <a id="c-33"></a>[C-33](wiki/results/C-33.md) | [#84](https://github.com/555tery/quandle-orbit-series/issues/84) | Exact fractional AP transversal number N/k and two-step integral optimum k in the critical interval. | Recorded exact certificate | **B — Direct established consequence** — Forced residue balance and classical interval-path incidence; routine rounding and staircase. Minority S; no earlier verbatim formula located. [S-055](audit/s-tier-review/S-055.md). | [Log31](https://github.com/555tery/quandle-orbit-series/issues/84#issuecomment-7271331508) |
+
+## Individual S/S+ review S-056
+
+| ID | Issue | Statement | Evidence status | Current classification / rationale | Proof / source |
+|---|---|---|---|---|---|
+| <a id="c-91"></a>[C-91](wiki/results/C-91.md) | [#78](https://github.com/555tery/quandle-orbit-series/issues/78) | Boolean degree/Walsh sparsity restrictions of integer AP-free supports; exact linear-code dimension. | Recorded exact complexity deductions | **B — Direct established consequence** — Classical Moser-line geometry, polynomial support and Fourier uncertainty; elementary shift dimension. [S-056](audit/s-tier-review/S-056.md). | [Source](https://github.com/555tery/quandle-orbit-series/issues/78#issuecomment-7219019733) |
