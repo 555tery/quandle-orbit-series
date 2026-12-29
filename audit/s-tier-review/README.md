@@ -60,4 +60,6 @@ A reviewed S or S+ may remain, move between ranks, or move to an appropriate oth
 
 | S-038 | [G-86](../../wiki/results/G-86.md) | S | [Protocol](S-038.md) |
 
-**Progress:** 38/97 queued records individually reviewed. Newly transferred S records await deep individual council.
+| S-039 | [B-03](../../wiki/results/B-03.md) | S | [Protocol](S-039.md) |
+
+**Progress:** 39/97 queued records individually reviewed. Newly transferred S records await deep individual council.
