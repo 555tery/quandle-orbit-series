@@ -53,7 +53,7 @@ sequence	stable_id	current_category	card_path	status	decision	review
 52	C-158	S	wiki/results/C-158.md	reviewed	B	S-052
 53	C-02	S	wiki/results/C-02.md	reviewed	S	S-053
 54	C-09	S	wiki/results/C-09.md	reviewed	S	S-054
-55	C-33	S	wiki/results/C-33.md	pending		
+55	C-33	S	wiki/results/C-33.md	reviewed	B	S-055
 56	C-91	S	wiki/results/C-91.md	pending		
 57	C-96	S	wiki/results/C-96.md	pending		
 58	C-268	S	wiki/results/C-268.md	pending		

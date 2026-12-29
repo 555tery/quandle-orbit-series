@@ -1,6 +1,6 @@
 # Category S — Presumed novel results
 
-**86 entries** (86 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
+**85 entries** (85 numbered). S requires a substantive exact statement, targeted comparison with the closest earlier work, and no identified complete earlier equivalent or direct established implication. It is provisional, not proof or priority certification. [S+](RESULTS_INDEX_S_PLUS.md) is a distinct higher-significance rank; [each S/S+ ID is subject to individual deep review](audit/s-tier-review/README.md).
 
 [All results](RESULTS_INDEX.md) · [Audit queue](audit/category-c-consilia/README.md) · [Wiki format](wiki/results/README.md) · [Full pre-wiki index and historical audit navigation](https://github.com/555tery/quandle-orbit-series/blob/3af210c1014ba4a66be529550a93c078be02637d/RESULTS_INDEX_S.md)
 
@@ -105,7 +105,6 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 |---|---|
 | <a id="c-02"></a>[C-02](wiki/results/C-02.md) | AP-free union of two complete central energy shells iff energies differ by one |
 | <a id="c-09"></a>[C-09](wiki/results/C-09.md) | Prime plateau order of growth D(p)=Θ(p/log p) |
-| <a id="c-33"></a>[C-33](wiki/results/C-33.md) | Exact fractional AP transversal number and two-step integrality gap |
 | <a id="c-91"></a>[C-91](wiki/results/C-91.md) | Degree and Walsh sparsity obstructions for binary AP-free supports |
 | <a id="c-96"></a>[C-96](wiki/results/C-96.md) | Behrend-type lower bound with constant 2√ln(250/73) |
 | <a id="c-268"></a>[C-268](wiki/results/C-268.md) | Cyclotomic-root polynomials form a B₃ set; order-three trace uniqueness |
@@ -159,3 +158,5 @@ Open any ID for the exact statement, evidence status, source links, previous cla
 <a id="u-20261212-09"></a> Former S entry [U-20261212-09](wiki/results/U-20261212-09.md) moved to [S+](RESULTS_INDEX_S_PLUS.md#u-20261212-09) after S-049; preserved link, not counted in S.
 
 <a id="c-158"></a> Former S entry [C-158](wiki/results/C-158.md) moved to [B](RESULTS_INDEX_B.md#c-158) after S-052; preserved link, not counted in S.
+
+<a id="c-33"></a> Former S entry [C-33](wiki/results/C-33.md) moved to [B](RESULTS_INDEX_B.md#c-33) after S-055; preserved link, not counted in S.
