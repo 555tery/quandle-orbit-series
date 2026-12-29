@@ -44,7 +44,7 @@ sequence	stable_id	current_category	card_path	status	decision	review
 43	C-179	S	wiki/results/C-179.md	reviewed	S	S-043
 44	C-211	S	wiki/results/C-211.md	reviewed	S	S-044
 45	C-219	S	wiki/results/C-219.md	reviewed	S	S-045
-46	C-228	S	wiki/results/C-228.md	pending		
+46	C-228	S	wiki/results/C-228.md	reviewed	S	S-046
 47	C-235	S	wiki/results/C-235.md	pending		
 48	U-20261212-07	S	wiki/results/U-20261212-07.md	pending		
 49	U-20261212-09	S	wiki/results/U-20261212-09.md	pending		
