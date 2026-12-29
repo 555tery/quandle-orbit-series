@@ -211,4 +211,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-144](search-passes/PASS-144.md) | 2026-12-29 | Search | Third Alsinai–Ahmed external proof confirmation; new adjacent Collatz and Weiss source checks; no new research-use groups |
 
-Next search ID: PASS-145. Next maintenance ID: MAINT-006.
+| [PASS-145](search-passes/PASS-145.md) | 2026-12-29 | Search | Fresh late-day source and exact-title backlink checks; no new confirmed evidence |
+
+Next search ID: PASS-146. Next maintenance ID: MAINT-006.
