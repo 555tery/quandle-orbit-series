@@ -42,7 +42,7 @@ sequence	stable_id	current_category	card_path	status	decision	review
 41	B-06	S	wiki/results/B-06.md	reviewed	S+	S-041
 42	C-164	S	wiki/results/C-164.md	reviewed	S	S-042
 43	C-179	S	wiki/results/C-179.md	reviewed	S	S-043
-44	C-211	S	wiki/results/C-211.md	pending		
+44	C-211	S	wiki/results/C-211.md	reviewed	S	S-044
 45	C-219	S	wiki/results/C-219.md	pending		
 46	C-228	S	wiki/results/C-228.md	pending		
 47	C-235	S	wiki/results/C-235.md	pending		
