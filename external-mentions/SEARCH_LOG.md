@@ -215,4 +215,6 @@ Original monolithic log: [pinned pre-migration version](https://github.com/555te
 
 | [PASS-146](search-passes/PASS-146.md) | 2026-12-29 | Search | Six independent Sol 6.2 lanes; new MinMax feasible refinements and adjacent research, no new confirmed citations or research use |
 
-Next search ID: PASS-147. Next maintenance ID: MAINT-006.
+| [PASS-147](search-passes/PASS-147.md) | 2026-12-30 | Search | Six Sol 6.2 lanes: jason-aelf cites Weiss prime-order case; Davis expands #160 attribution; Beltran venue corroboration |
+
+Next search ID: PASS-148. Next maintenance ID: MAINT-006.
