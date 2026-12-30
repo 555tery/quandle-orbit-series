@@ -1,6 +1,6 @@
 # Individual deep S/S+ reviews
 
-**Status (2026-12-28): sole active audit stream.** All C audit work is paused by owner; conduct consecutive individual S/S+ councils, retaining both independent and adversarial rounds.
+**Status (2026-12-30): complete, 97/97 queued records individually reviewed.** Category-C distribution and new indexing remain paused as requested; no further automatic S/S+ council is needed for this completed queue.
 
 The owner requested one deep consilium per result in both S and S+, in addition to the fast distributed audit of C. Each individual council uses six Sol Max reviewers on the same exact stable ID for independent primary-source comparison and significance evaluation. From S-002 (owner's revised method): first collect six independent initial votes and strongest objections; then present all six reviewers' arguments and ask each to critique the others, resolve source disagreements and submit a final vote. Record both rounds. Promotion to S+ requires ≥5 of 6 final votes; ≥2 opposed means stay S (a documented exact earlier result is separately handled under the ordinary classification rules). Focus on novelty and significance only; prior proof status is preserved and not rechecked.
 
@@ -176,4 +176,33 @@ A reviewed S or S+ may remain, move between ranks, or move to an appropriate oth
 
 | S-096 | [C-230](../../wiki/results/C-230.md) | S | [Protocol](S-096.md) |
 
-**Progress:** 96/97 queued records individually reviewed. Newly transferred S records await deep individual council.
+| S-097 | [C-233](../../wiki/results/C-233.md) | S | [Protocol](S-097.md) |
+
+**Progress:** 97/97 queued records individually reviewed.
+
+## Final inventory of this queue
+
+| Final category | Records |
+|---|---:|
+| S+ | 10 |
+| S | 77 |
+| A | 1 |
+| B | 8 |
+| D | 1 |
+| Total | 97 |
+
+The [S+ directory](../../RESULTS_INDEX_S_PLUS.md) contains all ten highest-ranked candidates; the [S directory](../../RESULTS_INDEX_S.md) contains the 77 other potentially novel results. Every queued record has its own source-linked protocol, and all 97 have final decisions. Prior stronger general methods, earlier exact claims and later overlapping coverage are distinguished from genuinely new historical contributions. S+ remains a provisional assessment of novelty and significance, **not** proof verification, priority certification or a count of independent solved problems. Related milestones are not counted as independent present-day scope. Category C is paused; future additions to S/S+ need separate individual review.
+
+### Records placed outside S/S+
+
+- [U-20261211-33](../../wiki/results/U-20261211-33.md): A ([S-013](S-013.md))
+- [C-158](../../wiki/results/C-158.md): B ([S-052](S-052.md))
+- [C-33](../../wiki/results/C-33.md): B ([S-055](S-055.md))
+- [C-91](../../wiki/results/C-91.md): B ([S-056](S-056.md))
+- [C-12](../../wiki/results/C-12.md): B ([S-067](S-067.md))
+- [C-37](../../wiki/results/C-37.md): B ([S-068](S-068.md))
+- [U-20261211-07](../../wiki/results/U-20261211-07.md): B ([S-070](S-070.md))
+- [U-20261212-518](../../wiki/results/U-20261212-518.md): B ([S-079](S-079.md))
+- [U-20261212-519](../../wiki/results/U-20261212-519.md): D ([S-080](S-080.md))
+- [U-20261212-350](../../wiki/results/U-20261212-350.md): B ([S-081](S-081.md))
+

@@ -54,7 +54,7 @@ The six Terra passes extracted 278 additional statements from dense source logs;
 | [File/issue-body results (root audit)](research/index-intake/2026-12-28/FILE_AND_BODY_RESULTS.md) | 12 | U-20261228-4801–4812 |
 | **Total** | **290** | |
 
-The [category S index](RESULTS_INDEX_S.md) is now a compact wiki directory: click a stable ID for its [individual result card](wiki/results/README.md), including the full statement, evidence, sources and classification history.
+The [category S index](RESULTS_INDEX_S.md) is now a compact wiki directory: click a stable ID for its [individual result card](wiki/results/README.md), including the full statement, evidence, sources and classification history. The [individual comparative S/S+ review](audit/s-tier-review/README.md) was completed 30 December 2026 (97/97: 10 S+, 77 S, 1 A, 8 B, 1 D). This review concerns novelty and significance, not independent proof verification. Category-C distribution remains paused.
 
 ## Category C consilia
 
