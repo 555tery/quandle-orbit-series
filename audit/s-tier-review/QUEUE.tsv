@@ -88,7 +88,7 @@ sequence	stable_id	current_category	card_path	status	decision	review
 87	C-14	S	wiki/results/C-14.md	reviewed	S	S-087
 88	C-71	S	wiki/results/C-71.md	reviewed	S	S-088
 89	C-73	S	wiki/results/C-73.md	reviewed	S	S-089
-90	C-77	S	wiki/results/C-77.md	pending		
+90	C-77	S	wiki/results/C-77.md	reviewed	S	S-090
 91	C-172	S	wiki/results/C-172.md	pending		
 92	C-173	S	wiki/results/C-173.md	pending		
 93	C-178	S	wiki/results/C-178.md	pending		
