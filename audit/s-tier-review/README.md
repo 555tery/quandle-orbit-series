@@ -174,4 +174,6 @@ A reviewed S or S+ may remain, move between ranks, or move to an appropriate oth
 
 | S-095 | [C-221](../../wiki/results/C-221.md) | S | [Protocol](S-095.md) |
 
-**Progress:** 95/97 queued records individually reviewed. Newly transferred S records await deep individual council.
+| S-096 | [C-230](../../wiki/results/C-230.md) | S | [Protocol](S-096.md) |
+
+**Progress:** 96/97 queued records individually reviewed. Newly transferred S records await deep individual council.
